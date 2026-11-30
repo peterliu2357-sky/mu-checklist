@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "stance": "wait",
-  "summary": "结论改为待更多数据：收入、指引与长约仍支撑近期业绩，但 TrendForce 基准情景预计 DRAM 合同价明年涨幅逐季收窄、2028 年转跌，NAND 明年转跌；库存天数已触发回测预警，下季毛利率指引略低于本季。",
+  "summary": "待更多数据：收入、指引与长约仍支撑近期业绩，但 TrendForce 基准情景预计 DRAM 合同价明年涨幅逐季收窄、2028 年转跌，NAND 明年转跌；库存天数已触发回测预警，下季毛利率指引略低于本季。",
   "summary_refs": [
     "mu.revenue.total",
     "guidance.revenue",
@@ -172,7 +172,7 @@
           ]
         },
         {
-          "text": "TrendForce 对 2026 Q4 合同价的预测仍是上涨，但 NAND 的涨幅已被下修：普通型 DRAM {{mu.contract.dram_forecast}}，是九月底的预测，涨幅预计较上季收敛；NAND {{mu.contract.nand_forecast}}，是十一月下修后的预测，理由是消费电子出货预期持续下调、中国的企业 SSD 订单减少。其十一月的另两份新闻稿称 PC DRAM 合同价涨幅较上季放缓，并称中国云厂商削减 2027 年内存订单使价格展望承压：2027 年 DRAM 仍供不应求，但合同价季度涨幅逐季收窄、下半年可能持平，TrendForce 因此下修了 2027 年 DRAM 与 NAND 的产业营收预测。十一月底的新闻稿进一步给出两种情景：供应链自四季度初起重新评估 2027 年和 2028 年的产销规划，DRAM 采购动能略有放缓；基准情景下普通型 DRAM 合同价 2028 年转跌，各品类自 2028 Q1 起下跌；偏弱情景下 2027 Q4 即转跌、2028 年跌幅扩大。同业 SK 海力士七至九月当季 DRAM 售价环比{{mu.peers.skhynix_dram_asp}}、NAND {{mu.peers.skhynix_nand_asp}}；其财季比美光晚约一个月，不能直接对比。",
+          "text": "TrendForce 对 2026 Q4 合同价的预测仍是上涨，但 NAND 的涨幅已被下修：普通型 DRAM {{mu.contract.dram_forecast}}，是九月底的预测，涨幅预计较上季收敛；NAND {{mu.contract.nand_forecast}}，是十一月下修后的预测，理由是消费电子出货预期持续下调、中国的企业 SSD 订单减少。其十一月的另两份新闻稿称 PC DRAM 合同价涨幅较上季放缓，并称中国云厂商削减 2027 年内存订单使价格展望承压：2027 年 DRAM 仍供不应求，但合同价季度涨幅逐季收窄、下半年可能持平，TrendForce 因此下修了 2027 年 DRAM 与 NAND 的产业营收预测。十一月底的新闻稿称供应链自四季度初起重新评估 2027 年和 2028 年的产销规划，DRAM 采购动能略有放缓，并给出两种情景：基准情景下，若 2028 年服务器出货增速如预期放缓，各品类 DRAM 合同价自 2028 Q1 起下跌；悲观情景下普通型 DRAM 合同价 2027 Q4 即转跌、2028 年跌幅扩大。同业 SK 海力士七至九月当季 DRAM 售价环比{{mu.peers.skhynix_dram_asp}}、NAND {{mu.peers.skhynix_nand_asp}}；其财季比美光晚约一个月，不能直接对比。",
           "refs": [
             "mu.contract.dram_forecast",
             "mu.contract.nand_forecast",
@@ -181,7 +181,7 @@
           ]
         },
         {
-          "text": "厂商对供需的表述一致偏紧。美光的展望是：{{mu.supply.micron_outlook}}。SK 海力士预计 2027 年需求位元增长为{{mu.peers.skhynix_demand_outlook}}。这些都是卖方自己的预测，尚未实现；第三方机构 TrendForce 的看法是：2027 年 DRAM 供给仍然偏紧，但到 2028 年位元供给都保持较快增长，短缺预计在 2028 年缓解、合同价转跌；NAND 则在 2027 年转为供过于求，见下文转折信号。",
+          "text": "厂商对供需的表述一致偏紧。美光的展望是：{{mu.supply.micron_outlook}}。SK 海力士预计 2027 年需求位元增长为{{mu.peers.skhynix_demand_outlook}}。这些都是卖方自己的预测，尚未实现；第三方机构 TrendForce 的看法是：位元供给到 2028 年都将保持较快增长，基准情景下 2027 年 DRAM 仍供不应求，若服务器出货增速如预期放缓，短缺在 2028 年缓解、合同价转跌；NAND 则在 2027 年转为供过于求，见下文转折信号。",
           "refs": [
             "mu.supply.micron_outlook",
             "mu.peers.skhynix_demand_outlook",
@@ -247,7 +247,7 @@
           ]
         },
         {
-          "text": "NAND 是最早出现的转弱信号，DRAM 的预测也已跟着转弱。TrendForce 十一月的新闻稿对 2027 年 NAND 的展望是「{{mu.supply.nand_outlook}}」：供给增长明显快于需求，中国云厂商削减企业 SSD 订单的幅度超过北美云厂商上调的需求；同一稿把 2026 Q4 NAND 合同价涨幅预测下修为 {{mu.contract.nand_forecast}}。现货已先走弱：TLC 晶圆现货由十一月初的 {{series.mu.contract.tlc_spot@2026-11-02}} 降至 {{mu.contract.tlc_spot}}，明显低于八月高点 {{series.mu.contract.tlc_spot@2026-08-17}}，TrendForce 最新周报称渠道与模组厂仍需去库存，卖方普遍下调报价。对 DRAM，TrendForce 之后的新闻稿预计 2027 年仍供不应求，但合同价涨幅逐季收窄、下半年可能持平，并下修了 2027 年 DRAM 产业营收预测；部分中国云厂商削减了长约以外的服务器 DRAM 需求，这部分供给被北美云厂商吸收。十一月底的新闻稿把展望再往后推了一步：基准情景下 DRAM 合同价明年下半年可能持平、2028 Q1 起各品类下跌；偏弱情景假设服务器厂商进一步削减采购并引发供应链去库存，普通型 DRAM 合同价 2027 Q4 即转跌。TrendForce 列出的不确定因素包括美国中期选举后的数据中心政策、英伟达对新兴云厂商的融资支持，以及美国新的先进芯片出口限制。这些是机构预测，不是已实现价格。NAND 收入 {{mu.revenue.nand}}，DRAM 收入 {{mu.revenue.dram}}，NAND 占比较小；美光本季 NAND 售价仍在上涨（环比{{mu.asp.nand}}），预测是否兑现要看之后的财报。",
+          "text": "NAND 是最早出现的转弱信号，DRAM 的预测也已跟着转弱。TrendForce 十一月的新闻稿对 2027 年 NAND 的展望是「{{mu.supply.nand_outlook}}」：供给增长明显快于需求，中国云厂商削减企业 SSD 订单的幅度超过北美云厂商上调的需求；同一稿把 2026 Q4 NAND 合同价涨幅预测下修为 {{mu.contract.nand_forecast}}。现货已先走弱：TLC 晶圆现货由十一月初的 {{series.mu.contract.tlc_spot@2026-11-02}} 降至 {{mu.contract.tlc_spot}}，明显低于八月高点 {{series.mu.contract.tlc_spot@2026-08-17}}，TrendForce 最新周报称渠道与模组厂仍需去库存，卖方普遍下调报价。对 DRAM，TrendForce 之后的新闻稿预计 2027 年仍供不应求，但合同价涨幅逐季收窄、下半年可能持平，并下修了 2027 年 DRAM 产业营收预测；部分中国云厂商削减了长约以外的服务器 DRAM 需求，这部分供给被北美云厂商吸收。十一月底的新闻稿把展望延伸到 2028 年：基准情景下 DRAM 合同价明年下半年可能持平、2028 Q1 起各品类下跌；悲观情景假设服务器厂商进一步削减采购并引发供应链去库存，普通型 DRAM 合同价 2027 Q4 即转跌。TrendForce 列出的不确定因素包括美国中期选举后的数据中心政策、英伟达对新兴云厂商的融资支持，以及美国新的先进芯片出口限制。这些是机构预测，不是已实现价格。NAND 收入 {{mu.revenue.nand}}，DRAM 收入 {{mu.revenue.dram}}，NAND 占比较小；美光本季 NAND 售价仍在上涨（环比{{mu.asp.nand}}），预测是否兑现要看之后的财报。",
           "refs": [
             "mu.supply.nand_outlook",
             "mu.contract.nand_forecast",
@@ -320,7 +320,7 @@
       "title": "什么会改变判断",
       "points": [
         {
-          "text": "判断已由「整体向好」改为「待更多数据」。原因：此前列出的条件之一「DRAM 合同价预测转为持平或下跌」已经成立，TrendForce 十一月底的基准情景预计 DRAM 合同价明年下半年可能持平、2028 年起下跌，偏弱情景更早；NAND 合同价此前已被预测自明年一季度起下跌。已实现的数据仍然偏强：合同价与价格指数仍在上涨，DDR5 现货仍高于合同价，所以不是「整体偏弱」。其余条件尚未出现，继续跟踪：FY2027 Q1 库存天数继续上升或产成品继续快速增加；DRAM 售价环比涨幅收窄到接近持平；DDR5 现货跌破合同价；客户库存数据显示备货偏高。",
+          "text": "判断已由「整体向好」改为「待更多数据」。原因：此前列出的条件之一「DRAM 合同价预测转为持平或下跌」已经成立，TrendForce 十一月底的基准情景预计 DRAM 合同价明年下半年可能持平、2028 年起下跌，悲观情景更早；NAND 合同价此前已被预测自明年一季度起下跌。已实现的数据仍然偏强：合同价与价格指数仍在上涨，DDR5 现货仍高于合同价，所以不是「整体偏弱」。此前列出的其余条件尚未出现；若再出现，会加重转弱的证据，但要到下一条的条件成立才会改为「整体偏弱」：FY2027 Q1 库存天数继续上升或产成品继续快速增加；DRAM 售价环比涨幅收窄到接近持平；DDR5 现货跌破合同价；客户库存数据显示备货偏高。",
           "refs": [
             "mu.inventory.days",
             "mu.inventory.finished_goods",
@@ -347,7 +347,7 @@
           ]
         },
         {
-          "text": "回到「整体向好」：FY2027 Q1 收入达到指引，毛利率不低于指引，库存天数回落，长约与 RPO 继续增加，云厂商给出的 2027 年资本开支计划继续增加，并且 DRAM 合同价预测不再下修。",
+          "text": "回到「整体向好」：FY2027 Q1 收入达到指引，毛利率不低于指引，长约与 RPO 继续增加，云厂商给出的 2027 年资本开支计划继续增加，并且 DRAM 合同价预测上修、不再预计转跌。",
           "refs": [
             "guidance.revenue",
             "guidance.margin_nongaap",
@@ -355,14 +355,13 @@
             "mu.orders.agreements",
             "outlook.alphabet.next_year",
             "outlook.amazon.next_year",
-            "mu.inventory.days",
             "mu.contract.dram_forecast"
           ]
         }
       ]
     }
   ],
-  "generated_at": "2026-11-30T01:12:22.749Z",
+  "generated_at": "2026-11-30T01:17:35.171Z",
   "data_revision": "2026-11-30-23170408d0",
   "financial_period": "FY2026 Q4",
   "cited": {
