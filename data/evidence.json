@@ -22122,5 +22122,99 @@
     "mode": "verified",
     "record_hash": "afb66edccfa5610b5181544b82e4abe4e652745c0c2f670223c5b272e1229ea7",
     "id": "e-eefaf73ad1a927ee445f20bdb52f945d843bf1c538434aca312abac40e57c486"
+  },
+  "e-d6c554652409474e38f59ee66e615a55685aa15041db1900c8b7684875f9586c": {
+    "measurement": "contract",
+    "unit": "USD",
+    "definition_version": 1,
+    "temporal_basis": "calendar_month",
+    "accounting_basis": "as_disclosed",
+    "scope": "DDR4 8Gb (1Gx8) 合同价月均价",
+    "values": {
+      "current": 27.5,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 27.5,
+        "scale": 1,
+        "source_unit": "USD",
+        "period": "2026-10-30",
+        "locator": "DRAM Contract Price · DDR4 8Gb 1Gx8 · Average",
+        "source_id": "dram_contract"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "对照原始披露全文逐项核对数值、日期与规格",
+      "at": "2026-11-30T01:11:23.019Z"
+    },
+    "documents": [
+      {
+        "source_id": "dram_contract",
+        "url": "https://www.dramexchange.com/Home/HomePrice?Source=NationalDramContract",
+        "sha256": "fe95813d6d617ea44559992f4909a6d0692b3c2f55b4aa2f67016562574c991c",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-11-30T01:09:42.085Z",
+        "reviewed_at": "2026-11-30T01:09:42.085Z",
+        "status": "read",
+        "locator": "DRAM Contract Price JSON · DDR4 8Gb 1Gx8",
+        "excerpt": "show_name DDR4 8Gb 1Gx8; show_day 2026-10-30T15:00:00; show_hi 36.0; show_lo 25.0; show_avg 27.5; show_avg_change 5.77"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "d3ac248549f02ac330509dc892202e77fe55b633b3b4387fd352720df9432723",
+    "id": "e-d6c554652409474e38f59ee66e615a55685aa15041db1900c8b7684875f9586c"
+  },
+  "e-fd7e0d5793df9efeb7ba0fef7c441315513126e9714dd2d161f8b027f6350990": {
+    "measurement": "contract",
+    "unit": "USD",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "DDR5 16Gb (2Gx8) 4800/5600 现货",
+    "values": {
+      "current": 60.333,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 60.333,
+        "scale": 1,
+        "source_unit": "USD",
+        "period": "Nov.27 2026 18:10 (GMT+8)",
+        "locator": "DRAM Spot Price · DDR5 16Gb (2Gx8) 4800/5600 · Session Average",
+        "source_id": "dram_spot"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "对照原始披露全文逐项核对数值、日期与规格",
+      "at": "2026-11-30T01:11:23.019Z"
+    },
+    "documents": [
+      {
+        "source_id": "dram_spot",
+        "url": "https://www.dramexchange.com/",
+        "sha256": "d286fc0cbeea8b09304ea1b26a092bb2d80c3fbdb7cdda7bb8fd6271a8baf943",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-11-30T01:09:41.383Z",
+        "reviewed_at": "2026-11-30T01:09:41.383Z",
+        "status": "read",
+        "locator": "DRAM Spot Price table",
+        "excerpt": "DRAM Spot Price Last Update: Nov.27 2026 18:10 (GMT+8). DDR5 16Gb (2Gx8) 4800/5600: Daily High 71.45, Daily Low 45.00, Session High 71.40, Session Low 45.00, Session Average 60.333, Session Change -0.71 %."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "51a780494540b8562c85d0ecb15e63f3a42e52b6524654353d2ed72a8dde97e5",
+    "id": "e-fd7e0d5793df9efeb7ba0fef7c441315513126e9714dd2d161f8b027f6350990"
   }
 }

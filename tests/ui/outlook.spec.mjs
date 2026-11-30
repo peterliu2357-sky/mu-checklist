@@ -11,7 +11,7 @@ for(const width of [320,390,860])test(`agent analysis is one collapsed line on �
   const box=page.locator('#panel-overview #agent-outlook');
   await expect(box).toBeVisible();
   await expect(box).not.toHaveAttribute('open','');
-  await expect(box.locator('.ao-stance')).toHaveText('整体向好');
+  await expect(box.locator('.ao-stance')).toHaveText({positive:'整体向好',negative:'整体偏弱',wait:'待更多数据'}[outlook.stance]);
   await expect(box.locator('.ao-body')).toBeHidden();
   await box.locator('summary').click();
   await expect(box.locator('.ao-section')).toHaveCount(outlook.sections.length);
