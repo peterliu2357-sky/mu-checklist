@@ -16,6 +16,7 @@
     {
       "id": "earnings",
       "title": "收入与利润",
+      "lead": "收入环比大增，主要靠涨价；毛利率已在高位，下季收入指引更高、毛利率指引略低。",
       "points": [
         {
           "text": "FY2026 Q4 总收入 {{mu.revenue.total}}，环比 {{mu.revenue.total|change}}；一年前的 FY2025 Q4 为 {{series.mu.revenue.total@FY2025 Q4}}。增长主要靠涨价，出货贡献较小：DRAM 售价环比{{mu.asp.dram}}，位元出货只有{{mu.volume.dram_bits}}；NAND 售价环比{{mu.asp.nand}}，位元出货{{mu.volume.nand_bits}}。",
@@ -69,6 +70,7 @@
     {
       "id": "demand",
       "title": "需求与订单",
+      "lead": "增长集中在数据中心，长约与多数云厂商资本开支仍在增加；出口处于高位但环比回落，价格风险仍在。",
       "points": [
         {
           "text": "增长集中在数据中心：云内存 CMBU 与核心数据中心 CDBU 两个部门合计占收入 {{mu.revenue.datacenter_share}}，CDBU 环比 {{mu.revenue.cdbu|change}}，在四个部门中最快；手机与客户端部门 MCBU 最慢，环比 {{mu.revenue.mcbu|change}}。",
@@ -147,6 +149,7 @@
     {
       "id": "pricing",
       "title": "价格与供给",
+      "lead": "合同价仍在上涨，现货已不再上涨；机构预计 DRAM 涨幅逐季收窄、NAND 明年供过于求，厂商仍称供给偏紧。",
       "points": [
         {
           "text": "已实现的合同价还在上涨，而且最新一月加快：韩国央行 DRAM 出口价格指数由九月的 {{mu.contract.bok_dram_price|previous}} 升至 {{mu.contract.bok_dram_price}}，环比 {{mu.contract.bok_dram_price|change}}，涨幅大于前一月（八月为 {{series.mu.contract.bok_dram_price@2026-08}}），但仍远小于今年一月的单月涨幅（去年十二月 {{series.mu.contract.bok_dram_price@2025-12}}，今年一月 {{series.mu.contract.bok_dram_price@2026-01}}）。DDR5 合同价由 {{mu.contract.ddr5_contract|previous}} 升至 {{mu.contract.ddr5_contract}}；DDR4 合同价最新公布到十月，由九月的 {{series.mu.contract.ddr4_contract@2026-09}} 升至 {{mu.contract.ddr4_contract}}。该指数在回测中与美光毛利率同步，是本站的价格基准。",
@@ -201,6 +204,7 @@
     {
       "id": "turning",
       "title": "需要紧盯的转折信号",
+      "lead": "库存天数已触发见顶预警，涨价放缓，消费端走弱；机构预计 NAND 明年转跌，基准情景下 DRAM 2028 年转跌。",
       "points": [
         {
           "text": "库存天数由 FY2026 Q3 的 {{series.mu.inventory.days@FY2026 Q3}} 回升至 {{mu.inventory.days}}，按本站回测规则已发出见顶预警；回测中这一预警在 2018 年和 2022 年都早于美光毛利率见顶。有缓和因素：增量主要在在制品（{{mu.inventory.work_in_process|previous}} 增至 {{mu.inventory.work_in_process}}），公司称含节点停产前备货；贸易应收占季收入由 {{mu.inventory.receivables_revenue|previous}} 降至 {{mu.inventory.receivables_revenue}}，没有靠放宽账期推高出货的迹象。但产成品环比 {{mu.inventory.finished_goods|change}}，是各类库存中最快的，不过基数小（{{mu.inventory.finished_goods}}，总库存 {{mu.inventory.total}}）；下季若继续快速增加，上述解释就不够用了。",
@@ -294,6 +298,7 @@
     {
       "id": "gaps",
       "title": "还无法判断的部分",
+      "lead": "客户库存、每位元成本和 HBM 良率仍无数据；美光自身数据要等 FY2027 Q1 财报更新。",
       "points": [
         {
           "text": "客户实际内存库存、同组合每位元成本和 HBM 良率，站内仍未取得。缺少客户库存，就无法区分终端真实消耗与客户提前备货，而这正是判断涨价能否持续的关键；take-or-pay 条款保障的是出货，说明不了客户收货后是否用掉。",
@@ -318,6 +323,7 @@
     {
       "id": "watch",
       "title": "什么会改变判断",
+      "lead": "已实现的数据仍强，但预测转弱，所以是「待更多数据」；下列条件决定转向偏弱还是回到向好。",
       "points": [
         {
           "text": "判断已由「整体向好」改为「待更多数据」。原因：此前列出的条件之一「DRAM 合同价预测转为持平或下跌」已经成立，TrendForce 十一月底的基准情景预计 DRAM 合同价明年下半年可能持平、2028 年起下跌，悲观情景更早；NAND 合同价此前已被预测自明年一季度起下跌。已实现的数据仍然偏强：合同价与价格指数仍在上涨，DDR5 现货仍高于合同价，所以不是「整体偏弱」。此前列出的其余条件尚未出现；若再出现，会加重转弱的证据，但要到下一条的条件成立才会改为「整体偏弱」：FY2027 Q1 库存天数继续上升或产成品继续快速增加；DRAM 售价环比涨幅收窄到接近持平；DDR5 现货跌破合同价；客户库存数据显示备货偏高。",

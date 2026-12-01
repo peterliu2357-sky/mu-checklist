@@ -20,7 +20,7 @@ for(const width of [320,390,860])test(`cycle tab signals and sections at ${width
   await expect(page.locator('#panel-business')).toBeVisible();
   await expect(page.locator('#inventory')).toBeInViewport();
   await page.locator('.nav [data-panel="overview"]').click();
-  await page.locator('#panel-overview [data-panel-link="industry"]').click();
+  await page.locator('#agent-outlook [data-panel-link="industry"]').click();
   await expect(page.locator('#panel-industry')).toBeVisible();
   expect(errors).toEqual([]);
 });

@@ -16,10 +16,11 @@
 
 ## Agent 分析（总览）
 
-总览顶部的「Agent 分析」是本站唯一的观点内容，存放在 `data/outlook.json`，与事实账本分开：
+总览默认打开的「Agent 分析」视图是本站唯一的观点内容（「关键数据」在同页的另一个子标签），存放在 `data/outlook.json`，与事实账本分开：
 
 - `stance` 只能是 `positive`（整体向好）、`negative`（整体偏弱）或 `wait`（待更多数据），说的是美光业务基本面与周期位置，不是股票判断。不得写买卖、目标价、估值或评级；校验会拒绝这类用语。
-- `summary` 是一句话结论（不超过 120 字）；`sections[].points[]` 是完整分析，默认折叠。
+- `summary` 是一句话结论（不超过 120 字），与 `cycle_read` 一起显示在总览顶部的结论卡片。
+- `sections[]` 每节在总览显示为一张卡片：标题、`lead` 和默认折叠的 `points[]`。`lead` 是该节的一句话要点（不超过 60 字），只概括本节 points 已有的内容，不写数字、不用 `{{ref}}`；改写某节的 points 或改变 stance 时，同时重写该节的 `lead`。
 - 只能依据本站已发布的数据。每条 point 的 `refs` 必须引用站内指标：`mu.<指标>.<行>`、`guidance.<id>`、`eco.<公司>.<行>`、`outlook.<公司>.<行>` 或 `series.<指标>@FY2026 Q3`。可用 ID 及当前值由 `npm run monitor -- outlook-context` 列出。
 - 正文不写数字。数字一律用 `{{ref}}`、`{{ref|previous}}` 或 `{{ref|change}}` 插入，页面按站内数据显示；仅允许财季、年份和产品型号（FY2026 Q4、2027 年、HBM4、DDR5）。
 - `cycle_read` 是 周期 页顶部的「Agent 周期判断」：一句话（不超过 80 字），规则同上，另有 `call`；见下文「周期判断」。
