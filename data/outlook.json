@@ -70,7 +70,7 @@
     {
       "id": "demand",
       "title": "需求与订单",
-      "lead": "增长集中在数据中心；长约和云厂商资本开支仍在增加，同业业绩与出口数据处于高位。",
+      "lead": "增长集中在数据中心，长约与多数云厂商资本开支仍在增加；出口处于高位但环比回落，价格风险仍在。",
       "points": [
         {
           "text": "增长集中在数据中心：云内存 CMBU 与核心数据中心 CDBU 两个部门合计占收入 {{mu.revenue.datacenter_share}}，CDBU 环比 {{mu.revenue.cdbu|change}}，在四个部门中最快；手机与客户端部门 MCBU 最慢，环比 {{mu.revenue.mcbu|change}}。",
@@ -149,7 +149,7 @@
     {
       "id": "pricing",
       "title": "价格与供给",
-      "lead": "合同价仍在上涨，现货已不再上涨；机构预计涨幅逐季收窄，厂商仍称供给偏紧。",
+      "lead": "合同价仍在上涨，现货已不再上涨；机构预计 DRAM 涨幅逐季收窄、NAND 明年供过于求，厂商仍称供给偏紧。",
       "points": [
         {
           "text": "已实现的合同价还在上涨，而且最新一月加快：韩国央行 DRAM 出口价格指数由九月的 {{mu.contract.bok_dram_price|previous}} 升至 {{mu.contract.bok_dram_price}}，环比 {{mu.contract.bok_dram_price|change}}，涨幅大于前一月（八月为 {{series.mu.contract.bok_dram_price@2026-08}}），但仍远小于今年一月的单月涨幅（去年十二月 {{series.mu.contract.bok_dram_price@2025-12}}，今年一月 {{series.mu.contract.bok_dram_price@2026-01}}）。DDR5 合同价由 {{mu.contract.ddr5_contract|previous}} 升至 {{mu.contract.ddr5_contract}}；DDR4 合同价最新公布到十月，由九月的 {{series.mu.contract.ddr4_contract@2026-09}} 升至 {{mu.contract.ddr4_contract}}。该指数在回测中与美光毛利率同步，是本站的价格基准。",
@@ -204,7 +204,7 @@
     {
       "id": "turning",
       "title": "需要紧盯的转折信号",
-      "lead": "库存天数已触发见顶预警，涨价放缓，消费端走弱；机构预计 NAND 明年转跌、DRAM 2028 年转跌。",
+      "lead": "库存天数已触发见顶预警，涨价放缓，消费端走弱；机构基准情景预计 NAND 明年转跌、DRAM 2028 年转跌。",
       "points": [
         {
           "text": "库存天数由 FY2026 Q3 的 {{series.mu.inventory.days@FY2026 Q3}} 回升至 {{mu.inventory.days}}，按本站回测规则已发出见顶预警；回测中这一预警在 2018 年和 2022 年都早于美光毛利率见顶。有缓和因素：增量主要在在制品（{{mu.inventory.work_in_process|previous}} 增至 {{mu.inventory.work_in_process}}），公司称含节点停产前备货；贸易应收占季收入由 {{mu.inventory.receivables_revenue|previous}} 降至 {{mu.inventory.receivables_revenue}}，没有靠放宽账期推高出货的迹象。但产成品环比 {{mu.inventory.finished_goods|change}}，是各类库存中最快的，不过基数小（{{mu.inventory.finished_goods}}，总库存 {{mu.inventory.total}}）；下季若继续快速增加，上述解释就不够用了。",

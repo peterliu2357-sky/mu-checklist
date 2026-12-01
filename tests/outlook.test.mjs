@@ -22,6 +22,7 @@ test('a section lead is one short line with no numbers, tokens or trading langua
   const withLead=lead=>{const o=clone(outlook);o.sections[0].lead=lead;return validateOutlook(o,d);};
   assert.deepEqual(withLead('收入环比大增，FY2027 Q1 指引更高。'),[]);
   for(const lead of ['收入增长 30%。','收入 {{mu.revenue.total}}。','适合买入。','','长'.repeat(61)])has(withLead(lead),'OUTLOOK_LEAD');
+  assert.deepEqual(stampOutlook(outlook,d,outlook.generated_at).sections.map(s=>s.lead),outlook.sections.map(s=>s.lead));
   const none=clone(outlook);for(const s of none.sections)delete s.lead;
   assert.deepEqual(validateOutlook(none,d),[]);
 });
