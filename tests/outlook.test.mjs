@@ -18,6 +18,13 @@ test('numbers in prose are rejected; they must come from cited tokens',()=>{
   has(validateOutlook(stampOutlook(withPoint('库存约 129 天。',['mu.inventory.days']),d,outlook.generated_at),d),'OUTLOOK_NUMBER');
   assert.deepEqual(validateOutlook(stampOutlook(withPoint('FY2026 Q4 库存 {{mu.inventory.days}}，HBM4 与 DDR5 进展见 2026 年报。',['mu.inventory.days']),d,outlook.generated_at),d),[]);
 });
+test('a section lead is one short line with no numbers, tokens or trading language',()=>{
+  const withLead=lead=>{const o=clone(outlook);o.sections[0].lead=lead;return validateOutlook(o,d);};
+  assert.deepEqual(withLead('收入环比大增，FY2027 Q1 指引更高。'),[]);
+  for(const lead of ['收入增长 30%。','收入 {{mu.revenue.total}}。','适合买入。','','长'.repeat(61)])has(withLead(lead),'OUTLOOK_LEAD');
+  const none=clone(outlook);for(const s of none.sections)delete s.lead;
+  assert.deepEqual(validateOutlook(none,d),[]);
+});
 test('every claim cites a published metric, and tokens must be listed as citations',()=>{
   has(validateOutlook(stampOutlook(withPoint('需求很强。',[]),d,outlook.generated_at),d),'OUTLOOK_CITATION');
   has(validateOutlook(stampOutlook(withPoint('收入 {{mu.revenue.total}}。',['mu.margin.nongaap']),d,outlook.generated_at),d),'OUTLOOK_CITATION');
