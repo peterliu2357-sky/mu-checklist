@@ -204,7 +204,7 @@
     {
       "id": "turning",
       "title": "需要紧盯的转折信号",
-      "lead": "库存天数已触发见顶预警，涨价放缓，消费端走弱；机构基准情景预计 NAND 明年转跌、DRAM 2028 年转跌。",
+      "lead": "库存天数已触发见顶预警，涨价放缓，消费端走弱；机构预计 NAND 明年转跌，基准情景下 DRAM 2028 年转跌。",
       "points": [
         {
           "text": "库存天数由 FY2026 Q3 的 {{series.mu.inventory.days@FY2026 Q3}} 回升至 {{mu.inventory.days}}，按本站回测规则已发出见顶预警；回测中这一预警在 2018 年和 2022 年都早于美光毛利率见顶。有缓和因素：增量主要在在制品（{{mu.inventory.work_in_process|previous}} 增至 {{mu.inventory.work_in_process}}），公司称含节点停产前备货；贸易应收占季收入由 {{mu.inventory.receivables_revenue|previous}} 降至 {{mu.inventory.receivables_revenue}}，没有靠放宽账期推高出货的迹象。但产成品环比 {{mu.inventory.finished_goods|change}}，是各类库存中最快的，不过基数小（{{mu.inventory.finished_goods}}，总库存 {{mu.inventory.total}}）；下季若继续快速增加，上述解释就不够用了。",
