@@ -78,3 +78,38 @@ test('the 2027 and 2028 calendars follow the published exchange schedule',()=>{
   assert.deepEqual(weekdays(2028,d=>ui.closeHour(d)===13),['07-03','11-24']);
   assert.equal(ui.missedSessions('2026-12-31T21:00:00Z',Date.parse('2027-01-04T23:30:00Z')),1);
 });
+
+const sweep=(scope,coverage,reads)=>({scope,completed_at:'2026-09-26T12:00:05Z',coverage,reads});
+const cover=(key,evidence,finding='unchanged')=>({key,status:'verified',finding,evidence,reviewed_at:'2026-09-26T12:00:00Z',latest_disclosure:{url:'https://example.com/new',published_at:'2026-09-25'},reason:'Swept.'});
+const readOf=(source_id,url)=>({source_id,url,status:'read',reviewed_at:'2026-09-26T12:00:00Z'});
+test('a batch run that swept industry sources records the industry check, so the page stops calling it overdue',()=>{
+  const d=fresh();d.monitoring.checks=[check('industry')];const late=Date.parse('2026-09-28T13:00:00Z');
+  assert.match(ui.warnings(d,late,'industry').join(),/行业资料查新已逾期/);
+  const next=clone(d);deriveDiscovery(d,next,sweep('batch',[cover('industry',['idx'])],[readOf('idx','https://www.trendforce.com/presscenter')]),catalog);
+  assert.equal(next.monitoring.checks.find(c=>c.key==='industry').checked_at,'2026-09-26T12:00:00Z');
+  assert.deepEqual(ui.warnings(next,late,'industry'),[]);
+});
+test('a disclosure a batch run found and entered in the same run is not left waiting',()=>{
+  const d=fresh();d.monitoring.checks=[check('industry')];const next=clone(d);
+  deriveDiscovery(d,next,sweep('batch',[cover('industry',['idx'],'new_disclosure')],[readOf('idx','https://www.trendforce.com/presscenter')]),catalog);
+  assert.equal(next.monitoring.checks[0].processed_at,'2026-09-26T12:00:05Z');
+  assert.deepEqual(ui.warnings(next,Date.parse('2026-09-26T13:00:00Z'),'industry'),[]);
+});
+test('batch coverage without reads from the run does not count as a check',()=>{
+  const d=fresh();d.monitoring.checks=[check('industry')];const next=clone(d);
+  deriveDiscovery(d,next,sweep('batch',[cover('industry',['idx'])],[]),catalog);
+  assert.equal(next.monitoring.checks[0].checked_at,'2026-09-22T12:00:00Z');
+});
+test('a batch run checks a technology topic only when it read every registered entry source',()=>{
+  const d=fresh();d.monitoring.checks=[check('technology:products')];
+  const urls=catalog.monitoring.targets['technology:products'].entry_urls,ids=urls.map((_,i)=>'idx'+i),at=n=>n.monitoring.checks.find(c=>c.key==='technology:products').checked_at;
+  const partial=clone(d);deriveDiscovery(d,partial,sweep('batch',[cover('technology:products',ids.slice(0,1))],[readOf(ids[0],urls[0])]),catalog);
+  assert.equal(at(partial),'2026-09-22T12:00:00Z');
+  const full=clone(d);deriveDiscovery(d,full,sweep('batch',[cover('technology:products',ids)],urls.map((u,i)=>readOf(ids[i],u))),catalog);
+  assert.equal(at(full),'2026-09-26T12:00:00Z');
+});
+test('a batch import of company results still leaves that company\'s discovery date alone',()=>{
+  const d=fresh();d.monitoring.checks=[check('company:nvidia')];const next=clone(d);
+  deriveDiscovery(d,next,sweep('batch',[cover('company:nvidia',['idx'])],[readOf('idx','https://example.com')]),catalog);
+  assert.equal(next.monitoring.checks[0].checked_at,'2026-09-22T12:00:00Z');
+});
