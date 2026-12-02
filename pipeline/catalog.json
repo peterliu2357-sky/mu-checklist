@@ -4391,6 +4391,11 @@
           "https://ecos.bok.or.kr/",
           "https://www.customs.go.kr/kcs/na/ntt/selectNttList.do?mi=2891&bbsId=1362",
           "https://www.idc.com/about/press"
+        ],
+        "sweep_hosts": [
+          "trendforce.com",
+          "dramexchange.com",
+          "ecos.bok.or.kr"
         ]
       },
       "news": {

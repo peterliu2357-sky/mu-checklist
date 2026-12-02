@@ -87,6 +87,21 @@ export function validateUpdates(d,catalog,ledger) {
 
 export function publicFact(record){return record?{metric_id:record.metric_id,context:record.context,payload:record.payload}:null;}
 
+const sameUrl=(a,b)=>a?.replace(/\/$/,'')===b?.replace(/\/$/,'');
+const host=url=>{try{return new URL(url).hostname.replace(/^www\./,'');}catch{return '';}};
+// A check of a target is a run that swept its entry sources for something new. Discovery runs do only that.
+// A batch run counts for industry and technology topics when its accepted coverage cites reads from this run that
+// reach every source the catalog requires: the target's `sweep_hosts` (matched by host, since index reads use API
+// and list URLs), or every registered entry URL when it names none. An import that read only a report does not count.
+export function sweepsEntrySources(run,coverage,targets){
+  if(run.scope==='discovery')return true;
+  const key=coverage.key,target=targets?.[key];
+  if(run.scope!=='batch'||key!=='industry'&&!key.startsWith('technology:')||!target||!['verified','unchanged','gap'].includes(coverage.status)||!coverage.reviewed_at)return false;
+  const urls=(coverage.evidence||[]).flatMap(id=>(run.reads||[]).filter(r=>r.source_id===id&&r.status==='read'&&r.reviewed_at).map(r=>r.url));
+  if(target.sweep_hosts?.length)return target.sweep_hosts.every(h=>urls.some(u=>host(u)===h||host(u).endsWith('.'+h)));
+  return !!target.entry_urls?.length&&target.entry_urls.every(url=>urls.some(u=>sameUrl(u,url)));
+}
+
 export function deriveDiscovery(previous,next,run,catalog){
   if(next.news){next.news.categories=structuredClone(catalog.monitoring.news_categories);next.news.entities=structuredClone(catalog.monitoring.news_entities);}
   if(!next.monitoring)return;
@@ -98,14 +113,18 @@ export function deriveDiscovery(previous,next,run,catalog){
       const coverage=run.coverage.find(c=>c.key===key&&['verified','unchanged','gap'].includes(c.status));
       if(check.finding==='new_disclosure'&&coverage&&stable(coverage.latest_disclosure)===stable(check.latest_disclosure))check.processed_at=run.completed_at;
     }
-    return;
   }
   for(const c of run.coverage){
+    if(!sweepsEntrySources(run,c,catalog.monitoring.targets))continue;
     const old=next.monitoring.checks.find(x=>x.key===c.key);
     const successful=['verified','unchanged','gap'].includes(c.status);
     const sameDisclosure=stable(c.latest_disclosure)===stable(old?.latest_disclosure);
-    const unresolved=old?.finding==='new_disclosure'&&!old.processed_at&&sameDisclosure;
-    const entry={key:c.key,status:c.status,finding:successful?(unresolved?'new_disclosure':c.finding||'unchanged'):(old?.finding||'unconfirmed'),checked_at:successful?c.reviewed_at:old?.checked_at||null,attempted_at:run.completed_at,latest_disclosure:successful?c.latest_disclosure:old?.latest_disclosure||null,source_ids:successful?c.evidence:old?.source_ids||[],reason:c.reason||'',processed_at:!successful||sameDisclosure?old?.processed_at||null:null};
+    const pending=old?.finding==='new_disclosure'&&!old.processed_at;
+    const unresolved=pending&&sameDisclosure;
+    // A batch run enters what it finds in the same release, so its own new disclosure is processed on arrival.
+    // It never clears an older pending disclosure it did not enter: that alert, and its link, stay until an import matches it.
+    const batch=run.scope==='batch',keep=batch&&pending&&!sameDisclosure;
+    const entry={key:c.key,status:c.status,finding:keep?old.finding:successful?(unresolved?'new_disclosure':c.finding||'unchanged'):(old?.finding||'unconfirmed'),checked_at:successful?c.reviewed_at:old?.checked_at||null,attempted_at:run.completed_at,latest_disclosure:keep?old.latest_disclosure:successful?c.latest_disclosure:old?.latest_disclosure||null,source_ids:successful?c.evidence:old?.source_ids||[],reason:c.reason||'',processed_at:keep?null:!successful||sameDisclosure?old?.processed_at||null:batch&&c.finding==='new_disclosure'?run.completed_at:null};
     next.monitoring.checks=next.monitoring.checks.filter(x=>x.key!==c.key);next.monitoring.checks.push(entry);
   }
 }
@@ -169,7 +188,7 @@ export function validateUpdateTransition(previous,next,run,catalog){
     const financialKey=c.key==='company:micron'?'micron':c.key;
     if(old&&c.processed_at!==old.processed_at&&stable({...old,processed_at:null})===stable({...c,processed_at:null})&&run.coverage?.some(x=>x.key===financialKey&&['verified','unchanged','gap'].includes(x.status)&&stable(x.latest_disclosure)===stable(c.latest_disclosure))&&c.processed_at===run.completed_at)continue;
     const coverage=run.coverage?.find(x=>x.key===c.key);
-    if(run.scope!=='discovery'||!coverage)add('DISCOVERY_SCOPE',c.key,'Discovery dates require a discovery run');
+    if(!coverage||!sweepsEntrySources(run,coverage,catalog.monitoring.targets))add('DISCOVERY_SCOPE',c.key,'Check dates advance only in a run that swept the target\'s entry sources: a discovery run, or a batch run whose industry or technology coverage read them');
     else if(c.checked_at!==old?.checked_at&&c.checked_at!==null){
       if(c.checked_at!==coverage.reviewed_at||!c.source_ids.length||!c.source_ids.every(id=>run.reads?.some(r=>r.source_id===id&&r.status==='read'&&r.reviewed_at)))add('DISCOVERY_READ',c.key,'Discovery checks require actual index/disclosure reads');
     }

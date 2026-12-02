@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {hash,stable} from '../pipeline/model.mjs';
+import {sweepsEntrySources} from '../pipeline/updates.mjs';
 
 const accepted=status=>['verified','unchanged','gap'].includes(status);
 const instant=value=>typeof value==='string'&&/T.*(?:Z|[+-]\d\d:\d\d)$/.test(value)&&Number.isFinite(Date.parse(value));
@@ -32,7 +33,7 @@ export function validateSchedule(schedule){
   if(typeof e?.enabled!=='boolean'||!Array.isArray(e.events)||e.enabled&&(!instant(e.run_at)||!e.events.length||e.events.some(x=>!x.id||!x.company_id||!instant(x.review_after)||Date.parse(e.run_at)<Date.parse(x.review_after))))throw new Error('Invalid earnings schedule');
   if(!Number.isFinite(schedule.completion_grace_minutes)||schedule.completion_grace_minutes<0)throw new Error('Invalid completion grace');
 }
-export function buildUpdateStatus(document,snapshots,receipts,schedule,freshness){
+export function buildUpdateStatus(document,snapshots,receipts,schedule,freshness,targets){
   validateSchedule(schedule);
   const documents=new Map([...snapshots,document].map(d=>[d.revision,d]));
   const byArtifact=new Map(receipts.map(r=>[r.artifact_sha256,r]));
@@ -57,7 +58,8 @@ export function buildUpdateStatus(document,snapshots,receipts,schedule,freshness
     // Older audit entries had no scope. They are history, not a check of every source.
     const scope=typeof log.scope==='string'?log.scope:'';
     const keys=scope==='full'?['quote','industry',...companies.map(c=>'company:'+c)]:scope==='ecosystem'?companies.filter(c=>c!=='micron').map(c=>'company:'+c):['quote','industry','micron'].includes(scope)||scope.startsWith('company:')?[keyFor(scope)]:[];
-    for(const key of keys){attempt(key,log.at,log.status);if(log.status==='success')checked(key,log.at);}
+    // An industry import is logged as an attempt. Whether it was a check of the industry sources is decided below, from its receipt.
+    for(const key of keys){attempt(key,log.at,log.status);if(log.status==='success'&&key!=='industry')checked(key,log.at);}
   }
   let lastDataUpdateAt=null,lastDataKeys=[];
   for(const {receipt:r,before,after} of chain){
@@ -66,8 +68,8 @@ export function buildUpdateStatus(document,snapshots,receipts,schedule,freshness
     for(const c of r.coverage||[]){
       const key=keyFor(c.key);
       attempt(key,r.completed_at,c.status);
-      // A news import reviews selected stories; only discovery/news checks all entry sources.
-      if(accepted(c.status)&&(!['news','technology:facilities','technology:processes','technology:products'].includes(key)||r.scope==='discovery')&&!(r.scope==='discovery'&&key.startsWith('company:')))checked(key,c.reviewed_at||r.completed_at);
+      // An import reviews selected items; industry, news and technology topics count as checked only when the run swept their entry sources.
+      if(accepted(c.status)&&(!(key==='news'||key==='industry'||key.startsWith('technology:'))||sweepsEntrySources(r,c,targets))&&!(r.scope==='discovery'&&key.startsWith('company:')))checked(key,c.reviewed_at||r.completed_at);
       if(!accepted(c.status)||['discovery','source_audit','maintenance'].includes(r.scope)||!['success','partial'].includes(r.result))continue;
       if(stable(content(before,key))!==stable(content(after,key))){ensure(key).last_content_update_at=r.completed_at;changed.push(key);}
     }
@@ -84,6 +86,6 @@ export function buildUpdateStatus(document,snapshots,receipts,schedule,freshness
 }
 export function readUpdateStatus(document,root='.'){
   const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
-  const files=dir=>fs.readdirSync(path.join(root,dir)).filter(n=>n.endsWith('.json')).map(n=>read(dir+'/'+n));
-  return buildUpdateStatus(document,files('data/history'),files('data/releases'),read('config/update-schedule.json'),read('pipeline/catalog.json').freshness);
+  const files=dir=>fs.readdirSync(path.join(root,dir)).filter(n=>n.endsWith('.json')).map(n=>read(dir+'/'+n)),catalog=read('pipeline/catalog.json');
+  return buildUpdateStatus(document,files('data/history'),files('data/releases'),read('config/update-schedule.json'),catalog.freshness,catalog.monitoring.targets);
 }

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import ui from '../lib/update-core.js';
-import {updatePlan,validateUpdates,deriveDiscovery} from '../pipeline/updates.mjs';
+import {updatePlan,validateUpdates,deriveDiscovery,sweepsEntrySources,validateUpdateTransition} from '../pipeline/updates.mjs';
 import {createManifest,buildCandidate} from '../pipeline/run.mjs';
 import {materialize,clone,recordDocument,hash} from '../pipeline/model.mjs';
 import {validateTransition} from '../pipeline/validate.mjs';
@@ -77,4 +77,89 @@ test('the 2027 and 2028 calendars follow the published exchange schedule',()=>{
   assert.deepEqual(weekdays(2027,d=>ui.closeHour(d)===13),['11-26']);
   assert.deepEqual(weekdays(2028,d=>ui.closeHour(d)===13),['07-03','11-24']);
   assert.equal(ui.missedSessions('2026-12-31T21:00:00Z',Date.parse('2027-01-04T23:30:00Z')),1);
+});
+
+const sweep=(scope,coverage,reads)=>({scope,completed_at:'2026-09-26T12:00:05Z',coverage,reads});
+const cover=(key,evidence,finding='unchanged',url='https://example.com/new')=>({key,status:'verified',finding,evidence,reviewed_at:'2026-09-26T12:00:00Z',latest_disclosure:{url,published_at:'2026-09-25'},reason:'Swept.'});
+const readOf=(source_id,url)=>({source_id,url,status:'read',reviewed_at:'2026-09-26T12:00:00Z'});
+const industrySweep=[readOf('tf','https://www.trendforce.com/presscenter'),readOf('dx','https://www.dramexchange.com/Home/HomePrice?Source=NationalDramContract'),readOf('bok','https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/402Y016/M')],industryIds=['tf','dx','bok'];
+const checkOf=(d,key)=>d.monitoring.checks.find(c=>c.key===key);
+test('a batch run that swept industry sources records the industry check, so the page stops calling it overdue',()=>{
+  const d=fresh();d.monitoring.checks=[check('industry')];const late=Date.parse('2026-09-28T13:00:00Z');
+  assert.match(ui.warnings(d,late,'industry').join(),/行业资料查新已逾期/);
+  const next=clone(d);deriveDiscovery(d,next,sweep('batch',[cover('industry',industryIds)],industrySweep),catalog);
+  assert.equal(checkOf(next,'industry').checked_at,'2026-09-26T12:00:00Z');
+  assert.deepEqual(ui.warnings(next,late,'industry'),[]);
+});
+test('a batch import that read only a report, or missed a required index, is not an industry check',()=>{
+  const d=fresh();d.monitoring.checks=[check('industry')];
+  for(const [ids,reads] of [[['deck'],[readOf('deck','https://www.skhynix.com/ir/deck.pdf')]],[industryIds.slice(0,2),industrySweep.slice(0,2)],[industryIds,[]],[industryIds,industrySweep.map(r=>({...r,status:'failed'}))]]){
+    const next=clone(d);deriveDiscovery(d,next,sweep('batch',[cover('industry',ids)],reads),catalog);
+    assert.equal(checkOf(next,'industry').checked_at,'2026-09-22T12:00:00Z');
+  }
+});
+test('a disclosure a batch run found and entered in the same run is not left waiting',()=>{
+  const d=fresh();d.monitoring.checks=[check('industry')];const next=clone(d);
+  deriveDiscovery(d,next,sweep('batch',[cover('industry',industryIds,'new_disclosure')],industrySweep),catalog);
+  assert.equal(checkOf(next,'industry').processed_at,'2026-09-26T12:00:05Z');
+  assert.deepEqual(ui.warnings(next,Date.parse('2026-09-26T13:00:00Z'),'industry'),[]);
+});
+test('a batch sweep keeps an older pending disclosure it did not enter',()=>{
+  const d=fresh();d.monitoring.checks=[{...check('industry'),finding:'new_disclosure',processed_at:null}];const pending=d.monitoring.checks[0].latest_disclosure,next=clone(d);
+  deriveDiscovery(d,next,sweep('batch',[cover('industry',industryIds,'new_disclosure','https://example.com/other')],industrySweep),catalog);
+  const c=checkOf(next,'industry');
+  assert.deepEqual([c.finding,c.latest_disclosure,c.processed_at??null,c.checked_at],['new_disclosure',pending,null,'2026-09-26T12:00:00Z']);
+  assert.match(ui.warnings(next,Date.parse('2026-09-26T13:00:00Z'),'industry').join(),/发现新披露/);
+});
+test('a batch sweep that calls a newer item unchanged does not pre-clear a later discovery of it',()=>{
+  const d=fresh();d.monitoring.checks=[check('industry')];const mid=clone(d);
+  deriveDiscovery(d,mid,sweep('batch',[cover('industry',industryIds,'unchanged')],industrySweep),catalog);
+  assert.equal(checkOf(mid,'industry').processed_at??null,null);
+  const next=clone(mid);deriveDiscovery(mid,next,{...sweep('discovery',[cover('industry',industryIds,'new_disclosure')],industrySweep),completed_at:'2026-09-27T12:00:00Z'},catalog);
+  assert.match(ui.warnings(next,Date.parse('2026-09-27T13:00:00Z'),'industry').join(),/发现新披露/);
+});
+test('a batch run checks a technology topic only when it read every registered entry source',()=>{
+  const d=fresh();d.monitoring.checks=[check('technology:products')];
+  const urls=catalog.monitoring.targets['technology:products'].entry_urls,ids=urls.map((_,i)=>'idx'+i),at=n=>checkOf(n,'technology:products').checked_at;
+  const partial=clone(d);deriveDiscovery(d,partial,sweep('batch',[cover('technology:products',ids.slice(0,1))],[readOf(ids[0],urls[0])]),catalog);
+  assert.equal(at(partial),'2026-09-22T12:00:00Z');
+  const full=clone(d);deriveDiscovery(d,full,sweep('batch',[cover('technology:products',ids)],urls.map((u,i)=>readOf(ids[i],u))),catalog);
+  assert.equal(at(full),'2026-09-26T12:00:00Z');
+});
+test('a batch import of company results still leaves that company\'s discovery date alone',()=>{
+  const d=fresh();d.monitoring.checks=[check('company:nvidia')];const next=clone(d);
+  deriveDiscovery(d,next,sweep('batch',[cover('company:nvidia',['idx'])],[readOf('idx','https://example.com')]),catalog);
+  assert.equal(next.monitoring.checks[0].checked_at,'2026-09-22T12:00:00Z');
+});
+test('a look-alike host, an uncited read or an unreviewed read does not make a sweep',()=>{
+  const targets=catalog.monitoring.targets,swept=(reads,ids=industryIds)=>sweepsEntrySources(sweep('batch',[],reads),cover('industry',ids),targets);
+  assert.equal(swept(industrySweep),true);
+  assert.equal(swept([readOf('tf','https://insights.trendforce.com/'),...industrySweep.slice(1)]),true);
+  for(const url of ['https://eviltrendforce.com/','https://trendforce.com.evil.com/','https://evil.com/trendforce.com'])assert.equal(swept([readOf('tf',url),...industrySweep.slice(1)]),false,url);
+  assert.equal(swept(industrySweep,industryIds.slice(1)),false);
+  assert.equal(swept(industrySweep.map(r=>({...r,reviewed_at:null}))),false);
+  assert.equal(sweepsEntrySources(sweep('industry',[],industrySweep),cover('industry',industryIds),targets),false);
+});
+test('a check date changed in a batch run that did not sweep the sources is rejected',()=>{
+  const d=materialize(ledger);d.monitoring.checks=[check('industry')];
+  const next=clone(d);next.monitoring.checks[0]={...check('industry','2026-09-26T12:00:00Z'),source_ids:['deck']};
+  const deck=[readOf('deck','https://www.skhynix.com/ir/deck.pdf')];
+  const codes=run=>validateUpdateTransition(d,next,run,catalog).map(i=>i.code);
+  assert(codes(sweep('batch',[cover('industry',['deck'])],deck)).includes('DISCOVERY_SCOPE'));
+  assert(!codes(sweep('batch',[{...cover('industry',industryIds),evidence:industryIds}],industrySweep)).includes('DISCOVERY_SCOPE'));
+});
+test('the header counts a run as an industry or technology check only where the page does',async()=>{
+  const {buildUpdateStatus}=await import('../scripts/update-status.mjs');
+  const live=read('data/monitor.json'),schedule=read('config/update-schedule.json'),files=dir=>fs.readdirSync(new URL('../'+dir,import.meta.url)).map(n=>read(dir+'/'+n));
+  const receipts=files('data/releases'),status=buildUpdateStatus(live,files('data/history'),receipts,schedule,catalog.freshness,catalog.monitoring.targets);
+  const latest=list=>list.filter(Boolean).sort((a,b)=>Date.parse(a)-Date.parse(b)).at(-1)??null;
+  for(const key of ['industry','technology:facilities','technology:processes','technology:products']){
+    const swept=receipts.filter(r=>r.state==='verified'&&!r.migration).flatMap(r=>(r.coverage||[]).filter(c=>c.key===key&&sweepsEntrySources(r,c,catalog.monitoring.targets)).map(c=>c.reviewed_at||r.completed_at));
+    assert.equal(status.checks[key].last_checked_at,latest([...swept,live.monitoring.checks.find(c=>c.key===key)?.checked_at]),key);
+  }
+  // An industry import logged as a success is an attempt, not a check of the industry sources.
+  const imported=clone(live);imported.check_log=[{at:'2030-01-01T00:00:00Z',status:'success',scope:'industry',text:'x'},...imported.check_log];
+  const after=buildUpdateStatus(imported,files('data/history'),[],schedule,catalog.freshness,catalog.monitoring.targets);
+  assert.equal(after.checks.industry.last_checked_at,live.monitoring.checks.find(c=>c.key==='industry').checked_at);
+  assert.equal(after.checks.industry.last_attempt_at,'2030-01-01T00:00:00Z');
 });
