@@ -87,18 +87,19 @@ export function validateUpdates(d,catalog,ledger) {
 
 export function publicFact(record){return record?{metric_id:record.metric_id,context:record.context,payload:record.payload}:null;}
 
-const readIn=(run,id)=>run.reads?.some(r=>r.source_id===id&&r.status==='read'&&r.reviewed_at);
 const sameUrl=(a,b)=>a?.replace(/\/$/,'')===b?.replace(/\/$/,'');
+const host=url=>{try{return new URL(url).hostname.replace(/^www\./,'');}catch{return '';}};
 // A check of a target is a run that swept its entry sources for something new. Discovery runs do only that.
-// A batch run counts for industry and technology topics when its accepted coverage rests on reads from this run,
-// and for a technology topic only if every registered entry source was among them.
+// A batch run counts for industry and technology topics when its accepted coverage cites reads from this run that
+// reach every source the catalog requires: the target's `sweep_hosts` (matched by host, since index reads use API
+// and list URLs), or every registered entry URL when it names none. An import that read only a report does not count.
 export function sweepsEntrySources(run,coverage,targets){
   if(run.scope==='discovery')return true;
-  const key=coverage.key,technology=key.startsWith('technology:');
-  if(run.scope!=='batch'||key!=='industry'&&!technology||!['verified','unchanged','gap'].includes(coverage.status))return false;
-  const evidence=coverage.evidence||[];
-  if(!coverage.reviewed_at||!evidence.length||!evidence.every(id=>readIn(run,id)))return false;
-  return !technology||!!targets?.[key]?.entry_urls?.every(url=>evidence.some(id=>run.reads.some(r=>r.source_id===id&&r.status==='read'&&sameUrl(r.url,url))));
+  const key=coverage.key,target=targets?.[key];
+  if(run.scope!=='batch'||key!=='industry'&&!key.startsWith('technology:')||!target||!['verified','unchanged','gap'].includes(coverage.status)||!coverage.reviewed_at)return false;
+  const urls=(coverage.evidence||[]).flatMap(id=>(run.reads||[]).filter(r=>r.source_id===id&&r.status==='read'&&r.reviewed_at).map(r=>r.url));
+  if(target.sweep_hosts?.length)return target.sweep_hosts.every(h=>urls.some(u=>host(u)===h||host(u).endsWith('.'+h)));
+  return !!target.entry_urls?.length&&target.entry_urls.every(url=>urls.some(u=>sameUrl(u,url)));
 }
 
 export function deriveDiscovery(previous,next,run,catalog){
@@ -118,8 +119,12 @@ export function deriveDiscovery(previous,next,run,catalog){
     const old=next.monitoring.checks.find(x=>x.key===c.key);
     const successful=['verified','unchanged','gap'].includes(c.status);
     const sameDisclosure=stable(c.latest_disclosure)===stable(old?.latest_disclosure);
-    const unresolved=old?.finding==='new_disclosure'&&!old.processed_at&&sameDisclosure;
-    const entry={key:c.key,status:c.status,finding:successful?(unresolved?'new_disclosure':c.finding||'unchanged'):(old?.finding||'unconfirmed'),checked_at:successful?c.reviewed_at:old?.checked_at||null,attempted_at:run.completed_at,latest_disclosure:successful?c.latest_disclosure:old?.latest_disclosure||null,source_ids:successful?c.evidence:old?.source_ids||[],reason:c.reason||'',processed_at:!successful||sameDisclosure?old?.processed_at||null:run.scope==='batch'?run.completed_at:null};
+    const pending=old?.finding==='new_disclosure'&&!old.processed_at;
+    const unresolved=pending&&sameDisclosure;
+    // A batch run enters what it finds in the same release, so its own new disclosure is processed on arrival.
+    // It never clears an older pending disclosure it did not enter: that alert, and its link, stay until an import matches it.
+    const batch=run.scope==='batch',keep=batch&&pending&&!sameDisclosure;
+    const entry={key:c.key,status:c.status,finding:keep?old.finding:successful?(unresolved?'new_disclosure':c.finding||'unchanged'):(old?.finding||'unconfirmed'),checked_at:successful?c.reviewed_at:old?.checked_at||null,attempted_at:run.completed_at,latest_disclosure:keep?old.latest_disclosure:successful?c.latest_disclosure:old?.latest_disclosure||null,source_ids:successful?c.evidence:old?.source_ids||[],reason:c.reason||'',processed_at:keep?null:!successful||sameDisclosure?old?.processed_at||null:batch&&c.finding==='new_disclosure'?run.completed_at:null};
     next.monitoring.checks=next.monitoring.checks.filter(x=>x.key!==c.key);next.monitoring.checks.push(entry);
   }
 }

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import ui from '../lib/update-core.js';
-import {updatePlan,validateUpdates,deriveDiscovery} from '../pipeline/updates.mjs';
+import {updatePlan,validateUpdates,deriveDiscovery,sweepsEntrySources} from '../pipeline/updates.mjs';
 import {createManifest,buildCandidate} from '../pipeline/run.mjs';
 import {materialize,clone,recordDocument,hash} from '../pipeline/model.mjs';
 import {validateTransition} from '../pipeline/validate.mjs';
@@ -80,29 +80,47 @@ test('the 2027 and 2028 calendars follow the published exchange schedule',()=>{
 });
 
 const sweep=(scope,coverage,reads)=>({scope,completed_at:'2026-09-26T12:00:05Z',coverage,reads});
-const cover=(key,evidence,finding='unchanged')=>({key,status:'verified',finding,evidence,reviewed_at:'2026-09-26T12:00:00Z',latest_disclosure:{url:'https://example.com/new',published_at:'2026-09-25'},reason:'Swept.'});
+const cover=(key,evidence,finding='unchanged',url='https://example.com/new')=>({key,status:'verified',finding,evidence,reviewed_at:'2026-09-26T12:00:00Z',latest_disclosure:{url,published_at:'2026-09-25'},reason:'Swept.'});
 const readOf=(source_id,url)=>({source_id,url,status:'read',reviewed_at:'2026-09-26T12:00:00Z'});
+const industrySweep=[readOf('tf','https://www.trendforce.com/presscenter'),readOf('dx','https://www.dramexchange.com/Home/HomePrice?Source=NationalDramContract'),readOf('bok','https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/402Y016/M')],industryIds=['tf','dx','bok'];
+const checkOf=(d,key)=>d.monitoring.checks.find(c=>c.key===key);
 test('a batch run that swept industry sources records the industry check, so the page stops calling it overdue',()=>{
   const d=fresh();d.monitoring.checks=[check('industry')];const late=Date.parse('2026-09-28T13:00:00Z');
   assert.match(ui.warnings(d,late,'industry').join(),/行业资料查新已逾期/);
-  const next=clone(d);deriveDiscovery(d,next,sweep('batch',[cover('industry',['idx'])],[readOf('idx','https://www.trendforce.com/presscenter')]),catalog);
-  assert.equal(next.monitoring.checks.find(c=>c.key==='industry').checked_at,'2026-09-26T12:00:00Z');
+  const next=clone(d);deriveDiscovery(d,next,sweep('batch',[cover('industry',industryIds)],industrySweep),catalog);
+  assert.equal(checkOf(next,'industry').checked_at,'2026-09-26T12:00:00Z');
   assert.deepEqual(ui.warnings(next,late,'industry'),[]);
+});
+test('a batch import that read only a report, or missed a required index, is not an industry check',()=>{
+  const d=fresh();d.monitoring.checks=[check('industry')];
+  for(const [ids,reads] of [[['deck'],[readOf('deck','https://www.skhynix.com/ir/deck.pdf')]],[industryIds.slice(0,2),industrySweep.slice(0,2)],[industryIds,[]],[industryIds,industrySweep.map(r=>({...r,status:'failed'}))]]){
+    const next=clone(d);deriveDiscovery(d,next,sweep('batch',[cover('industry',ids)],reads),catalog);
+    assert.equal(checkOf(next,'industry').checked_at,'2026-09-22T12:00:00Z');
+  }
 });
 test('a disclosure a batch run found and entered in the same run is not left waiting',()=>{
   const d=fresh();d.monitoring.checks=[check('industry')];const next=clone(d);
-  deriveDiscovery(d,next,sweep('batch',[cover('industry',['idx'],'new_disclosure')],[readOf('idx','https://www.trendforce.com/presscenter')]),catalog);
-  assert.equal(next.monitoring.checks[0].processed_at,'2026-09-26T12:00:05Z');
+  deriveDiscovery(d,next,sweep('batch',[cover('industry',industryIds,'new_disclosure')],industrySweep),catalog);
+  assert.equal(checkOf(next,'industry').processed_at,'2026-09-26T12:00:05Z');
   assert.deepEqual(ui.warnings(next,Date.parse('2026-09-26T13:00:00Z'),'industry'),[]);
 });
-test('batch coverage without reads from the run does not count as a check',()=>{
-  const d=fresh();d.monitoring.checks=[check('industry')];const next=clone(d);
-  deriveDiscovery(d,next,sweep('batch',[cover('industry',['idx'])],[]),catalog);
-  assert.equal(next.monitoring.checks[0].checked_at,'2026-09-22T12:00:00Z');
+test('a batch sweep keeps an older pending disclosure it did not enter',()=>{
+  const d=fresh();d.monitoring.checks=[{...check('industry'),finding:'new_disclosure',processed_at:null}];const pending=d.monitoring.checks[0].latest_disclosure,next=clone(d);
+  deriveDiscovery(d,next,sweep('batch',[cover('industry',industryIds,'new_disclosure','https://example.com/other')],industrySweep),catalog);
+  const c=checkOf(next,'industry');
+  assert.deepEqual([c.finding,c.latest_disclosure,c.processed_at??null,c.checked_at],['new_disclosure',pending,null,'2026-09-26T12:00:00Z']);
+  assert.match(ui.warnings(next,Date.parse('2026-09-26T13:00:00Z'),'industry').join(),/发现新披露/);
+});
+test('a batch sweep that calls a newer item unchanged does not pre-clear a later discovery of it',()=>{
+  const d=fresh();d.monitoring.checks=[check('industry')];const mid=clone(d);
+  deriveDiscovery(d,mid,sweep('batch',[cover('industry',industryIds,'unchanged')],industrySweep),catalog);
+  assert.equal(checkOf(mid,'industry').processed_at??null,null);
+  const next=clone(mid);deriveDiscovery(mid,next,{...sweep('discovery',[cover('industry',industryIds,'new_disclosure')],industrySweep),completed_at:'2026-09-27T12:00:00Z'},catalog);
+  assert.match(ui.warnings(next,Date.parse('2026-09-27T13:00:00Z'),'industry').join(),/发现新披露/);
 });
 test('a batch run checks a technology topic only when it read every registered entry source',()=>{
   const d=fresh();d.monitoring.checks=[check('technology:products')];
-  const urls=catalog.monitoring.targets['technology:products'].entry_urls,ids=urls.map((_,i)=>'idx'+i),at=n=>n.monitoring.checks.find(c=>c.key==='technology:products').checked_at;
+  const urls=catalog.monitoring.targets['technology:products'].entry_urls,ids=urls.map((_,i)=>'idx'+i),at=n=>checkOf(n,'technology:products').checked_at;
   const partial=clone(d);deriveDiscovery(d,partial,sweep('batch',[cover('technology:products',ids.slice(0,1))],[readOf(ids[0],urls[0])]),catalog);
   assert.equal(at(partial),'2026-09-22T12:00:00Z');
   const full=clone(d);deriveDiscovery(d,full,sweep('batch',[cover('technology:products',ids)],urls.map((u,i)=>readOf(ids[i],u))),catalog);
@@ -112,4 +130,13 @@ test('a batch import of company results still leaves that company\'s discovery d
   const d=fresh();d.monitoring.checks=[check('company:nvidia')];const next=clone(d);
   deriveDiscovery(d,next,sweep('batch',[cover('company:nvidia',['idx'])],[readOf('idx','https://example.com')]),catalog);
   assert.equal(next.monitoring.checks[0].checked_at,'2026-09-22T12:00:00Z');
+});
+test('the header and the page agree on which past runs checked each topic',async()=>{
+  const {readUpdateStatus}=await import('../scripts/update-status.mjs');
+  const live=read('data/monitor.json'),status=readUpdateStatus(live,new URL('..',import.meta.url).pathname);
+  const receipts=fs.readdirSync(new URL('../data/releases',import.meta.url)).map(n=>read('data/releases/'+n)).filter(r=>r.state==='verified'&&!r.migration);
+  for(const key of ['industry','technology:facilities','technology:processes','technology:products']){
+    const swept=receipts.flatMap(r=>(r.coverage||[]).filter(c=>c.key===key&&sweepsEntrySources(r,c,catalog.monitoring.targets)).map(c=>c.reviewed_at||r.completed_at)).sort().at(-1);
+    assert.equal(status.checks[key].last_checked_at,swept,key);
+  }
 });

@@ -67,8 +67,8 @@ export function buildUpdateStatus(document,snapshots,receipts,schedule,freshness
     for(const c of r.coverage||[]){
       const key=keyFor(c.key);
       attempt(key,r.completed_at,c.status);
-      // An import reviews selected items; a news or technology topic counts as checked only when the run swept its entry sources.
-      if(accepted(c.status)&&(!(key==='news'||key.startsWith('technology:'))||sweepsEntrySources(r,c,targets))&&!(r.scope==='discovery'&&key.startsWith('company:')))checked(key,c.reviewed_at||r.completed_at);
+      // An import reviews selected items; industry, news and technology topics count as checked only when the run swept their entry sources.
+      if(accepted(c.status)&&(!(key==='news'||key==='industry'||key.startsWith('technology:'))||sweepsEntrySources(r,c,targets))&&!(r.scope==='discovery'&&key.startsWith('company:')))checked(key,c.reviewed_at||r.completed_at);
       if(!accepted(c.status)||['discovery','source_audit','maintenance'].includes(r.scope)||!['success','partial'].includes(r.result))continue;
       if(stable(content(before,key))!==stable(content(after,key))){ensure(key).last_content_update_at=r.completed_at;changed.push(key);}
     }
