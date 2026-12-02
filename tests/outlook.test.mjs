@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {clone,materialize} from '../pipeline/model.mjs';
 import {validateOutlook,stampOutlook,outlookContext,logContinues,formatOutlookValue} from '../pipeline/outlook.mjs';
+import {createRequire} from 'node:module';
+const {lastShift}=createRequire(import.meta.url)('../lib/outlook-core.js');
 const read=p=>JSON.parse(fs.readFileSync(new URL('../'+p,import.meta.url)));
 const d=materialize(read('data/ledger.json')),catalog=read('pipeline/catalog.json'),outlook=read('data/outlook.json');
 const has=(issues,code)=>assert(issues.some(x=>x.code===code),JSON.stringify(issues));
@@ -62,7 +64,7 @@ test('a cycle read is one cited line with a fixed call, logged once per day by t
   has(validateOutlook(read,d),'OUTLOOK_SNAPSHOT');
   const first=stampOutlook(read,d,'2026-10-22T01:00:00Z');
   assert.deepEqual(validateOutlook(first,d),[]);
-  assert.deepEqual(first.cycle_log,[{at:'2026-10-22',call:'rising',text:read.cycle_read.text,values:{'mu.inventory.days|current':'129 天'},grade:null}]);
+  assert.deepEqual(first.cycle_log,[{at:'2026-10-22',call:'rising',stance:read.stance,text:read.cycle_read.text,values:{'mu.inventory.days|current':'129 天'},grade:null}]);
   const sameDay=stampOutlook({...first,cycle_read:{...read.cycle_read,call:'slowing'}},d,'2026-10-22T09:00:00Z');
   assert.equal(sameDay.cycle_log.length,1);assert.equal(sameDay.cycle_log[0].call,'slowing');
   const graded={...sameDay,cycle_log:[{...sameDay.cycle_log[0],grade:{result:'hit',graded_at:'2027-01-05',basis:'FY2027 Q1 DRAM 售价环比上升'}}]};
@@ -100,4 +102,35 @@ test('a published cycle log only grows, apart from grading and a same-day re-sta
 });
 test('index values keep two decimals and no unit word',()=>{
   assert.equal(formatOutlookValue(289.16,'index'),'289.16');
+});
+
+test('turning signals are short conditions with a state, cited like any other claim',()=>{
+  const withSignal=change=>{const o=clone(outlook);change(o.signals.items[0],o.signals);return validateOutlook(o,d);};
+  assert(outlook.signals.items.length);
+  for(const change of [s=>s.state='likely',s=>s.label='库存天数升到 129 天',s=>s.label='{{mu.inventory.days}}',s=>s.label='长'.repeat(31),s=>s.now='字'.repeat(41),(s,g)=>g.note='',(s,g)=>g.items=[]])has(withSignal(change),'OUTLOOK_SIGNAL');
+  for(const change of [s=>s.state='constructor',(s,g)=>g.items=Array.from({length:13},()=>({...s})),s=>s.refs=5])has(withSignal(change),'OUTLOOK_SIGNAL');
+  has(withSignal(s=>s.now='库存 129 天'),'OUTLOOK_NUMBER');
+  has(withSignal(s=>s.now='适合买入'),'OUTLOOK_ADVICE');
+  has(withSignal(s=>s.refs=[]),'OUTLOOK_CITATION');
+  const uncited=outlookContext(d,catalog).map(r=>r.ref).find(ref=>!outlook.cited[ref]);
+  has(withSignal(s=>s.refs=[...s.refs,uncited]),'OUTLOOK_SNAPSHOT');
+  const none=clone(outlook);delete none.signals;assert.deepEqual(validateOutlook(stampOutlook(none,d,outlook.generated_at),d),[]);
+});
+test('a signal goes stale when the value it cites changes',()=>{
+  const next=clone(d),row=next.metrics.find(m=>m.id==='contract').rows.find(r=>r.id==='ddr5_spot');row.current=row.current-20;
+  assert(validateOutlook(outlook,next).some(x=>x.code==='OUTLOOK_STALE'&&x.path==='mu.contract.ddr5_spot'));
+});
+test('each stamp logs the stance beside the cycle call',()=>{
+  const stamped=stampOutlook(outlook,d,'2030-01-01T00:00:00Z');
+  assert.equal(stamped.cycle_log.at(-1).stance,outlook.stance);
+  const edited=clone(stamped);edited.cycle_log.at(-1).stance='positive';
+  has(validateOutlook(edited,d),'OUTLOOK_SNAPSHOT');
+  const invalid=clone(stamped);invalid.cycle_log[0].stance='bullish';
+  has(validateOutlook(invalid,d),'OUTLOOK_CYCLE');
+});
+test('the latest change of stance or call is read from the log, and entries without a stance are skipped',()=>{
+  const log=[{at:'2026-11-26',call:'rising'},{at:'2026-11-30',call:'slowing',stance:'positive'},{at:'2026-12-03',call:'slowing',stance:'wait'},{at:'2026-12-06',call:'slowing',stance:'wait'}];
+  assert.deepEqual(lastShift(log,'stance'),{at:'2026-12-03',from:'positive',to:'wait'});
+  assert.deepEqual(lastShift(log,'call'),{at:'2026-11-30',from:'rising',to:'slowing'});
+  assert.equal(lastShift(log.slice(2),'stance'),null);
 });

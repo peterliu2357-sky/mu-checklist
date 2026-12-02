@@ -93,7 +93,7 @@
   }
   function metricCard(metric,index,{skip=()=>false}={}) {
     metric={...metric,rows:metric.rows.filter(r=>!skip(metric,r))};
-    return `<article class="card metric" id="${esc(metric.id)}"><div class="metric-top"><div class="metric-heading"><h3><span class="metric-number">${String(index+1).padStart(2,'0')}</span>${esc(metric.title)}</h3></div><p class="micro card-period">${esc(cardPeriod(metric))}</p><p class="definition">${esc(metric.definition)}</p></div>${metric.rows.slice(0,4).map(r=>evidence(r,metric)).join('')}<details class="evidence-details"><summary>${metric.rows.length>4?`展开其余 ${metric.rows.length-4} 项数据与原文位置`:'口径与原文位置'}</summary>${metric.rows.slice(4).map(r=>evidence(r,metric)).join('')}<ul class="row-basis">${metric.rows.map(rowBasis).join('')}</ul><div class="review"><h4>口径与缺失数据</h4><ul>${metric.limits.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><p class="micro">引用审校 ${esc(metric.checked_at)} UTC · 下次更新 ${esc(metric.next_review)}</p></div></details><div class="interpretation"><h4>简要解读</h4><p>${esc(metric.interpretation)}</p>${data.technology&&['supply','hbm'].includes(metric.id)?`<a class="detail-link" data-tech-link="${metric.id==='supply'?'manufacturing':'hbm-progress'}" href="#${metric.id==='supply'?'manufacturing':'hbm-progress'}">${metric.id==='supply'?'工厂产能与制程进展':'HBM 三家进度'} →</a>`:''}${metric.interpretation_sources?.length?`<div class="source-links">${metric.interpretation_sources.map(id=>sourceLink(id)).join('')}</div>`:''}</div></article>`;
+    return `<article class="card metric" id="${esc(metric.id)}"><div class="metric-top"><div class="metric-heading"><h3><span class="metric-number">${String(index+1).padStart(2,'0')}</span>${esc(metric.title)}</h3></div><p class="micro card-period">${esc(cardPeriod(metric))}</p><p class="definition">${esc(metric.definition)}</p></div>${metric.rows.slice(0,4).map(r=>evidence(r,metric)).join('')}<details class="evidence-details"><summary>${metric.rows.length>4?`展开其余 ${metric.rows.length-4} 项数据与原文位置`:'口径与原文位置'}</summary>${metric.rows.slice(4).map(r=>evidence(r,metric)).join('')}<ul class="row-basis">${metric.rows.map(rowBasis).join('')}</ul><div class="review"><h4>口径与缺失数据</h4><ul>${metric.limits.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><p class="micro">引用审校 ${esc(metric.checked_at)} UTC · 下次更新 ${esc(metric.next_review)}</p></div></details><div class="interpretation"><h4>简要解读</h4>${interpretation(metric.interpretation)}${data.technology&&['supply','hbm'].includes(metric.id)?`<a class="detail-link" data-tech-link="${metric.id==='supply'?'manufacturing':'hbm-progress'}" href="#${metric.id==='supply'?'manufacturing':'hbm-progress'}">${metric.id==='supply'?'工厂产能与制程进展':'HBM 三家进度'} →</a>`:''}${metric.interpretation_sources?.length?`<div class="source-links">${metric.interpretation_sources.map(id=>sourceLink(id)).join('')}</div>`:''}</div></article>`;
   }
   function factCard(card) {
     const metric=data.metrics.find(m=>m.id===card.metric_id),row=metric.rows.find(r=>card.row_id?r.id===card.row_id:r.label===card.row_label);
@@ -199,6 +199,11 @@
     const q=data.quote,change=Number.isFinite(q.previous_close)&&q.previous_close>0?rowChange({current:q.price,previous:q.previous_close,unit:'USD'}):'';
     return `<div class="quote-line"><span>MU 常规收盘</span><strong>$${num(q.price)}</strong>${change?`<span class="quote-change">较前一交易日 ${esc(change)}</span>`:''}<span>${date(q.as_of)}</span>${sourceLink(q.source_id)}</div>`;
   }
+  // A long reading shows its opening sentences; the rest opens on request, so a card stays scannable on a phone.
+  function interpretation(value) {
+    const full=String(value||''),stop=full.indexOf('。',100),cut=full.length>220&&stop>0&&stop<full.length-60?stop+1:0;
+    return cut?`<p>${esc(full.slice(0,cut))}</p><details class="interp-more"><summary>展开其余解读</summary><p>${esc(full.slice(cut))}</p></details>`:`<p>${esc(full)}</p>`;
+  }
   // Stored agent analysis, the main view of 总览: rendered only when every citation resolves to the facts loaded on this page.
   function agentAnalysis() {
     if(!agent||!outlook||agent.validate(outlook,data).length) return '';
@@ -212,7 +217,26 @@
     };
     const sections=outlook.sections.map(s=>`<details class="card ao-section"><summary><span class="ao-section-head"><h3>${esc(s.title)}</h3><span class="ao-count">${s.points.length} 条分析</span><span class="ao-chevron" aria-hidden="true">⌄</span></span>${s.lead?`<span class="ao-lead">${esc(s.lead)}</span>`:''}</summary><ul>${s.points.map(p=>`<li><p>${text(p.text)}</p>${refs(p.refs)}</li>`).join('')}</ul></details>`).join('');
     const read=outlook.cycle_read,cycleLine=read?`<a class="ao-cycle" href="#industry" data-panel-link="industry"><span class="ao-cycle-head"><span class="ao-label">周期位置</span><span class="cr-call ${esc(read.call)}">${esc(agent.calls[read.call])}</span><span class="ao-more">周期信号 →</span></span><span class="ao-cycle-text">${text(read.text)}</span></a>`:'';
-    return `<section class="card ao-verdict" id="agent-outlook" aria-label="Agent 结论"><div class="ao-head"><span class="ao-label">Agent 结论</span><span class="ao-stance ${esc(outlook.stance)}">${esc(agent.stances[outlook.stance])}</span><span class="ao-date">${esc(date(outlook.generated_at))} 生成</span></div><p class="ao-summary">${text(outlook.summary)}</p>${cycleLine}</section><p class="ao-hint">点开每一节查看具体分析与所依据的数据。</p>${sections}<p class="ao-note">由 AI agent 仅根据本站已发布的数据撰写，每条结论列出引用的指标，数字随站内数据显示；不构成投资建议。依据 ${esc(outlook.financial_period)} 财报及截至生成日的行业与产业链数据。</p><a class="all-data" href="#overview-data" data-panel-link="overview-data">查看关键数据与公司指引 →</a>`;
+    // Log days are UTC; the newest entry is this stamp, so it takes the card's own date.
+    const shift=(field,names,label)=>{const c=agent.lastShift(outlook.cycle_log,field);return c?`<span>${label}自 ${esc((c.at===outlook.cycle_log.at(-1).at?date(outlook.generated_at):c.at).slice(5))} 起由「${esc(names[c.from])}」改为「${esc(names[c.to])}」</span>`:'';};
+    const shiftLines=shift('stance',agent.stances,'结论')+shift('call',agent.calls,'周期判断'),shifts=shiftLines?`<p class="ao-shift">${shiftLines}</p>`:'';
+    const order=Object.keys(agent.signalStates),items=outlook.signals?.items||[],tally=order.map(k=>[k,items.filter(i=>i.state===k).length]).filter(([,n])=>n);
+    const signalLine=i=>`<li><span class="sg-state ${esc(i.state)}">${esc(agent.signalStates[i.state])}</span><span class="sg-body"><span class="sg-label">${esc(i.label)}</span><span class="sg-now">${text(i.now)}</span></span></li>`;
+    // What is already showing stays in view; the conditions not yet met open on request, so the list stays short on a phone.
+    const present=items.filter(i=>i.state==='met'||i.state==='partial'),absent=items.filter(i=>!present.includes(i));
+    const signals=items.length?`<section class="card ao-signals" id="turn-signals" aria-label="转折信号"><div class="ao-head"><span class="ao-label">转折信号</span><span class="sg-tally">${tally.map(([k,n])=>`${esc(agent.signalStates[k])} ${n}`).join(' · ')}</span></div><p class="sg-note">${esc(outlook.signals.note)}</p>${present.length?`<ul>${present.map(signalLine).join('')}</ul>`:''}${absent.length?`<details class="sg-more"${present.length?'':' open'}><summary>尚未出现或无数据的 ${absent.length} 项</summary><ul>${absent.map(signalLine).join('')}</ul></details>`:''}</section>`:'';
+    // Built with the page from the release chain: the rows the latest research release moved, each linked to where it lives.
+    const recent=updateStatus?.recent_changes,changeLine=c=>{
+      if(!c||typeof (c.card??c.ref)!=='string')return '';
+      if(c.card){const m=data.metrics.find(x=>x.id===c.card);return m?`<li><a href="#${esc(m.id)}">${esc(m.title)}</a><span class="ch-value">解读已更新</span></li>`:'';}
+      const item=agent.resolve(data,c.ref);if(!item)return '';
+      const now=item.display||agent.format(item.current,item.unit),brief=v=>String(v).length<=18;
+      return `<li><a href="${esc(item.href)}">${esc(item.label)}</a><span class="ch-value">${c.was===null?'新增'+(brief(now)?' · '+esc(now):''):brief(c.was)&&brief(now)?c.was===now?esc(now)+' · 已更新':`${esc(c.was)} → <b>${esc(now)}</b>`:'内容已更新'}</span></li>`;
+    };
+    const changeLines=(recent?.items||[]).map(changeLine).filter(Boolean),total=Number(recent?.total)||0,first=changeLines.slice(0,5),rest=changeLines.slice(5),unlisted=Math.max(0,total-(recent?.items||[]).length);
+    const unlistedNote=unlisted?`<p class="sg-note">另有 ${unlisted} 项见各页卡片。</p>`:'';
+    const changes=first.length?`<section class="card ao-changes" id="recent-changes" aria-label="最近数据变动"><div class="ao-head"><span class="ao-label">最近数据变动</span><span class="sg-tally">${esc(date(recent.at))} 更新 · ${total} 项</span></div><ul>${first.join('')}</ul>${rest.length?`<details class="ch-more"><summary>其余 ${rest.length} 项</summary><ul>${rest.join('')}</ul>${unlistedNote}</details>`:unlistedNote}</section>`:'';
+    return `<section class="card ao-verdict" id="agent-outlook" aria-label="Agent 结论"><div class="ao-head"><span class="ao-label">Agent 结论</span><span class="ao-stance ${esc(outlook.stance)}">${esc(agent.stances[outlook.stance])}</span><span class="ao-date">${esc(date(outlook.generated_at))} 生成</span></div><p class="ao-summary">${text(outlook.summary)}</p>${shifts}${cycleLine}</section>${changes}${signals}<p class="ao-hint">点开每一节查看具体分析与所依据的数据。</p>${sections}<p class="ao-note">由 AI agent 仅根据本站已发布的数据撰写，每条结论列出引用的指标，数字随站内数据显示；不构成投资建议。依据 ${esc(outlook.financial_period)} 财报及截至生成日的行业与产业链数据。</p><a class="all-data" href="#overview-data" data-panel-link="overview-data">查看关键数据与公司指引 →</a>`;
   }
   const overviewViews={analysis:'Agent 分析',data:'关键数据'};
   function selectOverviewView(view) {

@@ -151,7 +151,7 @@ test('a check date changed in a batch run that did not sweep the sources is reje
 test('the header counts a run as an industry or technology check only where the page does',async()=>{
   const {buildUpdateStatus}=await import('../scripts/update-status.mjs');
   const live=read('data/monitor.json'),schedule=read('config/update-schedule.json'),files=dir=>fs.readdirSync(new URL('../'+dir,import.meta.url)).map(n=>read(dir+'/'+n));
-  const receipts=files('data/releases'),status=buildUpdateStatus(live,files('data/history'),receipts,schedule,catalog.freshness,catalog.monitoring.targets);
+  const receipts=files('data/releases'),status=buildUpdateStatus(live,files('data/history'),receipts,schedule,catalog.freshness,catalog);
   const latest=list=>list.filter(Boolean).sort((a,b)=>Date.parse(a)-Date.parse(b)).at(-1)??null;
   for(const key of ['industry','technology:facilities','technology:processes','technology:products']){
     const swept=receipts.filter(r=>r.state==='verified'&&!r.migration).flatMap(r=>(r.coverage||[]).filter(c=>c.key===key&&sweepsEntrySources(r,c,catalog.monitoring.targets)).map(c=>c.reviewed_at||r.completed_at));
@@ -159,7 +159,7 @@ test('the header counts a run as an industry or technology check only where the 
   }
   // An industry import logged as a success is an attempt, not a check of the industry sources.
   const imported=clone(live);imported.check_log=[{at:'2030-01-01T00:00:00Z',status:'success',scope:'industry',text:'x'},...imported.check_log];
-  const after=buildUpdateStatus(imported,files('data/history'),[],schedule,catalog.freshness,catalog.monitoring.targets);
+  const after=buildUpdateStatus(imported,files('data/history'),[],schedule,catalog.freshness,catalog);
   assert.equal(after.checks.industry.last_checked_at,live.monitoring.checks.find(c=>c.key==='industry').checked_at);
   assert.equal(after.checks.industry.last_attempt_at,'2030-01-01T00:00:00Z');
 });

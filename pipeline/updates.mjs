@@ -168,11 +168,14 @@ export function validateRowFreshness(previous,next,run,catalog){
   return issues;
 }
 
+export const interpretationLimit=300;
 // Card prose restates its rows, so changed rows need the prose rewritten or explicitly re-read.
 export function validateInterpretations(previous,next,run){
   const issues=[];
   for(const m of next.metrics){
     const old=previous.metrics.find(x=>x.id===m.id);
+    // A reading is a few sentences on what the rows say now. Text that grows a clause per run stops being read, so a rewritten one has a ceiling.
+    if(m.interpretation&&m.interpretation!==old?.interpretation&&m.interpretation.length>interpretationLimit)issues.push({code:'INTERPRETATION_LONG',path:m.id,message:`A rewritten interpretation is at most ${interpretationLimit} characters (this one is ${m.interpretation.length}). Say what the rows show now and drop the run-by-run history; a forecast that needs keeping belongs in a row`});
     if(old&&m.interpretation&&stable(old.rows)!==stable(m.rows)&&old.interpretation===m.interpretation&&!run.interpretation_reviewed?.includes(m.id))issues.push({code:'INTERPRETATION_STALE',path:m.id,message:'Rows on this card changed but its interpretation did not. Rewrite it, or list the card in manifest.interpretation_reviewed after re-reading it against the new rows'});
   }
   return issues;
