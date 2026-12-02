@@ -188,3 +188,11 @@ test('the page receives the freshness limits with the update status',()=>{
   const status=buildUpdateStatus(live,[],[],read('config/update-schedule.json'),catalog.freshness);
   assert.deepEqual(status.freshness,{review_valid_days:catalog.freshness.review_valid_days,page_grace_days:catalog.freshness.page_grace_days,rows:catalog.freshness.rows});
 });
+
+test('a rewritten card reading has a length ceiling; one left as it was does not',()=>{
+  const d=doc(),long=clone(d);long.metrics.find(m=>m.id==='contract').interpretation='长'.repeat(301);
+  assert.deepEqual(validateInterpretations(long,clone(long),{}),[]);
+  assert.deepEqual(codes(validateInterpretations(d,long,{})),['INTERPRETATION_LONG']);
+  const fits=clone(d);fits.metrics.find(m=>m.id==='contract').interpretation='长'.repeat(300);
+  assert.deepEqual(validateInterpretations(d,fits,{}),[]);
+});

@@ -171,6 +171,31 @@
 .ao-cycle-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px}
 .ao-more{margin-left:auto;font-size:12px;color:var(--green)}
 .ao-cycle-text{display:block;margin-top:6px;font-size:13px;line-height:1.85;color:#40554c;overflow-wrap:anywhere}
+.interp-more>summary{font-size:12px;color:var(--green);min-height:36px;display:flex;align-items:center;cursor:pointer}
+.interp-more>p{margin-top:2px}
+.ao-changes{padding:15px 18px 8px;margin-bottom:12px}
+.ao-changes ul{list-style:none;margin:8px 0 0;padding:0}
+.ao-changes li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;padding:8px 0;border-top:1px solid #edf0e9;font-size:13px;line-height:1.7}
+.ao-changes li a{color:var(--ink);text-decoration:underline;text-decoration-color:#cad7cc;text-underline-offset:2px}
+.ch-value{color:#55685f;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ch-value b{font-weight:650;color:var(--ink)}
+.ch-more>summary{font-size:12px;color:var(--green);min-height:36px;display:flex;align-items:center;cursor:pointer;border-top:1px solid #edf0e9}
+.ch-more ul{margin-top:0}.ch-more li:first-child{border-top:0}
+@media(min-width:700px){.ao-changes{padding:18px 27px 10px}}
+.ao-shift{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:8px;font-size:12px;line-height:1.7;color:var(--amber)}
+.ao-signals{padding:15px 18px 6px;margin-bottom:12px}
+.sg-tally{font-size:11px;color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}
+.sg-note{font-size:12px;line-height:1.7;color:var(--muted);margin-top:5px}
+.ao-signals ul{list-style:none;margin:9px 0 0;padding:0}
+.ao-signals li{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-top:1px solid #edf0e9}
+.sg-state{flex:0 0 4.6em;text-align:center;font-size:11px;font-weight:650;line-height:1.9;border-radius:6px;white-space:nowrap;color:#5d6b63;background:#eef1ea}
+.sg-state.met{color:#9c4627;background:#f8e9e2}
+.sg-state.partial{color:var(--amber);background:var(--amber-bg)}
+.sg-state.unmet{color:var(--green);background:var(--green-bg)}
+.sg-body{min-width:0;flex:1}
+.sg-label{display:block;font-size:14px;line-height:1.6;color:var(--ink)}
+.sg-now{display:block;font-size:12px;line-height:1.7;color:#55685f;overflow-wrap:anywhere}
+@media(min-width:700px){.ao-signals{padding:18px 27px 8px}}
 .ao-hint{font-size:12px;color:var(--muted);margin:16px 2px 9px}
 .ao-section{margin-bottom:10px}
 .ao-section>summary{list-style:none;display:block;padding:15px 18px;cursor:pointer}

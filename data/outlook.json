@@ -367,8 +367,109 @@
       ]
     }
   ],
-  "generated_at": "2026-11-30T01:17:35.171Z",
-  "data_revision": "2026-11-30-23170408d0",
+  "signals": {
+    "note": "以下条件出现得越多，周期见顶转弱的证据越强。",
+    "items": [
+      {
+        "label": "库存天数回升，触发回测预警",
+        "state": "met",
+        "now": "{{mu.inventory.days}}，上季 {{series.mu.inventory.days@FY2026 Q3}}",
+        "refs": [
+          "mu.inventory.days",
+          "series.mu.inventory.days@FY2026 Q3"
+        ]
+      },
+      {
+        "label": "下季毛利率指引低于本季",
+        "state": "met",
+        "now": "指引 {{guidance.margin_nongaap}}，本季 {{mu.margin.nongaap}}",
+        "refs": [
+          "guidance.margin_nongaap",
+          "mu.margin.nongaap"
+        ]
+      },
+      {
+        "label": "机构预测 DRAM 合同价转为持平或下跌",
+        "state": "met",
+        "now": "TrendForce 基准情景：明年下半年可能持平，2028 年转跌",
+        "refs": [
+          "mu.contract.dram_forecast"
+        ]
+      },
+      {
+        "label": "机构预测 NAND 合同价转跌",
+        "state": "met",
+        "now": "TrendForce：{{mu.supply.nand_outlook}}",
+        "refs": [
+          "mu.supply.nand_outlook"
+        ]
+      },
+      {
+        "label": "美光 DRAM 售价涨幅收窄到接近持平",
+        "state": "partial",
+        "now": "涨幅已收窄，本季仍为{{mu.asp.dram}}",
+        "refs": [
+          "mu.asp.dram",
+          "series.mu.asp.dram@FY2026 Q3"
+        ]
+      },
+      {
+        "label": "DDR5 现货跌破合同价",
+        "state": "unmet",
+        "now": "现货 {{mu.contract.ddr5_spot}}，合同价 {{mu.contract.ddr5_contract}}",
+        "refs": [
+          "mu.contract.ddr5_spot",
+          "mu.contract.ddr5_contract"
+        ]
+      },
+      {
+        "label": "韩国半导体出口均值同比连续回落",
+        "state": "unmet",
+        "now": "最新整月 {{mu.demand.korea_semi_exports}}，{{mu.demand.korea_semi_exports|change}}",
+        "refs": [
+          "mu.demand.korea_semi_exports"
+        ]
+      },
+      {
+        "label": "美光 DRAM 售价环比转为下降",
+        "state": "unmet",
+        "now": "本季环比{{mu.asp.dram}}",
+        "refs": [
+          "mu.asp.dram"
+        ]
+      },
+      {
+        "label": "收入指引低于上一季实际收入",
+        "state": "unmet",
+        "now": "指引 {{guidance.revenue}}，本季 {{mu.revenue.total}}",
+        "refs": [
+          "guidance.revenue",
+          "mu.revenue.total"
+        ]
+      },
+      {
+        "label": "云厂商因需求下调资本开支指引",
+        "state": "unmet",
+        "now": "仅 Microsoft 下调，原因是第三方产能交付延迟",
+        "refs": [
+          "outlook.microsoft.annual_capex",
+          "outlook.alphabet.capex",
+          "outlook.amazon.capex",
+          "outlook.meta.capex"
+        ]
+      },
+      {
+        "label": "客户库存显示备货偏高",
+        "state": "unknown",
+        "now": "站内未取得客户库存数据",
+        "refs": [
+          "mu.demand.customer_inventory"
+        ]
+      }
+    ]
+  },
+  "generated_at": "2026-12-02T00:58:34.719Z",
+  "data_revision": "2026-12-01-060e916112",
   "financial_period": "FY2026 Q4",
   "cited": {
     "mu.revenue.total": {
@@ -1135,6 +1236,14 @@
     {
       "at": "2026-11-30",
       "call": "slowing",
+      "text": "库存天数触发见顶预警；韩国半导体出口环比回落、同比仍增；合同价仍升；TrendForce 预计 DRAM 涨幅收窄、2028 年转跌，NAND 明年转跌。",
+      "values": {},
+      "grade": null
+    },
+    {
+      "at": "2026-12-02",
+      "call": "slowing",
+      "stance": "wait",
       "text": "库存天数触发见顶预警；韩国半导体出口环比回落、同比仍增；合同价仍升；TrendForce 预计 DRAM 涨幅收窄、2028 年转跌，NAND 明年转跌。",
       "values": {},
       "grade": null
