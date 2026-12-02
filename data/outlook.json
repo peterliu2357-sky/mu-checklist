@@ -391,7 +391,7 @@
       {
         "label": "机构预测 DRAM 合同价转为持平或下跌",
         "state": "met",
-        "now": "TrendForce 基准情景：明年下半年可能持平，2028 年转跌",
+        "now": "TrendForce 基准情景：2027 年下半年可能持平，2028 年转跌",
         "refs": [
           "mu.contract.dram_forecast"
         ]
@@ -405,8 +405,17 @@
         ]
       },
       {
+        "label": "PC 与手机厂商内存库存偏高",
+        "state": "met",
+        "now": "PC 库存周数{{mu.demand.pc_oem_inventory}}；手机{{mu.demand.mobile_inventory_proxy}}",
+        "refs": [
+          "mu.demand.pc_oem_inventory",
+          "mu.demand.mobile_inventory_proxy"
+        ]
+      },
+      {
         "label": "美光 DRAM 售价涨幅收窄到接近持平",
-        "state": "partial",
+        "state": "unmet",
         "now": "涨幅已收窄，本季仍为{{mu.asp.dram}}",
         "refs": [
           "mu.asp.dram",
@@ -423,7 +432,7 @@
         ]
       },
       {
-        "label": "韩国半导体出口均值同比连续回落",
+        "label": "韩国半导体出口三个月均值同比连续回落",
         "state": "unmet",
         "now": "最新整月 {{mu.demand.korea_semi_exports}}，{{mu.demand.korea_semi_exports|change}}",
         "refs": [
@@ -439,7 +448,7 @@
         ]
       },
       {
-        "label": "收入指引低于上一季实际收入",
+        "label": "下季收入指引低于本季收入",
         "state": "unmet",
         "now": "指引 {{guidance.revenue}}，本季 {{mu.revenue.total}}",
         "refs": [
@@ -461,14 +470,14 @@
       {
         "label": "客户库存显示备货偏高",
         "state": "unknown",
-        "now": "站内未取得客户库存数据",
+        "now": "站内未取得云客户的实际库存数据",
         "refs": [
           "mu.demand.customer_inventory"
         ]
       }
     ]
   },
-  "generated_at": "2026-12-02T00:58:34.719Z",
+  "generated_at": "2026-12-02T01:22:46.582Z",
   "data_revision": "2026-12-01-060e916112",
   "financial_period": "FY2026 Q4",
   "cited": {

@@ -108,6 +108,7 @@ test('turning signals are short conditions with a state, cited like any other cl
   const withSignal=change=>{const o=clone(outlook);change(o.signals.items[0],o.signals);return validateOutlook(o,d);};
   assert(outlook.signals.items.length);
   for(const change of [s=>s.state='likely',s=>s.label='库存天数升到 129 天',s=>s.label='{{mu.inventory.days}}',s=>s.label='长'.repeat(31),s=>s.now='字'.repeat(41),(s,g)=>g.note='',(s,g)=>g.items=[]])has(withSignal(change),'OUTLOOK_SIGNAL');
+  for(const change of [s=>s.state='constructor',(s,g)=>g.items=Array.from({length:13},()=>({...s})),s=>s.refs=5])has(withSignal(change),'OUTLOOK_SIGNAL');
   has(withSignal(s=>s.now='库存 129 天'),'OUTLOOK_NUMBER');
   has(withSignal(s=>s.now='适合买入'),'OUTLOOK_ADVICE');
   has(withSignal(s=>s.refs=[]),'OUTLOOK_CITATION');
@@ -124,6 +125,8 @@ test('each stamp logs the stance beside the cycle call',()=>{
   assert.equal(stamped.cycle_log.at(-1).stance,outlook.stance);
   const edited=clone(stamped);edited.cycle_log.at(-1).stance='positive';
   has(validateOutlook(edited,d),'OUTLOOK_SNAPSHOT');
+  const invalid=clone(stamped);invalid.cycle_log[0].stance='bullish';
+  has(validateOutlook(invalid,d),'OUTLOOK_CYCLE');
 });
 test('the latest change of stance or call is read from the log, and entries without a stance are skipped',()=>{
   const log=[{at:'2026-11-26',call:'rising'},{at:'2026-11-30',call:'slowing',stance:'positive'},{at:'2026-12-03',call:'slowing',stance:'wait'},{at:'2026-12-06',call:'slowing',stance:'wait'}];

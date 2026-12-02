@@ -28,3 +28,19 @@ test('the page shows the latest research release that moved a row, skipping quot
   assert.deepEqual([recent.revision,recent.total,recent.items[0].ref],['moved',1,'mu.contract.ddr5_spot']);
   assert.equal(recentChanges([release(moved,quoted,'quote')],catalog),null);
 });
+test('of two research releases that moved rows, the later one is shown, capped at the limit',()=>{
+  const first=clone(live);row(first,'contract','ddr5_spot').current=58.5;first.revision='first';
+  const second=clone(first);row(second,'contract','ddr4_spot').current=40;row(second,'contract','tlc_spot').current=12;second.revision='second';
+  const chain=[release(live,first),release(first,second)];
+  assert.equal(recentChanges(chain,catalog).revision,'second');
+  assert.deepEqual([recentChanges(chain,catalog,1).total,recentChanges(chain,catalog,1).items.length],[2,1]);
+  const unverified={...release(first,second),receipt:{scope:'batch',state:'planned',completed_at:'2026-12-04T01:00:00Z'}};
+  assert.equal(recentChanges([release(live,first),unverified],catalog).revision,'first');
+});
+test('the generated page status carries the latest research release that moved a row',async()=>{
+  const {readUpdateStatus}=await import('../scripts/update-status.mjs');
+  const recent=readUpdateStatus(live,new URL('..',import.meta.url).pathname).recent_changes;
+  const receipt=read(`data/releases/${recent.revision}.json`);
+  assert.notEqual(receipt.scope,'quote');assert.equal(receipt.completed_at,recent.at);
+  assert(recent.total>=recent.items.length&&recent.items.length>0);
+});

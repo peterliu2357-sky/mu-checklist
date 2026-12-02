@@ -187,6 +187,8 @@
 .sg-tally{font-size:11px;color:var(--muted);margin-left:auto;font-variant-numeric:tabular-nums}
 .sg-note{font-size:12px;line-height:1.7;color:var(--muted);margin-top:5px}
 .ao-signals ul{list-style:none;margin:9px 0 0;padding:0}
+.sg-more>summary{font-size:12px;color:var(--green);min-height:40px;display:flex;align-items:center;cursor:pointer;border-top:1px solid #edf0e9}
+.sg-more ul{margin-top:0}.sg-more li:first-child{border-top:0}
 .ao-signals li{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-top:1px solid #edf0e9}
 .sg-state{flex:0 0 4.6em;text-align:center;font-size:11px;font-weight:650;line-height:1.9;border-radius:6px;white-space:nowrap;color:#5d6b63;background:#eef1ea}
 .sg-state.met{color:#9c4627;background:#f8e9e2}

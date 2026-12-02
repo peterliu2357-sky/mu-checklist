@@ -62,7 +62,12 @@ for(const width of [320,860])test(`总览 lists the turning signals and the late
   await page.goto('/');
   const signals=page.locator('#turn-signals li');
   await expect(signals).toHaveCount(outlook.signals.items.length);
-  const met=outlook.signals.items.filter(i=>i.state==='met').length;
+  const met=outlook.signals.items.filter(i=>i.state==='met').length,present=outlook.signals.items.filter(i=>['met','partial'].includes(i.state)).length,absent=outlook.signals.items.length-present;
+  await expect(page.locator('#turn-signals>ul li')).toHaveCount(present);
+  await expect(page.locator('#turn-signals .sg-more li').first()).toBeHidden();
+  await page.locator('#turn-signals .sg-more summary').click();
+  await expect(page.locator('#turn-signals .sg-more summary')).toContainText(`${absent} 项`);
+  await expect(page.locator('#turn-signals .sg-more li')).toHaveCount(absent);
   await expect(page.locator('#turn-signals .sg-tally')).toContainText(`已出现 ${met}`);
   await expect(signals.first().locator('.sg-state')).toHaveText({met:'已出现',partial:'部分出现',unmet:'未出现',unknown:'无数据'}[outlook.signals.items[0].state]);
   await expect(signals.first().locator('.sg-label')).toHaveText(outlook.signals.items[0].label);
@@ -75,9 +80,10 @@ for(const width of [320,860])test(`总览 lists the turning signals and the late
   await expect(changes.locator('li').nth(2)).toContainText('解读已更新');
   await expect(changes.locator('li').nth(3)).toContainText('内容已更新');
   await expect(changes.locator('.ch-more li').first()).toBeHidden();
+  await expect(changes.locator('.ch-more summary')).toHaveText('其余 1 项');
   await changes.locator('.ch-more summary').click();
   await expect(changes.locator('.ch-more li')).toHaveCount(1);
-  await expect(changes.locator('.ch-more .sg-note')).toContainText('另有 2 项');
+  await expect(changes.locator('.ch-more .sg-note')).toContainText('另有 1 项');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await changes.locator('li a').first().click();
   await expect(page.locator('#contract')).toBeInViewport();
@@ -94,4 +100,19 @@ test('a long card reading shows its opening and folds the rest; a short one is s
   await reading.locator('.interp-more summary').click();
   await expect(reading.locator('.interp-more p')).toContainText('较早内容');
   await expect(page.locator('#supply .interpretation .interp-more')).toHaveCount(0);
+});
+
+test('a change that no longer resolves is left out of the list and of the fold count',async({page})=>{
+  const status=await (await page.request.get('/data/update-status.json')).json();
+  status.recent_changes={at:'2026-11-30T01:11:23.425Z',revision:'x',total:3,items:[{ref:'mu.contract.ddr5_spot',was:'60.77 美元'},{ref:'mu.gone.row',was:'1'},null,{ref:'mu.contract.ddr4_contract',was:'27.50 美元'}]};
+  await page.route('**/data/monitor.json?*',r=>r.fulfill({json:data}));
+  await page.route('**/data/outlook.json?*',r=>r.fulfill({json:outlook}));
+  await page.route('**/data/update-status.json?*',r=>r.fulfill({json:status}));
+  await page.goto('/');
+  const changes=page.locator('#recent-changes');
+  await expect(changes.locator('li')).toHaveCount(2);
+  await expect(changes.locator('.ch-more')).toHaveCount(0);
+  await expect(changes).not.toContainText('其余');
+  await expect(changes.locator('li').nth(1)).toContainText('已更新');
+  await expect(page.locator('#agent-outlook .ao-summary')).toBeVisible();
 });
