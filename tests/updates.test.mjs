@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import ui from '../lib/update-core.js';
-import {updatePlan,validateUpdates,deriveDiscovery,sweepsEntrySources} from '../pipeline/updates.mjs';
+import {updatePlan,validateUpdates,deriveDiscovery,sweepsEntrySources,validateUpdateTransition} from '../pipeline/updates.mjs';
 import {createManifest,buildCandidate} from '../pipeline/run.mjs';
 import {materialize,clone,recordDocument,hash} from '../pipeline/model.mjs';
 import {validateTransition} from '../pipeline/validate.mjs';
@@ -131,12 +131,35 @@ test('a batch import of company results still leaves that company\'s discovery d
   deriveDiscovery(d,next,sweep('batch',[cover('company:nvidia',['idx'])],[readOf('idx','https://example.com')]),catalog);
   assert.equal(next.monitoring.checks[0].checked_at,'2026-09-22T12:00:00Z');
 });
-test('the header and the page agree on which past runs checked each topic',async()=>{
-  const {readUpdateStatus}=await import('../scripts/update-status.mjs');
-  const live=read('data/monitor.json'),status=readUpdateStatus(live,new URL('..',import.meta.url).pathname);
-  const receipts=fs.readdirSync(new URL('../data/releases',import.meta.url)).map(n=>read('data/releases/'+n)).filter(r=>r.state==='verified'&&!r.migration);
+test('a look-alike host, an uncited read or an unreviewed read does not make a sweep',()=>{
+  const targets=catalog.monitoring.targets,swept=(reads,ids=industryIds)=>sweepsEntrySources(sweep('batch',[],reads),cover('industry',ids),targets);
+  assert.equal(swept(industrySweep),true);
+  assert.equal(swept([readOf('tf','https://insights.trendforce.com/'),...industrySweep.slice(1)]),true);
+  for(const url of ['https://eviltrendforce.com/','https://trendforce.com.evil.com/','https://evil.com/trendforce.com'])assert.equal(swept([readOf('tf',url),...industrySweep.slice(1)]),false,url);
+  assert.equal(swept(industrySweep,industryIds.slice(1)),false);
+  assert.equal(swept(industrySweep.map(r=>({...r,reviewed_at:null}))),false);
+  assert.equal(sweepsEntrySources(sweep('industry',[],industrySweep),cover('industry',industryIds),targets),false);
+});
+test('a check date changed in a batch run that did not sweep the sources is rejected',()=>{
+  const d=materialize(ledger);d.monitoring.checks=[check('industry')];
+  const next=clone(d);next.monitoring.checks[0]={...check('industry','2026-09-26T12:00:00Z'),source_ids:['deck']};
+  const deck=[readOf('deck','https://www.skhynix.com/ir/deck.pdf')];
+  const codes=run=>validateUpdateTransition(d,next,run,catalog).map(i=>i.code);
+  assert(codes(sweep('batch',[cover('industry',['deck'])],deck)).includes('DISCOVERY_SCOPE'));
+  assert(!codes(sweep('batch',[{...cover('industry',industryIds),evidence:industryIds}],industrySweep)).includes('DISCOVERY_SCOPE'));
+});
+test('the header counts a run as an industry or technology check only where the page does',async()=>{
+  const {buildUpdateStatus}=await import('../scripts/update-status.mjs');
+  const live=read('data/monitor.json'),schedule=read('config/update-schedule.json'),files=dir=>fs.readdirSync(new URL('../'+dir,import.meta.url)).map(n=>read(dir+'/'+n));
+  const receipts=files('data/releases'),status=buildUpdateStatus(live,files('data/history'),receipts,schedule,catalog.freshness,catalog.monitoring.targets);
+  const latest=list=>list.filter(Boolean).sort((a,b)=>Date.parse(a)-Date.parse(b)).at(-1)??null;
   for(const key of ['industry','technology:facilities','technology:processes','technology:products']){
-    const swept=receipts.flatMap(r=>(r.coverage||[]).filter(c=>c.key===key&&sweepsEntrySources(r,c,catalog.monitoring.targets)).map(c=>c.reviewed_at||r.completed_at)).sort().at(-1);
-    assert.equal(status.checks[key].last_checked_at,swept,key);
+    const swept=receipts.filter(r=>r.state==='verified'&&!r.migration).flatMap(r=>(r.coverage||[]).filter(c=>c.key===key&&sweepsEntrySources(r,c,catalog.monitoring.targets)).map(c=>c.reviewed_at||r.completed_at));
+    assert.equal(status.checks[key].last_checked_at,latest([...swept,live.monitoring.checks.find(c=>c.key===key)?.checked_at]),key);
   }
+  // An industry import logged as a success is an attempt, not a check of the industry sources.
+  const imported=clone(live);imported.check_log=[{at:'2030-01-01T00:00:00Z',status:'success',scope:'industry',text:'x'},...imported.check_log];
+  const after=buildUpdateStatus(imported,files('data/history'),[],schedule,catalog.freshness,catalog.monitoring.targets);
+  assert.equal(after.checks.industry.last_checked_at,live.monitoring.checks.find(c=>c.key==='industry').checked_at);
+  assert.equal(after.checks.industry.last_attempt_at,'2030-01-01T00:00:00Z');
 });

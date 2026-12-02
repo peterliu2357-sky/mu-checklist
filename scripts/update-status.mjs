@@ -58,7 +58,8 @@ export function buildUpdateStatus(document,snapshots,receipts,schedule,freshness
     // Older audit entries had no scope. They are history, not a check of every source.
     const scope=typeof log.scope==='string'?log.scope:'';
     const keys=scope==='full'?['quote','industry',...companies.map(c=>'company:'+c)]:scope==='ecosystem'?companies.filter(c=>c!=='micron').map(c=>'company:'+c):['quote','industry','micron'].includes(scope)||scope.startsWith('company:')?[keyFor(scope)]:[];
-    for(const key of keys){attempt(key,log.at,log.status);if(log.status==='success')checked(key,log.at);}
+    // An industry import is logged as an attempt. Whether it was a check of the industry sources is decided below, from its receipt.
+    for(const key of keys){attempt(key,log.at,log.status);if(log.status==='success'&&key!=='industry')checked(key,log.at);}
   }
   let lastDataUpdateAt=null,lastDataKeys=[];
   for(const {receipt:r,before,after} of chain){
