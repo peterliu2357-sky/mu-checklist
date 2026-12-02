@@ -2,8 +2,8 @@
   "format_version": 1,
   "document": {
     "schema_version": 2,
-    "revision": "2026-12-02-7eb9a4d90a",
-    "updated_at": "2026-12-02T11:40:52.452Z",
+    "revision": "2026-12-02-ce66510e53",
+    "updated_at": "2026-12-02T23:19:18.065Z",
     "last_successful_check_at": "2026-09-20T23:50:00Z",
     "last_attempt_at": "2026-09-20T23:50:00Z",
     "financial_period": "FY2026 Q4",
@@ -17,7 +17,7 @@
       "note": "财报按新披露更新；已确认财报日程安排单公司核查，也可按需更新。行情为标注交易日收盘。"
     },
     "quote": {
-      "record_ref": "311e488885966e54d9ccf7d80022ce1d393bf195b92109483ad0d65733d8bdd5"
+      "record_ref": "b92083c656182e17ad00cbbb551fc03555d1058238d49c7b71901d57413992b4"
     },
     "overview": {
       "fact_cards": [
@@ -1365,7 +1365,7 @@
         "short_label": "MU 历史行情",
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?range=1mo&interval=1d&events=splits",
         "locator": "chart.result[0] · timestamp / indicators.quote[0].close；最近两个已完成交易日。",
-        "published_at": "2026-12-01",
+        "published_at": "2026-12-02",
         "checked_at": "2026-12-02",
         "type": "行情供应商结构化数据"
       },
@@ -4099,6 +4099,12 @@
       "产业链指引和管理层展望按原披露日期及目标期间记录，文字为中文摘要；同比由原始金额计算，百分点与百分比区分。"
     ],
     "check_log": [
+      {
+        "at": "2026-12-02T23:19:18.065Z",
+        "status": "success",
+        "scope": "quote",
+        "text": "更新 MU 2026-12-02 常规收盘；财报与新闻核查时间保持不变。"
+      },
       {
         "at": "2026-12-02T11:40:52.452Z",
         "status": "success",
@@ -31654,6 +31660,38 @@
         "e-e7546870cf18c4198b9f941736353b19b24ae2b2c6b8d41a520c077d37b6ea17"
       ],
       "id": "311e488885966e54d9ccf7d80022ce1d393bf195b92109483ad0d65733d8bdd5"
+    },
+    "b92083c656182e17ad00cbbb551fc03555d1058238d49c7b71901d57413992b4": {
+      "metric_id": "quote.mu",
+      "definition_version": 1,
+      "context": {
+        "entity": "micron",
+        "session": "regular_close",
+        "measurement": "regular_close",
+        "unit": "",
+        "scope": "quote.mu",
+        "accounting_basis": "as_disclosed",
+        "temporal_basis": "as_disclosed",
+        "sources": [
+          {
+            "id": "price_auto",
+            "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?range=1mo&interval=1d&events=splits",
+            "published_at": "2026-12-02"
+          }
+        ]
+      },
+      "payload": {
+        "price": 719.510009765625,
+        "previous_close": 731.5800170898438,
+        "as_of": "2026-12-02T21:00:00.000Z",
+        "session": "regular_close",
+        "source_id": "price_auto",
+        "checked_at": "2026-12-02T23:19:18.065Z"
+      },
+      "evidence_ids": [
+        "e-88fbb61993fdf4e67283949dd7452a70eb4e648648475d36708de85c338b70d3"
+      ],
+      "id": "b92083c656182e17ad00cbbb551fc03555d1058238d49c7b71901d57413992b4"
     }
   },
   "supporting": {
