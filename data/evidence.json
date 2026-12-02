@@ -22328,5 +22328,61 @@
     "mode": "verified",
     "record_hash": "311e488885966e54d9ccf7d80022ce1d393bf195b92109483ad0d65733d8bdd5",
     "id": "e-e7546870cf18c4198b9f941736353b19b24ae2b2c6b8d41a520c077d37b6ea17"
+  },
+  "e-88fbb61993fdf4e67283949dd7452a70eb4e648648475d36708de85c338b70d3": {
+    "measurement": "regular_close",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "quote.mu",
+    "values": {
+      "current": null,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "price",
+        "value": 719.510009765625,
+        "scale": 1,
+        "source_unit": "USD",
+        "period": "2026-12-02",
+        "locator": "indicators.quote[0].close · latest completed daily timestamp",
+        "source_id": "price_auto"
+      },
+      {
+        "field": "previous_close",
+        "value": 731.5800170898438,
+        "scale": 1,
+        "source_unit": "USD",
+        "period": "2026-12-01",
+        "locator": "indicators.quote[0].close · previous daily timestamp",
+        "source_id": "price_auto"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Tested structured OHLC adapter: identity, currency, completed session, previous bar and split checks",
+      "at": "2026-12-02T23:19:17.900Z"
+    },
+    "documents": [
+      {
+        "source_id": "price_auto",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?range=1mo&interval=1d&events=splits",
+        "sha256": "6f253cba6c006d5a30968bc85fc18c4f974293332317e863a87f200fc4f1ef43",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-02T23:19:17.900Z",
+        "reviewed_at": "2026-12-02T23:19:17.900Z",
+        "status": "read",
+        "locator": "chart.result[0] · timestamp / indicators.quote[0].close；最近两个已完成交易日。",
+        "excerpt": "{\"symbol\":\"MU\",\"date\":\"2026-12-02\",\"close\":719.510009765625,\"previous_date\":\"2026-12-01\",\"previous_close\":731.5800170898438}"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "b92083c656182e17ad00cbbb551fc03555d1058238d49c7b71901d57413992b4",
+    "id": "e-88fbb61993fdf4e67283949dd7452a70eb4e648648475d36708de85c338b70d3"
   }
 }
