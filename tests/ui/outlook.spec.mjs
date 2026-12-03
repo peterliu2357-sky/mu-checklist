@@ -104,7 +104,7 @@ test('a long card reading shows its opening and folds the rest; a short one is s
 
 test('a change that no longer resolves is left out of the list and of the fold count',async({page})=>{
   const status=await (await page.request.get('/data/update-status.json')).json();
-  status.recent_changes={at:'2026-11-30T01:11:23.425Z',revision:'x',total:3,items:[{ref:'mu.contract.ddr5_spot',was:'60.77 美元'},{ref:'mu.gone.row',was:'1'},null,{ref:'mu.contract.ddr4_contract',was:'27.50 美元'}]};
+  status.recent_changes={at:'2026-11-30T01:11:23.425Z',revision:'x',total:3,items:[{ref:'mu.contract.ddr5_spot',was:'60.77 美元'},{ref:'mu.gone.row',was:'1'},null,{ref:'mu.contract.ddr4_contract',was:data.metrics.find(m=>m.id==='contract').rows.find(r=>r.id==='ddr4_contract').current.toFixed(2)+' 美元'}]};
   await page.route('**/data/monitor.json?*',r=>r.fulfill({json:data}));
   await page.route('**/data/outlook.json?*',r=>r.fulfill({json:outlook}));
   await page.route('**/data/update-status.json?*',r=>r.fulfill({json:status}));
