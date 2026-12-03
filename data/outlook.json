@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "stance": "wait",
-  "summary": "待更多数据：收入、指引与长约仍支撑近期业绩，韩国出口创单月新高；DRAM 合同价仍升但涨幅变小，现货转跌。TrendForce 预计 DRAM 合同价 2028 年转跌、NAND 2027 年转跌；库存天数已触发预警，下季毛利率指引略低于本季。",
+  "summary": "待更多数据：收入、指引与长约仍支撑近期业绩，韩国出口创单月新高；DRAM 合同价仍升但涨幅变小，现货转跌。TrendForce 预计 DRAM 合同价 2028 年、NAND 2027 年转跌；库存天数已触发预警，下季毛利率指引略低于本季。",
   "summary_refs": [
     "mu.revenue.total",
     "guidance.revenue",
@@ -488,7 +488,7 @@
       }
     ]
   },
-  "generated_at": "2026-12-03T01:26:36.214Z",
+  "generated_at": "2026-12-03T01:26:56.724Z",
   "data_revision": "2026-12-03-9c2baf3096",
   "financial_period": "FY2026 Q4",
   "cited": {
@@ -1123,7 +1123,7 @@
   },
   "cycle_read": {
     "call": "slowing",
-    "text": "库存天数触发见顶预警；韩国半导体出口创单月新高；DRAM 合同价涨幅变小，现货转跌；TrendForce 预计 DRAM 2028 年、NAND 2027 年转跌。",
+    "text": "库存天数触发见顶预警；韩国半导体出口创新高；DRAM 合同价涨幅变小，现货转跌；TrendForce 预计 DRAM 2028 年、NAND 2027 年转跌。",
     "refs": [
       "mu.inventory.days",
       "mu.demand.korea_semi_exports",
@@ -1268,7 +1268,7 @@
       "at": "2026-12-03",
       "call": "slowing",
       "stance": "wait",
-      "text": "库存天数触发见顶预警；韩国半导体出口创单月新高；DRAM 合同价涨幅变小，现货转跌；TrendForce 预计 DRAM 2028 年、NAND 2027 年转跌。",
+      "text": "库存天数触发见顶预警；韩国半导体出口创新高；DRAM 合同价涨幅变小，现货转跌；TrendForce 预计 DRAM 2028 年、NAND 2027 年转跌。",
       "values": {},
       "grade": null
     }
