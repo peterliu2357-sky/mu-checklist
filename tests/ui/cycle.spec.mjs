@@ -68,7 +68,7 @@ test('the cycle read, spot premium and inventory ratio render from stored rows',
   const published=JSON.parse(fs.readFileSync(new URL('../../data/outlook.json',import.meta.url)));
   // Drop published points that cite the rows replaced above, so the analysis still resolves.
   const replaced=ref=>/_contract$|\.korea_ic_/.test(ref);
-  const outlook={...published,sections:published.sections.map(s=>({...s,points:s.points.filter(p=>!p.refs.some(replaced))})),signals:{...published.signals,items:published.signals.items.filter(i=>!i.refs.some(replaced))}};
+  const outlook={...published,summary_refs:published.summary_refs.filter(r=>!replaced(r)),sections:published.sections.map(s=>({...s,points:s.points.filter(p=>!p.refs.some(replaced))})),signals:{...published.signals,items:published.signals.items.filter(i=>!i.refs.some(replaced))}};
   const {stampOutlook}=await import('../../pipeline/outlook.mjs');
   const stamped=stampOutlook({...outlook,cycle_log:[],cycle_read:{call:'rising',text:'库存天数 {{mu.inventory.days}}，尚未出现回测中的见顶信号。',refs:['mu.inventory.days']}},d,'2026-10-22T01:00:00Z');
   await page.setViewportSize({width:320,height:900});

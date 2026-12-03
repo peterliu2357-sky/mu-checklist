@@ -1044,6 +1044,22 @@
         "direct"
       ]
     },
+    "mu.contract.dram_outlook": {
+      "version": 1,
+      "active": true,
+      "required": true,
+      "supporting": false,
+      "entity": "industry",
+      "measurement": "contract",
+      "unit": "",
+      "scope": "2027–2028 DRAM 合同价情景",
+      "accounting_basis": "as_disclosed",
+      "temporal_basis": "as_disclosed",
+      "nature": "forecast",
+      "evidence_types": [
+        "direct"
+      ]
+    },
     "mu.contract.nand_trend": {
       "version": 1,
       "active": false,
@@ -3296,7 +3312,8 @@
       "scope": "DDR4 8Gb (1Gx8) 合同价月均价",
       "temporal_basis": "calendar_month",
       "evidence_types": [
-        "direct"
+        "direct",
+        "secondary"
       ]
     },
     "mu.contract.ddr5_contract": {
@@ -3974,7 +3991,8 @@
     "korea_trade": [
       "mu.demand.korea_semi_exports",
       "mu.demand.korea_memory_exports",
-      "mu.contract.ddr5_contract"
+      "mu.contract.ddr5_contract",
+      "mu.contract.ddr4_contract"
     ],
     "eco_samsung_balance": [
       "eco.samsung.inventory"
@@ -4052,6 +4070,12 @@
     ],
     "eco_skhynix_prior": [
       "eco.skhynix.inventory"
+    ],
+    "dram_2028_1127": [
+      "mu.contract.dram_outlook"
+    ],
+    "dram_rev_1201": [
+      "mu.contract.dram_forecast"
     ]
   },
   "series": {
@@ -4120,7 +4144,8 @@
       "mu.demand.pc_oem_inventory": 95,
       "mu.demand.korea_semi_exports_prelim": 25,
       "mu.demand.smartphone_shipments": 115,
-      "mu.demand.pc_shipments": 115
+      "mu.demand.pc_shipments": 115,
+      "mu.contract.dram_outlook": 95
     }
   },
   "calculations": [
