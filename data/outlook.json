@@ -1,16 +1,19 @@
 {
   "format_version": 1,
   "stance": "wait",
-  "summary": "待更多数据：收入、指引与长约仍支撑近期业绩，但 TrendForce 基准情景预计 DRAM 合同价明年涨幅逐季收窄、2028 年转跌，NAND 明年转跌；库存天数已触发回测预警，下季毛利率指引略低于本季。",
+  "summary": "待更多数据：收入、指引与长约仍支撑近期业绩，韩国出口创单月新高；合同价仍在上涨但涨幅变小，现货继续下跌。TrendForce 基准情景预计 DRAM 合同价 2028 年转跌、NAND 明年转跌；库存天数已触发回测预警。",
   "summary_refs": [
     "mu.revenue.total",
     "guidance.revenue",
     "mu.orders.rpo_post_quarter",
-    "guidance.margin_nongaap",
-    "mu.margin.nongaap",
+    "mu.demand.korea_semi_exports",
+    "mu.contract.ddr5_contract",
+    "mu.contract.ddr4_contract",
+    "mu.contract.ddr5_spot",
+    "mu.contract.ddr4_spot",
     "mu.inventory.days",
     "mu.supply.nand_outlook",
-    "mu.contract.dram_forecast"
+    "mu.contract.dram_outlook"
   ],
   "sections": [
     {
@@ -70,7 +73,7 @@
     {
       "id": "demand",
       "title": "需求与订单",
-      "lead": "增长集中在数据中心，长约与多数云厂商资本开支仍在增加；出口处于高位但环比回落，价格风险仍在。",
+      "lead": "增长集中在数据中心，长约与多数云厂商资本开支仍在增加；韩国出口创单月新高，价格风险仍在。",
       "points": [
         {
           "text": "增长集中在数据中心：云内存 CMBU 与核心数据中心 CDBU 两个部门合计占收入 {{mu.revenue.datacenter_share}}，CDBU 环比 {{mu.revenue.cdbu|change}}，在四个部门中最快；手机与客户端部门 MCBU 最慢，环比 {{mu.revenue.mcbu|change}}。",
@@ -134,13 +137,12 @@
           ]
         },
         {
-          "text": "月度指标仍处高位，环比有涨有跌：韩国最新整月（十月）半导体出口 {{mu.demand.korea_semi_exports}}，{{mu.demand.korea_semi_exports|change}}，但低于九月的 {{series.mu.demand.korea_semi_exports@2026-09}}；存储芯片出口 {{mu.demand.korea_memory_exports}}，同样低于九月的 {{series.mu.demand.korea_memory_exports@2026-09}}。回测看的是三个月均值的同比变化是否连续回落，单月环比回落不构成该信号。十一月前二十天的出口初值{{mu.demand.korea_semi_exports_prelim|change}}，该期工作日略多于上年同期。南亚科最新月营收{{mu.demand.nanya_revenue|change}}。这些指标同时受售价和数量影响，两者无法拆分，也不等于美光出货。",
+          "text": "月度指标仍处高位：韩国十一月半导体出口 {{mu.demand.korea_semi_exports}}，{{mu.demand.korea_semi_exports|change}}，高于十月的 {{series.mu.demand.korea_semi_exports@2026-10}} 和九月的 {{series.mu.demand.korea_semi_exports@2026-09}}，是单月新高；存储芯片出口 {{mu.demand.korea_memory_exports}}，{{mu.demand.korea_memory_exports|change}}。韩国产业通商部称存储价格涨幅有所放缓，出口增长靠数据中心需求延续。回测看的是三个月均值的同比变化是否连续回落，目前没有出现。南亚科最新月营收{{mu.demand.nanya_revenue|change}}。这些指标同时受售价和数量影响，两者无法拆分，也不等于美光出货。",
           "refs": [
             "mu.demand.korea_semi_exports",
+            "series.mu.demand.korea_semi_exports@2026-10",
             "series.mu.demand.korea_semi_exports@2026-09",
             "mu.demand.korea_memory_exports",
-            "series.mu.demand.korea_memory_exports@2026-09",
-            "mu.demand.korea_semi_exports_prelim",
             "mu.demand.nanya_revenue"
           ]
         }
@@ -149,38 +151,38 @@
     {
       "id": "pricing",
       "title": "价格与供给",
-      "lead": "合同价仍在上涨，现货已不再上涨；机构预计 DRAM 涨幅逐季收窄、NAND 明年供过于求，厂商仍称供给偏紧。",
+      "lead": "合同价仍在上涨但涨幅变小，现货继续下跌，韩国行业库存指数单月上升；机构预计 DRAM 2028 年转跌。",
       "points": [
         {
-          "text": "已实现的合同价还在上涨，而且最新一月加快：韩国央行 DRAM 出口价格指数由九月的 {{mu.contract.bok_dram_price|previous}} 升至 {{mu.contract.bok_dram_price}}，环比 {{mu.contract.bok_dram_price|change}}，涨幅大于前一月（八月为 {{series.mu.contract.bok_dram_price@2026-08}}），但仍远小于今年一月的单月涨幅（去年十二月 {{series.mu.contract.bok_dram_price@2025-12}}，今年一月 {{series.mu.contract.bok_dram_price@2026-01}}）。DDR5 合同价由 {{mu.contract.ddr5_contract|previous}} 升至 {{mu.contract.ddr5_contract}}；DDR4 合同价最新公布到十月，由九月的 {{series.mu.contract.ddr4_contract@2026-09}} 升至 {{mu.contract.ddr4_contract}}。该指数在回测中与美光毛利率同步，是本站的价格基准。",
+          "text": "已实现的合同价还在上涨，但十一月的涨幅变小：DDR5 合同价由 {{mu.contract.ddr5_contract|previous}} 升至 {{mu.contract.ddr5_contract}}，而十月是由 {{series.mu.contract.ddr5_contract@2026-09}} 升到 {{mu.contract.ddr5_contract|previous}}；DDR4 合同价由 {{mu.contract.ddr4_contract|previous}} 升至 {{mu.contract.ddr4_contract}}，十月是由 {{series.mu.contract.ddr4_contract@2026-09}} 升到 {{mu.contract.ddr4_contract|previous}}。韩国产业通商部在同一发布中称存储价格涨幅有所放缓，其所列的一档 NAND 固定价格十一月转为下降。韩国央行 DRAM 出口价格指数最新仍是十月（由九月的 {{mu.contract.bok_dram_price|previous}} 升至 {{mu.contract.bok_dram_price}}，环比 {{mu.contract.bok_dram_price|change}}），十一月的读数尚未公布；该指数在回测中与美光毛利率同步，是本站的价格基准。",
           "refs": [
-            "mu.contract.bok_dram_price",
-            "series.mu.contract.bok_dram_price@2026-08",
-            "series.mu.contract.bok_dram_price@2025-12",
-            "series.mu.contract.bok_dram_price@2026-01",
             "mu.contract.ddr5_contract",
+            "series.mu.contract.ddr5_contract@2026-09",
             "mu.contract.ddr4_contract",
-            "series.mu.contract.ddr4_contract@2026-09"
+            "series.mu.contract.ddr4_contract@2026-09",
+            "mu.contract.bok_dram_price"
           ]
         },
         {
-          "text": "DRAM 现货仍高于合同价（本站口径：现货高于合同价表示短期买盘更紧）：DDR5 现货 {{mu.contract.ddr5_spot}}，合同价 {{mu.contract.ddr5_contract}}；DDR4 现货 {{mu.contract.ddr4_spot}}，十月合同价 {{mu.contract.ddr4_contract}}。但现货已不再上涨：DDR5 低于十月底的 {{series.mu.contract.ddr5_spot@2026-10-30}}，十一月初回落后只在小范围内波动；DDR4 由十一月初的 {{series.mu.contract.ddr4_spot@2026-11-03}} 降至 {{mu.contract.ddr4_spot}}，TrendForce 最新周报称消费电子需求疲弱，买方普遍预期现货价下跌、采购动能低迷，DDR4 受消费类应用走弱的影响更大。DDR4 合同价的公开数据最新到十月，现货是十一月下旬的读数，两类读数日期不同，只能看方向。",
+          "text": "DRAM 现货仍高于合同价（本站口径：现货高于合同价表示短期买盘更紧），但现货在下跌、两者差距在缩小：DDR5 现货 {{mu.contract.ddr5_spot}}，十一月合同价 {{mu.contract.ddr5_contract}}；DDR4 现货 {{mu.contract.ddr4_spot}}，十一月合同价 {{mu.contract.ddr4_contract}}。DDR5 现货十月底为 {{series.mu.contract.ddr5_spot@2026-10-30}}，十一月底为 {{series.mu.contract.ddr5_spot@2026-11-27}}，十二月初继续回落；DDR4 由十一月初的 {{series.mu.contract.ddr4_spot@2026-11-03}} 连续降至 {{mu.contract.ddr4_spot}}。TrendForce 最新周报称下游忙于年底盘点和消化库存，采购清淡，部分供应商私下让价试探需求，仍未带动买盘。现货与合同价的读数日期不同，只能看方向。",
           "refs": [
             "mu.contract.ddr5_spot",
             "mu.contract.ddr5_contract",
             "mu.contract.ddr4_spot",
             "mu.contract.ddr4_contract",
             "series.mu.contract.ddr5_spot@2026-10-30",
+            "series.mu.contract.ddr5_spot@2026-11-27",
             "series.mu.contract.ddr4_spot@2026-11-03"
           ]
         },
         {
-          "text": "TrendForce 对 2026 Q4 合同价的预测仍是上涨，但 NAND 的涨幅已被下修：普通型 DRAM {{mu.contract.dram_forecast}}，是九月底的预测，涨幅预计较上季收敛；NAND {{mu.contract.nand_forecast}}，是十一月下修后的预测，理由是消费电子出货预期持续下调、中国的企业 SSD 订单减少。其十一月的另两份新闻稿称 PC DRAM 合同价涨幅较上季放缓，并称中国云厂商削减 2027 年内存订单使价格展望承压：2027 年 DRAM 仍供不应求，但合同价季度涨幅逐季收窄、下半年可能持平，TrendForce 因此下修了 2027 年 DRAM 与 NAND 的产业营收预测。十一月底的新闻稿称供应链自四季度初起重新评估 2027 年和 2028 年的产销规划，DRAM 采购动能略有放缓，并给出两种情景：基准情景下，若 2028 年服务器出货增速如预期放缓，各品类 DRAM 合同价自 2028 Q1 起下跌；悲观情景下普通型 DRAM 合同价 2027 Q4 即转跌、2028 年跌幅扩大。同业 SK 海力士七至九月当季 DRAM 售价环比{{mu.peers.skhynix_dram_asp}}、NAND {{mu.peers.skhynix_nand_asp}}；其财季比美光晚约一个月，不能直接对比。",
+          "text": "TrendForce 对 2026 Q4 合同价的预测仍是上涨，但 NAND 的涨幅已被下修：普通型 DRAM {{mu.contract.dram_forecast}}，十二月初的新闻稿维持了这一预测，并称近半采购量受长约价格上限约束，PC 与手机厂商对内存涨价的承受力接近极限；NAND {{mu.contract.nand_forecast}}，是十一月下修后的预测，理由是消费电子出货预期持续下调、中国的企业 SSD 订单减少。其十一月的另两份新闻稿称 PC DRAM 合同价涨幅较上季放缓，并称中国云厂商削减 2027 年内存订单使价格展望承压：2027 年 DRAM 仍供不应求，但合同价季度涨幅逐季收窄、下半年可能持平，TrendForce 因此下修了 2027 年 DRAM 与 NAND 的产业营收预测。十一月底的新闻稿对之后两年的判断是「{{mu.contract.dram_outlook}}」：供应链自四季度初起重新评估产销规划，DRAM 采购动能略有放缓；基准情景下，若 2028 年服务器出货增速如预期放缓，各品类 DRAM 合同价自 2028 Q1 起下跌；悲观情景下普通型 DRAM 合同价 2027 Q4 即转跌、2028 年跌幅扩大。同业 SK 海力士七至九月当季 DRAM 售价环比{{mu.peers.skhynix_dram_asp}}、NAND {{mu.peers.skhynix_nand_asp}}；其财季比美光晚约一个月，不能直接对比。",
           "refs": [
             "mu.contract.dram_forecast",
             "mu.contract.nand_forecast",
             "mu.peers.skhynix_dram_asp",
-            "mu.peers.skhynix_nand_asp"
+            "mu.peers.skhynix_nand_asp",
+            "mu.contract.dram_outlook"
           ]
         },
         {
@@ -189,11 +191,12 @@
             "mu.supply.micron_outlook",
             "mu.peers.skhynix_demand_outlook",
             "outlook.samsung.demand",
-            "mu.contract.dram_forecast"
+            "mu.contract.dram_forecast",
+            "mu.contract.dram_outlook"
           ]
         },
         {
-          "text": "行业库存暂未见堆积：韩国电子零件业出货指数环比 {{mu.supply.korea_ic_shipment|change}}，快于库存指数的 {{mu.supply.korea_ic_inventory|change}}。该指标在回测中噪声较大，只作参考。",
+          "text": "行业库存指标在最新一月转差：韩国电子零件业十月出货指数环比 {{mu.supply.korea_ic_shipment|change}}，库存指数环比 {{mu.supply.korea_ic_inventory|change}}，九月还是出货增长快于库存。该指数还包含显示与通信设备，回测中噪声较大，单月变化只作参考，要看之后几个月是否延续。",
           "refs": [
             "mu.supply.korea_ic_shipment",
             "mu.supply.korea_ic_inventory"
@@ -251,7 +254,7 @@
           ]
         },
         {
-          "text": "NAND 是最早出现的转弱信号，DRAM 的预测也已跟着转弱。TrendForce 十一月的新闻稿对 2027 年 NAND 的展望是「{{mu.supply.nand_outlook}}」：供给增长明显快于需求，中国云厂商削减企业 SSD 订单的幅度超过北美云厂商上调的需求；同一稿把 2026 Q4 NAND 合同价涨幅预测下修为 {{mu.contract.nand_forecast}}。现货已先走弱：TLC 晶圆现货由十一月初的 {{series.mu.contract.tlc_spot@2026-11-02}} 降至 {{mu.contract.tlc_spot}}，明显低于八月高点 {{series.mu.contract.tlc_spot@2026-08-17}}，TrendForce 最新周报称渠道与模组厂仍需去库存，卖方普遍下调报价。对 DRAM，TrendForce 之后的新闻稿预计 2027 年仍供不应求，但合同价涨幅逐季收窄、下半年可能持平，并下修了 2027 年 DRAM 产业营收预测；部分中国云厂商削减了长约以外的服务器 DRAM 需求，这部分供给被北美云厂商吸收。十一月底的新闻稿把展望延伸到 2028 年：基准情景下 DRAM 合同价明年下半年可能持平、2028 Q1 起各品类下跌；悲观情景假设服务器厂商进一步削减采购并引发供应链去库存，普通型 DRAM 合同价 2027 Q4 即转跌。TrendForce 列出的不确定因素包括美国中期选举后的数据中心政策、英伟达对新兴云厂商的融资支持，以及美国新的先进芯片出口限制。这些是机构预测，不是已实现价格。NAND 收入 {{mu.revenue.nand}}，DRAM 收入 {{mu.revenue.dram}}，NAND 占比较小；美光本季 NAND 售价仍在上涨（环比{{mu.asp.nand}}），预测是否兑现要看之后的财报。",
+          "text": "NAND 是最早出现的转弱信号，DRAM 的预测也已跟着转弱。TrendForce 十一月的新闻稿对 2027 年 NAND 的展望是「{{mu.supply.nand_outlook}}」：供给增长明显快于需求，中国云厂商削减企业 SSD 订单的幅度超过北美云厂商上调的需求；同一稿把 2026 Q4 NAND 合同价涨幅预测下修为 {{mu.contract.nand_forecast}}。现货已先走弱：TLC 晶圆现货由十一月初的 {{series.mu.contract.tlc_spot@2026-11-02}} 降至 {{mu.contract.tlc_spot}}，最新一周跌幅扩大，明显低于八月高点 {{series.mu.contract.tlc_spot@2026-08-17}}，TrendForce 最新周报称渠道与模组厂积极去库存，市场对下一季需求普遍悲观。已实现价格也开始松动：韩国产业通商部月度出口发布所列的一档 NAND 固定价格十一月转为下降。对 DRAM，TrendForce 之后的新闻稿预计 2027 年仍供不应求，但合同价涨幅逐季收窄、下半年可能持平，并下修了 2027 年 DRAM 产业营收预测；部分中国云厂商削减了长约以外的服务器 DRAM 需求，这部分供给被北美云厂商吸收。十一月底的新闻稿把展望延伸到 2028 年：基准情景下 DRAM 合同价明年下半年可能持平、2028 Q1 起各品类下跌；悲观情景假设服务器厂商进一步削减采购并引发供应链去库存，普通型 DRAM 合同价 2027 Q4 即转跌。TrendForce 列出的不确定因素包括美国中期选举后的数据中心政策、英伟达对新兴云厂商的融资支持，以及美国新的先进芯片出口限制。这些是机构预测，不是已实现价格。NAND 收入 {{mu.revenue.nand}}，DRAM 收入 {{mu.revenue.dram}}，NAND 占比较小；美光本季 NAND 售价仍在上涨（环比{{mu.asp.nand}}），预测是否兑现要看之后的财报。",
           "refs": [
             "mu.supply.nand_outlook",
             "mu.contract.nand_forecast",
@@ -261,7 +264,9 @@
             "mu.revenue.nand",
             "mu.revenue.dram",
             "mu.asp.nand",
-            "mu.contract.dram_forecast"
+            "mu.contract.dram_forecast",
+            "mu.contract.dram_outlook",
+            "mu.contract.ddr5_contract"
           ]
         },
         {
@@ -326,18 +331,22 @@
       "lead": "已实现的数据仍强，但预测转弱，所以是「待更多数据」；下列条件决定转向偏弱还是回到向好。",
       "points": [
         {
-          "text": "判断已由「整体向好」改为「待更多数据」。原因：此前列出的条件之一「DRAM 合同价预测转为持平或下跌」已经成立，TrendForce 十一月底的基准情景预计 DRAM 合同价明年下半年可能持平、2028 年起下跌，悲观情景更早；NAND 合同价此前已被预测自明年一季度起下跌。已实现的数据仍然偏强：合同价与价格指数仍在上涨，DDR5 现货仍高于合同价，所以不是「整体偏弱」。此前列出的其余条件尚未出现；若再出现，会加重转弱的证据，但要到下一条的条件成立才会改为「整体偏弱」：FY2027 Q1 库存天数继续上升或产成品继续快速增加；DRAM 售价环比涨幅收窄到接近持平；DDR5 现货跌破合同价；客户库存数据显示备货偏高。",
+          "text": "判断维持「待更多数据」，这是十一月底由「整体向好」改过来的。原因：此前列出的条件之一「DRAM 合同价预测转为持平或下跌」已经成立，TrendForce 的基准情景预计 DRAM 合同价明年下半年可能持平、2028 年起下跌，悲观情景更早；NAND 合同价此前已被预测自明年一季度起下跌。十二月初的新数据两面都有：韩国半导体出口创单月新高，DRAM 合同价仍在上调；但合同价涨幅变小，现货继续下跌，韩国行业库存指数单月明显上升。已实现的 DRAM 合同价仍在上涨，DDR5 现货仍高于合同价，所以不是「整体偏弱」。此前列出的其余条件尚未出现；若再出现，会加重转弱的证据，但要到下一条的条件成立才会改为「整体偏弱」：FY2027 Q1 库存天数继续上升或产成品继续快速增加；DRAM 售价环比涨幅收窄到接近持平；DDR5 现货跌破合同价；客户库存数据显示备货偏高。",
           "refs": [
             "mu.inventory.days",
             "mu.inventory.finished_goods",
             "mu.asp.dram",
             "mu.contract.ddr5_spot",
             "mu.contract.ddr5_contract",
-            "mu.contract.dram_forecast",
             "mu.demand.customer_inventory",
             "mu.supply.nand_outlook",
             "mu.contract.bok_dram_price",
-            "mu.contract.ddr4_contract"
+            "mu.contract.ddr4_contract",
+            "mu.contract.dram_outlook",
+            "mu.demand.korea_semi_exports",
+            "mu.contract.ddr4_spot",
+            "mu.supply.korea_ic_inventory",
+            "mu.supply.korea_ic_shipment"
           ]
         },
         {
@@ -361,7 +370,7 @@
             "mu.orders.agreements",
             "outlook.alphabet.next_year",
             "outlook.amazon.next_year",
-            "mu.contract.dram_forecast"
+            "mu.contract.dram_outlook"
           ]
         }
       ]
@@ -391,9 +400,9 @@
       {
         "label": "机构预测 DRAM 合同价转为持平或下跌",
         "state": "met",
-        "now": "TrendForce 基准情景：2027 年下半年可能持平，2028 年转跌",
+        "now": "TrendForce 基准情景：{{mu.contract.dram_outlook}}",
         "refs": [
-          "mu.contract.dram_forecast"
+          "mu.contract.dram_outlook"
         ]
       },
       {
@@ -425,7 +434,7 @@
       {
         "label": "DDR5 现货跌破合同价",
         "state": "unmet",
-        "now": "现货 {{mu.contract.ddr5_spot}}，合同价 {{mu.contract.ddr5_contract}}",
+        "now": "现货 {{mu.contract.ddr5_spot}}，合同价 {{mu.contract.ddr5_contract}}，差距在缩小",
         "refs": [
           "mu.contract.ddr5_spot",
           "mu.contract.ddr5_contract"
@@ -434,7 +443,7 @@
       {
         "label": "韩国半导体出口三个月均值同比连续回落",
         "state": "unmet",
-        "now": "最新整月 {{mu.demand.korea_semi_exports}}，{{mu.demand.korea_semi_exports|change}}",
+        "now": "最新整月 {{mu.demand.korea_semi_exports}}，{{mu.demand.korea_semi_exports|change}}，单月新高",
         "refs": [
           "mu.demand.korea_semi_exports"
         ]
@@ -477,8 +486,8 @@
       }
     ]
   },
-  "generated_at": "2026-12-02T01:22:46.582Z",
-  "data_revision": "2026-12-01-060e916112",
+  "generated_at": "2026-12-03T01:16:51.830Z",
+  "data_revision": "2026-12-03-a57bde4a75",
   "financial_period": "FY2026 Q4",
   "cited": {
     "mu.revenue.total": {
@@ -496,15 +505,30 @@
       "previous": 100000,
       "change": "+50.0%"
     },
-    "guidance.margin_nongaap": {
-      "current": 86.25,
-      "previous": null,
-      "display": "约 86.25%"
+    "mu.demand.korea_semi_exports": {
+      "current": 62977,
+      "previous": 17258,
+      "change": "同比 +264.9%（官方披露）"
     },
-    "mu.margin.nongaap": {
-      "current": 87,
-      "previous": 84.9,
-      "change": "+2.1 个百分点"
+    "mu.contract.ddr5_contract": {
+      "current": 51,
+      "previous": 50,
+      "change": "+2.0%"
+    },
+    "mu.contract.ddr4_contract": {
+      "current": 28,
+      "previous": 27.5,
+      "change": "+1.8%"
+    },
+    "mu.contract.ddr5_spot": {
+      "current": 59,
+      "previous": null,
+      "change": "日变动 −0.73%（DRAMeXchange 披露）"
+    },
+    "mu.contract.ddr4_spot": {
+      "current": 42.06,
+      "previous": null,
+      "change": "周变动 −2.66%（报告值）"
     },
     "mu.inventory.days": {
       "current": 129,
@@ -514,28 +538,9 @@
       "current": "供过于求加剧；合同价 1Q27 起下跌",
       "previous": null
     },
-    "mu.contract.dram_forecast": {
-      "current": "+10% 至 +15%",
+    "mu.contract.dram_outlook": {
+      "current": "2027 年涨幅逐季收窄，2028 年转跌",
       "previous": null
-    },
-    "mu.contract.bok_dram_price": {
-      "current": 309.97,
-      "previous": 289.16,
-      "change": "+7.2%"
-    },
-    "mu.demand.korea_semi_exports": {
-      "current": 56438,
-      "previous": 15701,
-      "change": "同比 +259.4%（官方披露）"
-    },
-    "series.mu.demand.korea_semi_exports@2026-09": {
-      "current": 60295,
-      "previous": null
-    },
-    "mu.contract.ddr4_contract": {
-      "current": 27.5,
-      "previous": null,
-      "change": "较上期 +5.77%（DRAMeXchange 披露）"
     },
     "series.mu.revenue.total@FY2025 Q4": {
       "current": 11315,
@@ -556,6 +561,11 @@
     "mu.volume.nand_bits": {
       "current": "约 10% 增长",
       "previous": null
+    },
+    "mu.margin.nongaap": {
+      "current": 87,
+      "previous": 84.9,
+      "change": "+2.1 个百分点"
     },
     "series.mu.margin.nongaap@FY2025 Q2": {
       "current": 37.9,
@@ -595,6 +605,11 @@
       "current": 33.42,
       "previous": 25.11,
       "change": "+33.1%"
+    },
+    "guidance.margin_nongaap": {
+      "current": 86.25,
+      "previous": null,
+      "display": "约 86.25%"
     },
     "mu.cash.operating": {
       "current": 43973,
@@ -844,62 +859,51 @@
         "加快 M15X 量产；龙仁一期洁净室 2027 年初开放"
       ]
     },
-    "mu.demand.korea_memory_exports": {
-      "current": 50140,
-      "previous": 10890,
-      "change": "同比 +360.5%（官方披露）"
-    },
-    "series.mu.demand.korea_memory_exports@2026-09": {
-      "current": 54070,
+    "series.mu.demand.korea_semi_exports@2026-10": {
+      "current": 56438,
       "previous": null
     },
-    "mu.demand.korea_semi_exports_prelim": {
-      "current": 38466,
-      "previous": null,
-      "change": "同比 +294.4%（官方披露）"
+    "series.mu.demand.korea_semi_exports@2026-09": {
+      "current": 60295,
+      "previous": null
+    },
+    "mu.demand.korea_memory_exports": {
+      "current": 56960,
+      "previous": 12780,
+      "change": "同比 +345.6%（官方披露）"
     },
     "mu.demand.nanya_revenue": {
       "current": 46.476051,
       "previous": 45.091089,
       "change": "环比 +3.1%（证交所申报）"
     },
-    "series.mu.contract.bok_dram_price@2026-08": {
-      "current": 282.77,
+    "series.mu.contract.ddr5_contract@2026-09": {
+      "current": 48,
       "previous": null
-    },
-    "series.mu.contract.bok_dram_price@2025-12": {
-      "current": 111.22,
-      "previous": null
-    },
-    "series.mu.contract.bok_dram_price@2026-01": {
-      "current": 147.44,
-      "previous": null
-    },
-    "mu.contract.ddr5_contract": {
-      "current": 50,
-      "previous": 48,
-      "change": "+4.2%"
     },
     "series.mu.contract.ddr4_contract@2026-09": {
       "current": 26,
       "previous": null
     },
-    "mu.contract.ddr5_spot": {
-      "current": 60.333,
-      "previous": null,
-      "change": "日变动 −0.71%（DRAMeXchange 披露）"
-    },
-    "mu.contract.ddr4_spot": {
-      "current": 43.32,
-      "previous": null,
-      "change": "周变动 −1.61%（报告值）"
+    "mu.contract.bok_dram_price": {
+      "current": 309.97,
+      "previous": 289.16,
+      "change": "+7.2%"
     },
     "series.mu.contract.ddr5_spot@2026-10-30": {
       "current": 61.5,
       "previous": null
     },
+    "series.mu.contract.ddr5_spot@2026-11-27": {
+      "current": 60.333,
+      "previous": null
+    },
     "series.mu.contract.ddr4_spot@2026-11-03": {
       "current": 46.82,
+      "previous": null
+    },
+    "mu.contract.dram_forecast": {
+      "current": "+10% 至 +15%",
       "previous": null
     },
     "mu.contract.nand_forecast": {
@@ -923,14 +927,14 @@
       "previous": null
     },
     "mu.supply.korea_ic_shipment": {
-      "current": 142.4,
-      "previous": 137.5,
-      "change": "+3.6%"
+      "current": 129.7,
+      "previous": 142.6,
+      "change": "−9.0%"
     },
     "mu.supply.korea_ic_inventory": {
-      "current": 116.7,
-      "previous": 115.6,
-      "change": "+1.0%"
+      "current": 128.8,
+      "previous": 116.1,
+      "change": "+10.9%"
     },
     "series.mu.inventory.days@FY2026 Q3": {
       "current": 120,
@@ -1008,9 +1012,9 @@
       "previous": null
     },
     "mu.contract.tlc_spot": {
-      "current": 13.786,
+      "current": 12.659,
       "previous": null,
-      "change": "周变动 −3.18%（报告值）"
+      "change": "周变动 −8.18%（报告值）"
     },
     "series.mu.contract.tlc_spot@2026-11-02": {
       "current": 16.152,
@@ -1117,15 +1121,16 @@
   },
   "cycle_read": {
     "call": "slowing",
-    "text": "库存天数触发见顶预警；韩国半导体出口环比回落、同比仍增；合同价仍升；TrendForce 预计 DRAM 涨幅收窄、2028 年转跌，NAND 明年转跌。",
+    "text": "库存天数触发见顶预警；韩国半导体出口创单月新高；合同价仍升但涨幅变小，现货续跌；TrendForce 预计 DRAM 2028 年转跌，NAND 明年转跌。",
     "refs": [
-      "mu.contract.bok_dram_price",
       "mu.inventory.days",
       "mu.demand.korea_semi_exports",
-      "series.mu.demand.korea_semi_exports@2026-09",
+      "mu.contract.ddr5_contract",
+      "mu.contract.ddr4_contract",
+      "mu.contract.ddr5_spot",
+      "mu.contract.ddr4_spot",
       "mu.supply.nand_outlook",
-      "mu.contract.dram_forecast",
-      "mu.contract.ddr4_contract"
+      "mu.contract.dram_outlook"
     ]
   },
   "cycle_log": [
@@ -1254,6 +1259,14 @@
       "call": "slowing",
       "stance": "wait",
       "text": "库存天数触发见顶预警；韩国半导体出口环比回落、同比仍增；合同价仍升；TrendForce 预计 DRAM 涨幅收窄、2028 年转跌，NAND 明年转跌。",
+      "values": {},
+      "grade": null
+    },
+    {
+      "at": "2026-12-03",
+      "call": "slowing",
+      "stance": "wait",
+      "text": "库存天数触发见顶预警；韩国半导体出口创单月新高；合同价仍升但涨幅变小，现货续跌；TrendForce 预计 DRAM 2028 年转跌，NAND 明年转跌。",
       "values": {},
       "grade": null
     }
