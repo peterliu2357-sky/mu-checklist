@@ -133,11 +133,12 @@ test('each state of the rule is worded so a warning in force is never read as cl
   assert.deepEqual(ruleText(ruleReading(quarters([139,124,126,123,120,129]),days)),{tone:'pending',head:'规则读数：历史不足',body:'按回测规则需连续 7 季读数，现有 6 季，暂不能判断是否触发。'});
   const months=v=>v.map((value,i)=>({key:`${2025+Math.floor(i/12)}-${String(i%12+1).padStart(2,'0')}`,value})),exportsRule=cycleRules['demand.korea_semi_exports'];
   const rising=[...Array(12).fill(100),100,100,100,110,120,130];
-  assert.deepEqual(ruleText(ruleReading(months(rising),exportsRule)),{tone:'cleared',head:'规则读数：已触发转好信号',
+  assert.deepEqual(ruleText(ruleReading(months(rising),exportsRule)),{tone:'cleared',head:'规则读数：未触发见顶预警，回测记为转好信号',
     body:'三个月均值同比 0.0% → +3.3% → +10.0% → +20.0%；已连续转好 3 个月（触发需连续 3 个月同向且累计至少 2.03 个百分点）。'});
   assert.deepEqual(ruleText(ruleReading(months([...Array(12).fill(100),150,150,150,149.5,149,148.5]),exportsRule)),{tone:'quiet',head:'规则读数：未触发',
     body:'三个月均值同比 +50.0% → +49.8% → +49.5% → +49.0%；已连续转弱 3 个月（触发需连续 3 个月同向且累计至少 2.03 个百分点）。'});
   const late=[...Array(12).fill(100),150,150,150,140,130,120];while(late.length<37)late.push(late.at(-12)*1.2);
+  assert.equal(ruleText(ruleReading(months([...rising,100]),exportsRule)).head,'规则读数：未触发见顶预警，转好信号仍有效（2026-06 触发）');
   const expired=ruleText(ruleReading(months(late),exportsRule));
   assert.equal(expired.head,'规则读数：未触发（上一次：2026-06 见顶预警，已过期）');
 });
