@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const {rowChange,freshness,isRenderable:validate,guidanceActuals,guidanceComparison,partnerValue,partnerChange,groupTotal,cycleSignals,cyclePriceNote,spotPremiums,datedRatio,makerLines,wordedTrend,inventoryRatio,cycleLayout,companyOutlook,isCompanyRow,provenance,partnerUnits}=globalThis.MonitorCore;
+  const {rowChange,freshness,isRenderable:validate,guidanceActuals,guidanceComparison,partnerValue,partnerChange,groupTotal,cycleSignals,cyclePriceNote,priceVsHigh,spotPremiums,datedRatio,makerLines,wordedTrend,inventoryRatio,cycleLayout,companyOutlook,isCompanyRow,provenance,partnerUnits}=globalThis.MonitorCore;
   const num = (value,digits=2) => Number(value).toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits});
   const updateCore=globalThis.MonitorUpdates;
   const updateTimes=globalThis.MonitorUpdateTimes;
@@ -175,7 +175,7 @@
   }
   function cycle() {
     const sections=cycleLayout(data);
-    return `<div class="data-heading"><h2>周期跟踪</h2></div><p class="section-intro">价格、供给与需求的行业资料。行业估计、报价与预测分别标识；美光自身财务见“公司”。</p>${cycleRead()}<div class="section-heading"><h2>周期信号</h2><span class="small">经 2018、2022 年两次见顶回测仍领先的指标 · 点击查看来源</span></div><div class="signal-grid">${cycleSignals(data).map(cycleSignal).join('')}</div><p class="signal-note">${esc(cyclePriceNote)}</p><p class="signal-note">其他指标没有通过领先性回测或缺少可回测的历史，仍在下方各卡片中列示。<a href="https://github.com/peterliu2357-sky/mu-checklist/blob/main/docs/CYCLE-BACKTEST.md" target="_blank" rel="noopener noreferrer">回测方法与结果 ↗</a></p>${sections.map(s=>`<section class="cycle-section" id="cycle-${esc(s.id)}" aria-label="${esc(s.title)}"><div class="section-heading"><h2>${esc(s.title)}</h2></div>${s.metrics.map(m=>metricCard(m,data.metrics.indexOf(m),{skip:isCompanyRow})).join('')}${s.id==='price'?spotPremiumCard():''}${s.id==='supply'?makersCard()+inventoryRatioCard()+technology.hbmProgress(data):''}${s.id==='demand'?data.ecosystem.groups.map(groupCapex).join(''):''}</section>`).join('')}`;
+    return `<div class="data-heading"><h2>周期跟踪</h2></div><p class="section-intro">价格、供给与需求的行业资料。行业估计、报价与预测分别标识；美光自身财务见“公司”。</p>${cycleRead()}<div class="section-heading"><h2>周期信号</h2><span class="small">经 2018、2022 年两次见顶回测仍领先的指标 · 点击查看来源</span></div><div class="signal-grid">${cycleSignals(data).map(cycleSignal).join('')}</div><p class="signal-note">${esc(cyclePriceNote)}${highLine()?`MU 最新常规收盘（${date(data.quote.as_of)}）${highLine()}。`:''}</p><p class="signal-note">其他指标没有通过领先性回测或缺少可回测的历史，仍在下方各卡片中列示。<a href="https://github.com/peterliu2357-sky/mu-checklist/blob/main/docs/CYCLE-BACKTEST.md" target="_blank" rel="noopener noreferrer">回测方法与结果 ↗</a></p>${sections.map(s=>`<section class="cycle-section" id="cycle-${esc(s.id)}" aria-label="${esc(s.title)}"><div class="section-heading"><h2>${esc(s.title)}</h2></div>${s.metrics.map(m=>metricCard(m,data.metrics.indexOf(m),{skip:isCompanyRow})).join('')}${s.id==='price'?spotPremiumCard():''}${s.id==='supply'?makersCard()+inventoryRatioCard()+technology.hbmProgress(data):''}${s.id==='demand'?data.ecosystem.groups.map(groupCapex).join(''):''}</section>`).join('')}`;
   }
   function ecosystem() {
     const e=data.ecosystem;
@@ -195,9 +195,15 @@
     const eventCard=e=>`<article class="card event${released(e)?' event-pending':''}"><p class="micro">${released(e)?'已发布 · 本页待录入':e.confirmation==='confirmed'?'已确认':Date.parse(e.scheduled_at)<=now?'预计日期已过 · 待确认':'预计'} · ${esc(e.period)}</p><h3>${esc(e.title)}</h3><p>${date(e.scheduled_at,true)}</p><div class="source-links">${e.source_ids.map(id=>sourceLink(id)).join('')}</div></article>`;
     return `${[...pending,...upcoming].map(eventCard).join('')}<details class="card calendar-details"><summary>查看 ${companies.length} 家公司披露日程</summary><div>${companies.map(c=>{const state=states.find(s=>s.key==='company:'+c.id),next=upcoming.find(e=>e.company_id===c.id),waiting=pending.find(e=>e.company_id===c.id);return `<article class="calendar-company"><h3>${esc(c.name)}</h3><p>${esc(c.period)} · 披露 ${esc(c.published_at)}</p>${waiting?`<p>${esc(waiting.period)} 已于 ${date(waiting.scheduled_at)} 发布，待录入</p>`:''}<p>${next?`下次：${date(next.scheduled_at,true)}`:waiting?'':'下次披露日期待确认'}</p><p class="micro">${esc(state.check_kind)} ${checkDate(state.checked_at)}</p></article>`;}).join('')}</div></details>`;
   }
+  // The latest close against the highest close of the past 52 weeks: a stored fact, shown without comment.
+  function highLine() {
+    const h=priceVsHigh(data.quote);
+    if(!h) return '';
+    return h.atHigh?'为近 52 周最高收盘':`较近 52 周最高收盘 $${num(h.high)}（${esc(h.date)}）低 ${Math.abs(h.percent)<0.05?'不足 0.1':num(Math.abs(h.percent),1)}%`;
+  }
   function quoteLine() {
     const q=data.quote,change=Number.isFinite(q.previous_close)&&q.previous_close>0?rowChange({current:q.price,previous:q.previous_close,unit:'USD'}):'';
-    return `<div class="quote-line"><span>MU 常规收盘</span><strong>$${num(q.price)}</strong>${change?`<span class="quote-change">较前一交易日 ${esc(change)}</span>`:''}<span>${date(q.as_of)}</span>${sourceLink(q.source_id)}</div>`;
+    return `<div class="quote-line"><span>MU 常规收盘</span><strong>$${num(q.price)}</strong>${change?`<span class="quote-change">较前一交易日 ${esc(change)}</span>`:''}<span>${date(q.as_of)}</span>${sourceLink(q.source_id)}${highLine()?`<span class="quote-high">${highLine()}</span>`:''}</div>`;
   }
   // A long reading shows its opening sentences; the rest opens on request, so a card stays scannable on a phone.
   function interpretation(value) {

@@ -79,7 +79,7 @@
 
 `overview.fact_cards` 包含 metric_id、稳定 row_id 与兼容显示标签 row_label，必须引用存在的行，不能写总投资论点、主观评分或估值。
 
-`guidance` 为单独的公司指引行；预测标签与目标财季不能省略。`events` 为已确认披露日程。`quote` 保留实际收盘资料，不与 PE 或盈利假设混合。
+`guidance` 为单独的公司指引行；预测标签与目标财季不能省略。`events` 为已确认披露日程。`quote` 可带 `high_52w` / `high_52w_date`（截至最新收盘日 365 天内的最高日收盘价及其日期，由行情任务从同一份日线取得并留证；数据不足约 11 个月时不写）。页面据此显示最新收盘较该高点的幅度，只陈述事实，不作判断。`quote` 保留实际收盘资料，不与 PE 或盈利假设混合。
 
 每个 source 包含 label、short_label、url、locator、published_at、checked_at、type。short_label 应显示易定位的页码 / 章节，locator 解释原文位置。
 

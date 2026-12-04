@@ -49,7 +49,7 @@ export function entries(document, catalog) {
 
 // Structured technology numbers use the same raw-input and scaling proof as financial rows.
 export function numericInputs(row) {
-  const fields=['current','previous','price','previous_close'].filter(k=>typeof row[k]==='number').map(field=>({field,value:row[field],unit:row.unit}));
+  const fields=['current','previous','price','previous_close','high_52w'].filter(k=>typeof row[k]==='number').map(field=>({field,value:row[field],unit:row.unit}));
   for(const fact of row.facts||[])if(typeof fact.value==='number')fields.push({field:`facts.${fact.id}.value`,value:fact.value,unit:fact.unit,source_ids:fact.source_ids});
   return fields;
 }

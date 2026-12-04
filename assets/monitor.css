@@ -115,6 +115,7 @@
 .row-basis .source-location{font-size:11px;color:#7c857c;margin-top:3px}
 .quote-line.quote-line{border-top:0;margin:0 0 14px;padding-top:0}
 .quote-change{color:var(--ink)}
+.quote-high{flex-basis:100%;font-size:12px;color:var(--muted)}
 .event.event-pending{background:var(--amber-bg)}
 .event.event-pending .micro{color:var(--amber)}
 .group-total{padding:18px 21px;margin-bottom:14px}

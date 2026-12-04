@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import fs from 'node:fs';
-const {cycleSignals,cycleSignalRefs,cyclePriceNote,spotPremiums,datedRatio,makerLines,wordedTrend,cycleLayout}=createRequire(import.meta.url)('../lib/monitor-core.js');
+const {cycleSignals,cycleSignalRefs,cyclePriceNote,priceVsHigh,spotPremiums,datedRatio,makerLines,wordedTrend,cycleLayout}=createRequire(import.meta.url)('../lib/monitor-core.js');
 const row=(id,current,extra={})=>({id,label:id,current,previous:null,unit:'USD',source_ids:['x'],evidence_type:'direct',...extra});
 const doc=(metrics,series={})=>({metrics:metrics.map(([id,rows])=>({id,category:'industry',rows})),series});
 
@@ -60,6 +60,13 @@ test('the share-price lead shown on each signal matches the saved back-test',()=
   // No all-clear is credited against a share-price low unless it was published after the preceding price high.
   for(const r of results)for(const rule of ['px','fresh_px'])for(const e of r[rule])if(/谷/.test(e.turn)&&e.published)assert(e.published>turns[turns.findIndex(t=>t.turn===e.turn)-1].price_turn,`${r.id} ${rule} ${e.turn}`);
   for(const t of peaks){assert(t.months_before_gm_turn>=3&&t.months_before_gm_turn<=5);assert(t.move_to_gm_turn_pct<=-15.5&&t.move_to_gm_turn_pct>=-23.5);}
+});
+
+test('the close is compared with its 52-week high only when the quote stores one',()=>{
+  assert.equal(priceVsHigh({price:761.1,previous_close:719.5}),null);
+  const h=priceVsHigh({price:730.57,high_52w:1213.56,high_52w_date:'2026-06-25'});
+  assert.deepEqual([h.date,h.atHigh,h.percent.toFixed(1)],['2026-06-25',false,'-39.8']);
+  assert.equal(priceVsHigh({price:900,high_52w:900,high_52w_date:'2026-09-22'}).atHigh,true);
 });
 
 test('the three makers are listed side by side from rows stored elsewhere, each on its own comparison basis',()=>{
