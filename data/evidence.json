@@ -22991,5 +22991,616 @@
     "mode": "verified",
     "record_hash": "6e22316cc148207491c3aea1ab242a58ce845191b9640a25a591bc51574a1ae4",
     "id": "e-66886ecc56f1aef655b5f9963d35829c52bf9350dec041907e6d750d41c00fa9"
+  },
+  "e-402670eaa6d928ec6f864b9de95e2390fe8a15528e49d08cbf39ff9321c7d128": {
+    "measurement": "end_consumption_proxy",
+    "unit": "USDm",
+    "definition_version": 1,
+    "temporal_basis": "calendar_month",
+    "accounting_basis": "as_disclosed",
+    "scope": "韩国半导体单月出口额（与上年同月比较）",
+    "values": {
+      "current": 14962,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 14962,
+        "scale": 1,
+        "source_unit": "USD millions",
+        "period": "2025-06",
+        "locator": "PDF p.17 · 20대 주요 수출 품목 표 · 반도체 · ’25.6. 금액",
+        "source_id": "korea_trade_171986"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Manual original-source review; raw value times scale checked against candidate",
+      "at": "2026-12-04T20:14:14.893Z"
+    },
+    "documents": [
+      {
+        "source_id": "korea_trade_171986",
+        "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171986/view",
+        "sha256": "fa9ca11f3abfbe70a8fc37ca872cb1e1e6a846651d34817f7031a3fd44af3f53",
+        "access": "full",
+        "capture_format": "research_export",
+        "accessed_at": "2026-12-04T20:14:14.893Z",
+        "reviewed_at": "2026-12-04T20:14:14.893Z",
+        "status": "read",
+        "locator": "PDF p.17 · 20대 주요 수출 품목 표 · 반도체 · ’25.6. 금액",
+        "excerpt": "1 반도체 14,962 (11.5) 73,256 (11.4) 37,157 (169.4) 44,817 (199.5) 192,376 (162.6) — columns ’25.6., ’25.1~6., ’26.5., ’26.6., ’26.1~6. (단위: 백만 달러, %)"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "ff00a108df011b72210a3e7eb7a905e6ebd84fff5eb00185606d6fcfba39fd42",
+    "id": "e-402670eaa6d928ec6f864b9de95e2390fe8a15528e49d08cbf39ff9321c7d128"
+  },
+  "e-2da1bd2477f5ec8fb8a7c9b77eed6ebf988e95dfe435e918bdd2c5ef762a4e55": {
+    "measurement": "end_consumption_proxy",
+    "unit": "USDm",
+    "definition_version": 1,
+    "temporal_basis": "calendar_month",
+    "accounting_basis": "as_disclosed",
+    "scope": "韩国半导体单月出口额（与上年同月比较）",
+    "values": {
+      "current": 14712,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 14712,
+        "scale": 1,
+        "source_unit": "USD millions",
+        "period": "2025-07",
+        "locator": "PDF p.13 · 15대 주요 수출 품목 표 · 반도체 · ’25.7. 금액",
+        "source_id": "korea_trade_171048"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Manual original-source review; raw value times scale checked against candidate",
+      "at": "2026-12-04T20:14:14.020Z"
+    },
+    "documents": [
+      {
+        "source_id": "korea_trade_171048",
+        "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171048/view",
+        "sha256": "02d1523abbb2152c2c3038e333f41bc635f90914bb61d79b448ead99d408d7c7",
+        "access": "full",
+        "capture_format": "research_export",
+        "accessed_at": "2026-12-04T20:14:14.020Z",
+        "reviewed_at": "2026-12-04T20:14:14.020Z",
+        "status": "read",
+        "locator": "PDF p.13 · 15대 주요 수출 품목 표 · 반도체 · ’25.7. 금액",
+        "excerpt": "1 반도체 13,620 (37.1) 14,712 (31.6) 15,097 (27.1) 16,611 (22.0) — columns ’24.9., ’25.7., ’25.8., ’25.9. (단위: 백만 달러, %)"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "2345faa3704d45e67f7abff2ecddd0b883ceaa3ec48a48aa58277200b347efb6",
+    "id": "e-2da1bd2477f5ec8fb8a7c9b77eed6ebf988e95dfe435e918bdd2c5ef762a4e55"
+  },
+  "e-37f70c48b96d91f280429c1158988c6ddfdcd29c0634a232f4f24b0e9d87cfc4": {
+    "measurement": "end_consumption_proxy",
+    "unit": "USDm",
+    "definition_version": 1,
+    "temporal_basis": "calendar_month",
+    "accounting_basis": "as_disclosed",
+    "scope": "韩国半导体单月出口额（与上年同月比较）",
+    "values": {
+      "current": 15097,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 15097,
+        "scale": 1,
+        "source_unit": "USD millions",
+        "period": "2025-08",
+        "locator": "PDF p.13 · 15대 주요 수출 품목 표 · 반도체 · ’25.8. 금액",
+        "source_id": "korea_trade_171048"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Manual original-source review; raw value times scale checked against candidate",
+      "at": "2026-12-04T20:14:14.020Z"
+    },
+    "documents": [
+      {
+        "source_id": "korea_trade_171048",
+        "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171048/view",
+        "sha256": "02d1523abbb2152c2c3038e333f41bc635f90914bb61d79b448ead99d408d7c7",
+        "access": "full",
+        "capture_format": "research_export",
+        "accessed_at": "2026-12-04T20:14:14.020Z",
+        "reviewed_at": "2026-12-04T20:14:14.020Z",
+        "status": "read",
+        "locator": "PDF p.13 · 15대 주요 수출 품목 표 · 반도체 · ’25.8. 금액",
+        "excerpt": "1 반도체 13,620 (37.1) 14,712 (31.6) 15,097 (27.1) 16,611 (22.0) — columns ’24.9., ’25.7., ’25.8., ’25.9. (단위: 백만 달러, %)"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "a89d8b131306a76504f31bb03290a06f317dd916cbb0fb58f05135573dab1dd1",
+    "id": "e-37f70c48b96d91f280429c1158988c6ddfdcd29c0634a232f4f24b0e9d87cfc4"
+  },
+  "e-d9f5f4bd63f2b43278a2bfaf95c36ff2cba10b43d11151896abec8b19038b053": {
+    "measurement": "end_consumption_proxy",
+    "unit": "USDm",
+    "definition_version": 1,
+    "temporal_basis": "calendar_month",
+    "accounting_basis": "as_disclosed",
+    "scope": "韩国半导体单月出口额（与上年同月比较）",
+    "values": {
+      "current": 16611,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 16611,
+        "scale": 1,
+        "source_unit": "USD millions",
+        "period": "2025-09",
+        "locator": "PDF p.13 · 15대 주요 수출 품목 표 · 반도체 · ’25.9. 금액",
+        "source_id": "korea_trade_171048"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Manual original-source review; raw value times scale checked against candidate",
+      "at": "2026-12-04T20:14:14.020Z"
+    },
+    "documents": [
+      {
+        "source_id": "korea_trade_171048",
+        "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171048/view",
+        "sha256": "02d1523abbb2152c2c3038e333f41bc635f90914bb61d79b448ead99d408d7c7",
+        "access": "full",
+        "capture_format": "research_export",
+        "accessed_at": "2026-12-04T20:14:14.020Z",
+        "reviewed_at": "2026-12-04T20:14:14.020Z",
+        "status": "read",
+        "locator": "PDF p.13 · 15대 주요 수출 품목 표 · 반도체 · ’25.9. 금액",
+        "excerpt": "1 반도체 13,620 (37.1) 14,712 (31.6) 15,097 (27.1) 16,611 (22.0) — columns ’24.9., ’25.7., ’25.8., ’25.9. (단위: 백만 달러, %)"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "e31c451beae27a623cdec9d1b38e1025bd568012aaa0f549b38d7614b8c16bc7",
+    "id": "e-d9f5f4bd63f2b43278a2bfaf95c36ff2cba10b43d11151896abec8b19038b053"
+  },
+  "e-3ac4798f06164c4fe87bea615f7438bdcdc029969b00d4bb2e20841667a643da": {
+    "measurement": "end_consumption_proxy",
+    "unit": "USDm",
+    "definition_version": 1,
+    "temporal_basis": "calendar_month",
+    "accounting_basis": "as_disclosed",
+    "scope": "韩国半导体单月出口额（与上年同月比较）",
+    "values": {
+      "current": 15701,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 15701,
+        "scale": 1,
+        "source_unit": "USD millions",
+        "period": "2025-10",
+        "locator": "PDF p.12 · 15대 주요 수출 품목 표 · 반도체 · ’25.10. 금액",
+        "source_id": "korea_trade_171276"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Manual original-source review; raw value times scale checked against candidate",
+      "at": "2026-12-04T20:14:14.207Z"
+    },
+    "documents": [
+      {
+        "source_id": "korea_trade_171276",
+        "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171276/view",
+        "sha256": "89a672057eb5c55b0237db538ef5fe4a197ff7f36b5b50cbbe892b02f7f8df0b",
+        "access": "full",
+        "capture_format": "research_export",
+        "accessed_at": "2026-12-04T20:14:14.207Z",
+        "reviewed_at": "2026-12-04T20:14:14.207Z",
+        "status": "read",
+        "locator": "PDF p.12 · 15대 주요 수출 품목 표 · 반도체 · ’25.10. 금액",
+        "excerpt": "1 반도체 12,453 (30.8) 16,609 (21.9) 15,701 (25.2) 17,257 (38.6) — columns ’24.11., ’25.9., ’25.10., ’25.11. (단위: 백만 달러, %)"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "fd6a30f96edf78fe2cdc81f6950afcd212af7a5a182cd31fdd7ba805e033fbff",
+    "id": "e-3ac4798f06164c4fe87bea615f7438bdcdc029969b00d4bb2e20841667a643da"
+  },
+  "e-13f2b1661ed103a259230a45ff93eaf06d1b1e10fbc546ed4480ff74ecf1e26d": {
+    "measurement": "end_consumption_proxy",
+    "unit": "USDm",
+    "definition_version": 1,
+    "temporal_basis": "calendar_month",
+    "accounting_basis": "as_disclosed",
+    "scope": "韩国半导体单月出口额（与上年同月比较）",
+    "values": {
+      "current": 17257,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 17257,
+        "scale": 1,
+        "source_unit": "USD millions",
+        "period": "2025-11",
+        "locator": "PDF p.12 · 15대 주요 수출 품목 표 · 반도체 · ’25.11. 금액",
+        "source_id": "korea_trade_171276"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Manual original-source review; raw value times scale checked against candidate",
+      "at": "2026-12-04T20:14:14.207Z"
+    },
+    "documents": [
+      {
+        "source_id": "korea_trade_171276",
+        "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171276/view",
+        "sha256": "89a672057eb5c55b0237db538ef5fe4a197ff7f36b5b50cbbe892b02f7f8df0b",
+        "access": "full",
+        "capture_format": "research_export",
+        "accessed_at": "2026-12-04T20:14:14.207Z",
+        "reviewed_at": "2026-12-04T20:14:14.207Z",
+        "status": "read",
+        "locator": "PDF p.12 · 15대 주요 수출 품목 표 · 반도체 · ’25.11. 금액",
+        "excerpt": "1 반도체 12,453 (30.8) 16,609 (21.9) 15,701 (25.2) 17,257 (38.6) — columns ’24.11., ’25.9., ’25.10., ’25.11. (단위: 백만 달러, %)"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "23c4e35de19fd69cc6c8dbc2abea5e48121fd05ae344a115bdcd4220c4f8aefa",
+    "id": "e-13f2b1661ed103a259230a45ff93eaf06d1b1e10fbc546ed4480ff74ecf1e26d"
+  },
+  "e-fb4a71b2887460b8f85c8c592c619f752cae81d26dc0a2994caeae125b6bf3fa": {
+    "measurement": "end_consumption_proxy",
+    "unit": "USDm",
+    "definition_version": 1,
+    "temporal_basis": "calendar_month",
+    "accounting_basis": "as_disclosed",
+    "scope": "韩国半导体单月出口额（与上年同月比较）",
+    "values": {
+      "current": 20767,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 20767,
+        "scale": 1,
+        "source_unit": "USD millions",
+        "period": "2025-12",
+        "locator": "PDF p.19 · 15대 주요 수출 품목 표 · 반도체 · ’25.12. 금액",
+        "source_id": "korea_trade_171403"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Manual original-source review; raw value times scale checked against candidate",
+      "at": "2026-12-04T20:14:14.388Z"
+    },
+    "documents": [
+      {
+        "source_id": "korea_trade_171403",
+        "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171403/view",
+        "sha256": "8db505fb627962a0cc123b01399720c8044979974722f709820a29bf4f2494b7",
+        "access": "full",
+        "capture_format": "research_export",
+        "accessed_at": "2026-12-04T20:14:14.388Z",
+        "reviewed_at": "2026-12-04T20:14:14.388Z",
+        "status": "read",
+        "locator": "PDF p.19 · 15대 주요 수출 품목 표 · 반도체 · ’25.12. 금액",
+        "excerpt": "1 반도체 14,504 (31.5) 141,920 (43.9) 17,257 (38.6) 20,767 (43.2) 173,394 (22.2) — columns ’24.12., ’24.1.~12., ’25.11., ’25.12., ’25.1.~12. (단위: 백만 달러, %)"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "8466697ab3cfc06a404ced02203cac729e8d51347c8be7ce304237d75d3fcf3e",
+    "id": "e-fb4a71b2887460b8f85c8c592c619f752cae81d26dc0a2994caeae125b6bf3fa"
+  },
+  "e-cd9076b6c4460b6f890e1915582897b156fbc7bfaa9eae3fbf586905267f8ee6": {
+    "measurement": "end_consumption_proxy",
+    "unit": "USDm",
+    "definition_version": 1,
+    "temporal_basis": "calendar_month",
+    "accounting_basis": "as_disclosed",
+    "scope": "韩国半导体单月出口额（与上年同月比较）",
+    "values": {
+      "current": 20541,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 20541,
+        "scale": 1,
+        "source_unit": "USD millions",
+        "period": "2026-01",
+        "locator": "PDF p.12 · 15대 주요 수출 품목 표 · 반도체 · ’26.1. 금액",
+        "source_id": "korea_trade_171670"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Manual original-source review; raw value times scale checked against candidate",
+      "at": "2026-12-04T20:14:14.557Z"
+    },
+    "documents": [
+      {
+        "source_id": "korea_trade_171670",
+        "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171670/view",
+        "sha256": "b018c9346f2d8ae81265ff8ec539e8dff840c490c1a1260aaeddda9fcac06913",
+        "access": "full",
+        "capture_format": "research_export",
+        "accessed_at": "2026-12-04T20:14:14.557Z",
+        "reviewed_at": "2026-12-04T20:14:14.557Z",
+        "status": "read",
+        "locator": "PDF p.12 · 15대 주요 수출 품목 표 · 반도체 · ’26.1. 금액",
+        "excerpt": "1 반도체 13,058 (11.9) 20,541 (102.8) 25,143 (160.6) 32,829 (151.4) — columns ’25.3., ’26.1., ’26.2., ’26.3. (단위: 백만 달러, %)"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "79796b4ba05dd14a013d7653ed5e83261a95f5abcf90ac3d8f4dc5edc7edf216",
+    "id": "e-cd9076b6c4460b6f890e1915582897b156fbc7bfaa9eae3fbf586905267f8ee6"
+  },
+  "e-3fa4d5a1376be633b506a16fc23bd27ec357f5785cc9929ab162874927eb7014": {
+    "measurement": "end_consumption_proxy",
+    "unit": "USDm",
+    "definition_version": 1,
+    "temporal_basis": "calendar_month",
+    "accounting_basis": "as_disclosed",
+    "scope": "韩国半导体单月出口额（与上年同月比较）",
+    "values": {
+      "current": 25143,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 25143,
+        "scale": 1,
+        "source_unit": "USD millions",
+        "period": "2026-02",
+        "locator": "PDF p.12 · 15대 주요 수출 품목 표 · 반도체 · ’26.2. 금액",
+        "source_id": "korea_trade_171670"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Manual original-source review; raw value times scale checked against candidate",
+      "at": "2026-12-04T20:14:14.557Z"
+    },
+    "documents": [
+      {
+        "source_id": "korea_trade_171670",
+        "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171670/view",
+        "sha256": "b018c9346f2d8ae81265ff8ec539e8dff840c490c1a1260aaeddda9fcac06913",
+        "access": "full",
+        "capture_format": "research_export",
+        "accessed_at": "2026-12-04T20:14:14.557Z",
+        "reviewed_at": "2026-12-04T20:14:14.557Z",
+        "status": "read",
+        "locator": "PDF p.12 · 15대 주요 수출 품목 표 · 반도체 · ’26.2. 금액",
+        "excerpt": "1 반도체 13,058 (11.9) 20,541 (102.8) 25,143 (160.6) 32,829 (151.4) — columns ’25.3., ’26.1., ’26.2., ’26.3. (단위: 백만 달러, %)"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "2130bbf8471b44a708eb02ab89d3b375480eff72d96dbfe09dd5b204825b2cf2",
+    "id": "e-3fa4d5a1376be633b506a16fc23bd27ec357f5785cc9929ab162874927eb7014"
+  },
+  "e-7c74efeabcf2ab64b70f7707fd8fa7ff9db1598971b11cf806e053460b05919d": {
+    "measurement": "end_consumption_proxy",
+    "unit": "USDm",
+    "definition_version": 1,
+    "temporal_basis": "calendar_month",
+    "accounting_basis": "as_disclosed",
+    "scope": "韩国半导体单月出口额（与上年同月比较）",
+    "values": {
+      "current": 32829,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 32829,
+        "scale": 1,
+        "source_unit": "USD millions",
+        "period": "2026-03",
+        "locator": "PDF p.12 · 15대 주요 수출 품목 표 · 반도체 · ’26.3. 금액",
+        "source_id": "korea_trade_171670"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Manual original-source review; raw value times scale checked against candidate",
+      "at": "2026-12-04T20:14:14.557Z"
+    },
+    "documents": [
+      {
+        "source_id": "korea_trade_171670",
+        "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171670/view",
+        "sha256": "b018c9346f2d8ae81265ff8ec539e8dff840c490c1a1260aaeddda9fcac06913",
+        "access": "full",
+        "capture_format": "research_export",
+        "accessed_at": "2026-12-04T20:14:14.557Z",
+        "reviewed_at": "2026-12-04T20:14:14.557Z",
+        "status": "read",
+        "locator": "PDF p.12 · 15대 주요 수출 품목 표 · 반도체 · ’26.3. 금액",
+        "excerpt": "1 반도체 13,058 (11.9) 20,541 (102.8) 25,143 (160.6) 32,829 (151.4) — columns ’25.3., ’26.1., ’26.2., ’26.3. (단위: 백만 달러, %)"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "981a33a190bde7ba958dabd96690b40553fc972673b621aada11a62892c192ca",
+    "id": "e-7c74efeabcf2ab64b70f7707fd8fa7ff9db1598971b11cf806e053460b05919d"
+  },
+  "e-f2c7882b034463afe8ad005f633b92bc17e6101b5e04074d90964851ff599273": {
+    "measurement": "end_consumption_proxy",
+    "unit": "USDm",
+    "definition_version": 1,
+    "temporal_basis": "calendar_month",
+    "accounting_basis": "as_disclosed",
+    "scope": "韩国半导体单月出口额（与上年同月比较）",
+    "values": {
+      "current": 31895,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 31895,
+        "scale": 1,
+        "source_unit": "USD millions",
+        "period": "2026-04",
+        "locator": "PDF p.12 · 20대 주요 수출 품목 표 · 반도체 · ’26.4. 금액",
+        "source_id": "korea_trade_171880"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Manual original-source review; raw value times scale checked against candidate",
+      "at": "2026-12-04T20:14:14.740Z"
+    },
+    "documents": [
+      {
+        "source_id": "korea_trade_171880",
+        "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171880/view",
+        "sha256": "d6e4a3196c1ead47cd5a7d029693cdc36ff54f6cd98d9eca23efd0b38a1085e7",
+        "access": "full",
+        "capture_format": "research_export",
+        "accessed_at": "2026-12-04T20:14:14.740Z",
+        "reviewed_at": "2026-12-04T20:14:14.740Z",
+        "status": "read",
+        "locator": "PDF p.12 · 20대 주요 수출 품목 표 · 반도체 · ’26.4. 금액",
+        "excerpt": "1 반도체 13,794 (21.2) 32,829 (151.4) 31,895 (173.5) 37,157 (169.4) — columns ’25.5., ’26.3., ’26.4., ’26.5. (단위: 백만 달러, %)"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "d16237ce220d51d029cba0661c754d9648014a9b22d42aadfc8bc24451ffa1b0",
+    "id": "e-f2c7882b034463afe8ad005f633b92bc17e6101b5e04074d90964851ff599273"
+  },
+  "e-1e6a76b3f12570bf478131a640813c7fb2863a0d86026ad771505e2b319e3ea6": {
+    "measurement": "end_consumption_proxy",
+    "unit": "USDm",
+    "definition_version": 1,
+    "temporal_basis": "calendar_month",
+    "accounting_basis": "as_disclosed",
+    "scope": "韩国半导体单月出口额（与上年同月比较）",
+    "values": {
+      "current": 37157,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 37157,
+        "scale": 1,
+        "source_unit": "USD millions",
+        "period": "2026-05",
+        "locator": "PDF p.12 · 20대 주요 수출 품목 표 · 반도체 · ’26.5. 금액",
+        "source_id": "korea_trade_171880"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Manual original-source review; raw value times scale checked against candidate",
+      "at": "2026-12-04T20:14:14.740Z"
+    },
+    "documents": [
+      {
+        "source_id": "korea_trade_171880",
+        "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171880/view",
+        "sha256": "d6e4a3196c1ead47cd5a7d029693cdc36ff54f6cd98d9eca23efd0b38a1085e7",
+        "access": "full",
+        "capture_format": "research_export",
+        "accessed_at": "2026-12-04T20:14:14.740Z",
+        "reviewed_at": "2026-12-04T20:14:14.740Z",
+        "status": "read",
+        "locator": "PDF p.12 · 20대 주요 수출 품목 표 · 반도체 · ’26.5. 금액",
+        "excerpt": "1 반도체 13,794 (21.2) 32,829 (151.4) 31,895 (173.5) 37,157 (169.4) — columns ’25.5., ’26.3., ’26.4., ’26.5. (단위: 백만 달러, %)"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "56c21f6c0a3d0fb1dec83b7dedee773431fe04e1482096ce16fc4216629b908a",
+    "id": "e-1e6a76b3f12570bf478131a640813c7fb2863a0d86026ad771505e2b319e3ea6"
+  },
+  "e-03a4afd69fab346008f3bf9d2ebfbe2075663b8348901fce1d5335caf329cada": {
+    "measurement": "end_consumption_proxy",
+    "unit": "USDm",
+    "definition_version": 1,
+    "temporal_basis": "calendar_month",
+    "accounting_basis": "as_disclosed",
+    "scope": "韩国半导体单月出口额（与上年同月比较）",
+    "values": {
+      "current": 44817,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 44817,
+        "scale": 1,
+        "source_unit": "USD millions",
+        "period": "2026-06",
+        "locator": "PDF p.17 · 20대 주요 수출 품목 표 · 반도체 · ’26.6. 금액",
+        "source_id": "korea_trade_171986"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Manual original-source review; raw value times scale checked against candidate",
+      "at": "2026-12-04T20:14:14.893Z"
+    },
+    "documents": [
+      {
+        "source_id": "korea_trade_171986",
+        "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171986/view",
+        "sha256": "fa9ca11f3abfbe70a8fc37ca872cb1e1e6a846651d34817f7031a3fd44af3f53",
+        "access": "full",
+        "capture_format": "research_export",
+        "accessed_at": "2026-12-04T20:14:14.893Z",
+        "reviewed_at": "2026-12-04T20:14:14.893Z",
+        "status": "read",
+        "locator": "PDF p.17 · 20대 주요 수출 품목 표 · 반도체 · ’26.6. 금액",
+        "excerpt": "1 반도체 14,962 (11.5) 73,256 (11.4) 37,157 (169.4) 44,817 (199.5) 192,376 (162.6) — columns ’25.6., ’25.1~6., ’26.5., ’26.6., ’26.1~6. (단위: 백만 달러, %)"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "84a89b25e7abe25be304c893c6ad63a9a485839f9f98f706b4a3a06741840d92",
+    "id": "e-03a4afd69fab346008f3bf9d2ebfbe2075663b8348901fce1d5335caf329cada"
   }
 }

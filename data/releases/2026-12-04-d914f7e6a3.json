@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "scope": "industry",
+  "base_commit": "39bab414c8cb95a34f26e6ca180232f9a7ced69a",
+  "base_revision": "2026-12-04-713f0cc4cf",
+  "base_sha256": "9d1926484bcfc1cfd0fcef3664e6c64803edfb63e34aae94e7bb3f7f1cd4d187",
+  "catalog_sha256": "fdd3894a84bed029a03e77ad769d249ab0024cc09658cb44db3be547474e5ed3",
+  "created_at": "2026-12-04T20:14:13.825Z",
+  "completed_at": "2026-12-04T20:14:17.790Z",
+  "state": "verified",
+  "targets": null,
+  "coverage": [
+    {
+      "key": "industry",
+      "status": "pending",
+      "evidence": [],
+      "reviewed_at": null,
+      "latest_disclosure": null,
+      "reason": ""
+    }
+  ],
+  "reads": [
+    {
+      "source_id": "korea_trade_171048",
+      "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171048/view",
+      "sha256": "02d1523abbb2152c2c3038e333f41bc635f90914bb61d79b448ead99d408d7c7",
+      "access": "full",
+      "capture_format": "research_export",
+      "accessed_at": "2026-12-04T20:14:14.020Z",
+      "reviewed_at": "2026-12-04T20:14:14.020Z",
+      "status": "read"
+    },
+    {
+      "source_id": "korea_trade_171276",
+      "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171276/view",
+      "sha256": "89a672057eb5c55b0237db538ef5fe4a197ff7f36b5b50cbbe892b02f7f8df0b",
+      "access": "full",
+      "capture_format": "research_export",
+      "accessed_at": "2026-12-04T20:14:14.207Z",
+      "reviewed_at": "2026-12-04T20:14:14.207Z",
+      "status": "read"
+    },
+    {
+      "source_id": "korea_trade_171403",
+      "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171403/view",
+      "sha256": "8db505fb627962a0cc123b01399720c8044979974722f709820a29bf4f2494b7",
+      "access": "full",
+      "capture_format": "research_export",
+      "accessed_at": "2026-12-04T20:14:14.388Z",
+      "reviewed_at": "2026-12-04T20:14:14.388Z",
+      "status": "read"
+    },
+    {
+      "source_id": "korea_trade_171670",
+      "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171670/view",
+      "sha256": "b018c9346f2d8ae81265ff8ec539e8dff840c490c1a1260aaeddda9fcac06913",
+      "access": "full",
+      "capture_format": "research_export",
+      "accessed_at": "2026-12-04T20:14:14.557Z",
+      "reviewed_at": "2026-12-04T20:14:14.557Z",
+      "status": "read"
+    },
+    {
+      "source_id": "korea_trade_171880",
+      "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171880/view",
+      "sha256": "d6e4a3196c1ead47cd5a7d029693cdc36ff54f6cd98d9eca23efd0b38a1085e7",
+      "access": "full",
+      "capture_format": "research_export",
+      "accessed_at": "2026-12-04T20:14:14.740Z",
+      "reviewed_at": "2026-12-04T20:14:14.740Z",
+      "status": "read"
+    },
+    {
+      "source_id": "korea_trade_171986",
+      "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171986/view",
+      "sha256": "fa9ca11f3abfbe70a8fc37ca872cb1e1e6a846651d34817f7031a3fd44af3f53",
+      "access": "full",
+      "capture_format": "research_export",
+      "accessed_at": "2026-12-04T20:14:14.893Z",
+      "reviewed_at": "2026-12-04T20:14:14.893Z",
+      "status": "read"
+    }
+  ],
+  "report_bundle": [],
+  "publication_corrections": [],
+  "technology_reviews": [],
+  "summary": "补录韩国半导体单月出口额 2025 年 6 月至 2026 年 6 月的历史读数（产业通商部各月进出口动向），供周期页规则读数计算；现有读数与行业核查时间保持不变。",
+  "result": "failed",
+  "artifact_sha256": "1a0dbb25b21bbd939f0259460763aa9831c24121aeea3685e3f7daa0e17fb9ef",
+  "ledger_sha256": "1cc106481442e2462c5c9c41a7e8723cd099444bb316811e51aef7fa7b3b20f2",
+  "evidence_sha256": "75fca6b426ef88950b5031f31009cd41e0e6ec4585ef2a124201302c63c15603"
+}
