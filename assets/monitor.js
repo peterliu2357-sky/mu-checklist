@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const {rowChange,freshness,isRenderable:validate,guidanceActuals,guidanceComparison,partnerValue,partnerChange,groupTotal,cycleSignals,cyclePriceNote,priceVsHigh,spotPremiums,datedRatio,makerLines,wordedTrend,inventoryRatio,cycleLayout,companyOutlook,isCompanyRow,provenance,partnerUnits}=globalThis.MonitorCore;
+  const {rowChange,freshness,isRenderable:validate,guidanceActuals,guidanceComparison,partnerValue,partnerChange,groupTotal,cycleSignals,ruleText,cyclePriceNote,priceVsHigh,spotPremiums,datedRatio,makerLines,wordedTrend,inventoryRatio,cycleLayout,companyOutlook,isCompanyRow,provenance,partnerUnits}=globalThis.MonitorCore;
   const num = (value,digits=2) => Number(value).toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits});
   const updateCore=globalThis.MonitorUpdates;
   const updateTimes=globalThis.MonitorUpdateTimes;
@@ -139,9 +139,15 @@
     const label=points.map(p=>`${p.period} ${formatted(p.value,unit)}${unitName(unit)}`).join('；');
     return `<figure class="sparkline"><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="${esc(label)}"><polyline points="${xy.map(([x,y])=>`${x.toFixed(1)},${y.toFixed(1)}`).join(' ')}" fill="none" vector-effect="non-scaling-stroke"/>${xy.map(([x,y],i)=>`<g><circle class="hit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9"/><circle class="dot${i===xy.length-1?' last':''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i===xy.length-1?4:2.5}"/><title>${esc(points[i].period)}：${formatted(points[i].value,unit)}${esc(unitName(unit))}</title></g>`).join('')}</svg><figcaption><span>${esc(points[0].period)}</span><span>${esc(points.at(-1).period)}</span></figcaption></figure>`;
   }
-  function cycleSignal({metric,row,lead,priceLead}) {
+  // The computed state of the back-test rule for one signal; the wording lives in monitor-core.
+  function ruleLine(rule) {
+    if(!rule) return '';
+    const t=ruleText(rule);
+    return `<span class="signal-rule ${t.tone}"><b>${esc(t.head)}</b>${esc(t.body)}</span>`;
+  }
+  function cycleSignal({metric,row,lead,priceLead,rule}) {
     const value=typeof row.current==='number'?`${formatted(row.current,row.unit)}${row.unit?`<span class="unit">${esc(unitName(row.unit))}</span>`:''}`:esc(row.current);
-    return `<a class="card cycle-signal" href="#${esc(metric.id)}" data-metric="${esc(metric.id)}"><span class="signal-label">${metric.category==='business'?(/^[A-Za-z]/.test(row.label)?'美光 ':'美光'):''}${esc(row.label)}</span><strong class="signal-value">${value}</strong>${rowChange(row)?`<span class="change-line">${esc(rowChange(row))}</span>`:''}<span class="row-period">${esc(row.period)}</span>${sparkline(trendPoints(metric,row),row.unit)}<span class="signal-lead">${esc(lead)}</span><span class="signal-lead signal-price-lead">${esc(priceLead)}</span><span class="tag-group">${tags(row)}</span></a>`;
+    return `<a class="card cycle-signal" href="#${esc(metric.id)}" data-metric="${esc(metric.id)}"><span class="signal-label">${metric.category==='business'?(/^[A-Za-z]/.test(row.label)?'美光 ':'美光'):''}${esc(row.label)}</span><strong class="signal-value">${value}</strong>${rowChange(row)?`<span class="change-line">${esc(rowChange(row))}</span>`:''}<span class="row-period">${esc(row.period)}</span>${sparkline(trendPoints(metric,row),row.unit)}${ruleLine(rule)}<span class="signal-lead">${esc(lead)}</span><span class="signal-lead signal-price-lead">${esc(priceLead)}</span><span class="tag-group">${tags(row)}</span></a>`;
   }
   const LOG_SHOWN=20;
   // The agent's dated cycle read and its log; shown only when the stored analysis validates against this page's data.
@@ -199,7 +205,7 @@
   function highLine() {
     const h=priceVsHigh(data.quote);
     if(!h) return '';
-    return h.atHigh?'为近 52 周最高收盘':`较近 52 周最高收盘 $${num(h.high)}（${esc(h.date)}）低 ${Math.abs(h.percent)<0.05?'不足 0.1':num(Math.abs(h.percent),1)}%`;
+    return h.atHigh?'为近 52 周最高收盘':`较近 52 周最高收盘 $${num(h.high)}（${esc(h.date)}）低${Math.abs(h.percent)<0.05?'不足 0.1':` ${num(Math.abs(h.percent),1)}`}%`;
   }
   function quoteLine() {
     const q=data.quote,change=Number.isFinite(q.previous_close)&&q.previous_close>0?rowChange({current:q.price,previous:q.previous_close,unit:'USD'}):'';

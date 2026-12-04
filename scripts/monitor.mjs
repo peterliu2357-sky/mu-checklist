@@ -11,6 +11,7 @@ import {fetchSource,saveCapture,verifyCaptures} from '../pipeline/acquire.mjs';
 import {validateEvolution} from '../pipeline/evolution.mjs';
 import {readUpdateStatus} from './update-status.mjs';
 import {validateOutlook,outlookContext,stampOutlook,logContinues} from '../pipeline/outlook.mjs';
+import monitorCore from '../lib/monitor-core.js';
 
 const root=fileURLToPath(new URL('../',import.meta.url));process.chdir(root);
 const args=process.argv.slice(2),command=args.shift()||'help',flag=(name,fallback)=>{const i=args.indexOf('--'+name);return i<0?fallback:args[i+1];};
@@ -63,7 +64,10 @@ try {
     }
     report(issues);
   }else if(command==='outlook-context'){
-    const s=state(),d=materialize(s.ledger);console.log(JSON.stringify({financial_period:d.financial_period,data_revision:d.revision,refs:outlookContext(d,s.catalog)},null,2));
+    const s=state(),d=materialize(s.ledger);
+    // The computed warning rule for each signal-row signal, in the words the page shows (MONITORING.md, 规则读数).
+    const cycle_rules=monitorCore.cycleSignals(d).filter(x=>x.rule).map(x=>({ref:`mu.${x.metric.id}.${x.row.id}`,state:x.rule.state,holds:x.rule.holds??null,since:x.rule.since??null,...monitorCore.ruleText(x.rule)}));
+    console.log(JSON.stringify({financial_period:d.financial_period,data_revision:d.revision,cycle_rules,refs:outlookContext(d,s.catalog)},null,2));
   }else if(command==='outlook-stamp'){
     const d=materialize(read('data/ledger.json')),next=stampOutlook(read('data/outlook.json'),d,flag('at',new Date().toISOString()));
     write('data/outlook.json',next);report(validateOutlook(next,d));
