@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "revision": "2026-12-04-713f0cc4cf",
-  "updated_at": "2026-12-04T13:48:37.330Z",
+  "revision": "2026-12-04-d914f7e6a3",
+  "updated_at": "2026-12-04T20:14:17.790Z",
   "last_successful_check_at": "2026-09-20T23:50:00Z",
   "last_attempt_at": "2026-09-20T23:50:00Z",
   "financial_period": "FY2026 Q4",
@@ -5311,6 +5311,12 @@
     "产业链指引和管理层展望按原披露日期及目标期间记录，文字为中文摘要；同比由原始金额计算，百分点与百分比区分。"
   ],
   "check_log": [
+    {
+      "at": "2026-12-04T20:14:17.790Z",
+      "status": "failed",
+      "scope": "industry",
+      "text": "补录韩国半导体单月出口额 2025 年 6 月至 2026 年 6 月的历史读数（产业通商部各月进出口动向），供周期页规则读数计算；现有读数与行业核查时间保持不变。"
+    },
     {
       "at": "2026-12-04T13:48:37.330Z",
       "status": "success",
@@ -13969,6 +13975,175 @@
       }
     ],
     "mu.demand.korea_semi_exports": [
+      {
+        "as_of": "2025-06",
+        "value": 14962,
+        "unit": "USDm",
+        "sources": [
+          {
+            "id": "korea_trade_171986",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171986/view",
+            "published_at": "2026-07-01"
+          }
+        ],
+        "record_id": "ff00a108df011b72210a3e7eb7a905e6ebd84fff5eb00185606d6fcfba39fd42"
+      },
+      {
+        "as_of": "2025-07",
+        "value": 14712,
+        "unit": "USDm",
+        "sources": [
+          {
+            "id": "korea_trade_171048",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171048/view",
+            "published_at": "2025-10-01"
+          }
+        ],
+        "record_id": "2345faa3704d45e67f7abff2ecddd0b883ceaa3ec48a48aa58277200b347efb6"
+      },
+      {
+        "as_of": "2025-08",
+        "value": 15097,
+        "unit": "USDm",
+        "sources": [
+          {
+            "id": "korea_trade_171048",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171048/view",
+            "published_at": "2025-10-01"
+          }
+        ],
+        "record_id": "a89d8b131306a76504f31bb03290a06f317dd916cbb0fb58f05135573dab1dd1"
+      },
+      {
+        "as_of": "2025-09",
+        "value": 16611,
+        "unit": "USDm",
+        "sources": [
+          {
+            "id": "korea_trade_171048",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171048/view",
+            "published_at": "2025-10-01"
+          }
+        ],
+        "record_id": "e31c451beae27a623cdec9d1b38e1025bd568012aaa0f549b38d7614b8c16bc7"
+      },
+      {
+        "as_of": "2025-10",
+        "value": 15701,
+        "unit": "USDm",
+        "sources": [
+          {
+            "id": "korea_trade_171276",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171276/view",
+            "published_at": "2025-12-01"
+          }
+        ],
+        "record_id": "fd6a30f96edf78fe2cdc81f6950afcd212af7a5a182cd31fdd7ba805e033fbff"
+      },
+      {
+        "as_of": "2025-11",
+        "value": 17257,
+        "unit": "USDm",
+        "sources": [
+          {
+            "id": "korea_trade_171276",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171276/view",
+            "published_at": "2025-12-01"
+          }
+        ],
+        "record_id": "23c4e35de19fd69cc6c8dbc2abea5e48121fd05ae344a115bdcd4220c4f8aefa"
+      },
+      {
+        "as_of": "2025-12",
+        "value": 20767,
+        "unit": "USDm",
+        "sources": [
+          {
+            "id": "korea_trade_171403",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171403/view",
+            "published_at": "2026-01-01"
+          }
+        ],
+        "record_id": "8466697ab3cfc06a404ced02203cac729e8d51347c8be7ce304237d75d3fcf3e"
+      },
+      {
+        "as_of": "2026-01",
+        "value": 20541,
+        "unit": "USDm",
+        "sources": [
+          {
+            "id": "korea_trade_171670",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171670/view",
+            "published_at": "2026-04-01"
+          }
+        ],
+        "record_id": "79796b4ba05dd14a013d7653ed5e83261a95f5abcf90ac3d8f4dc5edc7edf216"
+      },
+      {
+        "as_of": "2026-02",
+        "value": 25143,
+        "unit": "USDm",
+        "sources": [
+          {
+            "id": "korea_trade_171670",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171670/view",
+            "published_at": "2026-04-01"
+          }
+        ],
+        "record_id": "2130bbf8471b44a708eb02ab89d3b375480eff72d96dbfe09dd5b204825b2cf2"
+      },
+      {
+        "as_of": "2026-03",
+        "value": 32829,
+        "unit": "USDm",
+        "sources": [
+          {
+            "id": "korea_trade_171670",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171670/view",
+            "published_at": "2026-04-01"
+          }
+        ],
+        "record_id": "981a33a190bde7ba958dabd96690b40553fc972673b621aada11a62892c192ca"
+      },
+      {
+        "as_of": "2026-04",
+        "value": 31895,
+        "unit": "USDm",
+        "sources": [
+          {
+            "id": "korea_trade_171880",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171880/view",
+            "published_at": "2026-06-01"
+          }
+        ],
+        "record_id": "d16237ce220d51d029cba0661c754d9648014a9b22d42aadfc8bc24451ffa1b0"
+      },
+      {
+        "as_of": "2026-05",
+        "value": 37157,
+        "unit": "USDm",
+        "sources": [
+          {
+            "id": "korea_trade_171880",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171880/view",
+            "published_at": "2026-06-01"
+          }
+        ],
+        "record_id": "56c21f6c0a3d0fb1dec83b7dedee773431fe04e1482096ce16fc4216629b908a"
+      },
+      {
+        "as_of": "2026-06",
+        "value": 44817,
+        "unit": "USDm",
+        "sources": [
+          {
+            "id": "korea_trade_171986",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171986/view",
+            "published_at": "2026-07-01"
+          }
+        ],
+        "record_id": "84a89b25e7abe25be304c893c6ad63a9a485839f9f98f706b4a3a06741840d92"
+      },
       {
         "as_of": "2026-07",
         "value": 41007,
