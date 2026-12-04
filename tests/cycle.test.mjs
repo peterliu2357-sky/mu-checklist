@@ -104,6 +104,10 @@ test('the warning rule on the page uses the back-test thresholds and reproduces 
   assert.deepEqual([flat(19).state,flat(19).since,flat(19).latest.key],['none',null,'2026-06']);
   const turned=ruleReading(months([...slowing,130,150,180,200]),rule);
   assert.deepEqual([turned.state,turned.holds,turned.warnings.map(w=>w.kind)],['trough',true,['peak','trough']]);
+  // A condition that never lets up outlives the 18 months: the card must not read "not fired" while it still holds.
+  const rising=[100,100,100,100];for(let i=0;i<12;i++)rising.push(rising.at(-4)*(1+0.1*i));
+  const relentless=ruleReading(quarters(rising),{step:'quarter',invert:true,threshold:9.9});
+  assert.deepEqual([relentless.state,relentless.holds,relentless.warnings.length,relentless.worse>6],['peak',true,1,true]);
   // The latest warning counts, not the first one.
   const twice=ruleReading(months([...slowing,130,150,180,200,150,100,60,40]),rule);
   assert.deepEqual([twice.state,twice.since,twice.warnings.length],['peak','2027-02',3]);
