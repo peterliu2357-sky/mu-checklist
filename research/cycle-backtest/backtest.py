@@ -67,6 +67,8 @@ def price_turns():
     return out
 
 def price_at(px, d):
+    """Last close on or before d; None when d is outside the saved price history."""
+    if d > add_days(px[-1][0], 7) or d < px[0][0]: return None
     return [p for p in px if p[0] <= d][-1][1]
 
 def monthly(path):
@@ -179,6 +181,9 @@ def score(warns, which):
         if which == 'px' and size != 'major': continue
         target = PRICE_TURNS[name][0] if which == 'px' else D(gm if which == 'gm' else asp)
         before = [w for w in warns if w[2] <= target]
+        if which == 'px' and kind == 'trough':
+            # The price low follows the price high by months, so an all-clear from before that high is not about this low.
+            before = [w for w in before if w[2] > PRICE_PEAK_BEFORE[name]]
         state = before[-1] if before else None
         if state and state[0] == kind and months_between(state[2], target) <= 18:
             w = state
@@ -190,14 +195,16 @@ def score(warns, which):
             lead = months_between(w[2], target)
             row = {'size': size, 'turn': name, 'warn_month': w[1], 'published': w[2].isoformat(), 'lead_months': lead, 'hit': lead >= 3}
             if which == 'px':
+                del row['hit']  # leads against the share price are reported, not judged
                 # Where the share price stood on the day the warning was published, relative to the turn's price.
                 at_warning = price_at(PRICE, w[2])
                 row['price_vs_turn_pct'] = round((at_warning / PRICE_TURNS[name][1] - 1) * 100, 1)
                 # What the share price did over the 12 months after the warning was published.
-                row['price_12m_after_pct'] = round((price_at(PRICE, add_days(w[2], 365)) / at_warning - 1) * 100, 1)
+                later = price_at(PRICE, add_days(w[2], 365))
+                row['price_12m_after_pct'] = round((later / at_warning - 1) * 100, 1) if later else None
             res.append(row)
         else:
-            res.append({'size': size, 'turn': name, 'warn_month': None, 'published': None, 'lead_months': None, 'hit': False})
+            res.append({'size': size, 'turn': name, 'warn_month': None, 'published': None, 'lead_months': None, **({} if which == 'px' else {'hit': False})})
     false = [w for w in warns if w not in used and '201501' <= w[1] <= '202512']
     return res, false
 
@@ -240,6 +247,12 @@ def qend(k):
 
 PRICE = price_series()
 PRICE_TURNS = price_turns()
+PRICE_PEAK_BEFORE = {}
+_peak = None
+for _name, _kind, _gm, _asp, _size in sorted(TURNS, key=lambda t: t[2]):
+    if _size != 'major': continue
+    if _kind == 'peak': _peak = PRICE_TURNS[_name][0]
+    else: PRICE_PEAK_BEFORE[_name] = _peak
 
 def price_summary():
     """Each major turn: the price turn, its distance from the margin turn, and the price move between the two."""
@@ -327,3 +340,32 @@ def run_events():
 
 if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'events':
     run_events()
+
+
+def momentum(series, k, avg):
+    """% change of the avg-month average against the same average k months earlier."""
+    keys = [x for x, _ in series]; v = [y for _, y in series]; out = []
+    for i in range(k + avg - 1, len(v)):
+        cur = sum(v[i - avg + 1:i + 1]) / avg; old = sum(v[i - k - avg + 1:i - k + 1]) / avg
+        out.append((keys[i], (cur / old - 1) * 100))
+    return out
+
+def run_variants():
+    """Faster versions of the monthly signals, scored against the two share-price peaks. Tried 2026-12-04, none adopted."""
+    cands = [('bok_dram', lambda: monthly('bok_dram.json'), 15), ('korea_semi_exports', lambda: comtrade(['8541', '8542']), 1),
+             ('korea_memory_exports', lambda: comtrade(['854232']), 1), ('nanya_revenue', lambda: monthly('nanya.json'), 10)]
+    peaks = {n: PRICE_TURNS[n][0] for n, kind, *_rest in TURNS if kind == 'peak' and n in PRICE_TURNS}
+    rows = []
+    for sid, f, lag in cands:
+        for k, avg in [(3, 1), (3, 3), (6, 1), (6, 3)]:
+            g = momentum(f(), k, avg)
+            for rearm in ['opposite', 'fresh']:
+                w, _ = warnings(g, 1, lag, month_end, rearm=rearm)
+                count = len([x for x in w if x[0] == 'peak' and '201501' <= x[1] <= '202512'])
+                leads = {n: [months_between(x[2], T) for x in w if x[0] == 'peak' and add_days(T, -550) <= x[2] <= add_days(T, 200)] for n, T in peaks.items()}
+                rows.append({'id': sid, 'change_months': k, 'average_months': avg, 'rearm': rearm, 'peak_warnings_2015_2025': count, 'leads_before_price_peak': leads})
+                print(sid, k, avg, rearm, count, leads)
+    json.dump(rows, open(B + '../variants.json', 'w'), ensure_ascii=False, indent=1)
+
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'variants':
+    run_variants()

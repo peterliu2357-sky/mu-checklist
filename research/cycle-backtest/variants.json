@@ -1,0 +1,521 @@
+[
+ {
+  "id": "bok_dram",
+  "change_months": 3,
+  "average_months": 1,
+  "rearm": "opposite",
+  "peak_warnings_2015_2025": 5,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    9.4,
+    0.5
+   ],
+   "2022 峰": [
+    17.0
+   ]
+  }
+ },
+ {
+  "id": "bok_dram",
+  "change_months": 3,
+  "average_months": 1,
+  "rearm": "fresh",
+  "peak_warnings_2015_2025": 7,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    9.4,
+    0.5,
+    -5.6
+   ],
+   "2022 峰": [
+    17.0
+   ]
+  }
+ },
+ {
+  "id": "bok_dram",
+  "change_months": 3,
+  "average_months": 3,
+  "rearm": "opposite",
+  "peak_warnings_2015_2025": 8,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    9.4,
+    0.5
+   ],
+   "2022 峰": [
+    15.0,
+    3.0
+   ]
+  }
+ },
+ {
+  "id": "bok_dram",
+  "change_months": 3,
+  "average_months": 3,
+  "rearm": "fresh",
+  "peak_warnings_2015_2025": 10,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    9.4,
+    0.5,
+    -6.6
+   ],
+   "2022 峰": [
+    15.0,
+    3.0
+   ]
+  }
+ },
+ {
+  "id": "bok_dram",
+  "change_months": 6,
+  "average_months": 1,
+  "rearm": "opposite",
+  "peak_warnings_2015_2025": 3,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    11.4
+   ],
+   "2022 峰": [
+    14.0
+   ]
+  }
+ },
+ {
+  "id": "bok_dram",
+  "change_months": 6,
+  "average_months": 1,
+  "rearm": "fresh",
+  "peak_warnings_2015_2025": 7,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    11.4,
+    0.5
+   ],
+   "2022 峰": [
+    14.0
+   ]
+  }
+ },
+ {
+  "id": "bok_dram",
+  "change_months": 6,
+  "average_months": 3,
+  "rearm": "opposite",
+  "peak_warnings_2015_2025": 4,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    9.4
+   ],
+   "2022 峰": [
+    14.0,
+    -0.0
+   ]
+  }
+ },
+ {
+  "id": "bok_dram",
+  "change_months": 6,
+  "average_months": 3,
+  "rearm": "fresh",
+  "peak_warnings_2015_2025": 7,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    9.4,
+    -1.5
+   ],
+   "2022 峰": [
+    14.0,
+    -0.0
+   ]
+  }
+ },
+ {
+  "id": "korea_semi_exports",
+  "change_months": 3,
+  "average_months": 1,
+  "rearm": "opposite",
+  "peak_warnings_2015_2025": 6,
+  "leads_before_price_peak": {
+   "2018 峰": [],
+   "2022 峰": [
+    12.4,
+    2.4
+   ]
+  }
+ },
+ {
+  "id": "korea_semi_exports",
+  "change_months": 3,
+  "average_months": 1,
+  "rearm": "fresh",
+  "peak_warnings_2015_2025": 8,
+  "leads_before_price_peak": {
+   "2018 峰": [],
+   "2022 峰": [
+    12.4,
+    2.4,
+    -1.5
+   ]
+  }
+ },
+ {
+  "id": "korea_semi_exports",
+  "change_months": 3,
+  "average_months": 3,
+  "rearm": "opposite",
+  "peak_warnings_2015_2025": 10,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    16.9,
+    3.8
+   ],
+   "2022 峰": [
+    12.4,
+    2.4
+   ]
+  }
+ },
+ {
+  "id": "korea_semi_exports",
+  "change_months": 3,
+  "average_months": 3,
+  "rearm": "fresh",
+  "peak_warnings_2015_2025": 13,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    16.9,
+    3.8
+   ],
+   "2022 峰": [
+    12.4,
+    2.4
+   ]
+  }
+ },
+ {
+  "id": "korea_semi_exports",
+  "change_months": 6,
+  "average_months": 1,
+  "rearm": "opposite",
+  "peak_warnings_2015_2025": 5,
+  "leads_before_price_peak": {
+   "2018 峰": [],
+   "2022 峰": [
+    1.4
+   ]
+  }
+ },
+ {
+  "id": "korea_semi_exports",
+  "change_months": 6,
+  "average_months": 1,
+  "rearm": "fresh",
+  "peak_warnings_2015_2025": 5,
+  "leads_before_price_peak": {
+   "2018 峰": [],
+   "2022 峰": [
+    1.4
+   ]
+  }
+ },
+ {
+  "id": "korea_semi_exports",
+  "change_months": 6,
+  "average_months": 3,
+  "rearm": "opposite",
+  "peak_warnings_2015_2025": 8,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    2.9
+   ],
+   "2022 峰": [
+    9.5,
+    0.4
+   ]
+  }
+ },
+ {
+  "id": "korea_semi_exports",
+  "change_months": 6,
+  "average_months": 3,
+  "rearm": "fresh",
+  "peak_warnings_2015_2025": 9,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    2.9
+   ],
+   "2022 峰": [
+    9.5,
+    0.4
+   ]
+  }
+ },
+ {
+  "id": "korea_memory_exports",
+  "change_months": 3,
+  "average_months": 1,
+  "rearm": "opposite",
+  "peak_warnings_2015_2025": 5,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    10.9
+   ],
+   "2022 峰": [
+    11.4,
+    4.4
+   ]
+  }
+ },
+ {
+  "id": "korea_memory_exports",
+  "change_months": 3,
+  "average_months": 1,
+  "rearm": "fresh",
+  "peak_warnings_2015_2025": 9,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    10.9,
+    3.8
+   ],
+   "2022 峰": [
+    11.4,
+    4.4
+   ]
+  }
+ },
+ {
+  "id": "korea_memory_exports",
+  "change_months": 3,
+  "average_months": 3,
+  "rearm": "opposite",
+  "peak_warnings_2015_2025": 9,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    10.9,
+    3.8
+   ],
+   "2022 峰": [
+    16.4,
+    2.4
+   ]
+  }
+ },
+ {
+  "id": "korea_memory_exports",
+  "change_months": 3,
+  "average_months": 3,
+  "rearm": "fresh",
+  "peak_warnings_2015_2025": 13,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    10.9,
+    3.8
+   ],
+   "2022 峰": [
+    16.4,
+    2.4
+   ]
+  }
+ },
+ {
+  "id": "korea_memory_exports",
+  "change_months": 6,
+  "average_months": 1,
+  "rearm": "opposite",
+  "peak_warnings_2015_2025": 4,
+  "leads_before_price_peak": {
+   "2018 峰": [],
+   "2022 峰": [
+    1.4
+   ]
+  }
+ },
+ {
+  "id": "korea_memory_exports",
+  "change_months": 6,
+  "average_months": 1,
+  "rearm": "fresh",
+  "peak_warnings_2015_2025": 7,
+  "leads_before_price_peak": {
+   "2018 峰": [],
+   "2022 峰": [
+    1.4
+   ]
+  }
+ },
+ {
+  "id": "korea_memory_exports",
+  "change_months": 6,
+  "average_months": 3,
+  "rearm": "opposite",
+  "peak_warnings_2015_2025": 6,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    2.9
+   ],
+   "2022 峰": [
+    11.4,
+    1.4
+   ]
+  }
+ },
+ {
+  "id": "korea_memory_exports",
+  "change_months": 6,
+  "average_months": 3,
+  "rearm": "fresh",
+  "peak_warnings_2015_2025": 9,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    2.9
+   ],
+   "2022 峰": [
+    11.4,
+    1.4
+   ]
+  }
+ },
+ {
+  "id": "nanya_revenue",
+  "change_months": 3,
+  "average_months": 1,
+  "rearm": "opposite",
+  "peak_warnings_2015_2025": 8,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    13.6,
+    2.6,
+    -3.4
+   ],
+   "2022 峰": [
+    17.1,
+    5.2
+   ]
+  }
+ },
+ {
+  "id": "nanya_revenue",
+  "change_months": 3,
+  "average_months": 1,
+  "rearm": "fresh",
+  "peak_warnings_2015_2025": 11,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    13.6,
+    9.6,
+    2.6,
+    -3.4
+   ],
+   "2022 峰": [
+    17.1,
+    5.2,
+    1.1
+   ]
+  }
+ },
+ {
+  "id": "nanya_revenue",
+  "change_months": 3,
+  "average_months": 3,
+  "rearm": "opposite",
+  "peak_warnings_2015_2025": 8,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    13.6,
+    -4.4
+   ],
+   "2022 峰": [
+    16.1,
+    4.1
+   ]
+  }
+ },
+ {
+  "id": "nanya_revenue",
+  "change_months": 3,
+  "average_months": 3,
+  "rearm": "fresh",
+  "peak_warnings_2015_2025": 9,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    13.6,
+    -4.4
+   ],
+   "2022 峰": [
+    16.1,
+    4.1
+   ]
+  }
+ },
+ {
+  "id": "nanya_revenue",
+  "change_months": 6,
+  "average_months": 1,
+  "rearm": "opposite",
+  "peak_warnings_2015_2025": 6,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    10.6,
+    -2.4
+   ],
+   "2022 峰": [
+    16.1,
+    4.1
+   ]
+  }
+ },
+ {
+  "id": "nanya_revenue",
+  "change_months": 6,
+  "average_months": 1,
+  "rearm": "fresh",
+  "peak_warnings_2015_2025": 9,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    10.6,
+    -2.4,
+    -6.4
+   ],
+   "2022 峰": [
+    16.1,
+    4.1
+   ]
+  }
+ },
+ {
+  "id": "nanya_revenue",
+  "change_months": 6,
+  "average_months": 3,
+  "rearm": "opposite",
+  "peak_warnings_2015_2025": 7,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    13.6,
+    -3.4
+   ],
+   "2022 峰": [
+    15.1,
+    3.2
+   ]
+  }
+ },
+ {
+  "id": "nanya_revenue",
+  "change_months": 6,
+  "average_months": 3,
+  "rearm": "fresh",
+  "peak_warnings_2015_2025": 8,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    13.6,
+    -3.4
+   ],
+   "2022 峰": [
+    15.1,
+    3.2
+   ]
+  }
+ }
+]

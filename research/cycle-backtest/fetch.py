@@ -140,8 +140,13 @@ def mu_price():
     r = subprocess.run(['curl', '-s', '--max-time', '60', '-A', 'Mozilla/5.0',
                         f'https://query1.finance.yahoo.com/v8/finance/chart/MU?period1={start}&period2={end}&interval=1d'],
                        capture_output=True, text=True)
-    res = json.loads(r.stdout)['chart']['result'][0]
-    closes = res['indicators']['quote'][0]['close']
+    try:
+        res = json.loads(r.stdout)['chart']['result'][0]
+        closes = res['indicators']['quote'][0]['close']
+    except (ValueError, KeyError, IndexError, TypeError):
+        raise RuntimeError('Yahoo returned no usable MU price history; inputs/mu_price.json left as it was')
+    if len(closes) < 2500:
+        raise RuntimeError('MU price history is shorter than expected; inputs/mu_price.json left as it was')
     save('mu_price.json', {dt.datetime.fromtimestamp(t, dt.timezone.utc).date().isoformat(): round(c, 2)
                            for t, c in zip(res['timestamp'], closes) if c})
 

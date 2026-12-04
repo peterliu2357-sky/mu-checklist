@@ -45,7 +45,7 @@ Lead in months before Micron's gross-margin turn (negative = after the turn; —
 | 韩国央行闪存出口价格指数 | 9.5 | −1.4 | 3.4 | — | 4 (4) | Not added |
 | 韩国半导体业开工率指数 | — | −1.9 | 3.0 | −3.9 | 6 (14) | Not added |
 
-Against the DRAM ASP turns instead, the 2022 peak is nine months earlier (FQ4 2021). Under the opposite rule Micron inventory days still leads it by 8 months, but under the fresh rule its warning (published 2021-12-30) comes about 4 months after it; Korea semiconductor exports turn 3 months after it under both rules. Neither signal leads the 2022 price peak reliably.
+Against the DRAM ASP turns instead, the 2022 peak is nine months earlier (FQ4 2021). Under the opposite rule Micron inventory days still leads it by 8 months, but under the fresh rule its warning (published 2021-12-30) comes about 4 months after it; Korea semiconductor exports turn 3 months after it under both rules. Neither signal leads the 2022 DRAM ASP peak reliably.
 
 Correlation check (signal change against the change in Micron's margin k quarters later, 2015–2024): Micron inventory days is strongest one quarter ahead (0.78 at lag 1 against 0.43 at lag 0). Korea semiconductor exports is strongest at lag 0 (0.88) and still 0.77 one quarter ahead. The BOK DRAM index falls from 0.85 at lag 0 to 0.70 at lag 1.
 
@@ -53,7 +53,7 @@ No signal called the troughs a quarter early. Peaks are where these signals help
 
 ## Against the share price (added 2026-12-04)
 
-Micron's share price turned before its gross margin at all four scored turns, so a lead measured against the margin overstates the warning an owner of the shares gets. The same warnings are therefore also measured against the share price. Nothing here is a forecast or a view on the shares; it is how the two series were ordered in the two cycles the site can test.
+Micron's share price turned before its gross margin at all four scored turns, so a lead measured against the margin is longer than the same warning's lead against the share price. The same warnings are therefore also measured against the share price. Nothing here is a forecast or a view on the shares; it is how the two series were ordered in the two cycles the site can test.
 
 Price turns (daily regular closes, split-adjusted; `inputs/mu_price.json`, summary in `price-turns.json`). A price peak is the highest close in the 18 months up to the gross-margin peak; a price trough is the lowest close from that peak to 6 months after the gross-margin trough. Like the margin turns, these dates use hindsight; the warnings do not.
 
@@ -64,9 +64,11 @@ Price turns (daily regular closes, split-adjusted; `inputs/mu_price.json`, summa
 | 2022 peak | 2022-01-14 | 4.6 | −22.6% |
 | 2023 trough | 2022-09-26 | 5.2 | +15.4% |
 
-Lead of each peak warning before the share-price peak, in months (negative = after the peak; — = no matching warning; fresh rule in brackets where it differs). "Below the high" is where the share price stood on the day the warning was published, relative to the later high.
+The margin turn is dated at the quarter end, not at the later earnings release. The 2023 low is a near tie: the close on 2022-12-28 was 0.5% above the 2022-09-26 low, which would put the price trough 2.1 months before the margin trough instead of 5.2. The peaks are clearer (2022-01-14 at 97.36 against 95.59 on 2021-04-12).
 
-| Signal | 2018 price peak | 2022 price peak | Below the high at the warning (2018, 2022) | Share price 12 months after the warning (2018, 2022) |
+Lead of each peak warning before the share-price peak, in months (negative = after the peak; — = no matching warning; fresh rule in brackets where it differs). "Below the high" is where the share price stood on the day the warning was published, relative to that cycle's high. The last two columns are filled for the rows discussed below; every figure is in `results.json`.
+
+| Signal | 2018 share-price peak | 2022 share-price peak | Below the high at the warning (2018, 2022) | Share price 12 months after the warning (2018, 2022) |
 |---|---|---|---|---|
 | 韩国半导体出口额 | 2.9 | 1.4 | −24.0%, −12.5% | −12.7%, −34.8% |
 | 美光库存天数 | 5.0 | 12.5 (0.5) | −33.2%, −22.8% (−3.6%) | −24.5%, +23.9% (−46.8%) |
@@ -76,14 +78,16 @@ Lead of each peak warning before the share-price peak, in months (negative = aft
 | 韩国电子零件业库存/出货比 | 8.9 (4.9) | 0.5 | | |
 | 美光总收入 | 5.0 | −2.5 | | |
 | 四家云厂商资本开支合计 | — | −0.5 | | |
+| 韩国央行闪存出口价格指数 | 6.4 | −6.0 | | |
+| 韩国半导体业开工率指数 | — | — | | |
 
 What this says:
 
-- The two signal-row signals did warn before both share-price peaks, but by 1 to 5 months, not the 5 to 8 months they led the margin. Under the stricter fresh rule the 2022 inventory-days warning came two weeks before the price high.
-- No tested signal led both price peaks by a quarter under both rules. The signal row is still chosen on the margin test; the price lead is shown next to it so the shorter warning is not mistaken for the longer one.
-- By the time gross margin peaked, the share price was already 16% to 23% below its high. A margin that is still rising does not show that the share-price high is still ahead.
-- At the troughs the order was the same and the gap longer: the share price bottomed 5 to 11 months before the margin did, and no signal gave an all-clear before the price low.
-- Faster versions of the monthly signals (3- and 6-month rates of change in place of year-on-year) were tried on the BOK DRAM index, Korea exports and Nanya revenue. They either fired 9 to 17 months before the price peak with more false alarms, or no earlier than the year-on-year rule. None was adopted.
+- The two signal-row signals did warn before both share-price peaks, but by half a month to 5 months under the stricter fresh rule (12.5 months for inventory days in 2022 under the opposite rule), not the 5 to 8 months they led the margin. Under the fresh rule the 2022 inventory-days warning came two weeks before the share-price high.
+- No tested signal led both share-price peaks by a quarter under both rules. The signal row is still chosen on the margin test; the price lead is shown next to it so the shorter warning is not mistaken for the longer one.
+- By the quarter end at which gross margin peaked, the share price was already 16% to 23% below its high. In 2018 and 2022 a margin that was still rising did not show that the share-price high was still ahead.
+- At the troughs the order was the same: the share price bottomed 2 to 11 months before the margin did, depending on which 2022 low is taken. An all-clear published before the preceding share-price high is not counted for the low. Between the 2018 high and low, only the two noisiest series gave one (the KSIC 26 inventory ratio and the utilization index), with the share price still 82% and 116% above its eventual low, so neither was a usable all-clear. No signal gave one before the 2022 low.
+- Faster versions of the monthly signals (3- and 6-month rates of change in place of year-on-year) were tried on the BOK DRAM index, Korea exports and Nanya revenue (`python3 -I research/cycle-backtest/backtest.py variants`, output in `variants.json`). They either fired 9 to 17 months before the share-price peak with more peak warnings overall, or no earlier than the year-on-year rule. None was adopted.
 
 ## Rows that cannot be tested
 
