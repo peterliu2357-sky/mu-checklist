@@ -25,6 +25,8 @@ export function parseRegularClose(payload,{now=Date.now(),previousAsOf}={}){
   // Highest completed daily close in the 365 days to the published session. Left out when the feed
   // covers less than about eleven months, so a short payload can never pass as a 52-week high.
   const from=Date.parse(sessionDate+'T00:00:00Z')-365*86400000,window=bars.filter(b=>b.at>=from&&b.close>0);
-  const top=window.reduce((a,b)=>b.close>a.close?b:a,last),high=last.at-window[0].at>=330*86400000?{high_52w:{close:top.close,date:market.marketDate(top.at),position:bars.indexOf(top)}}:{};
+  // The chosen bar gets the same sanity checks as the two published closes; a bar that fails them leaves the high out.
+  const top=window.reduce((a,b)=>b.close>a.close?b:a,last),sound=[top.low,top.high].every(Number.isFinite)&&top.close>=top.low&&top.close<=top.high&&market.isSession(market.marketDate(top.at))!==false;
+  const high=sound&&last.at-window[0].at>=330*86400000?{high_52w:{close:top.close,date:market.marketDate(top.at)}}:{};
   return {...high,price:last.close,previous_close:prior.close,as_of:new Date(sessionDate===periodDate?period.end*1000:closeInstant(sessionDate)).toISOString(),previous_date:market.marketDate(prior.at),date:sessionDate,raw_positions:{current:bars.length-1,previous:bars.length-2}};
 }

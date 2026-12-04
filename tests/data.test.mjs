@@ -71,21 +71,35 @@ test('source failures are explicit and do not parse error pages',async()=>{await
 test('untrusted local URLs are rejected before fetch',async()=>{let called=false;await assert.rejects(fetchSource('https://127.0.0.1/report',{fetcher:()=>{called=true;}}),/public HTTPS/);assert.equal(called,false);});
 test('renderer never imports acquisition or publication code',()=>{const text=fs.readFileSync(new URL('../assets/monitor.js',import.meta.url),'utf8');assert(!/pipeline\/|capture|create_commit|fetchSource/.test(text));assert(!fs.readFileSync(new URL('../lib/monitor-core.js',import.meta.url),'utf8').includes('document.'));});
 
-function quoteRun(){
-  const m=manifest('quote'),proposal=clone(d),sid=d.quote.source_id,def=catalog.definitions['quote.mu'];proposal.quote.price+=1;
-  const captured={source_id:sid,url:d.sources[sid].url,sha256:'a'.repeat(64),access:'full',accessed_at:at,reviewed_at:at,status:'read'};m.reads=[captured];
-  m.coverage[0]={key:'quote',status:'verified',evidence:[sid],reviewed_at:at,latest_disclosure:{url:captured.url,published_at:d.quote.as_of},reason:''};
+function quoteRun(base={ledger,evidence},when=at){
+  const doc=materialize(base.ledger),m={...createManifest({scope:'quote',base_commit:'a'.repeat(40),document:doc,catalog,at:when}),completed_at:when},proposal=clone(doc),sid=doc.quote.source_id,def=catalog.definitions['quote.mu'];proposal.quote.price+=1;
+  // Like the real job, a new quote starts without the stored 52-week high; quoteRunWithHigh adds its own.
+  delete proposal.quote.high_52w;delete proposal.quote.high_52w_date;
+  const captured={source_id:sid,url:doc.sources[sid].url,sha256:'a'.repeat(64),access:'full',accessed_at:when,reviewed_at:when,status:'read'};m.reads=[captured];
+  m.coverage[0]={key:'quote',status:'verified',evidence:[sid],reviewed_at:when,latest_disclosure:{url:captured.url,published_at:doc.quote.as_of},reason:''};
   const input={measurement:def.measurement,unit:def.unit,definition_version:def.version,temporal_basis:def.temporal_basis,accounting_basis:def.accounting_basis,scope:def.scope,
     values:{current:null,previous:null,value:null,summary:null},raw_inputs:['price','previous_close'].map(field=>({field,value:proposal.quote[field],scale:1,source_unit:'USD',period:proposal.quote.as_of,locator:field,source_id:sid})),
-    review:{confirmed:true,method:'fixture review',at},documents:[{...captured,locator:'Regular close table',excerpt:'Synthetic test fixture, not live market data.'}]};
-  return {previousLedger:ledger,previousEvidence:evidence,proposal,supporting,evidenceInput:{'quote.mu':input},manifest:m,catalog,legacy};
+    review:{confirmed:true,method:'fixture review',at:when},documents:[{...captured,locator:'Regular close table',excerpt:'Synthetic test fixture, not live market data.'}]};
+  return {previousLedger:base.ledger,previousEvidence:base.evidence,proposal,supporting,evidenceInput:{'quote.mu':input},manifest:m,catalog,legacy};
 }
 test('reviewed quote update follows the full candidate path without advancing financial checks',()=>{const r=buildCandidate(quoteRun());assert.deepEqual(r.issues,[]);assert.equal(r.document.quote.price,d.quote.price+1);assert.equal(r.document.last_successful_check_at,d.last_successful_check_at);assert.equal(r.document.quote.checked_at,at);assert.equal(r.receipt.state,'verified');});
-function quoteRunWithHigh(high,date){
-  const args=quoteRun(),q=args.proposal.quote,sid=q.source_id;q.high_52w=high??q.price+100;q.high_52w_date=date??String(q.as_of).slice(0,10);
+function quoteRunWithHigh(high,date,base,when){
+  const args=quoteRun(base,when),q=args.proposal.quote,sid=q.source_id;q.high_52w=high??q.price+100;q.high_52w_date=date??String(q.as_of).slice(0,10);
   args.evidenceInput['quote.mu'].raw_inputs.push({field:'high_52w',value:q.high_52w,scale:1,source_unit:'USD',period:q.high_52w_date,locator:'high_52w',source_id:sid});return args;
 }
 test('a quote update can carry an evidenced 52-week closing high',()=>{const r=buildCandidate(quoteRunWithHigh());assert.deepEqual(r.issues,[]);assert.equal(r.document.quote.high_52w,d.quote.price+101);assert.match(r.document.quote.high_52w_date,/^\d{4}-\d\d-\d\d$/);});
+test('quote updates keep working once the published quote already stores a 52-week high',()=>{
+  // The state every run meets from the second day on: the base ledger's quote carries the high.
+  const first=buildCandidate(quoteRunWithHigh());assert.deepEqual(first.issues,[]);
+  const base={ledger:first.ledger,evidence:first.evidence},later=new Date(Date.parse(at)+86400000).toISOString();
+  assert.equal(materialize(base.ledger).quote.high_52w,d.quote.price+101);
+  const plain=buildCandidate(quoteRun(base,later));assert.deepEqual(plain.issues,[]);assert.equal('high_52w' in plain.document.quote,false);
+  const again=buildCandidate(quoteRunWithHigh(undefined,undefined,base,later));assert.deepEqual(again.issues,[]);assert.equal(again.document.quote.high_52w,d.quote.price+102);
+  // A run that leaves the quote alone carries the stored high forward untouched.
+  const m={...createManifest({scope:'industry',base_commit:'a'.repeat(40),document:materialize(base.ledger),catalog,at:later}),completed_at:later};
+  const carried=buildCandidate({previousLedger:base.ledger,previousEvidence:base.evidence,proposal:materialize(base.ledger),supporting,evidenceInput:{},manifest:m,catalog,legacy});
+  assert.equal(carried.issues.filter(i=>/quote/.test(i.path)).length,0);assert.equal(carried.document.quote.high_52w,d.quote.price+101);
+});
 test('a 52-week high without its own raw input cannot be published',()=>{const args=quoteRunWithHigh();args.evidenceInput['quote.mu'].raw_inputs.pop();has(buildCandidate(args).issues,'RAW_INPUT');});
 test('a 52-week high below the latest close, undated, post-dated or over a year old is rejected',()=>{
   has(buildCandidate(quoteRunWithHigh(d.quote.price-50)).issues,'QUOTE_HIGH');
