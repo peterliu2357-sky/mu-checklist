@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import fs from 'node:fs';
-const {cycleSignals,cycleSignalRefs,cyclePriceNote,priceVsHigh,spotPremiums,datedRatio,makerLines,wordedTrend,cycleLayout}=createRequire(import.meta.url)('../lib/monitor-core.js');
+const {cycleSignals,cycleSignalRefs,cycleRules,ruleReading,cyclePriceNote,priceVsHigh,spotPremiums,datedRatio,makerLines,wordedTrend,cycleLayout}=createRequire(import.meta.url)('../lib/monitor-core.js');
 const row=(id,current,extra={})=>({id,label:id,current,previous:null,unit:'USD',source_ids:['x'],evidence_type:'direct',...extra});
 const doc=(metrics,series={})=>({metrics:metrics.map(([id,rows])=>({id,category:'industry',rows})),series});
 
@@ -67,6 +67,51 @@ test('the close is compared with its 52-week high only when the quote stores one
   const h=priceVsHigh({price:730.57,high_52w:1213.56,high_52w_date:'2026-06-25'});
   assert.deepEqual([h.date,h.atHigh,h.percent.toFixed(1)],['2026-06-25',false,'-39.8']);
   assert.equal(priceVsHigh({price:900,high_52w:900,high_52w_date:'2026-09-22'}).atHigh,true);
+});
+
+test('the warning rule on the page uses the back-test thresholds and reproduces its arithmetic',()=>{
+  const results=JSON.parse(fs.readFileSync(new URL('../research/cycle-backtest/results.json',import.meta.url)));
+  const tested={'demand.korea_semi_exports':'korea_semi_exports','inventory.days':'mu_inventory_days'};
+  for(const [ref,rule] of Object.entries(cycleRules))assert.equal(rule.threshold,results.find(x=>x.id===tested[ref]).threshold,ref);
+  assert.deepEqual(Object.keys(cycleRules).sort(),cycleSignalRefs.map(r=>`${r.metric}.${r.row}`).sort());
+  const quarters=v=>v.map((value,i)=>({key:`FY${2025+Math.floor(i/4)} Q${i%4+1}`,value}));
+  // Micron's reported inventory days through FY2026 Q4: growth of −15.4%, −22.2%, −13.7%, then +4.0%.
+  const days=ruleReading(quarters([149,158,139,124,126,123,120,129]),cycleRules['inventory.days']);
+  assert.deepEqual([days.state,days.worse,days.growth.map(g=>g.value.toFixed(1))],['peak',2,['-22.2','-13.7','4.0']]);
+  // One quarter earlier the rule had not fired: only one worse quarter.
+  assert.equal(ruleReading(quarters([149,158,139,124,126,123,120]),cycleRules['inventory.days']).state,'none');
+  assert.deepEqual((({state,have,need})=>[state,have,need])(ruleReading(quarters([139,124,126,123,120,129]),cycleRules['inventory.days'])),['insufficient',6,7]);
+  const months=(v,start=0)=>v.map((value,i)=>({key:`${2025+Math.floor((i+start)/12)}-${String((i+start)%12+1).padStart(2,'0')}`,value}));
+  const rule=cycleRules['demand.korea_semi_exports'];
+  // 12 flat months, then growth that keeps slowing: three falls in a row of the 3-month average's year-on-year change.
+  const slowing=[...Array(12).fill(100),150,150,150,140,130,120];
+  const r=ruleReading(months(slowing),rule);
+  assert.deepEqual([r.state,r.worse,r.growth.length],['peak',3,4]);
+  assert.equal(r.growth[0].value.toFixed(1),'50.0');
+  // Falls that add up to less than the threshold do not fire.
+  assert.equal(ruleReading(months([...Array(12).fill(100),150,150,150,149.5,149,148.5]),rule).state,'none');
+  // A missing month breaks the run: the rule reports how much unbroken history it has instead of guessing.
+  const gap=months(slowing);gap.splice(8,1);
+  assert.deepEqual((({state,have,need})=>[state,have,need])(ruleReading(gap,rule)),['insufficient',9,18]);
+  assert.equal(ruleReading(months([...Array(12).fill(100),100,100,100,110,120,130]),rule).state,'trough');
+  // After the condition lapses the reading is quiet but still names the latest warning.
+  const lapsed=ruleReading(months([...slowing,200]),rule);
+  assert.deepEqual([lapsed.state,lapsed.latest],['none',{kind:'peak',key:'2026-06'}]);
+});
+test('the page rule fires in the same periods as the saved back-test on the back-test inputs',()=>{
+  const dir=new URL('../research/cycle-backtest/',import.meta.url),read=f=>JSON.parse(fs.readFileSync(new URL(f,dir)));
+  const results=read('results.json'),expected=id=>{const r=results.find(x=>x.id===id);
+    return [...r.fresh_gm.filter(e=>e.warn_month&&e.warn_month>='201501'&&e.warn_month<='202512').map(e=>[e.turn.endsWith('峰')?'peak':'trough',e.warn_month]),...r.fresh_false_alarms].map(([kind,month])=>`${kind} ${month}`).sort();};
+  const inRange=w=>w.month>='201501'&&w.month<='202512';
+  // Korea semiconductor exports: UN Comtrade HS 8541+8542 by month.
+  const trade=read('inputs/comtrade.json'),months=Object.keys(trade).sort().filter(k=>trade[k]['8541']!==undefined&&trade[k]['8542']!==undefined).map(k=>({key:`${k.slice(0,4)}-${k.slice(4)}`,value:(trade[k]['8541']+trade[k]['8542'])/1e6}));
+  const exportsRule=ruleReading(months,cycleRules['demand.korea_semi_exports']);
+  assert.deepEqual(exportsRule.warnings.map(w=>({...w,month:w.key.replace('-','')})).filter(inRange).map(w=>`${w.kind} ${w.month}`).sort(),expected('korea_semi_exports'));
+  // Micron inventory days: consecutive fiscal quarters from SEC XBRL, keyed here by position.
+  const quarters=read('inputs/mu_quarters.json').filter(q=>q.inv_days!==null&&q.end>='2010-09'),keyed=quarters.map((q,i)=>({key:`FY${2000+Math.floor(i/4)} Q${i%4+1}`,value:q.inv_days,month:q.end.slice(0,4)+q.end.slice(5,7)}));
+  for(let i=1;i<quarters.length;i++){const gap=(Date.parse(quarters[i].end)-Date.parse(quarters[i-1].end))/86400000;assert(gap>80&&gap<106,`quarters are consecutive at ${quarters[i].end}`);}
+  const daysRule=ruleReading(keyed,cycleRules['inventory.days']),monthOf=Object.fromEntries(keyed.map(q=>[q.key,q.month]));
+  assert.deepEqual(daysRule.warnings.map(w=>({kind:w.kind,month:monthOf[w.key]})).filter(inRange).map(w=>`${w.kind} ${w.month}`).sort(),expected('mu_inventory_days'));
 });
 
 test('the three makers are listed side by side from rows stored elsewhere, each on its own comparison basis',()=>{

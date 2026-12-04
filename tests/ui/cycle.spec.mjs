@@ -11,6 +11,8 @@ for(const width of [320,390,860])test(`cycle tab signals and sections at ${width
   await expect(page.locator('.cycle-signal')).toHaveCount(2);
   await expect(page.locator('.cycle-signal .signal-lead').first()).toContainText('回测');
   await expect(page.locator('.cycle-signal .signal-price-lead').first()).toContainText('股价高点');
+  await expect(page.locator('.cycle-signal .signal-rule')).toHaveCount(2);
+  await expect(page.locator('.cycle-signal .signal-rule').first()).toContainText('规则读数');
   await expect(page.locator('.signal-note').first()).toContainText('不是对股价的判断');
   for(const id of ['price','supply','demand'])await expect(page.locator(`#cycle-${id}`)).toBeAttached();
   await expect(page.locator('#cycle-demand .group-total')).toContainText('本页计算');

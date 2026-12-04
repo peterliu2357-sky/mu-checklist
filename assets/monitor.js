@@ -139,9 +139,20 @@
     const label=points.map(p=>`${p.period} ${formatted(p.value,unit)}${unitName(unit)}`).join('；');
     return `<figure class="sparkline"><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="${esc(label)}"><polyline points="${xy.map(([x,y])=>`${x.toFixed(1)},${y.toFixed(1)}`).join(' ')}" fill="none" vector-effect="non-scaling-stroke"/>${xy.map(([x,y],i)=>`<g><circle class="hit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9"/><circle class="dot${i===xy.length-1?' last':''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i===xy.length-1?4:2.5}"/><title>${esc(points[i].period)}：${formatted(points[i].value,unit)}${esc(unitName(unit))}</title></g>`).join('')}</svg><figcaption><span>${esc(points[0].period)}</span><span>${esc(points.at(-1).period)}</span></figcaption></figure>`;
   }
-  function cycleSignal({metric,row,lead,priceLead}) {
+  // The computed state of the back-test rule for one signal, in a sentence.
+  function ruleLine(rule) {
+    if(!rule) return '';
+    const unit=rule.step==='quarter'?'季':'个月',pct=v=>`${v>0?'+':v<0?'−':''}${num(Math.abs(v),1)}%`;
+    if(rule.state==='insufficient') return `<span class="signal-rule pending"><b>规则读数：历史不足</b>按回测规则需连续 ${rule.need} ${unit}读数，现有 ${rule.have} ${unit}。</span>`;
+    const path=rule.growth.map(g=>pct(g.value)).join(' → '),basis=rule.step==='quarter'?'同比':'三个月均值同比',bar=`需连续 ${rule.confirm} ${unit}且累计至少 ${num(rule.threshold,1)} 个百分点`;
+    const earlier=rule.state==='none'&&rule.latest?`（最近一次：${esc(rule.latest.key)} ${rule.latest.kind==='peak'?'见顶预警':'转好信号'}）`:'';
+    const head=rule.state==='peak'?'规则读数：已触发见顶预警':rule.state==='trough'?'规则读数：未触发见顶预警，同比仍在转好':`规则读数：当前未触发${earlier}`;
+    const count=rule.state==='trough'?`已连续好转 ${rule.better} ${unit}`:`已连续转弱 ${rule.worse} ${unit}`;
+    return `<span class="signal-rule ${rule.state==='peak'?'fired':rule.state==='trough'?'cleared':'quiet'}"><b>${head}</b>${basis} ${path}；${count}（${bar}）。</span>`;
+  }
+  function cycleSignal({metric,row,lead,priceLead,rule}) {
     const value=typeof row.current==='number'?`${formatted(row.current,row.unit)}${row.unit?`<span class="unit">${esc(unitName(row.unit))}</span>`:''}`:esc(row.current);
-    return `<a class="card cycle-signal" href="#${esc(metric.id)}" data-metric="${esc(metric.id)}"><span class="signal-label">${metric.category==='business'?(/^[A-Za-z]/.test(row.label)?'美光 ':'美光'):''}${esc(row.label)}</span><strong class="signal-value">${value}</strong>${rowChange(row)?`<span class="change-line">${esc(rowChange(row))}</span>`:''}<span class="row-period">${esc(row.period)}</span>${sparkline(trendPoints(metric,row),row.unit)}<span class="signal-lead">${esc(lead)}</span><span class="signal-lead signal-price-lead">${esc(priceLead)}</span><span class="tag-group">${tags(row)}</span></a>`;
+    return `<a class="card cycle-signal" href="#${esc(metric.id)}" data-metric="${esc(metric.id)}"><span class="signal-label">${metric.category==='business'?(/^[A-Za-z]/.test(row.label)?'美光 ':'美光'):''}${esc(row.label)}</span><strong class="signal-value">${value}</strong>${rowChange(row)?`<span class="change-line">${esc(rowChange(row))}</span>`:''}<span class="row-period">${esc(row.period)}</span>${sparkline(trendPoints(metric,row),row.unit)}${ruleLine(rule)}<span class="signal-lead">${esc(lead)}</span><span class="signal-lead signal-price-lead">${esc(priceLead)}</span><span class="tag-group">${tags(row)}</span></a>`;
   }
   const LOG_SHOWN=20;
   // The agent's dated cycle read and its log; shown only when the stored analysis validates against this page's data.
@@ -199,7 +210,7 @@
   function highLine() {
     const h=priceVsHigh(data.quote);
     if(!h) return '';
-    return h.atHigh?'为近 52 周最高收盘':`较近 52 周最高收盘 $${num(h.high)}（${esc(h.date)}）低 ${Math.abs(h.percent)<0.05?'不足 0.1':num(Math.abs(h.percent),1)}%`;
+    return h.atHigh?'为近 52 周最高收盘':`较近 52 周最高收盘 $${num(h.high)}（${esc(h.date)}）低${Math.abs(h.percent)<0.05?'不足 0.1':` ${num(Math.abs(h.percent),1)}`}%`;
   }
   function quoteLine() {
     const q=data.quote,change=Number.isFinite(q.previous_close)&&q.previous_close>0?rowChange({current:q.price,previous:q.previous_close,unit:'USD'}):'';
