@@ -356,15 +356,19 @@ def run_variants():
              ('korea_memory_exports', lambda: comtrade(['854232']), 1), ('nanya_revenue', lambda: monthly('nanya.json'), 10)]
     peaks = {n: PRICE_TURNS[n][0] for n, kind, *_rest in TURNS if kind == 'peak' and n in PRICE_TURNS}
     rows = []
+    def record(sid, label, k, avg, g, lag):
+        for rearm in ['opposite', 'fresh']:
+            w, _ = warnings(g, 1, lag, month_end, rearm=rearm)
+            count = len([x for x in w if x[0] == 'peak' and '201501' <= x[1] <= '202512'])
+            leads = {n: [months_between(x[2], T) for x in w if x[0] == 'peak' and add_days(T, -550) <= x[2] <= add_days(T, 200)] for n, T in peaks.items()}
+            scored = {r['turn']: r['lead_months'] for r in score(w, 'px')[0] if r['turn'] in peaks}
+            rows.append({'id': sid, 'rule': label, 'change_months': k, 'average_months': avg, 'rearm': rearm, 'peak_warnings_2015_2025': count,
+                         'leads_before_price_peak': leads, 'scored_lead_before_price_peak': scored})
+            print(sid, label, k, avg, rearm, count, scored, leads)
     for sid, f, lag in cands:
+        record(sid, 'year-on-year (adopted rule)', 12, 3, yoy(f(), 1), lag)
         for k, avg in [(3, 1), (3, 3), (6, 1), (6, 3)]:
-            g = momentum(f(), k, avg)
-            for rearm in ['opposite', 'fresh']:
-                w, _ = warnings(g, 1, lag, month_end, rearm=rearm)
-                count = len([x for x in w if x[0] == 'peak' and '201501' <= x[1] <= '202512'])
-                leads = {n: [months_between(x[2], T) for x in w if x[0] == 'peak' and add_days(T, -550) <= x[2] <= add_days(T, 200)] for n, T in peaks.items()}
-                rows.append({'id': sid, 'change_months': k, 'average_months': avg, 'rearm': rearm, 'peak_warnings_2015_2025': count, 'leads_before_price_peak': leads})
-                print(sid, k, avg, rearm, count, leads)
+            record(sid, 'rate of change', k, avg, momentum(f(), k, avg), lag)
     json.dump(rows, open(B + '../variants.json', 'w'), ensure_ascii=False, indent=1)
 
 if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'variants':

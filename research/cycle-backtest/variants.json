@@ -1,6 +1,49 @@
 [
  {
   "id": "bok_dram",
+  "rule": "year-on-year (adopted rule)",
+  "change_months": 12,
+  "average_months": 3,
+  "rearm": "opposite",
+  "peak_warnings_2015_2025": 3,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    4.4
+   ],
+   "2022 峰": [
+    -3.0
+   ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 4.4,
+   "2022 峰": -3.0
+  }
+ },
+ {
+  "id": "bok_dram",
+  "rule": "year-on-year (adopted rule)",
+  "change_months": 12,
+  "average_months": 3,
+  "rearm": "fresh",
+  "peak_warnings_2015_2025": 6,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    4.4,
+    0.5,
+    -5.6
+   ],
+   "2022 峰": [
+    -3.0
+   ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 0.5,
+   "2022 峰": -3.0
+  }
+ },
+ {
+  "id": "bok_dram",
+  "rule": "rate of change",
   "change_months": 3,
   "average_months": 1,
   "rearm": "opposite",
@@ -13,10 +56,15 @@
    "2022 峰": [
     17.0
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 0.5,
+   "2022 峰": 17.0
   }
  },
  {
   "id": "bok_dram",
+  "rule": "rate of change",
   "change_months": 3,
   "average_months": 1,
   "rearm": "fresh",
@@ -30,10 +78,15 @@
    "2022 峰": [
     17.0
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 0.5,
+   "2022 峰": 17.0
   }
  },
  {
   "id": "bok_dram",
+  "rule": "rate of change",
   "change_months": 3,
   "average_months": 3,
   "rearm": "opposite",
@@ -47,10 +100,15 @@
     15.0,
     3.0
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 0.5,
+   "2022 峰": 3.0
   }
  },
  {
   "id": "bok_dram",
+  "rule": "rate of change",
   "change_months": 3,
   "average_months": 3,
   "rearm": "fresh",
@@ -65,10 +123,15 @@
     15.0,
     3.0
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 0.5,
+   "2022 峰": 3.0
   }
  },
  {
   "id": "bok_dram",
+  "rule": "rate of change",
   "change_months": 6,
   "average_months": 1,
   "rearm": "opposite",
@@ -80,10 +143,15 @@
    "2022 峰": [
     14.0
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 11.4,
+   "2022 峰": 14.0
   }
  },
  {
   "id": "bok_dram",
+  "rule": "rate of change",
   "change_months": 6,
   "average_months": 1,
   "rearm": "fresh",
@@ -96,10 +164,15 @@
    "2022 峰": [
     14.0
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 0.5,
+   "2022 峰": 14.0
   }
  },
  {
   "id": "bok_dram",
+  "rule": "rate of change",
   "change_months": 6,
   "average_months": 3,
   "rearm": "opposite",
@@ -112,10 +185,15 @@
     14.0,
     -0.0
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 9.4,
+   "2022 峰": -0.0
   }
  },
  {
   "id": "bok_dram",
+  "rule": "rate of change",
   "change_months": 6,
   "average_months": 3,
   "rearm": "fresh",
@@ -129,10 +207,57 @@
     14.0,
     -0.0
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 9.4,
+   "2022 峰": -0.0
   }
  },
  {
   "id": "korea_semi_exports",
+  "rule": "year-on-year (adopted rule)",
+  "change_months": 12,
+  "average_months": 3,
+  "rearm": "opposite",
+  "peak_warnings_2015_2025": 4,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    2.9
+   ],
+   "2022 峰": [
+    1.4
+   ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 2.9,
+   "2022 峰": 1.4
+  }
+ },
+ {
+  "id": "korea_semi_exports",
+  "rule": "year-on-year (adopted rule)",
+  "change_months": 12,
+  "average_months": 3,
+  "rearm": "fresh",
+  "peak_warnings_2015_2025": 7,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    2.9,
+    -3.1
+   ],
+   "2022 峰": [
+    1.4,
+    -5.5
+   ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 2.9,
+   "2022 峰": 1.4
+  }
+ },
+ {
+  "id": "korea_semi_exports",
+  "rule": "rate of change",
   "change_months": 3,
   "average_months": 1,
   "rearm": "opposite",
@@ -143,10 +268,15 @@
     12.4,
     2.4
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": null,
+   "2022 峰": 2.4
   }
  },
  {
   "id": "korea_semi_exports",
+  "rule": "rate of change",
   "change_months": 3,
   "average_months": 1,
   "rearm": "fresh",
@@ -158,10 +288,15 @@
     2.4,
     -1.5
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": null,
+   "2022 峰": 2.4
   }
  },
  {
   "id": "korea_semi_exports",
+  "rule": "rate of change",
   "change_months": 3,
   "average_months": 3,
   "rearm": "opposite",
@@ -175,10 +310,15 @@
     12.4,
     2.4
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 3.8,
+   "2022 峰": 2.4
   }
  },
  {
   "id": "korea_semi_exports",
+  "rule": "rate of change",
   "change_months": 3,
   "average_months": 3,
   "rearm": "fresh",
@@ -192,10 +332,15 @@
     12.4,
     2.4
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 3.8,
+   "2022 峰": 2.4
   }
  },
  {
   "id": "korea_semi_exports",
+  "rule": "rate of change",
   "change_months": 6,
   "average_months": 1,
   "rearm": "opposite",
@@ -205,10 +350,15 @@
    "2022 峰": [
     1.4
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": null,
+   "2022 峰": 1.4
   }
  },
  {
   "id": "korea_semi_exports",
+  "rule": "rate of change",
   "change_months": 6,
   "average_months": 1,
   "rearm": "fresh",
@@ -218,10 +368,15 @@
    "2022 峰": [
     1.4
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": null,
+   "2022 峰": 1.4
   }
  },
  {
   "id": "korea_semi_exports",
+  "rule": "rate of change",
   "change_months": 6,
   "average_months": 3,
   "rearm": "opposite",
@@ -234,10 +389,15 @@
     9.5,
     0.4
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 2.9,
+   "2022 峰": 0.4
   }
  },
  {
   "id": "korea_semi_exports",
+  "rule": "rate of change",
   "change_months": 6,
   "average_months": 3,
   "rearm": "fresh",
@@ -250,10 +410,57 @@
     9.5,
     0.4
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 2.9,
+   "2022 峰": 0.4
   }
  },
  {
   "id": "korea_memory_exports",
+  "rule": "year-on-year (adopted rule)",
+  "change_months": 12,
+  "average_months": 3,
+  "rearm": "opposite",
+  "peak_warnings_2015_2025": 3,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    2.9
+   ],
+   "2022 峰": [
+    1.4
+   ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 2.9,
+   "2022 峰": 1.4
+  }
+ },
+ {
+  "id": "korea_memory_exports",
+  "rule": "year-on-year (adopted rule)",
+  "change_months": 12,
+  "average_months": 3,
+  "rearm": "fresh",
+  "peak_warnings_2015_2025": 6,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    2.9,
+    -3.1
+   ],
+   "2022 峰": [
+    1.4,
+    -2.5
+   ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 2.9,
+   "2022 峰": 1.4
+  }
+ },
+ {
+  "id": "korea_memory_exports",
+  "rule": "rate of change",
   "change_months": 3,
   "average_months": 1,
   "rearm": "opposite",
@@ -266,10 +473,15 @@
     11.4,
     4.4
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 10.9,
+   "2022 峰": 4.4
   }
  },
  {
   "id": "korea_memory_exports",
+  "rule": "rate of change",
   "change_months": 3,
   "average_months": 1,
   "rearm": "fresh",
@@ -283,10 +495,15 @@
     11.4,
     4.4
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 3.8,
+   "2022 峰": 4.4
   }
  },
  {
   "id": "korea_memory_exports",
+  "rule": "rate of change",
   "change_months": 3,
   "average_months": 3,
   "rearm": "opposite",
@@ -300,10 +517,15 @@
     16.4,
     2.4
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 3.8,
+   "2022 峰": 2.4
   }
  },
  {
   "id": "korea_memory_exports",
+  "rule": "rate of change",
   "change_months": 3,
   "average_months": 3,
   "rearm": "fresh",
@@ -317,10 +539,15 @@
     16.4,
     2.4
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 3.8,
+   "2022 峰": 2.4
   }
  },
  {
   "id": "korea_memory_exports",
+  "rule": "rate of change",
   "change_months": 6,
   "average_months": 1,
   "rearm": "opposite",
@@ -330,10 +557,15 @@
    "2022 峰": [
     1.4
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": null,
+   "2022 峰": 1.4
   }
  },
  {
   "id": "korea_memory_exports",
+  "rule": "rate of change",
   "change_months": 6,
   "average_months": 1,
   "rearm": "fresh",
@@ -343,10 +575,15 @@
    "2022 峰": [
     1.4
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": null,
+   "2022 峰": 1.4
   }
  },
  {
   "id": "korea_memory_exports",
+  "rule": "rate of change",
   "change_months": 6,
   "average_months": 3,
   "rearm": "opposite",
@@ -359,10 +596,15 @@
     11.4,
     1.4
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 2.9,
+   "2022 峰": 1.4
   }
  },
  {
   "id": "korea_memory_exports",
+  "rule": "rate of change",
   "change_months": 6,
   "average_months": 3,
   "rearm": "fresh",
@@ -375,10 +617,59 @@
     11.4,
     1.4
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 2.9,
+   "2022 峰": 1.4
   }
  },
  {
   "id": "nanya_revenue",
+  "rule": "year-on-year (adopted rule)",
+  "change_months": 12,
+  "average_months": 3,
+  "rearm": "opposite",
+  "peak_warnings_2015_2025": 5,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    7.6,
+    -5.4
+   ],
+   "2022 峰": [
+    17.1,
+    1.1
+   ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": -5.4,
+   "2022 峰": 1.1
+  }
+ },
+ {
+  "id": "nanya_revenue",
+  "rule": "year-on-year (adopted rule)",
+  "change_months": 12,
+  "average_months": 3,
+  "rearm": "fresh",
+  "peak_warnings_2015_2025": 5,
+  "leads_before_price_peak": {
+   "2018 峰": [
+    7.6,
+    -5.4
+   ],
+   "2022 峰": [
+    17.1,
+    1.1
+   ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": -5.4,
+   "2022 峰": 1.1
+  }
+ },
+ {
+  "id": "nanya_revenue",
+  "rule": "rate of change",
   "change_months": 3,
   "average_months": 1,
   "rearm": "opposite",
@@ -393,10 +684,15 @@
     17.1,
     5.2
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 2.6,
+   "2022 峰": 5.2
   }
  },
  {
   "id": "nanya_revenue",
+  "rule": "rate of change",
   "change_months": 3,
   "average_months": 1,
   "rearm": "fresh",
@@ -413,10 +709,15 @@
     5.2,
     1.1
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": 2.6,
+   "2022 峰": 1.1
   }
  },
  {
   "id": "nanya_revenue",
+  "rule": "rate of change",
   "change_months": 3,
   "average_months": 3,
   "rearm": "opposite",
@@ -430,10 +731,15 @@
     16.1,
     4.1
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": -4.4,
+   "2022 峰": 4.1
   }
  },
  {
   "id": "nanya_revenue",
+  "rule": "rate of change",
   "change_months": 3,
   "average_months": 3,
   "rearm": "fresh",
@@ -447,10 +753,15 @@
     16.1,
     4.1
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": -4.4,
+   "2022 峰": 4.1
   }
  },
  {
   "id": "nanya_revenue",
+  "rule": "rate of change",
   "change_months": 6,
   "average_months": 1,
   "rearm": "opposite",
@@ -464,10 +775,15 @@
     16.1,
     4.1
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": -2.4,
+   "2022 峰": 4.1
   }
  },
  {
   "id": "nanya_revenue",
+  "rule": "rate of change",
   "change_months": 6,
   "average_months": 1,
   "rearm": "fresh",
@@ -482,10 +798,15 @@
     16.1,
     4.1
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": -2.4,
+   "2022 峰": 4.1
   }
  },
  {
   "id": "nanya_revenue",
+  "rule": "rate of change",
   "change_months": 6,
   "average_months": 3,
   "rearm": "opposite",
@@ -499,10 +820,15 @@
     15.1,
     3.2
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": -3.4,
+   "2022 峰": 3.2
   }
  },
  {
   "id": "nanya_revenue",
+  "rule": "rate of change",
   "change_months": 6,
   "average_months": 3,
   "rearm": "fresh",
@@ -516,6 +842,10 @@
     15.1,
     3.2
    ]
+  },
+  "scored_lead_before_price_peak": {
+   "2018 峰": -3.4,
+   "2022 峰": 3.2
   }
  }
 ]
