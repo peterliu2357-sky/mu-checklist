@@ -1,0 +1,42 @@
+[
+ {
+  "turn": "2018 峰",
+  "kind": "peak",
+  "price_turn": "2018-05-29",
+  "close": 62.62,
+  "gm_turn": "2018-08-30",
+  "months_before_gm_turn": 3.1,
+  "close_at_gm_turn": 52.76,
+  "move_to_gm_turn_pct": -15.7
+ },
+ {
+  "turn": "2019 谷",
+  "kind": "trough",
+  "price_turn": "2018-12-24",
+  "close": 29.02,
+  "gm_turn": "2019-11-28",
+  "months_before_gm_turn": 11.1,
+  "close_at_gm_turn": 48.16,
+  "move_to_gm_turn_pct": 66.0
+ },
+ {
+  "turn": "2022 峰",
+  "kind": "peak",
+  "price_turn": "2022-01-14",
+  "close": 97.36,
+  "gm_turn": "2022-06-02",
+  "months_before_gm_turn": 4.6,
+  "close_at_gm_turn": 75.37,
+  "move_to_gm_turn_pct": -22.6
+ },
+ {
+  "turn": "2023 谷",
+  "kind": "trough",
+  "price_turn": "2022-09-26",
+  "close": 48.88,
+  "gm_turn": "2023-03-02",
+  "months_before_gm_turn": 5.2,
+  "close_at_gm_turn": 56.43,
+  "move_to_gm_turn_pct": 15.4
+ }
+]

@@ -42,6 +42,23 @@ test('every signal-row entry passed the saved back-test at both peaks under both
   }
 });
 
+test('the share-price lead shown on each signal matches the saved back-test',()=>{
+  const dir=new URL('../research/cycle-backtest/',import.meta.url),read=f=>JSON.parse(fs.readFileSync(new URL(f,dir)));
+  const results=read('results.json'),turns=read('price-turns.json');
+  const lead=(id,rule,turn)=>results.find(x=>x.id===id)[rule].find(e=>e.turn===turn).lead_months;
+  const ref=row=>cycleSignalRefs.find(r=>r.row===row).priceLead;
+  // 韩国半导体出口额: "只早 1–3 个月" under both rules at both price peaks.
+  for(const rule of ['px','fresh_px'])for(const turn of ['2018 峰','2022 峰']){const m=lead('korea_semi_exports',rule,turn);assert(m>=1&&m<=3,`${rule} ${turn} ${m}`);}
+  assert.match(ref('korea_semi_exports'),/1–3 个月/);
+  // 美光库存天数: 5 months in 2018, half a month in 2022 under the fresh rule.
+  assert.deepEqual([lead('mu_inventory_days','fresh_px','2018 峰'),lead('mu_inventory_days','fresh_px','2022 峰')],[5,0.5]);
+  assert.match(ref('days'),/5 个月.*半个月/);
+  // The note under the signal row: price peaks came 3–5 months before the margin peaks, 16%–23% lower by then.
+  const peaks=turns.filter(t=>t.kind==='peak');
+  assert.equal(peaks.length,2);
+  for(const t of peaks){assert(t.months_before_gm_turn>=3&&t.months_before_gm_turn<=5);assert(t.move_to_gm_turn_pct<=-15.5&&t.move_to_gm_turn_pct>=-23.5);}
+});
+
 test('the three makers are listed side by side from rows stored elsewhere, each on its own comparison basis',()=>{
   const point=(financial_period,value)=>({financial_period,period_end:'2025-08-28',value,unit:'USDm'});
   const d={financial_period:'FY2026 Q4',series:{'mu.capex.net':[point('FY2025 Q4',4000),point('FY2026 Q3',7000)]},

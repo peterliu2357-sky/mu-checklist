@@ -14,6 +14,12 @@ Rule (fixed before looking at results):
   3-18 months old. Scored twice: with warnings re-arming only after the opposite
   warning, and with a fresh warning each time the condition newly appears.
   Any other warning in 2015-2025 is a false alarm.
+
+Share price (added 2026-12): the same warnings are also measured against Micron's
+share-price turns. A price peak is the highest daily close in the 18 months up to the
+gross-margin peak; a price trough is the lowest close from that peak to 6 months after
+the gross-margin trough. These dates use hindsight (as the margin turns do); the
+warnings do not. Price leads are reported, not used to pick the signal row.
 """
 import json, datetime as dt, os, statistics as st, sys
 
@@ -42,6 +48,26 @@ TURNS = [
     ('2022 峰', 'peak', '2022-06-02', '2021-09-02', 'major'),
     ('2023 谷', 'trough', '2023-03-02', '2023-08-31', 'major'),
 ]
+
+def price_series():
+    return [(D(k), v) for k, v in sorted(json.load(open(B + 'mu_price.json')).items())]
+
+def price_turns():
+    """Share-price turn for each major margin turn, by the rule in the module docstring."""
+    px = price_series(); out = {}; last_peak = None
+    for name, kind, gm, asp, size in sorted(TURNS, key=lambda t: t[2]):
+        if size != 'major': continue
+        g = D(gm)
+        if kind == 'peak':
+            win = [p for p in px if add_days(g, -548) <= p[0] <= g]
+            last_peak = out[name] = max(win, key=lambda p: p[1])
+        else:
+            win = [p for p in px if last_peak[0] <= p[0] <= add_days(g, 183)]
+            out[name] = min(win, key=lambda p: p[1])
+    return out
+
+def price_at(px, d):
+    return [p for p in px if p[0] <= d][-1][1]
 
 def monthly(path):
     d = json.load(open(B + path))
@@ -150,7 +176,8 @@ def score(warns, which):
     """
     res = []; used = set()
     for name, kind, gm, asp, size in sorted(TURNS, key=lambda t: t[2]):
-        target = D(gm if which == 'gm' else asp)
+        if which == 'px' and size != 'major': continue
+        target = PRICE_TURNS[name][0] if which == 'px' else D(gm if which == 'gm' else asp)
         before = [w for w in warns if w[2] <= target]
         state = before[-1] if before else None
         if state and state[0] == kind and months_between(state[2], target) <= 18:
@@ -161,7 +188,14 @@ def score(warns, which):
         if w:
             used.add(w)
             lead = months_between(w[2], target)
-            res.append({'size': size, 'turn': name, 'warn_month': w[1], 'published': w[2].isoformat(), 'lead_months': lead, 'hit': lead >= 3})
+            row = {'size': size, 'turn': name, 'warn_month': w[1], 'published': w[2].isoformat(), 'lead_months': lead, 'hit': lead >= 3}
+            if which == 'px':
+                # Where the share price stood on the day the warning was published, relative to the turn's price.
+                at_warning = price_at(PRICE, w[2])
+                row['price_vs_turn_pct'] = round((at_warning / PRICE_TURNS[name][1] - 1) * 100, 1)
+                # What the share price did over the 12 months after the warning was published.
+                row['price_12m_after_pct'] = round((price_at(PRICE, add_days(w[2], 365)) / at_warning - 1) * 100, 1)
+            res.append(row)
         else:
             res.append({'size': size, 'turn': name, 'warn_month': None, 'published': None, 'lead_months': None, 'hit': False})
     false = [w for w in warns if w not in used and '201501' <= w[1] <= '202512']
@@ -204,6 +238,20 @@ def qend(k):
         if o['end'][:4] + o['end'][5:7] == k: return D(o['end'])
     return month_end(k)
 
+PRICE = price_series()
+PRICE_TURNS = price_turns()
+
+def price_summary():
+    """Each major turn: the price turn, its distance from the margin turn, and the price move between the two."""
+    out = []
+    for name, kind, gm, asp, size in sorted(TURNS, key=lambda t: t[2]):
+        if size != 'major': continue
+        d, v = PRICE_TURNS[name]; at_gm = price_at(PRICE, D(gm))
+        out.append({'turn': name, 'kind': kind, 'price_turn': d.isoformat(), 'close': v, 'gm_turn': gm,
+                    'months_before_gm_turn': months_between(d, D(gm)), 'close_at_gm_turn': at_gm,
+                    'move_to_gm_turn_pct': round((at_gm / v - 1) * 100, 1)})
+    return out
+
 SIGNALS = [
     # id, label, series, step, invert, publication lag (days), site status
     ('bok_dram', '韩国央行 DRAM 出口价格指数', lambda: monthly('bok_dram.json'), 1, False, 15, 'new'),
@@ -230,17 +278,22 @@ def run():
         asp_res, _ = score(warns, 'asp')
         fresh, _ = warnings(g, step, lag, end_of, rearm='fresh')
         fresh_res, fresh_false = score(fresh, 'gm')
+        px_res, _ = score(warns, 'px'); fresh_px, _ = score(fresh, 'px')
         report.append({'id': sid, 'label': label, 'status': status, 'first': series[0][0], 'last': series[-1][0],
-                       'threshold': round(thr, 2), 'gm': gm_res, 'asp': asp_res,
+                       'threshold': round(thr, 2), 'gm': gm_res, 'asp': asp_res, 'px': px_res, 'fresh_px': fresh_px,
                        'false_alarms': [(w[0], w[1]) for w in false],
                        'fresh_gm': fresh_res, 'fresh_false_alarms': [(w[0], w[1]) for w in fresh_false],
                        'hits_gm': sum(r['hit'] for r in gm_res if r['size'] == 'major'), 'hits_asp': sum(r['hit'] for r in asp_res if r['size'] == 'major'),
                        'xcorr_gm': xcorr(g, step)})
     json.dump(report, open(B + '../results.json', 'w'), ensure_ascii=False, indent=1, default=str)
+    json.dump(price_summary(), open(B + '../price-turns.json', 'w'), ensure_ascii=False, indent=1)
+    for t in price_summary(): print(t)
     for r in report:
         print(f"{r['label']:<34} {r['first']}-{r['last']} GM hits {r['hits_gm']}/4 ASP hits {r['hits_asp']}/4 false {len(r['false_alarms'])} xcorr {r['xcorr_gm']}")
         print('   GM ', [(x['turn'], x['warn_month'], x['lead_months']) for x in r['gm'] if x['size'] == 'major'])
         print('   ASP', [(x['turn'], x['warn_month'], x['lead_months']) for x in r['asp'] if x['size'] == 'major'])
+        print('   PX ', [(x['turn'], x['warn_month'], x['lead_months'], x.get('price_vs_turn_pct'), x.get('price_12m_after_pct')) for x in r['px']])
+        print('   PX fresh', [(x['turn'], x['warn_month'], x['lead_months'], x.get('price_vs_turn_pct'), x.get('price_12m_after_pct')) for x in r['fresh_px']])
         print('   false', r['false_alarms'])
 
 if __name__ == '__main__' and len(sys.argv) == 1:
