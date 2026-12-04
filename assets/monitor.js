@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const {rowChange,freshness,isRenderable:validate,guidanceActuals,guidanceComparison,partnerValue,partnerChange,groupTotal,cycleSignals,cyclePriceNote,priceVsHigh,spotPremiums,datedRatio,makerLines,wordedTrend,inventoryRatio,cycleLayout,companyOutlook,isCompanyRow,provenance,partnerUnits}=globalThis.MonitorCore;
+  const {rowChange,freshness,isRenderable:validate,guidanceActuals,guidanceComparison,partnerValue,partnerChange,groupTotal,cycleSignals,ruleText,cyclePriceNote,priceVsHigh,spotPremiums,datedRatio,makerLines,wordedTrend,inventoryRatio,cycleLayout,companyOutlook,isCompanyRow,provenance,partnerUnits}=globalThis.MonitorCore;
   const num = (value,digits=2) => Number(value).toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits});
   const updateCore=globalThis.MonitorUpdates;
   const updateTimes=globalThis.MonitorUpdateTimes;
@@ -139,16 +139,11 @@
     const label=points.map(p=>`${p.period} ${formatted(p.value,unit)}${unitName(unit)}`).join('；');
     return `<figure class="sparkline"><svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="${esc(label)}"><polyline points="${xy.map(([x,y])=>`${x.toFixed(1)},${y.toFixed(1)}`).join(' ')}" fill="none" vector-effect="non-scaling-stroke"/>${xy.map(([x,y],i)=>`<g><circle class="hit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9"/><circle class="dot${i===xy.length-1?' last':''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i===xy.length-1?4:2.5}"/><title>${esc(points[i].period)}：${formatted(points[i].value,unit)}${esc(unitName(unit))}</title></g>`).join('')}</svg><figcaption><span>${esc(points[0].period)}</span><span>${esc(points.at(-1).period)}</span></figcaption></figure>`;
   }
-  // The computed state of the back-test rule for one signal, in a sentence.
+  // The computed state of the back-test rule for one signal; the wording lives in monitor-core.
   function ruleLine(rule) {
     if(!rule) return '';
-    const unit=rule.step==='quarter'?'季':'个月',pct=v=>`${v>0?'+':v<0?'−':''}${num(Math.abs(v),1)}%`;
-    if(rule.state==='insufficient') return `<span class="signal-rule pending"><b>规则读数：历史不足</b>按回测规则需连续 ${rule.need} ${unit}读数，现有 ${rule.have} ${unit}。</span>`;
-    const path=rule.growth.map(g=>pct(g.value)).join(' → '),basis=rule.step==='quarter'?'同比':'三个月均值同比',bar=`需连续 ${rule.confirm} ${unit}且累计至少 ${num(rule.threshold,1)} 个百分点`;
-    const earlier=rule.state==='none'&&rule.latest?`（最近一次：${esc(rule.latest.key)} ${rule.latest.kind==='peak'?'见顶预警':'转好信号'}）`:'';
-    const head=rule.state==='peak'?'规则读数：已触发见顶预警':rule.state==='trough'?'规则读数：未触发见顶预警，同比仍在转好':`规则读数：当前未触发${earlier}`;
-    const count=rule.state==='trough'?`已连续好转 ${rule.better} ${unit}`:`已连续转弱 ${rule.worse} ${unit}`;
-    return `<span class="signal-rule ${rule.state==='peak'?'fired':rule.state==='trough'?'cleared':'quiet'}"><b>${head}</b>${basis} ${path}；${count}（${bar}）。</span>`;
+    const t=ruleText(rule);
+    return `<span class="signal-rule ${t.tone}"><b>${esc(t.head)}</b>${esc(t.body)}</span>`;
   }
   function cycleSignal({metric,row,lead,priceLead,rule}) {
     const value=typeof row.current==='number'?`${formatted(row.current,row.unit)}${row.unit?`<span class="unit">${esc(unitName(row.unit))}</span>`:''}`:esc(row.current);

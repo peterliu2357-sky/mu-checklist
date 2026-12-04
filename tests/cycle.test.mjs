@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import fs from 'node:fs';
-const {cycleSignals,cycleSignalRefs,cycleRules,ruleReading,cyclePriceNote,priceVsHigh,spotPremiums,datedRatio,makerLines,wordedTrend,cycleLayout}=createRequire(import.meta.url)('../lib/monitor-core.js');
+const {cycleSignals,cycleSignalRefs,cycleRules,ruleReading,ruleText,cyclePriceNote,priceVsHigh,spotPremiums,datedRatio,makerLines,wordedTrend,cycleLayout}=createRequire(import.meta.url)('../lib/monitor-core.js');
 const row=(id,current,extra={})=>({id,label:id,current,previous:null,unit:'USD',source_ids:['x'],evidence_type:'direct',...extra});
 const doc=(metrics,series={})=>({metrics:metrics.map(([id,rows])=>({id,category:'industry',rows})),series});
 
@@ -94,9 +94,61 @@ test('the warning rule on the page uses the back-test thresholds and reproduces 
   const gap=months(slowing);gap.splice(8,1);
   assert.deepEqual((({state,have,need})=>[state,have,need])(ruleReading(gap,rule)),['insufficient',9,18]);
   assert.equal(ruleReading(months([...Array(12).fill(100),100,100,100,110,120,130]),rule).state,'trough');
-  // After the condition lapses the reading is quiet but still names the latest warning.
+  assert.equal(ruleReading(months([...Array(12).fill(100),100,100,100,110,120,130]),rule).holds,true);
+  // As in the back-test, a warning stays in force after its condition lapses: 18 months, or until the opposite warning.
   const lapsed=ruleReading(months([...slowing,200]),rule);
-  assert.deepEqual([lapsed.state,lapsed.latest],['none',{kind:'peak',key:'2026-06'}]);
+  assert.deepEqual([lapsed.state,lapsed.holds,lapsed.since,lapsed.latest],['peak',false,'2026-06',{kind:'peak',key:'2026-06'}]);
+  // Each later month is 1.2 times the same month a year before, so growth settles at 20% and no new warning appears.
+  const steady=n=>{const v=[...slowing];while(v.length<slowing.length+n)v.push(v.at(-12)*1.2);return v;},flat=n=>ruleReading(months(steady(n)),rule);
+  assert.deepEqual([flat(18).state,flat(18).since],['peak','2026-06']);
+  assert.deepEqual([flat(19).state,flat(19).since,flat(19).latest.key],['none',null,'2026-06']);
+  const turned=ruleReading(months([...slowing,130,150,180,200]),rule);
+  assert.deepEqual([turned.state,turned.holds,turned.warnings.map(w=>w.kind)],['trough',true,['peak','trough']]);
+  // The latest warning counts, not the first one.
+  const twice=ruleReading(months([...slowing,130,150,180,200,150,100,60,40]),rule);
+  assert.deepEqual([twice.state,twice.since,twice.warnings.length],['peak','2027-02',3]);
+  // The threshold is inclusive and a step must be strictly in one direction.
+  // Built on 64 so every growth rate is exact in binary: steps of 12.5 points against a threshold of 25.
+  const q=last=>quarters([64,64,64,64,...last]),edge={step:'quarter',invert:true,threshold:25};
+  assert.equal(ruleReading(q([64,72,80]),edge).state,'peak');
+  assert.equal(ruleReading(q([64,72,79]),edge).state,'none');
+  assert.equal(ruleReading(q([64,80,80]),edge).state,'none');
+  assert.equal(ruleReading(q([64,56,48]),edge).state,'trough');
+  assert.equal(ruleReading(q([64,56,49]),edge).state,'none');
+  assert.equal(ruleReading(q([64,56,48]),{...edge,invert:false}).state,'peak');
+  // Readings that are not positive numbers break the run instead of producing a growth rate.
+  assert.equal(ruleReading(quarters([149,158,0,124,126,123,120,129]),cycleRules['inventory.days']).state,'insufficient');
+});
+test('each state of the rule is worded so a warning in force is never read as cleared',()=>{
+  const quarters=v=>v.map((value,i)=>({key:`FY${2025+Math.floor(i/4)} Q${i%4+1}`,value})),days=cycleRules['inventory.days'];
+  assert.deepEqual(ruleText(ruleReading(quarters([149,158,139,124,126,123,120,129]),days)),{tone:'fired',head:'规则读数：已触发见顶预警',
+    body:'同比（上升为转弱） −22.2% → −13.7% → +4.0%；已连续转弱 2 季（触发需连续 2 季同向且累计至少 9.9 个百分点）。'});
+  // The next quarter no longer meets the condition; the warning of FY2026 Q4 still stands.
+  assert.deepEqual(ruleText(ruleReading(quarters([149,158,139,124,126,123,120,129,131]),days)),{tone:'fired',head:'规则读数：见顶预警仍有效（FY2026 Q4 触发）',
+    body:'同比（上升为转弱） −13.7% → +4.0% → +4.0%；已连续转好 1 季，本期条件不再成立。按回测，预警自触发起保留 6 季，出现反向信号时提前结束。'});
+  assert.deepEqual(ruleText(ruleReading(quarters([139,124,126,123,120,129]),days)),{tone:'pending',head:'规则读数：历史不足',body:'按回测规则需连续 7 季读数，现有 6 季，暂不能判断是否触发。'});
+  const months=v=>v.map((value,i)=>({key:`${2025+Math.floor(i/12)}-${String(i%12+1).padStart(2,'0')}`,value})),exportsRule=cycleRules['demand.korea_semi_exports'];
+  const rising=[...Array(12).fill(100),100,100,100,110,120,130];
+  assert.deepEqual(ruleText(ruleReading(months(rising),exportsRule)),{tone:'cleared',head:'规则读数：已触发转好信号',
+    body:'三个月均值同比 0.0% → +3.3% → +10.0% → +20.0%；已连续转好 3 个月（触发需连续 3 个月同向且累计至少 2.03 个百分点）。'});
+  assert.deepEqual(ruleText(ruleReading(months([...Array(12).fill(100),150,150,150,149.5,149,148.5]),exportsRule)),{tone:'quiet',head:'规则读数：未触发',
+    body:'三个月均值同比 +50.0% → +49.8% → +49.5% → +49.0%；已连续转弱 3 个月（触发需连续 3 个月同向且累计至少 2.03 个百分点）。'});
+  const late=[...Array(12).fill(100),150,150,150,140,130,120];while(late.length<37)late.push(late.at(-12)*1.2);
+  const expired=ruleText(ruleReading(months(late),exportsRule));
+  assert.equal(expired.head,'规则读数：未触发（上一次：2026-06 见顶预警，已过期）');
+});
+test('the signal cards feed the rule the stored history plus the live reading, keyed by period',()=>{
+  const point=(key,value,field)=>({[field]:key,value}),values=[149,158,139,124,126,123,120];
+  const months=Array.from({length:17},(_,i)=>`${2025+Math.floor((i+5)/12)}-${String((i+5)%12+1).padStart(2,'0')}`);
+  const d={financial_period:'FY2026 Q4',series:{'mu.inventory.days':values.map((v,i)=>point(`FY${2025+Math.floor(i/4)} Q${i%4+1}`,v,'financial_period')),
+      'mu.demand.korea_semi_exports':months.map((m,i)=>point(m,i<12?100:[150,150,150,140,130][i-12],'as_of'))},
+    metrics:[{id:'inventory',category:'business',rows:[row('days',129,{as_of:'2026-08-27'})]},{id:'demand',category:'industry',rows:[row('korea_semi_exports',120,{as_of:'2026-11'})]}]};
+  const [exportsCard,daysCard]=cycleSignals(d);
+  assert.deepEqual([daysCard.rule.state,daysCard.rule.holds,daysCard.rule.since,daysCard.rule.growth.at(-1).key],['peak',true,'FY2026 Q4','FY2026 Q4']);
+  assert.deepEqual([exportsCard.rule.state,exportsCard.rule.since,exportsCard.rule.growth.at(-1).key],['peak','2026-11','2026-11']);
+  // Without the live reading neither rule has fired yet.
+  const stale=structuredClone(d);stale.metrics[0].rows[0].current=105;stale.metrics[1].rows[0].current=150;
+  assert.deepEqual(cycleSignals(stale).map(c=>c.rule.state),['none','none']);
 });
 test('the page rule fires in the same periods as the saved back-test on the back-test inputs',()=>{
   const dir=new URL('../research/cycle-backtest/',import.meta.url),read=f=>JSON.parse(fs.readFileSync(new URL(f,dir)));

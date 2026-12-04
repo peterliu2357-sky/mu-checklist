@@ -220,7 +220,7 @@
 @media(prefers-reduced-motion:reduce){.ao-chevron{transition:none}}
 /* 周期 tab: the lead each signal showed in the back-test, and the note on what was left out. */
 .signal-lead{font-size:11px;line-height:1.6;color:#4c6355;margin-top:2px}
-.signal-rule{display:block;font-size:12px;line-height:1.65;color:var(--ink);background:#f1f4f1;border-radius:8px;padding:7px 9px;margin:6px 0 2px}.signal-rule b{display:block;font-weight:600}.signal-rule.fired{background:var(--amber-bg);color:var(--amber)}.signal-rule.pending{color:var(--muted)}
+.signal-rule{display:block;font-size:12px;line-height:1.65;color:var(--ink);background:#f1f4f1;border-radius:8px;padding:7px 9px;margin:6px 0 2px}.signal-rule b{display:block;font-weight:600}.signal-rule.fired{background:var(--amber-bg);color:var(--amber)}.signal-rule.pending,.signal-rule.quiet{color:var(--muted)}
 .signal-note{font-size:12px;line-height:1.75;color:var(--muted);margin:2px 0 6px}
 .signal-note a{margin-left:6px}
 /* Agent cycle read: one dated line above the signals; its log opens below. */

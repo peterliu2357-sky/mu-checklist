@@ -91,7 +91,7 @@ What this says:
 
 ## The rule on the page (added 2026-12-04)
 
-The 周期 signal cards compute this same rule on the site's own rows (`cycleRules` and `ruleReading` in `lib/monitor-core.js`) and print its state: fired, not fired with the count of consecutive weaker periods, or not enough history. A unit test runs the page's rule over the back-test inputs and requires warnings in exactly the months and quarters `backtest.py` found under the fresh rule from 2015 to 2025.
+The 周期 signal cards compute this same rule on the site's own rows (`cycleRules` and `ruleReading` in `lib/monitor-core.js`) and print its state: a peak warning or an all-clear in force, not fired with the count of consecutive weaker periods, or not enough history. As in the scoring here, a warning stays in force for 18 months or until a warning of the other kind, so the card keeps showing it, with the period it fired, after its condition stops holding. A unit test runs the page's rule over the back-test inputs and requires warnings in exactly the months and quarters `backtest.py` found under the fresh rule from 2015 to 2025.
 
 Two differences from the test are worth knowing. The page reads the trade ministry's export figures and Micron's reported inventory days; the test used UN Comtrade and inventory days computed from XBRL. The thresholds (2.03 and 9.9 percentage points) come from the test series. The export rule needs 18 consecutive monthly readings; until the site's history reaches that, the card says so instead of estimating.
 

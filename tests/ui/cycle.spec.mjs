@@ -1,6 +1,9 @@
 import {test,expect} from '@playwright/test';
 import fs from 'node:fs';
+import {createRequire} from 'node:module';
+const {cycleSignals,ruleText}=createRequire(import.meta.url)('../../lib/monitor-core.js');
 const data=JSON.parse(fs.readFileSync(new URL('../../data/monitor.json',import.meta.url)));
+const signal=id=>cycleSignals(data).find(s=>s.metric.id===id);
 for(const width of [320,390,860])test(`cycle tab signals and sections at ${width}px`,async({page})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.setViewportSize({width,height:900});
@@ -12,7 +15,10 @@ for(const width of [320,390,860])test(`cycle tab signals and sections at ${width
   await expect(page.locator('.cycle-signal .signal-lead').first()).toContainText('回测');
   await expect(page.locator('.cycle-signal .signal-price-lead').first()).toContainText('股价高点');
   await expect(page.locator('.cycle-signal .signal-rule')).toHaveCount(2);
-  await expect(page.locator('.cycle-signal .signal-rule').first()).toContainText('规则读数');
+  // Fixed readings: Micron's inventory days through FY2026 Q4 fire the rule; the export card has too little history.
+  await expect(page.locator('.cycle-signal[data-metric="inventory"] .signal-rule b')).toHaveText(ruleText(signal('inventory').rule).head);
+  await expect(page.locator('.cycle-signal[data-metric="inventory"] .signal-rule')).toHaveText(ruleText(signal('inventory').rule).head+ruleText(signal('inventory').rule).body);
+  await expect(page.locator('.cycle-signal[data-metric="demand"] .signal-rule b')).toHaveText(ruleText(signal('demand').rule).head);
   await expect(page.locator('.signal-note').first()).toContainText('不是对股价的判断');
   for(const id of ['price','supply','demand'])await expect(page.locator(`#cycle-${id}`)).toBeAttached();
   await expect(page.locator('#cycle-demand .group-total')).toContainText('本页计算');
