@@ -7,6 +7,7 @@ Sources (all free, no key):
                           901Y035 semiconductor manufacturing operating-rate index
   UN Comtrade (preview)   Korea monthly exports, HS 854232 (memory) and 8541+8542
   Nanya IR                consolidated monthly revenue tables
+  Yahoo Finance chart     Micron daily regular closes (split-adjusted), 2014-2025
 
 ECOS's public "sample" key returns at most 10 rows per request, and the Comtrade
 preview takes one month per request, so a full refresh takes about an hour.
@@ -132,9 +133,29 @@ def nanya():
     save('nanya.json', dict(sorted(out.items())))
 
 
+def mu_price():
+    """Daily regular closes, 2014 through 2025: long enough to date the share-price turns around both scored cycles."""
+    start = int(dt.datetime(2014, 1, 1, tzinfo=dt.timezone.utc).timestamp())
+    end = int(dt.datetime(2026, 1, 1, tzinfo=dt.timezone.utc).timestamp())
+    r = subprocess.run(['curl', '-s', '--max-time', '60', '-A', 'Mozilla/5.0',
+                        f'https://query1.finance.yahoo.com/v8/finance/chart/MU?period1={start}&period2={end}&interval=1d'],
+                       capture_output=True, text=True)
+    try:
+        res = json.loads(r.stdout)['chart']['result'][0]
+        closes = res['indicators']['quote'][0]['close']
+    except (ValueError, KeyError, IndexError, TypeError):
+        raise RuntimeError('Yahoo returned no usable MU price history; inputs/mu_price.json left as it was')
+    if len(closes) < 2500:
+        raise RuntimeError('MU price history is shorter than expected; inputs/mu_price.json left as it was')
+    save('mu_price.json', {dt.datetime.fromtimestamp(t, dt.timezone.utc).date().isoformat(): round(c, 2)
+                           for t, c in zip(res['timestamp'], closes) if c})
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    sec_facts(); capex()
+    if sys.argv[1:] == ['--only-price']:
+        mu_price(); sys.exit()
+    sec_facts(); capex(); mu_price()
     save('bok_dram.json', ecos('402Y016', '30911201AA', 'D'))
     save('bok_flash.json', ecos('402Y016', '30911202AA', 'D'))
     save('k26_ship.json', ecos('901Y032', 'I11ACQ', '3'))

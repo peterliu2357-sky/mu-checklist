@@ -122,6 +122,74 @@
     "hit": false
    }
   ],
+  "px": [
+   {
+    "size": "major",
+    "turn": "2018 峰",
+    "warn_month": "201712",
+    "published": "2018-01-15",
+    "lead_months": 4.4,
+    "price_vs_turn_pct": -31.6,
+    "price_12m_after_pct": -20.6
+   },
+   {
+    "size": "major",
+    "turn": "2019 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   },
+   {
+    "size": "major",
+    "turn": "2022 峰",
+    "warn_month": "202203",
+    "published": "2022-04-15",
+    "lead_months": -3.0,
+    "price_vs_turn_pct": -28.0,
+    "price_12m_after_pct": -10.7
+   },
+   {
+    "size": "major",
+    "turn": "2023 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   }
+  ],
+  "fresh_px": [
+   {
+    "size": "major",
+    "turn": "2018 峰",
+    "warn_month": "201804",
+    "published": "2018-05-15",
+    "lead_months": 0.5,
+    "price_vs_turn_pct": -13.7,
+    "price_12m_after_pct": -28.9
+   },
+   {
+    "size": "major",
+    "turn": "2019 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   },
+   {
+    "size": "major",
+    "turn": "2022 峰",
+    "warn_month": "202203",
+    "published": "2022-04-15",
+    "lead_months": -3.0,
+    "price_vs_turn_pct": -28.0,
+    "price_12m_after_pct": -10.7
+   },
+   {
+    "size": "major",
+    "turn": "2023 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   }
+  ],
   "false_alarms": [
    [
     "trough",
@@ -357,6 +425,74 @@
     "hit": false
    }
   ],
+  "px": [
+   {
+    "size": "major",
+    "turn": "2018 峰",
+    "warn_month": "201710",
+    "published": "2017-11-15",
+    "lead_months": 6.4,
+    "price_vs_turn_pct": -27.6,
+    "price_12m_after_pct": -12.0
+   },
+   {
+    "size": "major",
+    "turn": "2019 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   },
+   {
+    "size": "major",
+    "turn": "2022 峰",
+    "warn_month": "202206",
+    "published": "2022-07-15",
+    "lead_months": -6.0,
+    "price_vs_turn_pct": -36.8,
+    "price_12m_after_pct": 4.1
+   },
+   {
+    "size": "major",
+    "turn": "2023 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   }
+  ],
+  "fresh_px": [
+   {
+    "size": "major",
+    "turn": "2018 峰",
+    "warn_month": "201710",
+    "published": "2017-11-15",
+    "lead_months": 6.4,
+    "price_vs_turn_pct": -27.6,
+    "price_12m_after_pct": -12.0
+   },
+   {
+    "size": "major",
+    "turn": "2019 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   },
+   {
+    "size": "major",
+    "turn": "2022 峰",
+    "warn_month": "202206",
+    "published": "2022-07-15",
+    "lead_months": -6.0,
+    "price_vs_turn_pct": -36.8,
+    "price_12m_after_pct": 4.1
+   },
+   {
+    "size": "major",
+    "turn": "2023 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   }
+  ],
   "false_alarms": [
    [
     "peak",
@@ -582,6 +718,74 @@
     "published": "2023-07-01",
     "lead_months": 2.0,
     "hit": false
+   }
+  ],
+  "px": [
+   {
+    "size": "major",
+    "turn": "2018 峰",
+    "warn_month": "201802",
+    "published": "2018-03-01",
+    "lead_months": 2.9,
+    "price_vs_turn_pct": -24.0,
+    "price_12m_after_pct": -12.7
+   },
+   {
+    "size": "major",
+    "turn": "2019 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   },
+   {
+    "size": "major",
+    "turn": "2022 峰",
+    "warn_month": "202111",
+    "published": "2021-12-01",
+    "lead_months": 1.4,
+    "price_vs_turn_pct": -12.5,
+    "price_12m_after_pct": -34.8
+   },
+   {
+    "size": "major",
+    "turn": "2023 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   }
+  ],
+  "fresh_px": [
+   {
+    "size": "major",
+    "turn": "2018 峰",
+    "warn_month": "201802",
+    "published": "2018-03-01",
+    "lead_months": 2.9,
+    "price_vs_turn_pct": -24.0,
+    "price_12m_after_pct": -12.7
+   },
+   {
+    "size": "major",
+    "turn": "2019 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   },
+   {
+    "size": "major",
+    "turn": "2022 峰",
+    "warn_month": "202111",
+    "published": "2021-12-01",
+    "lead_months": 1.4,
+    "price_vs_turn_pct": -12.5,
+    "price_12m_after_pct": -34.8
+   },
+   {
+    "size": "major",
+    "turn": "2023 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
    }
   ],
   "false_alarms": [
@@ -823,6 +1027,74 @@
     "hit": false
    }
   ],
+  "px": [
+   {
+    "size": "major",
+    "turn": "2018 峰",
+    "warn_month": "201802",
+    "published": "2018-03-01",
+    "lead_months": 2.9,
+    "price_vs_turn_pct": -24.0,
+    "price_12m_after_pct": -12.7
+   },
+   {
+    "size": "major",
+    "turn": "2019 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   },
+   {
+    "size": "major",
+    "turn": "2022 峰",
+    "warn_month": "202111",
+    "published": "2021-12-01",
+    "lead_months": 1.4,
+    "price_vs_turn_pct": -12.5,
+    "price_12m_after_pct": -34.8
+   },
+   {
+    "size": "major",
+    "turn": "2023 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   }
+  ],
+  "fresh_px": [
+   {
+    "size": "major",
+    "turn": "2018 峰",
+    "warn_month": "201802",
+    "published": "2018-03-01",
+    "lead_months": 2.9,
+    "price_vs_turn_pct": -24.0,
+    "price_12m_after_pct": -12.7
+   },
+   {
+    "size": "major",
+    "turn": "2019 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   },
+   {
+    "size": "major",
+    "turn": "2022 峰",
+    "warn_month": "202111",
+    "published": "2021-12-01",
+    "lead_months": 1.4,
+    "price_vs_turn_pct": -12.5,
+    "price_12m_after_pct": -34.8
+   },
+   {
+    "size": "major",
+    "turn": "2023 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   }
+  ],
   "false_alarms": [
    [
     "peak",
@@ -1058,6 +1330,74 @@
     "hit": false
    }
   ],
+  "px": [
+   {
+    "size": "major",
+    "turn": "2018 峰",
+    "warn_month": "201810",
+    "published": "2018-11-10",
+    "lead_months": -5.4,
+    "price_vs_turn_pct": -37.5,
+    "price_12m_after_pct": 20.7
+   },
+   {
+    "size": "major",
+    "turn": "2019 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   },
+   {
+    "size": "major",
+    "turn": "2022 峰",
+    "warn_month": "202111",
+    "published": "2021-12-10",
+    "lead_months": 1.1,
+    "price_vs_turn_pct": -12.1,
+    "price_12m_after_pct": -35.9
+   },
+   {
+    "size": "major",
+    "turn": "2023 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   }
+  ],
+  "fresh_px": [
+   {
+    "size": "major",
+    "turn": "2018 峰",
+    "warn_month": "201810",
+    "published": "2018-11-10",
+    "lead_months": -5.4,
+    "price_vs_turn_pct": -37.5,
+    "price_12m_after_pct": 20.7
+   },
+   {
+    "size": "major",
+    "turn": "2019 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   },
+   {
+    "size": "major",
+    "turn": "2022 峰",
+    "warn_month": "202111",
+    "published": "2021-12-10",
+    "lead_months": 1.1,
+    "price_vs_turn_pct": -12.1,
+    "price_12m_after_pct": -35.9
+   },
+   {
+    "size": "major",
+    "turn": "2023 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   }
+  ],
   "false_alarms": [
    [
     "peak",
@@ -1291,6 +1631,78 @@
     "published": "2023-09-30",
     "lead_months": -1.0,
     "hit": false
+   }
+  ],
+  "px": [
+   {
+    "size": "major",
+    "turn": "2018 峰",
+    "warn_month": "201707",
+    "published": "2017-08-30",
+    "lead_months": 8.9,
+    "price_vs_turn_pct": -49.5,
+    "price_12m_after_pct": 66.9
+   },
+   {
+    "size": "major",
+    "turn": "2019 谷",
+    "warn_month": "201807",
+    "published": "2018-08-30",
+    "lead_months": 3.8,
+    "price_vs_turn_pct": 81.8,
+    "price_12m_after_pct": -14.2
+   },
+   {
+    "size": "major",
+    "turn": "2022 峰",
+    "warn_month": "202111",
+    "published": "2021-12-30",
+    "lead_months": 0.5,
+    "price_vs_turn_pct": -3.6,
+    "price_12m_after_pct": -46.8
+   },
+   {
+    "size": "major",
+    "turn": "2023 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   }
+  ],
+  "fresh_px": [
+   {
+    "size": "major",
+    "turn": "2018 峰",
+    "warn_month": "201711",
+    "published": "2017-12-30",
+    "lead_months": 4.9,
+    "price_vs_turn_pct": -34.3,
+    "price_12m_after_pct": -23.2
+   },
+   {
+    "size": "major",
+    "turn": "2019 谷",
+    "warn_month": "201807",
+    "published": "2018-08-30",
+    "lead_months": 3.8,
+    "price_vs_turn_pct": 81.8,
+    "price_12m_after_pct": -14.2
+   },
+   {
+    "size": "major",
+    "turn": "2022 峰",
+    "warn_month": "202111",
+    "published": "2021-12-30",
+    "lead_months": 0.5,
+    "price_vs_turn_pct": -3.6,
+    "price_12m_after_pct": -46.8
+   },
+   {
+    "size": "major",
+    "turn": "2023 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
    }
   ],
   "false_alarms": [
@@ -1600,6 +2012,68 @@
     "hit": false
    }
   ],
+  "px": [
+   {
+    "size": "major",
+    "turn": "2018 峰",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   },
+   {
+    "size": "major",
+    "turn": "2019 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   },
+   {
+    "size": "major",
+    "turn": "2022 峰",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   },
+   {
+    "size": "major",
+    "turn": "2023 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   }
+  ],
+  "fresh_px": [
+   {
+    "size": "major",
+    "turn": "2018 峰",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   },
+   {
+    "size": "major",
+    "turn": "2019 谷",
+    "warn_month": "201804",
+    "published": "2018-05-30",
+    "lead_months": 6.8,
+    "price_vs_turn_pct": 115.6,
+    "price_12m_after_pct": -46.7
+   },
+   {
+    "size": "major",
+    "turn": "2022 峰",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   },
+   {
+    "size": "major",
+    "turn": "2023 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   }
+  ],
   "false_alarms": [
    [
     "peak",
@@ -1875,6 +2349,74 @@
     "hit": false
    }
   ],
+  "px": [
+   {
+    "size": "major",
+    "turn": "2018 峰",
+    "warn_month": "201711",
+    "published": "2017-12-28",
+    "lead_months": 5.0,
+    "price_vs_turn_pct": -33.2,
+    "price_12m_after_pct": -24.5
+   },
+   {
+    "size": "major",
+    "turn": "2019 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   },
+   {
+    "size": "major",
+    "turn": "2022 峰",
+    "warn_month": "202012",
+    "published": "2020-12-31",
+    "lead_months": 12.5,
+    "price_vs_turn_pct": -22.8,
+    "price_12m_after_pct": 23.9
+   },
+   {
+    "size": "major",
+    "turn": "2023 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   }
+  ],
+  "fresh_px": [
+   {
+    "size": "major",
+    "turn": "2018 峰",
+    "warn_month": "201711",
+    "published": "2017-12-28",
+    "lead_months": 5.0,
+    "price_vs_turn_pct": -33.2,
+    "price_12m_after_pct": -24.5
+   },
+   {
+    "size": "major",
+    "turn": "2019 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   },
+   {
+    "size": "major",
+    "turn": "2022 峰",
+    "warn_month": "202112",
+    "published": "2021-12-30",
+    "lead_months": 0.5,
+    "price_vs_turn_pct": -3.6,
+    "price_12m_after_pct": -46.8
+   },
+   {
+    "size": "major",
+    "turn": "2023 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   }
+  ],
   "false_alarms": [
    [
     "trough",
@@ -2106,6 +2648,74 @@
     "hit": false
    }
   ],
+  "px": [
+   {
+    "size": "major",
+    "turn": "2018 峰",
+    "warn_month": "201711",
+    "published": "2017-12-28",
+    "lead_months": 5.0,
+    "price_vs_turn_pct": -33.2,
+    "price_12m_after_pct": -24.5
+   },
+   {
+    "size": "major",
+    "turn": "2019 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   },
+   {
+    "size": "major",
+    "turn": "2022 峰",
+    "warn_month": "202203",
+    "published": "2022-03-31",
+    "lead_months": -2.5,
+    "price_vs_turn_pct": -20.0,
+    "price_12m_after_pct": -22.5
+   },
+   {
+    "size": "major",
+    "turn": "2023 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   }
+  ],
+  "fresh_px": [
+   {
+    "size": "major",
+    "turn": "2018 峰",
+    "warn_month": "201711",
+    "published": "2017-12-28",
+    "lead_months": 5.0,
+    "price_vs_turn_pct": -33.2,
+    "price_12m_after_pct": -24.5
+   },
+   {
+    "size": "major",
+    "turn": "2019 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   },
+   {
+    "size": "major",
+    "turn": "2022 峰",
+    "warn_month": "202203",
+    "published": "2022-03-31",
+    "lead_months": -2.5,
+    "price_vs_turn_pct": -20.0,
+    "price_12m_after_pct": -22.5
+   },
+   {
+    "size": "major",
+    "turn": "2023 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   }
+  ],
   "false_alarms": [
    [
     "trough",
@@ -2327,6 +2937,70 @@
     "published": "2024-01-30",
     "lead_months": -5.0,
     "hit": false
+   }
+  ],
+  "px": [
+   {
+    "size": "major",
+    "turn": "2018 峰",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   },
+   {
+    "size": "major",
+    "turn": "2019 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   },
+   {
+    "size": "major",
+    "turn": "2022 峰",
+    "warn_month": "202112",
+    "published": "2022-01-30",
+    "lead_months": -0.5,
+    "price_vs_turn_pct": -18.6,
+    "price_12m_after_pct": -22.2
+   },
+   {
+    "size": "major",
+    "turn": "2023 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   }
+  ],
+  "fresh_px": [
+   {
+    "size": "major",
+    "turn": "2018 峰",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   },
+   {
+    "size": "major",
+    "turn": "2019 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
+   },
+   {
+    "size": "major",
+    "turn": "2022 峰",
+    "warn_month": "202112",
+    "published": "2022-01-30",
+    "lead_months": -0.5,
+    "price_vs_turn_pct": -18.6,
+    "price_12m_after_pct": -22.2
+   },
+   {
+    "size": "major",
+    "turn": "2023 谷",
+    "warn_month": null,
+    "published": null,
+    "lead_months": null
    }
   ],
   "false_alarms": [
