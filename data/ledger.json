@@ -2,8 +2,8 @@
   "format_version": 1,
   "document": {
     "schema_version": 2,
-    "revision": "2026-12-04-713f0cc4cf",
-    "updated_at": "2026-12-04T13:48:37.330Z",
+    "revision": "2026-12-04-8f716e76e1",
+    "updated_at": "2026-12-04T20:08:50.815Z",
     "last_successful_check_at": "2026-09-20T23:50:00Z",
     "last_attempt_at": "2026-09-20T23:50:00Z",
     "financial_period": "FY2026 Q4",
@@ -4224,6 +4224,12 @@
       "产业链指引和管理层展望按原披露日期及目标期间记录，文字为中文摘要；同比由原始金额计算，百分点与百分比区分。"
     ],
     "check_log": [
+      {
+        "at": "2026-12-04T20:08:50.815Z",
+        "status": "failed",
+        "scope": "industry",
+        "text": "补录韩国半导体单月出口额 2025 年 6 月至 2026 年 6 月的历史读数（产业通商部各月进出口动向），供周期页规则读数计算；现有读数与行业核查时间保持不变。"
+      },
       {
         "at": "2026-12-04T13:48:37.330Z",
         "status": "success",
@@ -32322,6 +32328,539 @@
         "e-66886ecc56f1aef655b5f9963d35829c52bf9350dec041907e6d750d41c00fa9"
       ],
       "id": "6e22316cc148207491c3aea1ab242a58ce845191b9640a25a591bc51574a1ae4"
+    },
+    "f1c1622efc0017ccd8add87306ee7d46d5586d556c19fc212bbd397a182b75d8": {
+      "metric_id": "mu.demand.korea_semi_exports",
+      "definition_version": 1,
+      "context": {
+        "entity": "industry",
+        "as_of": "2025-06",
+        "measurement": "end_consumption_proxy",
+        "unit": "USDm",
+        "scope": "韩国半导体单月出口额（与上年同月比较）",
+        "accounting_basis": "as_disclosed",
+        "temporal_basis": "calendar_month",
+        "sources": [
+          {
+            "id": "korea_trade_171986",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171986/view",
+            "published_at": "2026-07-01"
+          }
+        ]
+      },
+      "payload": {
+        "label": "韩国半导体单月出口额",
+        "current": 14962,
+        "previous": null,
+        "unit": "USDm",
+        "kind": "官方统计",
+        "note": "整月值，取自2026 年 6 月进出口动向发布时的 20 大品目表，未计入此后的修订；受价格、数量和汇率共同影响，不是美光出货。",
+        "period": "2025 年 6 月",
+        "change": null,
+        "location": "产业通商部2026 年 6 月进出口动向 · 附件 PDF 第 17 页20 大品目表 · 반도체。",
+        "evidence_type": "proxy",
+        "id": "korea_semi_exports",
+        "source_ids": [
+          "korea_trade_171986"
+        ],
+        "as_of": "2025-06"
+      },
+      "evidence_ids": [
+        "e-28a2c9d0bb9f1593f9b836147a48eebeec9f97c1f510bce31a1957380355758f"
+      ],
+      "id": "f1c1622efc0017ccd8add87306ee7d46d5586d556c19fc212bbd397a182b75d8"
+    },
+    "1b16b85c621bb6c5edf4b36204fc2750fed715e4fc7fda25be41d6bc2b139c87": {
+      "metric_id": "mu.demand.korea_semi_exports",
+      "definition_version": 1,
+      "context": {
+        "entity": "industry",
+        "as_of": "2025-07",
+        "measurement": "end_consumption_proxy",
+        "unit": "USDm",
+        "scope": "韩国半导体单月出口额（与上年同月比较）",
+        "accounting_basis": "as_disclosed",
+        "temporal_basis": "calendar_month",
+        "sources": [
+          {
+            "id": "korea_trade_171048",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171048/view",
+            "published_at": "2025-10-01"
+          }
+        ]
+      },
+      "payload": {
+        "label": "韩国半导体单月出口额",
+        "current": 14712,
+        "previous": null,
+        "unit": "USDm",
+        "kind": "官方统计",
+        "note": "整月值，取自2025 年 9 月进出口动向发布时的 20 大品目表，未计入此后的修订；受价格、数量和汇率共同影响，不是美光出货。",
+        "period": "2025 年 7 月",
+        "change": null,
+        "location": "产业通商部2025 年 9 月进出口动向 · 附件 PDF 第 13 页20 大品目表 · 반도체。",
+        "evidence_type": "proxy",
+        "id": "korea_semi_exports",
+        "source_ids": [
+          "korea_trade_171048"
+        ],
+        "as_of": "2025-07"
+      },
+      "evidence_ids": [
+        "e-309a12c76c9ea43350e680f562fe8a41c7a01c4e5e33c2bc2668f5fc11bd1882"
+      ],
+      "id": "1b16b85c621bb6c5edf4b36204fc2750fed715e4fc7fda25be41d6bc2b139c87"
+    },
+    "d632f38ee76498ddd58e49926e3fc8e56013ab32e8667fc87d287f8815eb30bd": {
+      "metric_id": "mu.demand.korea_semi_exports",
+      "definition_version": 1,
+      "context": {
+        "entity": "industry",
+        "as_of": "2025-08",
+        "measurement": "end_consumption_proxy",
+        "unit": "USDm",
+        "scope": "韩国半导体单月出口额（与上年同月比较）",
+        "accounting_basis": "as_disclosed",
+        "temporal_basis": "calendar_month",
+        "sources": [
+          {
+            "id": "korea_trade_171048",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171048/view",
+            "published_at": "2025-10-01"
+          }
+        ]
+      },
+      "payload": {
+        "label": "韩国半导体单月出口额",
+        "current": 15097,
+        "previous": null,
+        "unit": "USDm",
+        "kind": "官方统计",
+        "note": "整月值，取自2025 年 9 月进出口动向发布时的 20 大品目表，未计入此后的修订；受价格、数量和汇率共同影响，不是美光出货。",
+        "period": "2025 年 8 月",
+        "change": null,
+        "location": "产业通商部2025 年 9 月进出口动向 · 附件 PDF 第 13 页20 大品目表 · 반도체。",
+        "evidence_type": "proxy",
+        "id": "korea_semi_exports",
+        "source_ids": [
+          "korea_trade_171048"
+        ],
+        "as_of": "2025-08"
+      },
+      "evidence_ids": [
+        "e-5359388bcddedb27128f4679921402074735818a38b252a6b8e87d222fc8657c"
+      ],
+      "id": "d632f38ee76498ddd58e49926e3fc8e56013ab32e8667fc87d287f8815eb30bd"
+    },
+    "4008f415b0808a951455d893f2a23f508a916c370e4eb9198a35941dd5129592": {
+      "metric_id": "mu.demand.korea_semi_exports",
+      "definition_version": 1,
+      "context": {
+        "entity": "industry",
+        "as_of": "2025-09",
+        "measurement": "end_consumption_proxy",
+        "unit": "USDm",
+        "scope": "韩国半导体单月出口额（与上年同月比较）",
+        "accounting_basis": "as_disclosed",
+        "temporal_basis": "calendar_month",
+        "sources": [
+          {
+            "id": "korea_trade_171048",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171048/view",
+            "published_at": "2025-10-01"
+          }
+        ]
+      },
+      "payload": {
+        "label": "韩国半导体单月出口额",
+        "current": 16611,
+        "previous": null,
+        "unit": "USDm",
+        "kind": "官方统计",
+        "note": "整月值，取自2025 年 9 月进出口动向发布时的 20 大品目表，未计入此后的修订；受价格、数量和汇率共同影响，不是美光出货。",
+        "period": "2025 年 9 月",
+        "change": null,
+        "location": "产业通商部2025 年 9 月进出口动向 · 附件 PDF 第 13 页20 大品目表 · 반도체。",
+        "evidence_type": "proxy",
+        "id": "korea_semi_exports",
+        "source_ids": [
+          "korea_trade_171048"
+        ],
+        "as_of": "2025-09"
+      },
+      "evidence_ids": [
+        "e-86b3d24ca9eb52a00905d933aac894866b64ae732b361d489e02fc9e329c1ab7"
+      ],
+      "id": "4008f415b0808a951455d893f2a23f508a916c370e4eb9198a35941dd5129592"
+    },
+    "54ad9119cefe05a236ded06126bda1c92795b207f7ed8ad650764a32cedc2667": {
+      "metric_id": "mu.demand.korea_semi_exports",
+      "definition_version": 1,
+      "context": {
+        "entity": "industry",
+        "as_of": "2025-10",
+        "measurement": "end_consumption_proxy",
+        "unit": "USDm",
+        "scope": "韩国半导体单月出口额（与上年同月比较）",
+        "accounting_basis": "as_disclosed",
+        "temporal_basis": "calendar_month",
+        "sources": [
+          {
+            "id": "korea_trade_171276",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171276/view",
+            "published_at": "2025-12-01"
+          }
+        ]
+      },
+      "payload": {
+        "label": "韩国半导体单月出口额",
+        "current": 15701,
+        "previous": null,
+        "unit": "USDm",
+        "kind": "官方统计",
+        "note": "整月值，取自2025 年 11 月进出口动向发布时的 20 大品目表，未计入此后的修订；受价格、数量和汇率共同影响，不是美光出货。",
+        "period": "2025 年 10 月",
+        "change": null,
+        "location": "产业通商部2025 年 11 月进出口动向 · 附件 PDF 第 12 页20 大品目表 · 반도체。",
+        "evidence_type": "proxy",
+        "id": "korea_semi_exports",
+        "source_ids": [
+          "korea_trade_171276"
+        ],
+        "as_of": "2025-10"
+      },
+      "evidence_ids": [
+        "e-ec75b12de558bef6945efc8278e401c221ef0cad09e8fc5e71b0eda2503c58af"
+      ],
+      "id": "54ad9119cefe05a236ded06126bda1c92795b207f7ed8ad650764a32cedc2667"
+    },
+    "2af2285f0af499b1294be57ceee6b006ae6b185159b2b92a2f19500dc160c1c1": {
+      "metric_id": "mu.demand.korea_semi_exports",
+      "definition_version": 1,
+      "context": {
+        "entity": "industry",
+        "as_of": "2025-11",
+        "measurement": "end_consumption_proxy",
+        "unit": "USDm",
+        "scope": "韩国半导体单月出口额（与上年同月比较）",
+        "accounting_basis": "as_disclosed",
+        "temporal_basis": "calendar_month",
+        "sources": [
+          {
+            "id": "korea_trade_171276",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171276/view",
+            "published_at": "2025-12-01"
+          }
+        ]
+      },
+      "payload": {
+        "label": "韩国半导体单月出口额",
+        "current": 17257,
+        "previous": null,
+        "unit": "USDm",
+        "kind": "官方统计",
+        "note": "整月值，取自2025 年 11 月进出口动向发布时的 20 大品目表，未计入此后的修订；受价格、数量和汇率共同影响，不是美光出货。",
+        "period": "2025 年 11 月",
+        "change": null,
+        "location": "产业通商部2025 年 11 月进出口动向 · 附件 PDF 第 12 页20 大品目表 · 반도체。",
+        "evidence_type": "proxy",
+        "id": "korea_semi_exports",
+        "source_ids": [
+          "korea_trade_171276"
+        ],
+        "as_of": "2025-11"
+      },
+      "evidence_ids": [
+        "e-8695be6b40335e6920adcd42f79943e8819424afbac4a974b9aa0a9b37cbcafc"
+      ],
+      "id": "2af2285f0af499b1294be57ceee6b006ae6b185159b2b92a2f19500dc160c1c1"
+    },
+    "99099b3c84b87db76802b2e21ac7e2108901ae2e164e5aa9d200ab63f0d572c6": {
+      "metric_id": "mu.demand.korea_semi_exports",
+      "definition_version": 1,
+      "context": {
+        "entity": "industry",
+        "as_of": "2025-12",
+        "measurement": "end_consumption_proxy",
+        "unit": "USDm",
+        "scope": "韩国半导体单月出口额（与上年同月比较）",
+        "accounting_basis": "as_disclosed",
+        "temporal_basis": "calendar_month",
+        "sources": [
+          {
+            "id": "korea_trade_171403",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171403/view",
+            "published_at": "2026-01-01"
+          }
+        ]
+      },
+      "payload": {
+        "label": "韩国半导体单月出口额",
+        "current": 20767,
+        "previous": null,
+        "unit": "USDm",
+        "kind": "官方统计",
+        "note": "整月值，取自2025 年 12 月进出口动向发布时的 20 大品目表，未计入此后的修订；受价格、数量和汇率共同影响，不是美光出货。",
+        "period": "2025 年 12 月",
+        "change": null,
+        "location": "产业通商部2025 年 12 月进出口动向 · 附件 PDF 第 19 页20 大品目表 · 반도체。",
+        "evidence_type": "proxy",
+        "id": "korea_semi_exports",
+        "source_ids": [
+          "korea_trade_171403"
+        ],
+        "as_of": "2025-12"
+      },
+      "evidence_ids": [
+        "e-c7bf84b5fe10c88542471af8b36665dcb3f4e66c7423765b0ef30c20152c8f21"
+      ],
+      "id": "99099b3c84b87db76802b2e21ac7e2108901ae2e164e5aa9d200ab63f0d572c6"
+    },
+    "4c70807a65194400d7a1a129d57aece1d1bf162328e965c662074a2310483df4": {
+      "metric_id": "mu.demand.korea_semi_exports",
+      "definition_version": 1,
+      "context": {
+        "entity": "industry",
+        "as_of": "2026-01",
+        "measurement": "end_consumption_proxy",
+        "unit": "USDm",
+        "scope": "韩国半导体单月出口额（与上年同月比较）",
+        "accounting_basis": "as_disclosed",
+        "temporal_basis": "calendar_month",
+        "sources": [
+          {
+            "id": "korea_trade_171670",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171670/view",
+            "published_at": "2026-04-01"
+          }
+        ]
+      },
+      "payload": {
+        "label": "韩国半导体单月出口额",
+        "current": 20541,
+        "previous": null,
+        "unit": "USDm",
+        "kind": "官方统计",
+        "note": "整月值，取自2026 年 3 月进出口动向发布时的 20 大品目表，未计入此后的修订；受价格、数量和汇率共同影响，不是美光出货。",
+        "period": "2026 年 1 月",
+        "change": null,
+        "location": "产业通商部2026 年 3 月进出口动向 · 附件 PDF 第 12 页20 大品目表 · 반도체。",
+        "evidence_type": "proxy",
+        "id": "korea_semi_exports",
+        "source_ids": [
+          "korea_trade_171670"
+        ],
+        "as_of": "2026-01"
+      },
+      "evidence_ids": [
+        "e-88b70fc1f404629a18ae500cdf1c7087b39a22d0deb8968700d3998ffd6362c6"
+      ],
+      "id": "4c70807a65194400d7a1a129d57aece1d1bf162328e965c662074a2310483df4"
+    },
+    "11ac11e386b8490f2b92a6417af089ce63fa04fc431862dc2032cb2fe2b4abb8": {
+      "metric_id": "mu.demand.korea_semi_exports",
+      "definition_version": 1,
+      "context": {
+        "entity": "industry",
+        "as_of": "2026-02",
+        "measurement": "end_consumption_proxy",
+        "unit": "USDm",
+        "scope": "韩国半导体单月出口额（与上年同月比较）",
+        "accounting_basis": "as_disclosed",
+        "temporal_basis": "calendar_month",
+        "sources": [
+          {
+            "id": "korea_trade_171670",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171670/view",
+            "published_at": "2026-04-01"
+          }
+        ]
+      },
+      "payload": {
+        "label": "韩国半导体单月出口额",
+        "current": 25143,
+        "previous": null,
+        "unit": "USDm",
+        "kind": "官方统计",
+        "note": "整月值，取自2026 年 3 月进出口动向发布时的 20 大品目表，未计入此后的修订；受价格、数量和汇率共同影响，不是美光出货。",
+        "period": "2026 年 2 月",
+        "change": null,
+        "location": "产业通商部2026 年 3 月进出口动向 · 附件 PDF 第 12 页20 大品目表 · 반도체。",
+        "evidence_type": "proxy",
+        "id": "korea_semi_exports",
+        "source_ids": [
+          "korea_trade_171670"
+        ],
+        "as_of": "2026-02"
+      },
+      "evidence_ids": [
+        "e-8b1cba2d3d98456070fe7ef0cf3b3462ab05882de1b6d3863978a2ba5b632d4a"
+      ],
+      "id": "11ac11e386b8490f2b92a6417af089ce63fa04fc431862dc2032cb2fe2b4abb8"
+    },
+    "349bbd236d4746a63b81487398cdbab1afe6943b089c175dc96aa433050fd1a7": {
+      "metric_id": "mu.demand.korea_semi_exports",
+      "definition_version": 1,
+      "context": {
+        "entity": "industry",
+        "as_of": "2026-03",
+        "measurement": "end_consumption_proxy",
+        "unit": "USDm",
+        "scope": "韩国半导体单月出口额（与上年同月比较）",
+        "accounting_basis": "as_disclosed",
+        "temporal_basis": "calendar_month",
+        "sources": [
+          {
+            "id": "korea_trade_171670",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171670/view",
+            "published_at": "2026-04-01"
+          }
+        ]
+      },
+      "payload": {
+        "label": "韩国半导体单月出口额",
+        "current": 32829,
+        "previous": null,
+        "unit": "USDm",
+        "kind": "官方统计",
+        "note": "整月值，取自2026 年 3 月进出口动向发布时的 20 大品目表，未计入此后的修订；受价格、数量和汇率共同影响，不是美光出货。",
+        "period": "2026 年 3 月",
+        "change": null,
+        "location": "产业通商部2026 年 3 月进出口动向 · 附件 PDF 第 12 页20 大品目表 · 반도체。",
+        "evidence_type": "proxy",
+        "id": "korea_semi_exports",
+        "source_ids": [
+          "korea_trade_171670"
+        ],
+        "as_of": "2026-03"
+      },
+      "evidence_ids": [
+        "e-c1c8f2c23a79ba260d3b8bfec04d4c818297d19c24fa2517ca5d6ef786bbe039"
+      ],
+      "id": "349bbd236d4746a63b81487398cdbab1afe6943b089c175dc96aa433050fd1a7"
+    },
+    "a79c66debbf46c01ddd9fd2b357a9982e8156eab2ae67ca11a7ca57de9fd6abe": {
+      "metric_id": "mu.demand.korea_semi_exports",
+      "definition_version": 1,
+      "context": {
+        "entity": "industry",
+        "as_of": "2026-04",
+        "measurement": "end_consumption_proxy",
+        "unit": "USDm",
+        "scope": "韩国半导体单月出口额（与上年同月比较）",
+        "accounting_basis": "as_disclosed",
+        "temporal_basis": "calendar_month",
+        "sources": [
+          {
+            "id": "korea_trade_171880",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171880/view",
+            "published_at": "2026-06-01"
+          }
+        ]
+      },
+      "payload": {
+        "label": "韩国半导体单月出口额",
+        "current": 31895,
+        "previous": null,
+        "unit": "USDm",
+        "kind": "官方统计",
+        "note": "整月值，取自2026 年 5 月进出口动向发布时的 20 大品目表，未计入此后的修订；受价格、数量和汇率共同影响，不是美光出货。",
+        "period": "2026 年 4 月",
+        "change": null,
+        "location": "产业通商部2026 年 5 月进出口动向 · 附件 PDF 第 12 页20 大品目表 · 반도체。",
+        "evidence_type": "proxy",
+        "id": "korea_semi_exports",
+        "source_ids": [
+          "korea_trade_171880"
+        ],
+        "as_of": "2026-04"
+      },
+      "evidence_ids": [
+        "e-eb357daeb3fe12489303e3555df4b144868697871e753452fea085abf55660da"
+      ],
+      "id": "a79c66debbf46c01ddd9fd2b357a9982e8156eab2ae67ca11a7ca57de9fd6abe"
+    },
+    "5f29cf07069f0bb83888efc00806bb0167a6f18b918f98a1d5a9a084e1741446": {
+      "metric_id": "mu.demand.korea_semi_exports",
+      "definition_version": 1,
+      "context": {
+        "entity": "industry",
+        "as_of": "2026-05",
+        "measurement": "end_consumption_proxy",
+        "unit": "USDm",
+        "scope": "韩国半导体单月出口额（与上年同月比较）",
+        "accounting_basis": "as_disclosed",
+        "temporal_basis": "calendar_month",
+        "sources": [
+          {
+            "id": "korea_trade_171880",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171880/view",
+            "published_at": "2026-06-01"
+          }
+        ]
+      },
+      "payload": {
+        "label": "韩国半导体单月出口额",
+        "current": 37157,
+        "previous": null,
+        "unit": "USDm",
+        "kind": "官方统计",
+        "note": "整月值，取自2026 年 5 月进出口动向发布时的 20 大品目表，未计入此后的修订；受价格、数量和汇率共同影响，不是美光出货。",
+        "period": "2026 年 5 月",
+        "change": null,
+        "location": "产业通商部2026 年 5 月进出口动向 · 附件 PDF 第 12 页20 大品目表 · 반도체。",
+        "evidence_type": "proxy",
+        "id": "korea_semi_exports",
+        "source_ids": [
+          "korea_trade_171880"
+        ],
+        "as_of": "2026-05"
+      },
+      "evidence_ids": [
+        "e-0fb8d5ba98134bacef15d1bdedf15989ca9c5b08e567901289fba94a1a64676f"
+      ],
+      "id": "5f29cf07069f0bb83888efc00806bb0167a6f18b918f98a1d5a9a084e1741446"
+    },
+    "b3a011c6b8839a2a2b7456dfd7b392af636e649d7dd6de5fa2ee34b8f58a4131": {
+      "metric_id": "mu.demand.korea_semi_exports",
+      "definition_version": 1,
+      "context": {
+        "entity": "industry",
+        "as_of": "2026-06",
+        "measurement": "end_consumption_proxy",
+        "unit": "USDm",
+        "scope": "韩国半导体单月出口额（与上年同月比较）",
+        "accounting_basis": "as_disclosed",
+        "temporal_basis": "calendar_month",
+        "sources": [
+          {
+            "id": "korea_trade_171986",
+            "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171986/view",
+            "published_at": "2026-07-01"
+          }
+        ]
+      },
+      "payload": {
+        "label": "韩国半导体单月出口额",
+        "current": 44817,
+        "previous": null,
+        "unit": "USDm",
+        "kind": "官方统计",
+        "note": "整月值，取自2026 年 6 月进出口动向发布时的 20 大品目表，未计入此后的修订；受价格、数量和汇率共同影响，不是美光出货。",
+        "period": "2026 年 6 月",
+        "change": null,
+        "location": "产业通商部2026 年 6 月进出口动向 · 附件 PDF 第 17 页20 大品目表 · 반도체。",
+        "evidence_type": "proxy",
+        "id": "korea_semi_exports",
+        "source_ids": [
+          "korea_trade_171986"
+        ],
+        "as_of": "2026-06"
+      },
+      "evidence_ids": [
+        "e-57c1cd44a32cc9c56372b127ea4fef3b6729c0fb7af9ab54000cdcc5e3868492"
+      ],
+      "id": "b3a011c6b8839a2a2b7456dfd7b392af636e649d7dd6de5fa2ee34b8f58a4131"
     }
   },
   "supporting": {
@@ -32439,7 +32978,20 @@
       "2026-07": "809fdc9372eb2cec5f53e179fbd7765cc257786b9cc600f2b09d3ec74aa4ced9",
       "2026-08": "553b9d6638de7eb3f1d8c1b786aaa3ceb29e6a09cf9bc8067eeaad452977673b",
       "2026-09": "2834bffdd184f5ba244ff3245299b87d338ef7a70915657d7fa20dbac12ddb30",
-      "2026-10": "0906c2674bc7da9d031d5aa4e6aba23caf6cd7f204178969f3bb0d72533377a3"
+      "2026-10": "0906c2674bc7da9d031d5aa4e6aba23caf6cd7f204178969f3bb0d72533377a3",
+      "2025-06": "f1c1622efc0017ccd8add87306ee7d46d5586d556c19fc212bbd397a182b75d8",
+      "2025-07": "1b16b85c621bb6c5edf4b36204fc2750fed715e4fc7fda25be41d6bc2b139c87",
+      "2025-08": "d632f38ee76498ddd58e49926e3fc8e56013ab32e8667fc87d287f8815eb30bd",
+      "2025-09": "4008f415b0808a951455d893f2a23f508a916c370e4eb9198a35941dd5129592",
+      "2025-10": "54ad9119cefe05a236ded06126bda1c92795b207f7ed8ad650764a32cedc2667",
+      "2025-11": "2af2285f0af499b1294be57ceee6b006ae6b185159b2b92a2f19500dc160c1c1",
+      "2025-12": "99099b3c84b87db76802b2e21ac7e2108901ae2e164e5aa9d200ab63f0d572c6",
+      "2026-01": "4c70807a65194400d7a1a129d57aece1d1bf162328e965c662074a2310483df4",
+      "2026-02": "11ac11e386b8490f2b92a6417af089ce63fa04fc431862dc2032cb2fe2b4abb8",
+      "2026-03": "349bbd236d4746a63b81487398cdbab1afe6943b089c175dc96aa433050fd1a7",
+      "2026-04": "a79c66debbf46c01ddd9fd2b357a9982e8156eab2ae67ca11a7ca57de9fd6abe",
+      "2026-05": "5f29cf07069f0bb83888efc00806bb0167a6f18b918f98a1d5a9a084e1741446",
+      "2026-06": "b3a011c6b8839a2a2b7456dfd7b392af636e649d7dd6de5fa2ee34b8f58a4131"
     },
     "mu.contract.ddr5_spot": {
       "2026-10-07": "3af90fff5340ed1edd7e2958d7dffed3efbd252703d69fbdfc8f1369fefd4d70",
