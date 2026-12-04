@@ -81,6 +81,18 @@ function quoteRun(){
   return {previousLedger:ledger,previousEvidence:evidence,proposal,supporting,evidenceInput:{'quote.mu':input},manifest:m,catalog,legacy};
 }
 test('reviewed quote update follows the full candidate path without advancing financial checks',()=>{const r=buildCandidate(quoteRun());assert.deepEqual(r.issues,[]);assert.equal(r.document.quote.price,d.quote.price+1);assert.equal(r.document.last_successful_check_at,d.last_successful_check_at);assert.equal(r.document.quote.checked_at,at);assert.equal(r.receipt.state,'verified');});
+function quoteRunWithHigh(high,date){
+  const args=quoteRun(),q=args.proposal.quote,sid=q.source_id;q.high_52w=high??q.price+100;q.high_52w_date=date??String(q.as_of).slice(0,10);
+  args.evidenceInput['quote.mu'].raw_inputs.push({field:'high_52w',value:q.high_52w,scale:1,source_unit:'USD',period:q.high_52w_date,locator:'high_52w',source_id:sid});return args;
+}
+test('a quote update can carry an evidenced 52-week closing high',()=>{const r=buildCandidate(quoteRunWithHigh());assert.deepEqual(r.issues,[]);assert.equal(r.document.quote.high_52w,d.quote.price+101);assert.match(r.document.quote.high_52w_date,/^\d{4}-\d\d-\d\d$/);});
+test('a 52-week high without its own raw input cannot be published',()=>{const args=quoteRunWithHigh();args.evidenceInput['quote.mu'].raw_inputs.pop();has(buildCandidate(args).issues,'RAW_INPUT');});
+test('a 52-week high below the latest close, undated, post-dated or over a year old is rejected',()=>{
+  has(buildCandidate(quoteRunWithHigh(d.quote.price-50)).issues,'QUOTE_HIGH');
+  has(buildCandidate(quoteRunWithHigh(undefined,'2099-01-01')).issues,'QUOTE_HIGH');
+  has(buildCandidate(quoteRunWithHigh(undefined,'2020-01-01')).issues,'QUOTE_HIGH');
+  const args=quoteRunWithHigh();delete args.proposal.quote.high_52w_date;has(buildCandidate(args).issues,'QUOTE_HIGH');
+});
 test('raw input scaling mistakes block a candidate',()=>{const args=quoteRun();args.evidenceInput['quote.mu'].raw_inputs[0].scale=1000;has(buildCandidate(args).issues,'NORMALIZATION');});
 test('an abstract capture cannot be promoted to full text',()=>{const args=quoteRun();args.manifest.reads[0].access='abstract';has(buildCandidate(args).issues,'UNCAPTURED_SOURCE');});
 test('period-basis metadata is enforced on evidence',()=>{const args=quoteRun();args.evidenceInput['quote.mu'].temporal_basis='year_to_date';has(buildCandidate(args).issues,'SEMANTICS');});

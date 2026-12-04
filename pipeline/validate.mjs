@@ -90,6 +90,9 @@ export function validateDocument(document,catalog) {
   }
   for(const field of ['updated_at','last_successful_check_at','last_attempt_at','financial_as_of','financial_published_at'])if(!date(document[field]))add('DATE',field,'Invalid date');
   if(document.quote.session!=='regular_close')add('QUOTE_SESSION','quote','Only a regular trading close is allowed');
+  // The 52-week closing high is optional, but when shown it must be a dated close no lower than the latest one and no older than a year.
+  {const q=document.quote,has=q.high_52w!==undefined||q.high_52w_date!==undefined,day=String(q.as_of).slice(0,10);
+    if(has&&(!(q.high_52w>=q.price)||!/^\d{4}-\d{2}-\d{2}$/.test(q.high_52w_date||'')||q.high_52w_date>day||Date.parse(day)-Date.parse(q.high_52w_date)>366*86400000))add('QUOTE_HIGH','quote','The 52-week closing high needs its date, cannot be below the latest close and cannot be older than a year');}
   if(Date.parse(document.last_successful_check_at)>Date.parse(document.last_attempt_at))add('CHECK_TIME','last_successful_check_at','Successful check cannot be later than its attempt');
   issues.push(...validateUpdates(document,catalog));
   return issues;
