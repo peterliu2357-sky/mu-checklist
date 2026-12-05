@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "revision": "2026-12-04-d914f7e6a3",
-  "updated_at": "2026-12-04T20:14:17.790Z",
+  "revision": "2026-12-05-2c128c1f13",
+  "updated_at": "2026-12-05T00:37:54.407Z",
   "last_successful_check_at": "2026-09-20T23:50:00Z",
   "last_attempt_at": "2026-09-20T23:50:00Z",
   "financial_period": "FY2026 Q4",
@@ -15,12 +15,14 @@
     "note": "财报按新披露更新；已确认财报日程安排单公司核查，也可按需更新。行情为标注交易日收盘。"
   },
   "quote": {
-    "price": 761.0999755859375,
-    "previous_close": 719.510009765625,
-    "as_of": "2026-12-03T21:00:00.000Z",
+    "price": 727.0800170898438,
+    "previous_close": 761.0999755859375,
+    "high_52w": 1213.56005859375,
+    "high_52w_date": "2026-06-25",
+    "as_of": "2026-12-04T21:00:00.000Z",
     "session": "regular_close",
     "source_id": "price_auto",
-    "checked_at": "2026-12-04T13:48:37.330Z"
+    "checked_at": "2026-12-05T00:37:54.407Z"
   },
   "overview": {
     "fact_cards": [
@@ -1369,10 +1371,10 @@
     "price_auto": {
       "label": "Yahoo Finance MU 常规交易日线",
       "short_label": "MU 历史行情",
-      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?range=1mo&interval=1d&events=splits",
-      "locator": "chart.result[0] · timestamp / indicators.quote[0].close；最近两个已完成交易日。",
-      "published_at": "2026-12-03",
-      "checked_at": "2026-12-04",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?range=1y&interval=1d&events=splits",
+      "locator": "chart.result[0] · timestamp / indicators.quote[0].close；最近两个已完成交易日，以及近 365 天内的最高日收盘。",
+      "published_at": "2026-12-04",
+      "checked_at": "2026-12-05",
       "type": "行情供应商结构化数据"
     },
     "index_tf_press_20261015": {
@@ -5311,6 +5313,12 @@
     "产业链指引和管理层展望按原披露日期及目标期间记录，文字为中文摘要；同比由原始金额计算，百分点与百分比区分。"
   ],
   "check_log": [
+    {
+      "at": "2026-12-05T00:37:54.407Z",
+      "status": "success",
+      "scope": "quote",
+      "text": "更新 MU 2026-12-04 常规收盘；财报与新闻核查时间保持不变。"
+    },
     {
       "at": "2026-12-04T20:14:17.790Z",
       "status": "failed",
