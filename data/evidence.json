@@ -23667,5 +23667,136 @@
     "mode": "verified",
     "record_hash": "4e6108f4f854ea6606dd2a9e543f875cb6ea1a04d0166eb70949cd4a363278b2",
     "id": "e-4f7727dda054478a766633705c8b6269fdf3a1aca9361f3244866385a0832c16"
+  },
+  "e-8a4fd3d8612caded450a1c86cbaae6a8cb9f4a203f7dadb8adf8c40a77339859": {
+    "measurement": "contract",
+    "unit": "USD",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "DDR5 16Gb (2Gx8) 4800/5600 现货",
+    "values": {
+      "current": 57.833,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 57.833,
+        "scale": 1,
+        "source_unit": "USD",
+        "period": "Dec.4 2026 18:10 (GMT+8)",
+        "locator": "DRAM Spot Price · DDR5 16Gb (2Gx8) 4800/5600 · Session Average",
+        "source_id": "dram_spot"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original documents and matched value, unit, scale, period and column to the candidate",
+      "at": "2026-12-07T01:19:36.275Z"
+    },
+    "documents": [
+      {
+        "source_id": "dram_spot",
+        "url": "https://www.dramexchange.com/",
+        "sha256": "131d87d864f9ad4868946184c197727c6285c356c391ab694e281e911ffb1630",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-07T01:19:29.106Z",
+        "reviewed_at": "2026-12-07T01:19:29.106Z",
+        "status": "read",
+        "locator": "DRAM Spot Price table",
+        "excerpt": "DRAM Spot Price Last Update: Dec.4 2026 18:10 (GMT+8). DDR5 16Gb (2Gx8) 4800/5600: Daily High 71.00, Daily Low 40.00, Session High 71.00, Session Low 40.00, Session Average 57.833, Session Change -0.80 %."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "e738dd2222228e7f74e0d9a9f1c6bee683b726ad94715ab4dd33b86369dcda69",
+    "id": "e-8a4fd3d8612caded450a1c86cbaae6a8cb9f4a203f7dadb8adf8c40a77339859"
+  },
+  "e-97caba018c9930087d5db4cf4927ef9691bde42fd2475863ede2a2d9d6c89d4b": {
+    "measurement": "contract",
+    "unit": "USD",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "512Gb TLC 现货",
+    "values": {
+      "current": 12.659,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 12.659,
+        "scale": 1,
+        "source_unit": "USD",
+        "period": "Nov. 30, 2026 (this week)",
+        "locator": "NAND Flash Spot Price paragraph · 512Gb TLC wafers average quotation",
+        "source_id": "spot"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original documents and matched value, unit, scale, period and column to the candidate",
+      "at": "2026-12-07T01:19:36.275Z"
+    },
+    "documents": [
+      {
+        "source_id": "spot",
+        "url": "https://www.trendforce.com/news/2026/12/02/insights-memory-spot-price-update-512gb-tlc-wafer-spot-prices-fall-8-18-on-weak-nand-demand-outlook-for-the-coming-quarter/",
+        "sha256": "ef7e1173966e5d99288b9dccb010205c4f1e8dd1be590e82d5cef0af8a72baae",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-07T01:19:29.718Z",
+        "reviewed_at": "2026-12-07T01:19:29.718Z",
+        "status": "read",
+        "locator": "NAND Flash Spot Price paragraph",
+        "excerpt": "With the market generally pessimistic about demand in the next quarter, spot price of 512Gb TLC wafers fell 8.18% this week (Nov. 30), where average quotations came to US$12.659."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "a0ea9d42e17ffa2da28dee1268834683b72dfd1af3e459379b6e41e4c1e086cb",
+    "id": "e-97caba018c9930087d5db4cf4927ef9691bde42fd2475863ede2a2d9d6c89d4b"
+  },
+  "e-1c540f397635dc5fdbd2ff3e58ff16c5575d3553b5d7654dd9458dcfa6f18273": {
+    "measurement": "end_consumption_proxy",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "AI 服务器出货与云厂商资本开支展望",
+    "values": {
+      "current": "2027 年 AI 服务器出货增速下修至近 30%",
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured press release in full and matched the forecast wording, period and scope to the candidate",
+      "at": "2026-12-07T01:19:36.275Z"
+    },
+    "documents": [
+      {
+        "source_id": "ai_server_1204",
+        "url": "https://www.trendforce.com/presscenter/news/20261204-13338.html",
+        "sha256": "24df9585a2a312c3de1a9cc9118ce374e1b510a60a9db333f06fb1ea78a528b6",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-07T01:19:29.381Z",
+        "reviewed_at": "2026-12-07T01:19:29.381Z",
+        "status": "read",
+        "locator": "Press release 2026-12-04, paragraph 1, section 1 paragraphs 1-3, section 2 paragraph 1 and section 3 paragraphs 2-3",
+        "excerpt": "Factoring in these potential risks, TrendForce has revised its shipment outlooks for AI servers and GPUs, as well as its capex estimates for the top nine CSPs. Notably, the YoY growth forecast for 2027 AI server shipments has been lowered from 36% to nearly 30%. [...] following the US midterm elections, the supply chain broadly anticipates a risk of construction delays for AI data centers starting in 2028. If end customers adopt a more conservative investment stance, these delays could emerge as early as 2H27 [...] while incoming orders for most server system OEMs and ODMs remain largely unchanged for now, shortages of upstream components—such as GPUs, CPUs, and substrates—have caused component mismatches (kitting issues). [...] global AI server shipment growth is projected to narrow to around 10% YoY in 2028. [...] TrendForce observes that most data center construction plans for 2027 are already under contract, which should sustain AI chip shipment growth for the year. [...] rising prices for components and next-generation AI server racks will continue to drive up investment costs in 2027, though some players will decelerate their expansion pace. [...] TrendForce has revised downward its 2027 estimate for the combined capex of the global top nine CSPs to approximately US$1.46 trillion, with YoY growth moderating to around 55%, while slightly adjusting the 2028 projection to nearly US$1.67 trillion."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "16289413e1b87f0da8620e4212b520bd95dee12e87208fa8f0228d17ffc33a85",
+    "id": "e-1c540f397635dc5fdbd2ff3e58ff16c5575d3553b5d7654dd9458dcfa6f18273"
   }
 }
