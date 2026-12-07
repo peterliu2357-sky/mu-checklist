@@ -3509,22 +3509,6 @@
         "proxy"
       ]
     },
-    "mu.demand.ai_server_outlook": {
-      "version": 1,
-      "active": true,
-      "required": false,
-      "supporting": false,
-      "accounting_basis": "as_disclosed",
-      "nature": "forecast",
-      "entity": "industry",
-      "measurement": "end_consumption_proxy",
-      "unit": "",
-      "scope": "AI 服务器出货与云厂商资本开支展望",
-      "temporal_basis": "as_disclosed",
-      "evidence_types": [
-        "proxy"
-      ]
-    },
     "mu.demand.korea_semi_exports_prelim": {
       "version": 1,
       "active": true,
@@ -4092,9 +4076,6 @@
     ],
     "dram_rev_1201": [
       "mu.contract.dram_forecast"
-    ],
-    "ai_server_1204": [
-      "mu.demand.ai_server_outlook"
     ]
   },
   "series": {
@@ -4164,8 +4145,7 @@
       "mu.demand.korea_semi_exports_prelim": 25,
       "mu.demand.smartphone_shipments": 115,
       "mu.demand.pc_shipments": 115,
-      "mu.contract.dram_outlook": 95,
-      "mu.demand.ai_server_outlook": 95
+      "mu.contract.dram_outlook": 95
     }
   },
   "calculations": [
