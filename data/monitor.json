@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "revision": "2026-12-08-045afe97e3",
-  "updated_at": "2026-12-08T02:51:58.681Z",
+  "revision": "2026-12-08-5e0e4b0910",
+  "updated_at": "2026-12-08T23:58:25.053Z",
   "last_successful_check_at": "2026-09-20T23:50:00Z",
   "last_attempt_at": "2026-09-20T23:50:00Z",
   "financial_period": "FY2026 Q4",
@@ -15,14 +15,14 @@
     "note": "财报按新披露更新；已确认财报日程安排单公司核查，也可按需更新。行情为标注交易日收盘。"
   },
   "quote": {
-    "price": 678.1199951171875,
-    "previous_close": 727.0800170898438,
+    "price": 665.1500244140625,
+    "previous_close": 678.1199951171875,
     "high_52w": 1213.56005859375,
     "high_52w_date": "2026-06-25",
-    "as_of": "2026-12-07T21:00:00.000Z",
+    "as_of": "2026-12-08T21:00:00.000Z",
     "session": "regular_close",
     "source_id": "price_auto",
-    "checked_at": "2026-12-08T02:51:58.681Z"
+    "checked_at": "2026-12-08T23:58:25.053Z"
   },
   "overview": {
     "fact_cards": [
@@ -1373,7 +1373,7 @@
       "short_label": "MU 历史行情",
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?range=1y&interval=1d&events=splits",
       "locator": "chart.result[0] · timestamp / indicators.quote[0].close；最近两个已完成交易日，以及近 365 天内的最高日收盘。",
-      "published_at": "2026-12-07",
+      "published_at": "2026-12-08",
       "checked_at": "2026-12-08",
       "type": "行情供应商结构化数据"
     },
@@ -5537,6 +5537,12 @@
   ],
   "check_log": [
     {
+      "at": "2026-12-08T23:58:25.053Z",
+      "status": "success",
+      "scope": "quote",
+      "text": "更新 MU 2026-12-08 常规收盘；财报与新闻核查时间保持不变。"
+    },
+    {
       "at": "2026-12-08T02:51:58.681Z",
       "status": "success",
       "scope": "quote",
@@ -6129,11 +6135,6 @@
       "status": "success",
       "scope": "source_audit",
       "text": "完成现有公司、行业指标与引用逐项审校；更新原文定位和直接/间接证据标记。本次不推进行情的核查时间。"
-    },
-    {
-      "at": "2026-09-20T02:30:13Z",
-      "status": "success",
-      "text": "已核对美光最新季度材料、行业公开报告与最近交易日收盘；财报仍为 FY2026 Q3。"
     }
   ],
   "guidance": [
