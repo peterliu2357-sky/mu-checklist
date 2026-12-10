@@ -23928,5 +23928,220 @@
     "mode": "verified",
     "record_hash": "99729f209ef484d1ae86013715e753ea9ceedd90d55d9d25037f214ff149a169",
     "id": "e-2d89c7ec551acd2c86253a31d6de2e1d4af6701c62e39f0ab2e2409798e1ade9"
+  },
+  "e-3fd20cc79735d0d90a4d9aafa02ccdcb1a059a6e34829fddfbbb39a6fad8faf9": {
+    "measurement": "contract",
+    "unit": "USD",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "DDR4 1Gx8 3200 现货",
+    "values": {
+      "current": 40.8,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 40.8,
+        "scale": 1,
+        "source_unit": "USD",
+        "period": "Dec. 8, 2026 (this week)",
+        "locator": "DRAM Spot Price paragraph · mainstream chips (DDR4 1Gx8 3200MT/s) average spot price",
+        "source_id": "spot"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original documents and matched value, unit, scale, period and column to the candidate",
+      "at": "2026-12-10T01:17:22.760Z"
+    },
+    "documents": [
+      {
+        "source_id": "spot",
+        "url": "https://www.trendforce.com/news/2026/12/09/insights-memory-spot-price-update-512gb-tlc-nand-wafer-spot-prices-tumble-20-46-amid-inventory-sell-offs/",
+        "sha256": "d3889cb1365a4b615d4f41aba01698b7bcbcb8460081189eebf32f3f016c4715",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-10T01:17:17.410Z",
+        "reviewed_at": "2026-12-10T01:17:17.410Z",
+        "status": "read",
+        "locator": "DRAM Spot Price paragraph",
+        "excerpt": "The average spot price of mainstream chips (i.e., DDR4 1Gx8 3200MT/s) has dropped by 1.85% from US$41.57 last week (Dec. 2) to US$40.80 this week (Dec. 8)."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "e1eeebbaef76cfe541c54599fb232aaf416d22ace34b393c5359b0111519161d",
+    "id": "e-3fd20cc79735d0d90a4d9aafa02ccdcb1a059a6e34829fddfbbb39a6fad8faf9"
+  },
+  "e-1b390adfa7569a233b2d4a247ac02bc2d2c66a1d0b1ada38f258bd0eb49a9f70": {
+    "measurement": "contract",
+    "unit": "USD",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "DDR5 16Gb (2Gx8) 4800/5600 现货",
+    "values": {
+      "current": 56.167,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 56.167,
+        "scale": 1,
+        "source_unit": "USD",
+        "period": "Dec.9 2026 18:10 (GMT+8)",
+        "locator": "DRAM Spot Price · DDR5 16Gb (2Gx8) 4800/5600 · Session Average",
+        "source_id": "dram_spot"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original documents and matched value, unit, scale, period and column to the candidate",
+      "at": "2026-12-10T01:17:22.760Z"
+    },
+    "documents": [
+      {
+        "source_id": "dram_spot",
+        "url": "https://www.dramexchange.com/",
+        "sha256": "2fb4b415f0efd0a1932b651e71da42256494b6cfe405a873d012613ec638d55a",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-10T01:17:17.037Z",
+        "reviewed_at": "2026-12-10T01:17:17.037Z",
+        "status": "read",
+        "locator": "DRAM Spot Price table",
+        "excerpt": "DRAM Spot Price Last Update: Dec.9 2026 18:10 (GMT+8). DDR5 16Gb (2Gx8) 4800/5600: Daily High 70.00, Daily Low 39.00, Session High 70.00, Session Low 39.00, Session Average 56.167, Session Change -0.59 %."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "b946c2731422d175f2f8a27a1955fc97f4d36c70aa449481abb13a356776959b",
+    "id": "e-1b390adfa7569a233b2d4a247ac02bc2d2c66a1d0b1ada38f258bd0eb49a9f70"
+  },
+  "e-4e841a7a9f51a2ae49a6fc31b445af948802b8abae46e73131de315f0365e2ea": {
+    "measurement": "contract",
+    "unit": "USD",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "512Gb TLC 现货",
+    "values": {
+      "current": 10.069,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 10.069,
+        "scale": 1,
+        "source_unit": "USD",
+        "period": "Dec. 7, 2026 (this week)",
+        "locator": "NAND Flash Spot Price paragraph · 512Gb TLC wafers average quotation",
+        "source_id": "spot"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original documents and matched value, unit, scale, period and column to the candidate",
+      "at": "2026-12-10T01:17:22.760Z"
+    },
+    "documents": [
+      {
+        "source_id": "spot",
+        "url": "https://www.trendforce.com/news/2026/12/09/insights-memory-spot-price-update-512gb-tlc-nand-wafer-spot-prices-tumble-20-46-amid-inventory-sell-offs/",
+        "sha256": "d3889cb1365a4b615d4f41aba01698b7bcbcb8460081189eebf32f3f016c4715",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-10T01:17:17.410Z",
+        "reviewed_at": "2026-12-10T01:17:17.410Z",
+        "status": "read",
+        "locator": "NAND Flash Spot Price paragraph",
+        "excerpt": "traders are facing severe liquidity pressure and are being forced to liquidate inventory to raise cash. With inventory levels excessively high and large amounts of capital tied up, module houses and distributors are also dumping products into the market, further intensifying selling pressure. [...] Spot prices of 512Gb TLC wafers dropped by 20.46% this week (Dec. 7), with average quotations arriving at US$10.069."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "737dafe634afaecc87d090c90b196aeaa0940ca550c7a76a0fb56454ff8fb56b",
+    "id": "e-4e841a7a9f51a2ae49a6fc31b445af948802b8abae46e73131de315f0365e2ea"
+  },
+  "e-1475c1c44723382a4537a2f5eab9fe2cc274ad06cad5f8430e4a4ea217f31af6": {
+    "measurement": "end_consumption_proxy",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "五大企业 SSD 厂商收入",
+    "values": {
+      "current": "约 556.9 亿美元",
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured press release in full and matched the wording, period and scope to the candidate",
+      "at": "2026-12-10T01:17:22.760Z"
+    },
+    "documents": [
+      {
+        "source_id": "ssd",
+        "url": "https://www.trendforce.com/presscenter/news/20261207-13341.html",
+        "sha256": "0119841757d505982bf78b9565f47085ac04ed756589689b749c1b61f5763cc5",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-10T01:17:17.808Z",
+        "reviewed_at": "2026-12-10T01:17:17.808Z",
+        "status": "read",
+        "locator": "Press release 2026-12-07, paragraphs 1-2",
+        "excerpt": "Coupled with aggressive restocking activities in the Chinese market at the time and a nearly 20% QoQ increase in contract prices, the combined revenue of the global top five enterprise SSD brands (suppliers) reached US$55.69 billion, representing a 48.2% QoQ increase. TrendForce anticipates that while generative AI agent services will continue to sustain demand in 4Q26, demand in the Chinese market will decline significantly. This downturn is due to insufficient GPU supply in China, as well as tightened US regulations on data center construction in Southeast Asia and regional restrictions on computing power leasing. Consequently, the upward momentum of enterprise SSD shipments and price trends will be constrained, leading to a noticeable slowdown in industry revenue growth."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "e3a6e32a78822c1f882273ea4ebb65204909d38bd27ce83d11c892de0d482704",
+    "id": "e-1475c1c44723382a4537a2f5eab9fe2cc274ad06cad5f8430e4a4ea217f31af6"
+  },
+  "e-89cee7f39ef972bfe77053c4b909b0c258ee53aa12176a2de7adde975801aca5": {
+    "measurement": "end_consumption_proxy",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "美光企业 SSD 收入",
+    "values": {
+      "current": "约 116 亿美元",
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured press release in full and matched the wording, period and scope to the candidate",
+      "at": "2026-12-10T01:17:22.760Z"
+    },
+    "documents": [
+      {
+        "source_id": "ssd",
+        "url": "https://www.trendforce.com/presscenter/news/20261207-13341.html",
+        "sha256": "0119841757d505982bf78b9565f47085ac04ed756589689b749c1b61f5763cc5",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-10T01:17:17.808Z",
+        "reviewed_at": "2026-12-10T01:17:17.808Z",
+        "status": "read",
+        "locator": "Press release 2026-12-07, Micron paragraph",
+        "excerpt": "Ranking third, Micron posted quarterly enterprise SSD revenue of approximately US$11.6 billion. Its 66.1% QoQ growth rate was the highest among the top five brands. Because the company exited the Chinese market early and phased out low-margin mobile-related solutions to optimize its product mix and profitability, its market share has risen significantly amid the AI boom, reaching 19.3% in 3Q26."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "10a25f6a04912aeef3dcede50e5b3401c798293284c2c9e584205a2ae7445caf",
+    "id": "e-89cee7f39ef972bfe77053c4b909b0c258ee53aa12176a2de7adde975801aca5"
   }
 }
