@@ -7,7 +7,9 @@ import market from '../lib/update-core.js';
 const read=p=>JSON.parse(fs.readFileSync(p)),write=(p,v)=>fs.writeFileSync(p,JSON.stringify(v,null,2)+'\n');
 const cli=(...args)=>execFileSync(process.execPath,['scripts/monitor.mjs',...args],{stdio:'inherit'});
 const now=new Date(),date=market.marketDate(now.getTime()),session=market.isSession(date);
-if(session===false){console.log('Market holiday/weekend; no research or data changes.');process.exit(0);}
+// A weekend or holiday run still publishes the last completed session when it is unpublished: GitHub
+// starts scheduled runs hours late, so Friday's catch-up run often lands on Saturday New York time.
+if(session===false)console.log('Market holiday/weekend; checking only for an unpublished completed session.');
 if(session===null)throw new Error('Exchange calendar needs an original-source update before automated quotes resume');
 const dir='.monitor/runs/quote-'+now.toISOString().replace(/[:.]/g,'-');
 cli('plan','--scope','quote','--run',dir);
