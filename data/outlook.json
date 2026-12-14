@@ -73,7 +73,7 @@
     {
       "id": "demand",
       "title": "需求与订单",
-      "lead": "增长集中在数据中心，长约与云厂商资本开支仍在增加；但机构开始下修 AI 服务器与云资本开支预估。",
+      "lead": "增长集中在数据中心，长约、云资本开支与韩国半导体出口仍在增加；但机构开始下修 AI 服务器与云资本开支预估。",
       "points": [
         {
           "text": "增长集中在数据中心：云内存 CMBU 与核心数据中心 CDBU 两个部门合计占收入 {{mu.revenue.datacenter_share}}，CDBU 环比 {{mu.revenue.cdbu|change}}，在四个部门中最快；手机与客户端部门 MCBU 最慢，环比 {{mu.revenue.mcbu|change}}。",
@@ -143,13 +143,14 @@
           ]
         },
         {
-          "text": "月度指标仍处高位：韩国十一月半导体出口 {{mu.demand.korea_semi_exports}}，{{mu.demand.korea_semi_exports|change}}，高于十月的 {{series.mu.demand.korea_semi_exports@2026-10}} 和九月的 {{series.mu.demand.korea_semi_exports@2026-09}}，是单月新高；存储芯片出口 {{mu.demand.korea_memory_exports}}，{{mu.demand.korea_memory_exports|change}}。韩国产业通商部称存储价格涨幅有所放缓，出口增长靠数据中心需求延续。回测看的是三个月均值的同比变化是否连续回落，目前没有出现。南亚科最新月营收{{mu.demand.nanya_revenue|change}}。这些指标同时受售价和数量影响，两者无法拆分，也不等于美光出货。",
+          "text": "月度指标仍处高位：韩国十一月半导体出口 {{mu.demand.korea_semi_exports}}，{{mu.demand.korea_semi_exports|change}}，高于十月的 {{series.mu.demand.korea_semi_exports@2026-10}} 和九月的 {{series.mu.demand.korea_semi_exports@2026-09}}，是单月新高；存储芯片出口 {{mu.demand.korea_memory_exports}}，{{mu.demand.korea_memory_exports|change}}。韩国产业通商部称存储价格涨幅有所放缓，出口增长靠数据中心需求延续。十二月上旬的半导体出口初值（关税厅通关口径）{{mu.demand.korea_semi_exports_prelim|change}}，该期工作日与上年同期相同，关税厅称半导体出口为同期历史最高。回测看的是三个月均值的同比变化是否连续回落，目前没有出现。南亚科最新月营收{{mu.demand.nanya_revenue|change}}。这些指标同时受售价和数量影响，两者无法拆分，也不等于美光出货。",
           "refs": [
             "mu.demand.korea_semi_exports",
             "series.mu.demand.korea_semi_exports@2026-10",
             "series.mu.demand.korea_semi_exports@2026-09",
             "mu.demand.korea_memory_exports",
-            "mu.demand.nanya_revenue"
+            "mu.demand.nanya_revenue",
+            "mu.demand.korea_semi_exports_prelim"
           ]
         }
       ]
@@ -278,7 +279,7 @@
           ]
         },
         {
-          "text": "扩产投入在加速：美光净资本开支 {{mu.capex.net}}，占收入 {{mu.capex.revenue_ratio}}，下季指引 {{mu.capex.guidance}}，FY2027 计划{{mu.capex.next_year}}。最近一季现金资本开支同比，SK 海力士 {{eco.skhynix.capex|change}}，三星集团 {{eco.samsung.capex|change}}；SK 海力士称明年龙仁一期全面投产、投资大幅增加。长鑫存储前三季度营收{{mu.peers.cxmt_revenue|change}}，其中量价无法拆分。这些产能何时形成出货，决定供需何时转松。",
+          "text": "扩产投入在加速：美光净资本开支 {{mu.capex.net}}，占收入 {{mu.capex.revenue_ratio}}，下季指引 {{mu.capex.guidance}}，FY2027 计划{{mu.capex.next_year}}。最近一季现金资本开支同比，SK 海力士 {{eco.skhynix.capex|change}}，三星集团 {{eco.samsung.capex|change}}；SK 海力士称 2027 年龙仁一期全面投产、投资大幅增加。长鑫存储前三季度营收{{mu.peers.cxmt_revenue|change}}，其中量价无法拆分。这些产能何时形成出货，决定供需何时转松。",
           "refs": [
             "mu.capex.net",
             "mu.capex.revenue_ratio",
@@ -498,8 +499,8 @@
       }
     ]
   },
-  "generated_at": "2026-12-10T01:17:28.463Z",
-  "data_revision": "2026-12-10-827c109824",
+  "generated_at": "2026-12-14T01:23:32.738Z",
+  "data_revision": "2026-12-14-7a28b11d53",
   "financial_period": "FY2026 Q4",
   "cited": {
     "guidance.revenue": {
@@ -528,9 +529,9 @@
       "change": "+1.8%"
     },
     "mu.contract.ddr5_spot": {
-      "current": 56.167,
+      "current": 54.833,
       "previous": null,
-      "change": "日变动 −0.59%（DRAMeXchange 披露）"
+      "change": "日变动 −1.79%（DRAMeXchange 披露）"
     },
     "mu.contract.ddr4_spot": {
       "current": 40.8,
@@ -890,9 +891,14 @@
       "change": "同比 +345.6%（官方披露）"
     },
     "mu.demand.nanya_revenue": {
-      "current": 46.476051,
-      "previous": 45.091089,
-      "change": "环比 +3.1%（证交所申报）"
+      "current": 47.328491,
+      "previous": 46.476051,
+      "change": "环比 +1.8%（证交所申报）"
+    },
+    "mu.demand.korea_semi_exports_prelim": {
+      "current": 18123,
+      "previous": null,
+      "change": "同比 +243.8%（官方披露）"
     },
     "series.mu.contract.ddr5_contract@2026-09": {
       "current": 48,
@@ -1300,6 +1306,14 @@
     },
     {
       "at": "2026-12-10",
+      "call": "slowing",
+      "stance": "wait",
+      "text": "库存天数触发见顶预警；韩国半导体出口创新高；DRAM 合同价涨幅变小，现货跌势加快，NAND 现货大跌；TrendForce 预计 DRAM 2028 年转跌。",
+      "values": {},
+      "grade": null
+    },
+    {
+      "at": "2026-12-14",
       "call": "slowing",
       "stance": "wait",
       "text": "库存天数触发见顶预警；韩国半导体出口创新高；DRAM 合同价涨幅变小，现货跌势加快，NAND 现货大跌；TrendForce 预计 DRAM 2028 年转跌。",
