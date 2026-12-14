@@ -24507,5 +24507,70 @@
     "mode": "verified",
     "record_hash": "425071bfb8e8047a3b0b45448a7ac9b34ba71b69555a00eb68bbe9e4ae287d87",
     "id": "e-6058b64ea026648b7f2a7b334bbb5cfb3af2f651d59d77939e1fc610874b768b"
+  },
+  "e-05a7c81a76c31fba50ecee15b8c1ed88eafcef4df373d1bbf8be3e5ebd107ac1": {
+    "measurement": "regular_close",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "quote.mu",
+    "values": {
+      "current": null,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "price",
+        "value": 756.75,
+        "scale": 1,
+        "source_unit": "USD",
+        "period": "2026-12-11",
+        "locator": "indicators.quote[0].close · latest completed daily timestamp",
+        "source_id": "price_auto"
+      },
+      {
+        "field": "previous_close",
+        "value": 709.77001953125,
+        "scale": 1,
+        "source_unit": "USD",
+        "period": "2026-12-10",
+        "locator": "indicators.quote[0].close · previous daily timestamp",
+        "source_id": "price_auto"
+      },
+      {
+        "field": "high_52w",
+        "value": 1213.56005859375,
+        "scale": 1,
+        "source_unit": "USD",
+        "period": "2026-06-25",
+        "locator": "indicators.quote[0].close · highest completed daily close in the 365 days to the latest session",
+        "source_id": "price_auto"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Tested structured OHLC adapter: identity, currency, completed session, previous bar and split checks",
+      "at": "2026-12-14T01:36:42.353Z"
+    },
+    "documents": [
+      {
+        "source_id": "price_auto",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?range=1y&interval=1d&events=splits",
+        "sha256": "6b0abf8196124126186ded76c0023e76746257c23a1bc0a71e80782e337aab3a",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-14T01:36:42.353Z",
+        "reviewed_at": "2026-12-14T01:36:42.353Z",
+        "status": "read",
+        "locator": "chart.result[0] · timestamp / indicators.quote[0].close；最近两个已完成交易日，以及近 365 天内的最高日收盘。",
+        "excerpt": "{\"symbol\":\"MU\",\"date\":\"2026-12-11\",\"close\":756.75,\"previous_date\":\"2026-12-10\",\"previous_close\":709.77001953125,\"high_52w_date\":\"2026-06-25\",\"high_52w\":1213.56005859375}"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "41acf609a44c4c4471784451f6d6cdbc5a74154a778b2972e97d4f25d20d7f03",
+    "id": "e-05a7c81a76c31fba50ecee15b8c1ed88eafcef4df373d1bbf8be3e5ebd107ac1"
   }
 }
