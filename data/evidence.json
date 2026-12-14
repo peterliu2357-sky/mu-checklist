@@ -24273,5 +24273,239 @@
     "mode": "verified",
     "record_hash": "983e0a53e8b042f367a99c1114b6f4551a74979582622d0a688df02269f74ac0",
     "id": "e-daedab9dca8c4882773854a5507ab4a44cae212636798768057f0da8384e244f"
+  },
+  "e-b6d8142c162807da9d41f6f8af41f316889398f083ec2ec48b8e3bf4832f64ba": {
+    "measurement": "contract",
+    "unit": "USD",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "DDR5 16Gb (2Gx8) 4800/5600 现货",
+    "values": {
+      "current": 54.833,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 54.833,
+        "scale": 1,
+        "source_unit": "USD",
+        "period": "Dec.11 2026 18:10 (GMT+8)",
+        "locator": "DRAM Spot Price · DDR5 16Gb (2Gx8) 4800/5600 · Session Average",
+        "source_id": "dram_spot"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original documents and matched value, unit, scale, period and column to the candidate",
+      "at": "2026-12-14T01:13:15.198Z"
+    },
+    "documents": [
+      {
+        "source_id": "dram_spot",
+        "url": "https://www.dramexchange.com/",
+        "sha256": "85c19184c68ffb707ca9ccc23fd30d43ef356456539a89f6b0f8b9d27b303667",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-14T01:13:06.130Z",
+        "reviewed_at": "2026-12-14T01:13:06.130Z",
+        "status": "read",
+        "locator": "DRAM Spot Price table",
+        "excerpt": "DRAM Spot Price Last Update: Dec.11 2026 18:10 (GMT+8). DDR5 16Gb (2Gx8) 4800/5600: Daily High 68.00, Daily Low 38.00, Session High 68.00, Session Low 38.00, Session Average 54.833, Session Change -1.79 %."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "fdb242a26a8a73786181cd9062ad945dce54786b4a348d2e5af4aab7a36adaa8",
+    "id": "e-b6d8142c162807da9d41f6f8af41f316889398f083ec2ec48b8e3bf4832f64ba"
+  },
+  "e-23833cb811807df51ed1855d5d684c48edb53bd0af1ab1b3dc0a5115ffa50039": {
+    "measurement": "contract",
+    "unit": "USD",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "512Gb TLC 现货",
+    "values": {
+      "current": 10.069,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 10.069,
+        "scale": 1,
+        "source_unit": "USD",
+        "period": "Dec. 7, 2026 (this week)",
+        "locator": "NAND Flash Spot Price paragraph · 512Gb TLC wafers average quotation",
+        "source_id": "spot"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original documents and matched value, unit, scale, period and column to the candidate",
+      "at": "2026-12-14T01:13:15.198Z"
+    },
+    "documents": [
+      {
+        "source_id": "spot",
+        "url": "https://www.trendforce.com/news/2026/12/09/insights-memory-spot-price-update-512gb-tlc-nand-wafer-spot-prices-tumble-20-46-amid-inventory-sell-offs/",
+        "sha256": "d3889cb1365a4b615d4f41aba01698b7bcbcb8460081189eebf32f3f016c4715",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-14T01:13:06.447Z",
+        "reviewed_at": "2026-12-14T01:13:06.447Z",
+        "status": "read",
+        "locator": "NAND Flash Spot Price paragraph",
+        "excerpt": "traders are facing severe liquidity pressure and are being forced to liquidate inventory to raise cash. With inventory levels excessively high and large amounts of capital tied up, module houses and distributors are also dumping products into the market, further intensifying selling pressure. As prices continue to decline, buyers are increasingly reluctant to step in, making it unlikely that the downward trend will stabilize in the near term. Spot prices of 512Gb TLC wafers dropped by 20.46% this week (Dec. 7), with average quotations arriving at US$10.069."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "ffba6a98ccb3ca0bd8f5e939a7bfaf1cb35864a2f4ea178dc1bc0344fcfdb4b0",
+    "id": "e-23833cb811807df51ed1855d5d684c48edb53bd0af1ab1b3dc0a5115ffa50039"
+  },
+  "e-20547ca62b511816205e656d84db851317fd496a0a725092da04bd91a86c1f9c": {
+    "measurement": "end_consumption_proxy",
+    "unit": "USDm",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "韩国半导体出口月内初值（关税厅 1–10 日或 1–20 日通关口径）",
+    "values": {
+      "current": 18123,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 18123,
+        "scale": 1,
+        "source_unit": "백만 달러",
+        "period": "2026.12.1~10",
+        "locator": "PDF 第 4 页「붙임 12.1~10일 수출입 통계」□ 주요품목 · 수출(12.1.~10.) · 반도체 · 금액",
+        "source_id": "korea_customs"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original documents and matched value, unit, scale, period and column to the candidate",
+      "at": "2026-12-14T01:13:15.198Z"
+    },
+    "documents": [
+      {
+        "source_id": "korea_customs",
+        "url": "https://www.customs.go.kr/common/nttFileDownload.do?fileKey=6fcfb991ff925e875f5bfd10bdf22d72",
+        "sha256": "0338fae3c30bd16c940b3d5d742890342f781f17eb6da38fac23324306e888e1",
+        "access": "full",
+        "capture_format": "research_export",
+        "accessed_at": "2026-12-14T01:13:06.822Z",
+        "reviewed_at": "2026-12-14T01:13:06.822Z",
+        "status": "read",
+        "locator": "PDF 第 1 页要约、第 2 页조업일수注记与第 4 页「붙임 12.1~10일 수출입 통계(주요 품목 및 국가)」□ 주요품목表",
+        "excerpt": "(단위 : 백만 달러, 전년동기대비 %) 수출(12.1.~10.) 주요품목 금액 증감률 반도체 18,123 243.8 ／ 조업일수 고려 시 일평균수출액 [(’25) 8.5 일, (’26) 8.5 일] ／ 동기간(1~10일) 수출 역대최대 / 반도체(181억 달러) 수출 동기간 역대최대 ／ 반도체 수출 비중은 48.1%로 22.4%p 증가"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "6e4726705628822f898dc73407e8d9e1feda81f4b9f50dc0c1abc101314f06da",
+    "id": "e-20547ca62b511816205e656d84db851317fd496a0a725092da04bd91a86c1f9c"
+  },
+  "e-a22a49e9d8d12d6fec6128f05fc5e7ac66fc23e2e71f2b9d0c40ae3c9dcffd33": {
+    "measurement": "end_consumption_proxy",
+    "unit": "TWDb",
+    "definition_version": 1,
+    "temporal_basis": "calendar_month",
+    "accounting_basis": "as_disclosed",
+    "scope": "南亚科单月营收（与上月比较）",
+    "values": {
+      "current": 47.328491,
+      "previous": 46.476051,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 47328491,
+        "scale": 0.000001,
+        "source_unit": "千元新台币",
+        "period": "115/11",
+        "locator": "t187ap05_L · 公司代號 2408 · 資料年月 11511 · 營業收入-當月營收",
+        "source_id": "nanya_twse"
+      },
+      {
+        "field": "previous",
+        "value": 46476051,
+        "scale": 0.000001,
+        "source_unit": "千元新台币",
+        "period": "115/10",
+        "locator": "t187ap05_L · 公司代號 2408 · 資料年月 11511 · 營業收入-上月營收",
+        "source_id": "nanya_twse"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original documents and matched value, unit, scale, period and column to the candidate",
+      "at": "2026-12-14T01:13:15.198Z"
+    },
+    "documents": [
+      {
+        "source_id": "nanya_twse",
+        "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
+        "sha256": "62828658efbc4793ab2161e442296b54a3b7e912b5a4fdca62dee603fa53c057",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-14T01:13:07.146Z",
+        "reviewed_at": "2026-12-14T01:13:07.146Z",
+        "status": "read",
+        "locator": "t187ap05_L record for 公司代號 2408",
+        "excerpt": "出表日期 1151213; 資料年月 11511; 公司代號 2408; 公司名稱 南亞科; 營業收入-當月營收 47328491; 營業收入-上月營收 46476051; 營業收入-上月比較增減(%) 1.8341489469490426"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "de156134f28fd7ffb16a18a5cbcc221e83888273cdde42b1f9dbdec5a8914724",
+    "id": "e-a22a49e9d8d12d6fec6128f05fc5e7ac66fc23e2e71f2b9d0c40ae3c9dcffd33"
+  },
+  "e-86210f20d5156043f3488b5775d3a55e822515437d3c9470795695966b64026d": {
+    "measurement": "disclosure_calendar",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "dated_disclosure",
+    "accounting_basis": "not_applicable",
+    "scope": "calendar.oracle_fy2027_q2",
+    "values": {
+      "current": null,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured announcement in full and matched date, time and fiscal period to the calendar entry",
+      "at": "2026-12-14T01:13:15.198Z"
+    },
+    "documents": [
+      {
+        "source_id": "calendar_oracle_20261214",
+        "url": "https://s23.q4cdn.com/440135859/files/content_files/Earnings-Date-Announcement-Q2FY27-final.pdf",
+        "sha256": "d7ec4ed681f075ee3660bd248ef3fa41b2dd688d33f2326743dff91e8a8c2f60",
+        "access": "full",
+        "capture_format": "research_export",
+        "accessed_at": "2026-12-14T01:13:07.489Z",
+        "reviewed_at": "2026-12-14T01:13:07.489Z",
+        "status": "read",
+        "locator": "Press release, headline and first paragraph",
+        "excerpt": "Austin, Texas, December 7, 2026 -- Oracle Corporation today announced that its second quarter fiscal year 2027 results will be released on Monday, December 14th, after the close of the market. Oracle will host a conference call and live webcast at 4:00 p.m. Central Time to discuss the financial results."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "425071bfb8e8047a3b0b45448a7ac9b34ba71b69555a00eb68bbe9e4ae287d87",
+    "id": "e-86210f20d5156043f3488b5775d3a55e822515437d3c9470795695966b64026d"
   }
 }
