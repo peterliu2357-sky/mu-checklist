@@ -143,14 +143,13 @@
           ]
         },
         {
-          "text": "月度指标仍处高位：韩国十一月半导体出口 {{mu.demand.korea_semi_exports}}，{{mu.demand.korea_semi_exports|change}}，高于十月的 {{series.mu.demand.korea_semi_exports@2026-10}} 和九月的 {{series.mu.demand.korea_semi_exports@2026-09}}，是单月新高；存储芯片出口 {{mu.demand.korea_memory_exports}}，{{mu.demand.korea_memory_exports|change}}。韩国产业通商部称存储价格涨幅有所放缓，出口增长靠数据中心需求延续。十二月上旬的出口初值{{mu.demand.korea_semi_exports_prelim|change}}，该期工作日与上年同期相同，关税厅称是同期历史最高。回测看的是三个月均值的同比变化是否连续回落，目前没有出现。南亚科最新月营收{{mu.demand.nanya_revenue|change}}。这些指标同时受售价和数量影响，两者无法拆分，也不等于美光出货。",
+          "text": "月度指标仍处高位：韩国十一月半导体出口 {{mu.demand.korea_semi_exports}}，{{mu.demand.korea_semi_exports|change}}，高于十月的 {{series.mu.demand.korea_semi_exports@2026-10}} 和九月的 {{series.mu.demand.korea_semi_exports@2026-09}}，是单月新高；存储芯片出口 {{mu.demand.korea_memory_exports}}，{{mu.demand.korea_memory_exports|change}}。韩国产业通商部称存储价格涨幅有所放缓，出口增长靠数据中心需求延续。回测看的是三个月均值的同比变化是否连续回落，目前没有出现。南亚科最新月营收{{mu.demand.nanya_revenue|change}}。这些指标同时受售价和数量影响，两者无法拆分，也不等于美光出货。",
           "refs": [
             "mu.demand.korea_semi_exports",
             "series.mu.demand.korea_semi_exports@2026-10",
             "series.mu.demand.korea_semi_exports@2026-09",
             "mu.demand.korea_memory_exports",
-            "mu.demand.nanya_revenue",
-            "mu.demand.korea_semi_exports_prelim"
+            "mu.demand.nanya_revenue"
           ]
         }
       ]
@@ -499,8 +498,8 @@
       }
     ]
   },
-  "generated_at": "2026-12-14T01:13:31.208Z",
-  "data_revision": "2026-12-14-7b712d3fc6",
+  "generated_at": "2026-12-10T01:17:28.463Z",
+  "data_revision": "2026-12-10-827c109824",
   "financial_period": "FY2026 Q4",
   "cited": {
     "guidance.revenue": {
@@ -529,9 +528,9 @@
       "change": "+1.8%"
     },
     "mu.contract.ddr5_spot": {
-      "current": 54.833,
+      "current": 56.167,
       "previous": null,
-      "change": "日变动 −1.79%（DRAMeXchange 披露）"
+      "change": "日变动 −0.59%（DRAMeXchange 披露）"
     },
     "mu.contract.ddr4_spot": {
       "current": 40.8,
@@ -891,14 +890,9 @@
       "change": "同比 +345.6%（官方披露）"
     },
     "mu.demand.nanya_revenue": {
-      "current": 47.328491,
-      "previous": 46.476051,
-      "change": "环比 +1.8%（证交所申报）"
-    },
-    "mu.demand.korea_semi_exports_prelim": {
-      "current": 18123,
-      "previous": null,
-      "change": "同比 +243.8%（官方披露）"
+      "current": 46.476051,
+      "previous": 45.091089,
+      "change": "环比 +3.1%（证交所申报）"
     },
     "series.mu.contract.ddr5_contract@2026-09": {
       "current": 48,
@@ -1306,14 +1300,6 @@
     },
     {
       "at": "2026-12-10",
-      "call": "slowing",
-      "stance": "wait",
-      "text": "库存天数触发见顶预警；韩国半导体出口创新高；DRAM 合同价涨幅变小，现货跌势加快，NAND 现货大跌；TrendForce 预计 DRAM 2028 年转跌。",
-      "values": {},
-      "grade": null
-    },
-    {
-      "at": "2026-12-14",
       "call": "slowing",
       "stance": "wait",
       "text": "库存天数触发见顶预警；韩国半导体出口创新高；DRAM 合同价涨幅变小，现货跌势加快，NAND 现货大跌；TrendForce 预计 DRAM 2028 年转跌。",
