@@ -24637,5 +24637,425 @@
     "mode": "verified",
     "record_hash": "6f87f6e76b4bc779a3b693045b1d79407392adad066ec0640556f07c8f15f0dc",
     "id": "e-4741c8326114521b396851ce777800bfc7900825ed53010476bfccf82b065b7b"
+  },
+  "e-128236e58427a767f3d262149a4318c659bd1f66ddeb40c07598ff9350a70a11": {
+    "measurement": "revenue",
+    "unit": "USDm",
+    "definition_version": 1,
+    "temporal_basis": "quarter",
+    "accounting_basis": "as_disclosed",
+    "scope": "OCI 收入",
+    "values": {
+      "current": 10037,
+      "previous": 4079,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 10037,
+        "scale": 1,
+        "source_unit": "$ in millions",
+        "period": "Fiscal 2027 Q2",
+        "locator": "Supplemental Analysis of GAAP Revenues · Cloud Revenues by Offerings · Cloud infrastructure · Fiscal 2027 Q2",
+        "source_id": "eco_oracle"
+      },
+      {
+        "field": "previous",
+        "value": 4079,
+        "scale": 1,
+        "source_unit": "$ in millions",
+        "period": "Fiscal 2026 Q2",
+        "locator": "Supplemental Analysis of GAAP Revenues · Cloud Revenues by Offerings · Cloud infrastructure · Fiscal 2026 Q2",
+        "source_id": "eco_oracle"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original documents and matched value, unit, scale, period and column to the candidate",
+      "at": "2026-12-15T22:10:36.243Z"
+    },
+    "documents": [
+      {
+        "source_id": "eco_oracle",
+        "url": "https://s23.q4cdn.com/440135859/files/content_files/2q27-pressrelease-December_FINAL.pdf",
+        "sha256": "68a52bf10a1aa25d28cb9ec809f09b789eeef781aeaf08ac4caf927355c895b3",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-15T22:10:32.567Z",
+        "reviewed_at": "2026-12-15T22:10:32.567Z",
+        "status": "read",
+        "locator": "Supplemental Analysis of GAAP Revenues ($ in millions) · Cloud Revenues by Offerings",
+        "excerpt": "Cloud infrastructure: Fiscal 2026 Q1 3,347, Q2 4,079, Q3 4,888, Q4 5,787, TOTAL 18,101; Fiscal 2027 Q1 7,388, Q2 10,037. As reported growth Q2 FY2027: 146%."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "f210f32e0c761922dd5a01de03551de8a4f418ecc86cb253ff6979882cb124cb",
+    "id": "e-128236e58427a767f3d262149a4318c659bd1f66ddeb40c07598ff9350a70a11"
+  },
+  "e-8e80a676e3366aa70184e9b7ffd6a67eca777a9bd88155f5bc0e03049b746df9": {
+    "measurement": "operating_profit",
+    "unit": "USDm",
+    "definition_version": 1,
+    "temporal_basis": "quarter",
+    "accounting_basis": "gaap",
+    "scope": "集团 GAAP 营业利润",
+    "values": {
+      "current": 7430,
+      "previous": 4731,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 7430,
+        "scale": 1,
+        "source_unit": "$ in millions",
+        "period": "Three Months Ended November 30, 2026",
+        "locator": "Condensed Consolidated Statements of Operations · OPERATING INCOME · 2026",
+        "source_id": "eco_oracle"
+      },
+      {
+        "field": "previous",
+        "value": 4731,
+        "scale": 1,
+        "source_unit": "$ in millions",
+        "period": "Three Months Ended November 30, 2025",
+        "locator": "Condensed Consolidated Statements of Operations · OPERATING INCOME · 2025",
+        "source_id": "eco_oracle"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original documents and matched value, unit, scale, period and column to the candidate",
+      "at": "2026-12-15T22:10:36.243Z"
+    },
+    "documents": [
+      {
+        "source_id": "eco_oracle",
+        "url": "https://s23.q4cdn.com/440135859/files/content_files/2q27-pressrelease-December_FINAL.pdf",
+        "sha256": "68a52bf10a1aa25d28cb9ec809f09b789eeef781aeaf08ac4caf927355c895b3",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-15T22:10:32.567Z",
+        "reviewed_at": "2026-12-15T22:10:32.567Z",
+        "status": "read",
+        "locator": "Q2 Fiscal 2027 Financial Results · Condensed Consolidated Statements of Operations ($ in millions) · Three Months Ended November 30",
+        "excerpt": "OPERATING INCOME 7,430 34% 4,731 29% 57% 57%"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "2f4a0a9f9c2a47a8e5f7362bac0dd41308f52e0ef9a1142d4e3030662253ceb4",
+    "id": "e-8e80a676e3366aa70184e9b7ffd6a67eca777a9bd88155f5bc0e03049b746df9"
+  },
+  "e-cae648e923b7f357bb7b85999f265e42eb9edb5871dc480016a6e9f4fc47e25a": {
+    "measurement": "capex",
+    "unit": "USDm",
+    "definition_version": 1,
+    "temporal_basis": "quarter",
+    "accounting_basis": "as_disclosed",
+    "scope": "集团现金资本开支",
+    "values": {
+      "current": 30825,
+      "previous": 12033,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 30825,
+        "scale": 1,
+        "source_unit": "$ in millions",
+        "period": "Fiscal 2027 Q2",
+        "locator": "Free Cash Flow table · Capital Expenditures · Fiscal 2027 Q2",
+        "source_id": "eco_oracle"
+      },
+      {
+        "field": "previous",
+        "value": 12033,
+        "scale": 1,
+        "source_unit": "$ in millions",
+        "period": "Fiscal 2026 Q2",
+        "locator": "Free Cash Flow table · Capital Expenditures · Fiscal 2026 Q2",
+        "source_id": "eco_oracle"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original documents and matched value, unit, scale, period and column to the candidate",
+      "at": "2026-12-15T22:10:36.243Z"
+    },
+    "documents": [
+      {
+        "source_id": "eco_oracle",
+        "url": "https://s23.q4cdn.com/440135859/files/content_files/2q27-pressrelease-December_FINAL.pdf",
+        "sha256": "68a52bf10a1aa25d28cb9ec809f09b789eeef781aeaf08ac4caf927355c895b3",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-15T22:10:32.567Z",
+        "reviewed_at": "2026-12-15T22:10:32.567Z",
+        "status": "read",
+        "locator": "Free Cash Flow ($ in millions) and Net Cash Outlay for Capital Expenditures tables; release body",
+        "excerpt": "Capital Expenditures: Fiscal 2026 Q1 (8,502), Q2 (12,033), Q3 (18,635), Q4 (16,493), TOTAL (55,663); Fiscal 2027 Q1 (28,499), Q2 (30,825). Net Cash Outlay for Capital Expenditures Fiscal 2027 Q2: 25,493. Body: Early delivery of datacenter capacity brought forward related capital expenditures."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "0a2365cbad6383547885cb876454f8250a3305a6a88528980151e614a381a946",
+    "id": "e-cae648e923b7f357bb7b85999f265e42eb9edb5871dc480016a6e9f4fc47e25a"
+  },
+  "e-3b6efc6a708af7067f173f0b63673deb1dc8db7621c10c5982f4458d57a67f76": {
+    "measurement": "ocf",
+    "unit": "USDm",
+    "definition_version": 1,
+    "temporal_basis": "quarter",
+    "accounting_basis": "as_disclosed",
+    "scope": "集团经营现金流",
+    "values": {
+      "current": 6407,
+      "previous": 2066,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 6407,
+        "scale": 1,
+        "source_unit": "$ in millions",
+        "period": "Fiscal 2027 Q2",
+        "locator": "Free Cash Flow table · GAAP Operating Cash Flow · Fiscal 2027 Q2",
+        "source_id": "eco_oracle"
+      },
+      {
+        "field": "previous",
+        "value": 2066,
+        "scale": 1,
+        "source_unit": "$ in millions",
+        "period": "Fiscal 2026 Q2",
+        "locator": "Free Cash Flow table · GAAP Operating Cash Flow · Fiscal 2026 Q2",
+        "source_id": "eco_oracle"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original documents and matched value, unit, scale, period and column to the candidate",
+      "at": "2026-12-15T22:10:36.243Z"
+    },
+    "documents": [
+      {
+        "source_id": "eco_oracle",
+        "url": "https://s23.q4cdn.com/440135859/files/content_files/2q27-pressrelease-December_FINAL.pdf",
+        "sha256": "68a52bf10a1aa25d28cb9ec809f09b789eeef781aeaf08ac4caf927355c895b3",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-15T22:10:32.567Z",
+        "reviewed_at": "2026-12-15T22:10:32.567Z",
+        "status": "read",
+        "locator": "Free Cash Flow ($ in millions) and Net Cash Outlay for Capital Expenditures tables",
+        "excerpt": "GAAP Operating Cash Flow: Fiscal 2026 Q1 8,140, Q2 2,066, Q3 7,151, Q4 14,620, TOTAL 31,977; Fiscal 2027 Q1 23,103, Q2 6,407. Less: Customer Prepayments (3): Fiscal 2026 Q4 (4,592); Fiscal 2027 Q1 (11,363), Q2 (504)."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "dbe59631150ec20f46f47766790947f829baebfa4f9e4aabaa95ec7bee1e6269",
+    "id": "e-3b6efc6a708af7067f173f0b63673deb1dc8db7621c10c5982f4458d57a67f76"
+  },
+  "e-80de1b03bf28bda2001b2a45843dd0be8038b252f67618f233eb1df77ace10db": {
+    "measurement": "outlook",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "target_period",
+    "accounting_basis": "as_disclosed",
+    "scope": "云收入同比（IaaS + SaaS）",
+    "values": {
+      "current": null,
+      "previous": null,
+      "value": "+75%–81%",
+      "summary": "美元口径；固定汇率为 +77%–83%。本季实际增长 80%。"
+    },
+    "raw_inputs": [],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original documents in full and matched the statement, period and speaker to the candidate",
+      "at": "2026-12-15T22:10:36.243Z"
+    },
+    "documents": [
+      {
+        "source_id": "eco_oracle",
+        "url": "https://s23.q4cdn.com/440135859/files/content_files/2q27-pressrelease-December_FINAL.pdf",
+        "sha256": "68a52bf10a1aa25d28cb9ec809f09b789eeef781aeaf08ac4caf927355c895b3",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-15T22:10:32.567Z",
+        "reviewed_at": "2026-12-15T22:10:32.567Z",
+        "status": "read",
+        "locator": "Guidance for Q3 FY 2027; headline bullets",
+        "excerpt": "Total Cloud revenue is expected to grow between 77% and 83% in constant currency and between 75% and 81% in USD. ／ Q2 Total Cloud Revenues up 80% in USD and constant currency to $14.3 billion"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "7b5428ad4ec08a4c97ce68067edd7cf3ef05bc83a3b20d0166792fde2331be14",
+    "id": "e-80de1b03bf28bda2001b2a45843dd0be8038b252f67618f233eb1df77ace10db"
+  },
+  "e-f57b2b8afdc364dd295738af48225b113fba51f872ebf66196e4aada82cf8a0e": {
+    "measurement": "revenue",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "target_period",
+    "accounting_basis": "as_disclosed",
+    "scope": "集团全年收入",
+    "values": {
+      "current": null,
+      "previous": null,
+      "value": "高于 900 亿美元",
+      "summary": "公司维持全年指引；并重申 FY2030 收入 2,250 亿美元以上的中期展望。"
+    },
+    "raw_inputs": [],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original documents in full and matched the statement, period and speaker to the candidate",
+      "at": "2026-12-15T22:10:36.243Z"
+    },
+    "documents": [
+      {
+        "source_id": "eco_oracle",
+        "url": "https://s23.q4cdn.com/440135859/files/content_files/2q27-pressrelease-December_FINAL.pdf",
+        "sha256": "68a52bf10a1aa25d28cb9ec809f09b789eeef781aeaf08ac4caf927355c895b3",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-15T22:10:32.567Z",
+        "reviewed_at": "2026-12-15T22:10:32.567Z",
+        "status": "read",
+        "locator": "Guidance for Full FY 2027; body, medium-term outlook",
+        "excerpt": "For fiscal year 2027, Oracle continues to expect total revenue above $90 billion and non-GAAP earnings per share above $8.10. ／ Oracle reaffirms the medium-term outlook presented at Investor Day. ... Oracle continues to expect total revenue of $225 billion or more in fiscal year 2030"
+      },
+      {
+        "source_id": "eco_oracle_prior",
+        "url": "https://s23.q4cdn.com/440135859/files/content_files/1q27-pressrelease-September_FINAL.pdf",
+        "sha256": "49cd67ba5ab0f0fd74da84d3fbe9c897d5bb8fbfcda5eb24934beeea8e203090",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-15T22:10:33.234Z",
+        "reviewed_at": "2026-12-15T22:10:33.234Z",
+        "status": "read",
+        "locator": "Guidance for Full FY 2027",
+        "excerpt": "For fiscal year 2027, we now expect total revenue to be at least $90 billion"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "615e4f8ab1d44c2164dccdd0882b42c0af8f82b49f6cd891232a682762e2682d",
+    "id": "e-f57b2b8afdc364dd295738af48225b113fba51f872ebf66196e4aada82cf8a0e"
+  },
+  "e-0ebb6dd180f1f0c150eeecfae1e0cb89617a3bbba08223a71fbc9cabaa0c8cbc": {
+    "measurement": "outlook",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "target_period",
+    "accounting_basis": "as_disclosed",
+    "scope": "集团现金资本开支",
+    "values": {
+      "current": null,
+      "previous": null,
+      "value": "900–950 亿美元",
+      "summary": "公司维持全年指引，净现金投入约 700 亿美元，称本季开支提前不改变全年总额；CFO 称第三、四财季各季的资本开支都会低于本季。"
+    },
+    "raw_inputs": [],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original documents in full and matched the statement, period and speaker to the candidate",
+      "at": "2026-12-15T22:10:36.243Z"
+    },
+    "documents": [
+      {
+        "source_id": "eco_oracle",
+        "url": "https://s23.q4cdn.com/440135859/files/content_files/2q27-pressrelease-December_FINAL.pdf",
+        "sha256": "68a52bf10a1aa25d28cb9ec809f09b789eeef781aeaf08ac4caf927355c895b3",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-15T22:10:32.567Z",
+        "reviewed_at": "2026-12-15T22:10:32.567Z",
+        "status": "read",
+        "locator": "Release body, cash flow paragraph",
+        "excerpt": "Oracle does not expect this shift in capital expenditures timing to impact overall spending for the full year and reaffirms its full-year fiscal 2027 capital expenditures guidance of $90 to $95 billion and net cash outlay for capital expenditures of approximately $70 billion"
+      },
+      {
+        "source_id": "eco_oracle_call",
+        "url": "https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf",
+        "sha256": "ac7123d56e4f54ac1223ddd24bdd36551c60449053dbfde361fdb63b9fa92c3d",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-15T22:10:32.897Z",
+        "reviewed_at": "2026-12-15T22:10:32.897Z",
+        "status": "read",
+        "locator": "CFO Hilary Maxson, prepared remarks on cash flows",
+        "excerpt": "We wouldn't expect a similar pull-forward of CapEx for the remainder of this year, so CapEx in our Q3 and Q4 will be lighter. We continue to expect $90 billion to $95 billion of CapEx in fiscal 2027, approximately $70 billion in net cash"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "6086b3d921ccb01f167e345bad89cd82d027a4d57201a287c44018a2daacdf27",
+    "id": "e-0ebb6dd180f1f0c150eeecfae1e0cb89617a3bbba08223a71fbc9cabaa0c8cbc"
+  },
+  "e-a04cc5e3f8c4fee8166851f2d3d821fd4f47faa7ce4953a70f7c4954676b8210": {
+    "measurement": "outlook",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "target_period",
+    "accounting_basis": "as_disclosed",
+    "scope": "AI 云供需",
+    "values": {
+      "current": null,
+      "previous": null,
+      "value": null,
+      "summary": "CFO 称算力需求仍超过供给，当季新签云基础设施合同 420 亿美元。季末 RPO 为 6,380 亿美元，同比增加 1,150 亿美元，但低于上季末的 6,640 亿美元：部分合同已转为收入，另在美国商务部关于远程使用先进芯片的新规后取消或移除了部分合同（金额未披露）。CFO 称季内已用新签合同补回其中大部分价值，其余在季后的 12 月头几周补齐、未计入季末 RPO，预计不再因该规定作重大调整。CEO 另称微软未续租一个早期 GPU 集群，Oracle 已加价转租给新客户；GPU 利用率为 98%。"
+    },
+    "raw_inputs": [],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original documents in full and matched the statement, period and speaker to the candidate",
+      "at": "2026-12-15T22:10:36.243Z"
+    },
+    "documents": [
+      {
+        "source_id": "eco_oracle",
+        "url": "https://s23.q4cdn.com/440135859/files/content_files/2q27-pressrelease-December_FINAL.pdf",
+        "sha256": "68a52bf10a1aa25d28cb9ec809f09b789eeef781aeaf08ac4caf927355c895b3",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-15T22:10:32.567Z",
+        "reviewed_at": "2026-12-15T22:10:32.567Z",
+        "status": "read",
+        "locator": "Remaining Performance Obligations",
+        "excerpt": "Remaining Performance Obligations, or RPO, ended the quarter at $638 billion, up $115 billion year-over-year. Customer demand remained very strong. During the quarter, new Cloud Infrastructure contracts totaling $42 billion were signed with Google, Meta and several other customers."
+      },
+      {
+        "source_id": "eco_oracle_call",
+        "url": "https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf",
+        "sha256": "ac7123d56e4f54ac1223ddd24bdd36551c60449053dbfde361fdb63b9fa92c3d",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-15T22:10:32.897Z",
+        "reviewed_at": "2026-12-15T22:10:32.897Z",
+        "status": "read",
+        "locator": "CFO Hilary Maxson, prepared remarks on RPO and answers to two RPO questions; CEO Clay Magouyrk, prepared remarks",
+        "excerpt": "the market for compute continues to be very strong with demand outpacing supply. Within this strong demand environment, we booked $42 billion in new Cloud Infrastructure contracts during the quarter ... we recognize quite a bit of revenue out of our RPO as we delivered capacity, and we also removed certain contracts in accordance with new regulations. Net-net due to strong demand, we were able to replace a majority of the value of those removed contracts within the quarter itself at similar or better terms, and we signed additional new contracts to replace the remainder in the first weeks of December ／ we canceled some certain contracts or removed them from our RPO following an update in regulations. We don't expect other material adjustments to the RPO going forward as a result of at least the regulations as we understand them today. ／ RPO at the end of this Q2 does reflect the removal of certain contracts following the US Department of Commerce's new interim final rule addressing remote access to advanced semiconductors. ... after the quarter has closed, so that wouldn't be reflected in those RPO numbers yet, we've closed enough contracts in value to close off the entirety of the value ／ CEO Clay Magouyrk: GPU fleet utilization remained at a very high 98%. ... Microsoft told us months ago they would not be renewing their cluster. Before the GPUs were even returned, we resold the cluster at a 12% premium to what Microsoft was paying us."
+      },
+      {
+        "source_id": "eco_oracle_prior",
+        "url": "https://s23.q4cdn.com/440135859/files/content_files/1q27-pressrelease-September_FINAL.pdf",
+        "sha256": "49cd67ba5ab0f0fd74da84d3fbe9c897d5bb8fbfcda5eb24934beeea8e203090",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-15T22:10:33.234Z",
+        "reviewed_at": "2026-12-15T22:10:33.234Z",
+        "status": "read",
+        "locator": "Remaining Performance Obligations",
+        "excerpt": "Oracle booked more than $30 billion of additional AI cloud contracts in Q1 increasing its RPO to $664 billion."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "8e2ae9fe49dbc17ba66064911899bfcee4c48e6958f341d94d2b8b4462ad683a",
+    "id": "e-a04cc5e3f8c4fee8166851f2d3d821fd4f47faa7ce4953a70f7c4954676b8210"
   }
 }
