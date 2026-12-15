@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "scope": "company:oracle",
+  "base_commit": "2bb89e8ec08c1872a0c7e683fdf55faac214f996",
+  "base_revision": "2026-12-15-f198c4dd5b",
+  "base_sha256": "d1403b9120c50e36b2474fba9f480764962d8b036a8f9eec98b43995aa62d6a4",
+  "catalog_sha256": "1b32f2ea9cc30eb8b726e359651f463edf8a31ff9f306fa97735771e2cf21e68",
+  "created_at": "2026-12-15T22:04:21.965Z",
+  "completed_at": "2026-12-15T22:04:28.855Z",
+  "state": "verified",
+  "targets": null,
+  "coverage": [
+    {
+      "key": "company:oracle",
+      "status": "verified",
+      "evidence": [
+        "eco_oracle",
+        "eco_oracle_call",
+        "eco_oracle_prior"
+      ],
+      "reviewed_at": "2026-12-15T22:04:28.469Z",
+      "latest_disclosure": {
+        "url": "https://s23.q4cdn.com/440135859/files/content_files/2q27-pressrelease-December_FINAL.pdf",
+        "published_at": "2026-12-14"
+      },
+      "reason": "已读取 Oracle FY2027 Q2 财报（12-14 发布，含 FY2026 Q2 对比列）与电话会文字稿：OCI 收入、集团 GAAP 营业利润、现金资本开支与经营现金流按 FY2027 Q2 / FY2026 Q2 更新。公司给出 FY2027 Q3 云收入指引，维持全年收入高于 900 亿美元与全年资本开支 900–950 亿美元的指引。季末 RPO 6,380 亿美元，低于上季末的 6,640 亿美元（上季财报）：公司确认收入并因法规更新移除部分合同，称已基本重新签约。10 月 28 日投资者日与 11 月的 200 亿美元股票和票据发行已在财报正文中复述，本站无对应指标。下一次财报日期尚未公布。",
+      "finding": "new_disclosure"
+    }
+  ],
+  "reads": [
+    {
+      "source_id": "eco_oracle",
+      "url": "https://s23.q4cdn.com/440135859/files/content_files/2q27-pressrelease-December_FINAL.pdf",
+      "sha256": "68a52bf10a1aa25d28cb9ec809f09b789eeef781aeaf08ac4caf927355c895b3",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-15T22:04:24.556Z",
+      "reviewed_at": "2026-12-15T22:04:24.556Z",
+      "status": "read"
+    },
+    {
+      "source_id": "eco_oracle_call",
+      "url": "https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf",
+      "sha256": "ac7123d56e4f54ac1223ddd24bdd36551c60449053dbfde361fdb63b9fa92c3d",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-15T22:04:24.913Z",
+      "reviewed_at": "2026-12-15T22:04:24.913Z",
+      "status": "read"
+    },
+    {
+      "source_id": "eco_oracle_prior",
+      "url": "https://s23.q4cdn.com/440135859/files/content_files/1q27-pressrelease-September_FINAL.pdf",
+      "sha256": "49cd67ba5ab0f0fd74da84d3fbe9c897d5bb8fbfcda5eb24934beeea8e203090",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-15T22:04:25.287Z",
+      "reviewed_at": "2026-12-15T22:04:25.287Z",
+      "status": "read"
+    }
+  ],
+  "report_bundle": [
+    "oracle"
+  ],
+  "publication_corrections": [],
+  "technology_reviews": [],
+  "result": "success",
+  "artifact_sha256": "6ccb72c6b07330cf2627f82433db713609c0387450a6573e473d1eef64b6e00b",
+  "ledger_sha256": "5bb1317d7a27868018e66eb161d74c535efc22eba2252c9f553bc617b260a01c",
+  "evidence_sha256": "c6d253d8c77680da43a4cd4cb43a2ccbbf6e1513d192b6d3099025eaad52b9b4"
+}

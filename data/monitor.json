@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "revision": "2026-12-15-f198c4dd5b",
-  "updated_at": "2026-12-15T10:41:09.456Z",
+  "revision": "2026-12-15-0fb379bda0",
+  "updated_at": "2026-12-15T22:04:28.855Z",
   "last_successful_check_at": "2026-09-20T23:50:00Z",
   "last_attempt_at": "2026-09-20T23:50:00Z",
   "financial_period": "FY2026 Q4",
@@ -658,12 +658,12 @@
       "type": "公司原始披露"
     },
     "eco_oracle": {
-      "label": "Oracle FY2027 Q1 财报与指引",
+      "label": "Oracle FY2027 Q2 财报与指引",
       "short_label": "Oracle 财报",
-      "url": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-Announces-Q1-Results-Driven-by-Triple-Digit-Growth-in-Cloud-Infrastructure-Revenues/default.aspx?send_id=slate-b20260911-084845",
-      "published_at": "2026-09-10",
-      "checked_at": "2026-09-20",
-      "locator": "Cloud Revenues by Offerings / Statements of Operations / Free Cash Flow；FY2027 Q1 对 FY2026 Q1；Guidance。",
+      "url": "https://s23.q4cdn.com/440135859/files/content_files/2q27-pressrelease-December_FINAL.pdf",
+      "published_at": "2026-12-14",
+      "checked_at": "2026-12-15",
+      "locator": "正文（Remaining Performance Obligations、资本开支与指引）/ Statements of Operations / Free Cash Flow / Net Cash Outlay for Capital Expenditures / Cloud Revenues by Offerings；FY2027 Q2 对 FY2026 Q2。",
       "type": "公司原始披露"
     },
     "eco_nvidia": {
@@ -4292,6 +4292,24 @@
       "checked_at": "2026-12-14",
       "type": "公司日程",
       "locator": "公告正文：second quarter fiscal year 2027 results 于 Monday, December 14th 收盘后发布，4:00 p.m. Central Time 召开电话会。"
+    },
+    "eco_oracle_call": {
+      "label": "Oracle FY2027 Q2 业绩电话会文字稿",
+      "short_label": "Oracle 电话会",
+      "url": "https://s23.q4cdn.com/440135859/files/content_files/Oracle_Q2_FY2027_Transcript.pdf",
+      "published_at": "2026-12-14",
+      "checked_at": "2026-12-15",
+      "locator": "CFO 开场发言（RPO、现金流与资本开支）；CEO 开场发言；问答中关于 RPO 合同移除与需求的回答。",
+      "type": "公司原始披露"
+    },
+    "eco_oracle_prior": {
+      "label": "Oracle FY2027 Q1 财报",
+      "short_label": "Oracle 上季财报",
+      "url": "https://s23.q4cdn.com/440135859/files/content_files/1q27-pressrelease-September_FINAL.pdf",
+      "published_at": "2026-09-10",
+      "checked_at": "2026-12-15",
+      "locator": "Remaining Performance Obligations：FY2027 Q1 末 RPO 为 6,640 亿美元。",
+      "type": "公司原始披露"
     }
   },
   "metrics": [
@@ -5861,6 +5879,12 @@
   ],
   "check_log": [
     {
+      "at": "2026-12-15T22:04:28.855Z",
+      "status": "success",
+      "scope": "company:oracle",
+      "text": "核查范围：company:oracle；完成 1 / 1 项。"
+    },
+    {
       "at": "2026-12-15T10:41:09.456Z",
       "status": "success",
       "scope": "quote",
@@ -6453,12 +6477,6 @@
       "status": "success",
       "scope": "batch",
       "text": "更新 DRAM 现货与供需资料，并新增五条 AI 基础设施、产品和应用动态；公司财报数据保持不变。"
-    },
-    {
-      "at": "2026-09-23T23:48:22.182Z",
-      "status": "success",
-      "scope": "discovery",
-      "text": "完成行业与全部新闻入口查新；发现需录入的新行业和 AI 动态，未发现新财报、临时指引、预告、重列或更正。"
     }
   ],
   "guidance": [
@@ -7003,63 +7021,63 @@
         "ticker": "ORCL",
         "group": "cloud",
         "role": "云计算",
-        "period": "FY2027 Q1",
-        "previous_period": "FY2026 Q1",
-        "period_end": "2026-08-31",
-        "published_at": "2026-09-10",
-        "checked_at": "2026-09-20",
+        "period": "FY2027 Q2",
+        "previous_period": "FY2026 Q2",
+        "period_end": "2026-11-30",
+        "published_at": "2026-12-14",
+        "checked_at": "2026-12-15",
         "scope": "OCI 为基础设施云；利润、资本开支及现金流采用集团口径。",
         "metrics": [
           {
             "id": "revenue",
             "label": "OCI 收入",
-            "current": 7388,
-            "previous": 3347,
+            "current": 10037,
+            "previous": 4079,
             "unit": "USDm",
             "source_ids": [
               "eco_oracle"
             ],
-            "location": "Cloud Revenues by Offerings · Cloud infrastructure；FY2027 Q1 / FY2026 Q1。",
+            "location": "Cloud Revenues by Offerings · Cloud infrastructure；FY2027 Q2 / FY2026 Q2。",
             "note": "",
             "evidence_type": "direct"
           },
           {
             "id": "profit",
             "label": "集团 GAAP 营业利润",
-            "current": 6728,
-            "previous": 4277,
+            "current": 7430,
+            "previous": 4731,
             "unit": "USDm",
             "source_ids": [
               "eco_oracle"
             ],
-            "location": "Statements of Operations · Operating income；Three Months Ended August 31。",
+            "location": "Statements of Operations · Operating income；Three Months Ended November 30。",
             "note": "",
             "evidence_type": "direct"
           },
           {
             "id": "capex",
             "label": "集团现金资本开支",
-            "current": 28499,
-            "previous": 8502,
+            "current": 30825,
+            "previous": 12033,
             "unit": "USDm",
             "source_ids": [
               "eco_oracle"
             ],
-            "location": "Free Cash Flow 表 · Capital Expenditures；FY2027 Q1 / FY2026 Q1。",
-            "note": "现金资本开支总额。另披露的净现金投入会扣减供应商融资和特定客户预付款。",
+            "location": "Free Cash Flow 表 · Capital Expenditures；FY2027 Q2 / FY2026 Q2。",
+            "note": "现金资本开支总额；公司称数据中心提前交付使相关开支提前发生。扣除短期融资与客户预付款后的净现金投入为 254.93 亿美元。",
             "evidence_type": "direct"
           },
           {
             "id": "ocf",
             "label": "集团经营现金流",
-            "current": 23103,
-            "previous": 8140,
+            "current": 6407,
+            "previous": 2066,
             "unit": "USDm",
             "source_ids": [
               "eco_oracle"
             ],
-            "location": "Statements of Cash Flows · Net cash provided by operating activities / Increase in deferred revenues from customer prepayments with a significant financing component；Three Months Ended August 31。",
-            "note": "当季包含具有重大融资成分的客户预付款所带来的递延收入增加 113.63 亿美元。",
+            "location": "Free Cash Flow 表 · GAAP Operating Cash Flow；Net Cash Outlay 表 · Customer Prepayments；FY2027 Q2 / FY2026 Q2。",
+            "note": "当季客户预付款仅 5.04 亿美元，上一季为 113.63 亿美元；公司称预付款按合同收取，各季不均。",
             "evidence_type": "direct"
           }
         ],
@@ -7068,52 +7086,72 @@
             "id": "cloud",
             "label": "云收入同比（IaaS + SaaS）",
             "type": "numeric",
-            "value": "+65%–71%",
-            "summary": "美元口径；固定汇率为 +64%–70%。",
+            "value": "+75%–81%",
+            "summary": "美元口径；固定汇率为 +77%–83%。本季实际增长 80%。",
             "prior_guidance": "",
-            "period": "FY2027 Q2",
-            "issued_at": "2026-09-10",
+            "period": "FY2027 Q3",
+            "issued_at": "2026-12-14",
             "speaker": "Oracle 管理层",
             "kind": "公司指引",
             "evidence_type": "direct",
             "source_ids": [
               "eco_oracle"
             ],
-            "location": "Guidance for Q2 FY2027 · Total Cloud revenue。"
+            "location": "Guidance for Q3 FY 2027 · Total Cloud revenue；摘要 · Q2 Total Cloud Revenues。"
           },
           {
             "id": "revenue",
             "label": "集团全年收入",
             "type": "numeric",
-            "value": "至少 900 亿美元",
-            "summary": "",
+            "value": "高于 900 亿美元",
+            "summary": "公司维持全年指引；并重申 FY2030 收入 2,250 亿美元以上的中期展望。",
             "prior_guidance": "",
             "period": "FY2027",
-            "issued_at": "2026-09-10",
+            "issued_at": "2026-12-14",
             "speaker": "Oracle 管理层",
             "kind": "公司指引",
             "evidence_type": "direct",
             "source_ids": [
               "eco_oracle"
             ],
-            "location": "Guidance for Full FY2027。"
+            "location": "Guidance for Full FY 2027；正文 medium-term outlook。"
+          },
+          {
+            "id": "capex",
+            "label": "集团全年资本开支",
+            "type": "numeric",
+            "value": "900–950 亿美元",
+            "summary": "公司维持全年指引，净现金投入约 700 亿美元；CFO 称本季的提前不改变全年总额，第三、四财季资本开支会低于本季。",
+            "prior_guidance": "",
+            "period": "FY2027",
+            "issued_at": "2026-12-14",
+            "speaker": "Oracle 管理层",
+            "kind": "公司指引",
+            "evidence_type": "direct",
+            "source_ids": [
+              "eco_oracle",
+              "eco_oracle_call"
+            ],
+            "location": "财报正文 · full-year fiscal 2027 capital expenditures guidance；电话会 CFO 开场发言。"
           },
           {
             "id": "demand",
             "label": "AI 云供需",
             "type": "text",
             "value": null,
-            "summary": "公司称 AI 训练与推理需求的增长仍快于供给。",
+            "summary": "CFO 称算力需求仍超过供给，当季新签云基础设施合同 420 亿美元。季末 RPO 为 6,380 亿美元，同比增加 1,150 亿美元，但低于上季末的 6,640 亿美元：公司确认了收入，并因法规更新移除部分合同；CFO 称大部分价值已在季内重新签约，其余在 12 月初补齐。",
             "prior_guidance": "",
-            "period": "截至 2026-09-10",
-            "issued_at": "2026-09-10",
-            "speaker": "Oracle 管理层",
+            "period": "截至 2026-12-14",
+            "issued_at": "2026-12-14",
+            "speaker": "CFO Hilary Maxson",
             "kind": "管理层观察",
             "evidence_type": "direct",
             "source_ids": [
-              "eco_oracle"
+              "eco_oracle",
+              "eco_oracle_call",
+              "eco_oracle_prior"
             ],
-            "location": "Remaining Performance Obligations。"
+            "location": "财报 Remaining Performance Obligations；电话会 CFO 开场发言与 RPO 问答；上季财报 Remaining Performance Obligations。"
           }
         ],
         "notes": [
