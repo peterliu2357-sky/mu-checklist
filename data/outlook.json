@@ -73,7 +73,7 @@
     {
       "id": "demand",
       "title": "需求与订单",
-      "lead": "增长集中在数据中心，云资本开支与韩国半导体出口仍在增加；但 Oracle 待履约合同额环比下降，机构下修数据中心预估。",
+      "lead": "增长集中在数据中心，长约、云资本开支与韩国半导体出口仍在增加；但机构开始下修 AI 服务器与云资本开支预估。",
       "points": [
         {
           "text": "增长集中在数据中心：云内存 CMBU 与核心数据中心 CDBU 两个部门合计占收入 {{mu.revenue.datacenter_share}}，CDBU 环比 {{mu.revenue.cdbu|change}}，在四个部门中最快；手机与客户端部门 MCBU 最慢，环比 {{mu.revenue.mcbu|change}}。",
@@ -96,7 +96,7 @@
           ]
         },
         {
-          "text": "云厂商仍在加大投入。最近一季现金资本开支同比：Microsoft {{eco.microsoft.capex|change}}，Amazon {{eco.amazon.capex|change}}，Alphabet {{eco.alphabet.capex|change}}，Meta {{eco.meta.capex|change}}，Oracle {{eco.oracle.capex|change}}。全年指引方面，Alphabet 维持 {{outlook.alphabet.capex}} 并预计 2027 年继续显著增加，Amazon 维持 {{outlook.amazon.capex}}，Meta 上调下限至 {{outlook.meta.capex}}。Oracle 维持 FY2027 全年 {{outlook.oracle.capex}}，称数据中心提前交付把部分开支提前到本季，不改变全年总额，下半财年的资本开支会低于本季。Microsoft 把自然年预期下调至 {{outlook.microsoft.annual_capex}}，原因是第三方产能交付延迟，公司称客户需求仍超过供给，下半财年支出还包括更高的内存与存储成本。",
+          "text": "云厂商仍在加大投入。最近一季现金资本开支同比：Microsoft {{eco.microsoft.capex|change}}，Amazon {{eco.amazon.capex|change}}，Alphabet {{eco.alphabet.capex|change}}，Meta {{eco.meta.capex|change}}，Oracle {{eco.oracle.capex|change}}。全年指引方面，Alphabet 维持 {{outlook.alphabet.capex}} 并预计 2027 年继续显著增加，Amazon 维持 {{outlook.amazon.capex}}，Meta 上调下限至 {{outlook.meta.capex}}。Microsoft 把自然年预期下调至 {{outlook.microsoft.annual_capex}}，原因是第三方产能交付延迟，公司称客户需求仍超过供给，下半财年支出还包括更高的内存与存储成本。",
           "refs": [
             "eco.microsoft.capex",
             "eco.amazon.capex",
@@ -108,8 +108,7 @@
             "outlook.meta.capex",
             "outlook.microsoft.annual_capex",
             "outlook.alphabet.next_year",
-            "outlook.microsoft.demand",
-            "outlook.oracle.capex"
+            "outlook.microsoft.demand"
           ]
         },
         {
@@ -119,7 +118,7 @@
           ]
         },
         {
-          "text": "算力一侧多家公司都说供给跟不上需求：Oracle 称算力需求仍超过供给，台积电称 AI 需求高于其供给能力，Alphabet 称供给受限并开始使用第三方算力。Oracle 的待履约合同额（RPO）同比仍增，但较上季末下降：公司确认了收入，并因法规更新移除部分合同，称大部分已在季内重新签约、其余在十二月初补齐；这一项下季要再看。英伟达 FY2027 Q3 的收入与指引继续增长：数据中心收入同比 {{eco.nvidia.datacenter|change}}，下季收入指引 {{outlook.nvidia.revenue}}（该季多一周），高于本季的 {{eco.nvidia.revenue}}。下季毛利率指引 {{outlook.nvidia.margin}}，低于本季的 {{eco.nvidia.margin}}，财报与 CFO 评述未说明原因。与内存直接相关的是，其供应与产能承诺升至 {{outlook.nvidia.supply}}，公司称增加主要来自多年期内存供应采购；该总额涵盖各类供应与产能承诺，未单列内存金额或供应商，不代表美光订单。",
+          "text": "算力一侧多家公司都说供给跟不上需求：Oracle 称 AI 需求增长快于供给，台积电称 AI 需求高于其供给能力，Alphabet 称供给受限并开始使用第三方算力。英伟达 FY2027 Q3 的收入与指引继续增长：数据中心收入同比 {{eco.nvidia.datacenter|change}}，下季收入指引 {{outlook.nvidia.revenue}}（该季多一周），高于本季的 {{eco.nvidia.revenue}}。下季毛利率指引 {{outlook.nvidia.margin}}，低于本季的 {{eco.nvidia.margin}}，财报与 CFO 评述未说明原因。与内存直接相关的是，其供应与产能承诺升至 {{outlook.nvidia.supply}}，公司称增加主要来自多年期内存供应采购；该总额涵盖各类供应与产能承诺，未单列内存金额或供应商，不代表美光订单。",
           "refs": [
             "eco.nvidia.datacenter",
             "outlook.nvidia.revenue",
@@ -481,13 +480,12 @@
       {
         "label": "云厂商因需求下调资本开支指引",
         "state": "unmet",
-        "now": "各家指引未因需求下调，Oracle 维持；仅 TrendForce 下修预估",
+        "now": "各家指引未因需求下调；仅 TrendForce 下修预估",
         "refs": [
           "outlook.microsoft.annual_capex",
           "outlook.alphabet.capex",
           "outlook.amazon.capex",
           "outlook.meta.capex",
-          "outlook.oracle.capex",
           "mu.demand.ai_server_outlook"
         ]
       },
@@ -501,8 +499,8 @@
       }
     ]
   },
-  "generated_at": "2026-12-15T22:05:06.817Z",
-  "data_revision": "2026-12-15-0fb379bda0",
+  "generated_at": "2026-12-14T01:23:32.738Z",
+  "data_revision": "2026-12-14-7a28b11d53",
   "financial_period": "FY2026 Q4",
   "cited": {
     "guidance.revenue": {
@@ -725,9 +723,9 @@
       "change": "+80.3%"
     },
     "eco.oracle.capex": {
-      "current": 30825,
-      "previous": 12033,
-      "change": "+156.2%"
+      "current": 28499,
+      "previous": 8502,
+      "change": "+235.2%"
     },
     "outlook.alphabet.capex": {
       "current": "1,950–2,050 亿美元",
@@ -774,14 +772,6 @@
       "previous": null,
       "detail": [
         "客户需求仍超过可用供给；预计下半财年资本开支加速，主要来自 CPU（含更高的内存与存储成本）、GPU 及延后的第三方产能交付。",
-        ""
-      ]
-    },
-    "outlook.oracle.capex": {
-      "current": "900–950 亿美元",
-      "previous": null,
-      "detail": [
-        "公司维持全年指引，净现金投入约 700 亿美元；CFO 称本季的提前不改变全年总额，第三、四财季资本开支会低于本季。",
         ""
       ]
     },
@@ -833,10 +823,10 @@
       ]
     },
     "outlook.oracle.demand": {
-      "current": "CFO 称算力需求仍超过供给，当季新签云基础设施合同 420 亿美元。季末 RPO 为 6,380 亿美元，同比增加 1,150 亿美元，但低于上季末的 6,640 亿美元：公司确认了收入，并因法规更新移除部分合同；CFO 称大部分价值已在季内重新签约，其余在 12 月初补齐。",
+      "current": "公司称 AI 训练与推理需求的增长仍快于供给。",
       "previous": null,
       "detail": [
-        "CFO 称算力需求仍超过供给，当季新签云基础设施合同 420 亿美元。季末 RPO 为 6,380 亿美元，同比增加 1,150 亿美元，但低于上季末的 6,640 亿美元：公司确认了收入，并因法规更新移除部分合同；CFO 称大部分价值已在季内重新签约，其余在 12 月初补齐。",
+        "公司称 AI 训练与推理需求的增长仍快于供给。",
         ""
       ]
     },
@@ -1324,14 +1314,6 @@
     },
     {
       "at": "2026-12-14",
-      "call": "slowing",
-      "stance": "wait",
-      "text": "库存天数触发见顶预警；韩国半导体出口创新高；DRAM 合同价涨幅变小，现货跌势加快，NAND 现货大跌；TrendForce 预计 DRAM 2028 年转跌。",
-      "values": {},
-      "grade": null
-    },
-    {
-      "at": "2026-12-15",
       "call": "slowing",
       "stance": "wait",
       "text": "库存天数触发见顶预警；韩国半导体出口创新高；DRAM 合同价涨幅变小，现货跌势加快，NAND 现货大跌；TrendForce 预计 DRAM 2028 年转跌。",
