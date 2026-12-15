@@ -32,12 +32,12 @@
   },
   "earnings": {
     "enabled": true,
-    "run_at": "2026-12-15T22:00:00Z",
+    "run_at": "2026-12-18T21:30:00Z",
     "events": [
       {
-        "id": "oracle_fy2027_q2",
-        "company_id": "oracle",
-        "review_after": "2026-12-15T22:00:00Z"
+        "id": "micron_fy2027_q1",
+        "company_id": "micron",
+        "review_after": "2026-12-18T21:30:00Z"
       }
     ]
   }

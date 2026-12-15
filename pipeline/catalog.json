@@ -3590,6 +3590,22 @@
       "evidence_types": [
         "proxy"
       ]
+    },
+    "outlook.oracle.capex": {
+      "version": 1,
+      "active": true,
+      "required": true,
+      "supporting": false,
+      "entity": "oracle",
+      "measurement": "outlook",
+      "unit": "",
+      "scope": "集团现金资本开支",
+      "accounting_basis": "as_disclosed",
+      "temporal_basis": "target_period",
+      "nature": "forecast",
+      "evidence_types": [
+        "direct"
+      ]
     }
   },
   "source_roles": {
@@ -3797,7 +3813,8 @@
       "eco.oracle.ocf",
       "outlook.oracle.cloud",
       "outlook.oracle.revenue",
-      "outlook.oracle.demand"
+      "outlook.oracle.demand",
+      "outlook.oracle.capex"
     ],
     "eco_meta": [
       "eco.meta.revenue",
@@ -4116,6 +4133,14 @@
     ],
     "calendar_oracle_20261214": [
       "calendar.oracle_fy2027_q2"
+    ],
+    "eco_oracle_call": [
+      "outlook.oracle.demand",
+      "outlook.oracle.capex"
+    ],
+    "eco_oracle_prior": [
+      "outlook.oracle.demand",
+      "outlook.oracle.revenue"
     ]
   },
   "series": {
