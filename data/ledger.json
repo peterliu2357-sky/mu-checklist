@@ -2,8 +2,8 @@
   "format_version": 1,
   "document": {
     "schema_version": 2,
-    "revision": "2026-12-15-5030d9b60c",
-    "updated_at": "2026-12-15T22:10:36.566Z",
+    "revision": "2026-12-16-418ab5bd29",
+    "updated_at": "2026-12-16T21:35:56.129Z",
     "last_successful_check_at": "2026-09-20T23:50:00Z",
     "last_attempt_at": "2026-09-20T23:50:00Z",
     "financial_period": "FY2026 Q4",
@@ -17,7 +17,7 @@
       "note": "财报按新披露更新；已确认财报日程安排单公司核查，也可按需更新。行情为标注交易日收盘。"
     },
     "quote": {
-      "record_ref": "6f87f6e76b4bc779a3b693045b1d79407392adad066ec0640556f07c8f15f0dc"
+      "record_ref": "23c292634a109fbb97cb3590787f0f0dd75d77c8171f9ad91ab0a47deca36272"
     },
     "overview": {
       "fact_cards": [
@@ -1365,8 +1365,8 @@
         "short_label": "MU 历史行情",
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?range=1y&interval=1d&events=splits",
         "locator": "chart.result[0] · timestamp / indicators.quote[0].close；最近两个已完成交易日，以及近 365 天内的最高日收盘。",
-        "published_at": "2026-12-14",
-        "checked_at": "2026-12-15",
+        "published_at": "2026-12-15",
+        "checked_at": "2026-12-16",
         "type": "行情供应商结构化数据"
       },
       "index_tf_press_20261015": {
@@ -4777,6 +4777,12 @@
     ],
     "check_log": [
       {
+        "at": "2026-12-16T21:35:56.129Z",
+        "status": "success",
+        "scope": "quote",
+        "text": "更新 MU 2026-12-15 常规收盘；财报与新闻核查时间保持不变。"
+      },
+      {
         "at": "2026-12-15T22:10:36.566Z",
         "status": "success",
         "scope": "company:oracle",
@@ -5369,12 +5375,6 @@
         "status": "success",
         "scope": "batch",
         "text": "新增印度等工厂、1γ/G9 制程与三厂 DDR5/HBM 对比；各条保留来源日期、计划阶段和功耗测试基准。"
-      },
-      {
-        "at": "2026-09-23T23:54:02.833Z",
-        "status": "success",
-        "scope": "batch",
-        "text": "更新 DRAM 现货与供需资料，并新增五条 AI 基础设施、产品和应用动态；公司财报数据保持不变。"
       }
     ],
     "guidance": [
@@ -34562,6 +34562,40 @@
         "e-a04cc5e3f8c4fee8166851f2d3d821fd4f47faa7ce4953a70f7c4954676b8210"
       ],
       "id": "8e2ae9fe49dbc17ba66064911899bfcee4c48e6958f341d94d2b8b4462ad683a"
+    },
+    "23c292634a109fbb97cb3590787f0f0dd75d77c8171f9ad91ab0a47deca36272": {
+      "metric_id": "quote.mu",
+      "definition_version": 1,
+      "context": {
+        "entity": "micron",
+        "session": "regular_close",
+        "measurement": "regular_close",
+        "unit": "",
+        "scope": "quote.mu",
+        "accounting_basis": "as_disclosed",
+        "temporal_basis": "as_disclosed",
+        "sources": [
+          {
+            "id": "price_auto",
+            "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?range=1y&interval=1d&events=splits",
+            "published_at": "2026-12-15"
+          }
+        ]
+      },
+      "payload": {
+        "price": 743.260009765625,
+        "previous_close": 739.6500244140625,
+        "high_52w": 1213.56005859375,
+        "high_52w_date": "2026-06-25",
+        "as_of": "2026-12-15T21:00:00.000Z",
+        "session": "regular_close",
+        "source_id": "price_auto",
+        "checked_at": "2026-12-16T21:35:56.129Z"
+      },
+      "evidence_ids": [
+        "e-41f9e1fa571dd4205a570df0929c264a1363e305567472bac2de6499f587b700"
+      ],
+      "id": "23c292634a109fbb97cb3590787f0f0dd75d77c8171f9ad91ab0a47deca36272"
     }
   },
   "supporting": {
