@@ -37,7 +37,7 @@ test('every claim cites a published metric, and tokens must be listed as citatio
 test('a changed cited value or a new quarter makes the analysis stale until it is rewritten',()=>{
   const next=clone(d);next.metrics.find(m=>m.id==='inventory').rows.find(r=>r.id==='days').current=140;
   has(validateOutlook(outlook,next),'OUTLOOK_STALE');
-  const rolled=clone(d);rolled.financial_period='FY2027 Q1';
+  const rolled=clone(d);rolled.financial_period='FY2099 Q1';
   has(validateOutlook(outlook,rolled),'OUTLOOK_STALE');
   const unrelated=clone(d);unrelated.quote.price+=1;
   assert.deepEqual(validateOutlook(outlook,unrelated),[]);
@@ -58,13 +58,15 @@ test('a changed prior guidance or reported change also makes the analysis stale'
   has(validateOutlook(outlook,next),'OUTLOOK_STALE');
 });
 // Start from an empty log so these fixed test dates do not depend on the published log, which must stay in strictly ascending date order.
+// The live inventory-days reading, so these tests follow the data across quarters.
+const liveDays=`${d.metrics.find(m=>m.id==='inventory').rows.find(r=>r.id==='days').current} 天`;
 const withRead=(call,text,refs)=>({...clone(outlook),cycle_log:[],cycle_read:{call,text,refs}});
 test('a cycle read is one cited line with a fixed call, logged once per day by the stamp',()=>{
   const read=withRead('rising','库存天数 {{mu.inventory.days}}，收入仍在上升。',['mu.inventory.days','mu.revenue.total']);
   has(validateOutlook(read,d),'OUTLOOK_SNAPSHOT');
   const first=stampOutlook(read,d,'2026-10-22T01:00:00Z');
   assert.deepEqual(validateOutlook(first,d),[]);
-  assert.deepEqual(first.cycle_log,[{at:'2026-10-22',call:'rising',stance:read.stance,text:read.cycle_read.text,values:{'mu.inventory.days|current':'129 天'},grade:null}]);
+  assert.deepEqual(first.cycle_log,[{at:'2026-10-22',call:'rising',stance:read.stance,text:read.cycle_read.text,values:{'mu.inventory.days|current':liveDays},grade:null}]);
   const sameDay=stampOutlook({...first,cycle_read:{...read.cycle_read,call:'slowing'}},d,'2026-10-22T09:00:00Z');
   assert.equal(sameDay.cycle_log.length,1);assert.equal(sameDay.cycle_log[0].call,'slowing');
   const graded={...sameDay,cycle_log:[{...sameDay.cycle_log[0],grade:{result:'hit',graded_at:'2027-01-05',basis:'FY2027 Q1 DRAM 售价环比上升'}}]};
@@ -73,7 +75,7 @@ test('a cycle read is one cited line with a fixed call, logged once per day by t
   assert.deepEqual(validateOutlook(nextRun,d),[]);
   // A logged read keeps the values of its day even after the data moves on.
   const later=clone(d);later.metrics.find(m=>m.id==='inventory').rows.find(r=>r.id==='days').current=140;
-  assert.equal(stampOutlook(nextRun,later,'2026-10-28T01:00:00Z').cycle_log[0].values['mu.inventory.days|current'],'129 天');
+  assert.equal(stampOutlook(nextRun,later,'2026-10-28T01:00:00Z').cycle_log[0].values['mu.inventory.days|current'],liveDays);
 });
 test('a cycle read follows the prose rules, and its log cannot be edited loosely',()=>{
   has(validateOutlook(stampOutlook(withRead('buy','上行。',['mu.revenue.total']),d,outlook.generated_at),d),'OUTLOOK_CYCLE');
