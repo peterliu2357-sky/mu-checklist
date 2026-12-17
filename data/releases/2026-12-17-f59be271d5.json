@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "scope": "batch",
+  "base_commit": "f2dc720f690ec5be242f0f97ca1fe10e80a53c69",
+  "base_revision": "2026-12-16-418ab5bd29",
+  "base_sha256": "069a289f20f5078df7b63e8dcb54c23e48a173ae4742d24b0dc2f2e93cc12a13",
+  "catalog_sha256": "22859afe6d1a9182584ef6fca9f52a05404f6877d93a4b75d59cb6c8f7d31eb1",
+  "created_at": "2026-12-17T01:23:32.870Z",
+  "completed_at": "2026-12-17T01:24:26.632Z",
+  "state": "verified",
+  "targets": [
+    "industry",
+    "technology:facilities",
+    "technology:processes",
+    "technology:products"
+  ],
+  "coverage": [
+    {
+      "key": "industry",
+      "status": "verified",
+      "evidence": [
+        "index_tf_press_20261216",
+        "index_tf_news_20261216",
+        "index_dramx_20261216",
+        "index_dramx_contract_20261216",
+        "index_ecos_bok_20261216",
+        "index_ecos_kostat_20261216",
+        "index_ecos_kostat_inv_20261216",
+        "index_motir_20261216",
+        "index_customs_20261216",
+        "index_motir_p2_20261216",
+        "dram_spot",
+        "spot",
+        "bok_export_price"
+      ],
+      "reviewed_at": "2026-12-17T01:24:26.295Z",
+      "latest_disclosure": {
+        "url": "https://www.trendforce.com/news/2026/12/16/insights-memory-spot-price-update-ddr5-prices-fall-5-28-nand-price-declines-expected-to-moderate/",
+        "published_at": "2026-12-16"
+      },
+      "reason": "已检查行业入口：TrendForce 12-16 现货周报已录入，DDR4 1Gx8 3200 周均价 40.14 美元（12-15，周变动 −1.36%），512Gb TLC 晶圆 9.375 美元（12-14，周变动 −6.89%），报告称 DRAM 现货逐步下修、NAND 部分卖方开始守价；该报告标题称 DDR5 价格下跌 5.28%，正文未给出对应规格与价格，本站 DDR5 行沿用 DRAMeXchange 读数。DRAMeXchange 12-16 DDR5 16Gb 现货 52.500 美元（日变动 −1.32%），已录入；同表 DDR4 8Gb (1Gx8) 3200 为 39.800 美元（日变动 −0.85%），本站 DDR4 行按 TrendForce 周报口径，不取此值；其晶圆现货表头仍为 12-07，尚未显示 12-14 读数；合同价表仍至 2026-10-30。ECOS 出口价格指数 DRAM 项（美元基准）新增 11 月 315.45（10 月 309.97），已录入；KSIC 26 出货与库存指数最新仍为 10 月。TrendForce 12-16 新闻稿（光通讯激光芯片）无可录入的内存数据。关税厅 12-15 发布 11 月月度确定值，本站无对应数据行；产业通商部 12-14 发布 11 月 ICT 进出口动向（ICT 口径，本站无对应数据行），列表第 1、2 页无新的月度进出口动向。DRAMeXchange 页面此前对流水线抓取返回 503，本次沿用以同一标识直接下载原始字节后登记的做法。",
+      "finding": "new_disclosure"
+    },
+    {
+      "key": "technology:facilities",
+      "status": "verified",
+      "evidence": [
+        "index_micron_newsroom_20261216",
+        "index_micron_events_20261216",
+        "index_apple_micron_20261216"
+      ],
+      "reviewed_at": "2026-12-17T01:24:26.295Z",
+      "latest_disclosure": {
+        "url": "https://investors.micron.com/news/press-release/2026/Micron-and-Apple-Expand-Partnership-with-American-made-Memory/default.aspx",
+        "published_at": "2026-12-16"
+      },
+      "reason": "美光 12-16 发布两稿。其一为与 Apple 的合作稿（正文经 Apple 官方发布的同一稿读取）：Apple 调制解调器用 LPDDR5X 将在弗吉尼亚州 Manassas 工厂以 1α 制程生产，预计 2028 年开始；合作含约 85 亿美元的直接财务承诺，美光将投资逾 10 亿美元扩充该厂产能。Manassas 不在本站登记的工厂项目内，已登记项目（Sanand、Idaho ID1、铜锣、新加坡 HBM 封装）无新里程碑。其二为出资 9,000 万美元加快博伊西两项道路工程，标题不涉及工厂里程碑。",
+      "finding": "unchanged"
+    },
+    {
+      "key": "technology:processes",
+      "status": "verified",
+      "evidence": [
+        "index_micron_newsroom_20261216",
+        "index_micron_events_20261216",
+        "index_apple_micron_20261216"
+      ],
+      "reviewed_at": "2026-12-17T01:24:26.295Z",
+      "latest_disclosure": {
+        "url": "https://s25.q4cdn.com/621799436/files/doc_downloads/2026/10/MU-TP-Webinar.pdf",
+        "published_at": "2026-10-21"
+      },
+      "reason": "美光 12-16 与 Apple 的合作稿提到 Manassas 的 LPDDR5X 采用 1α 制程，不涉及本站追踪的 1γ DRAM 与 G9 NAND 的良率、产能或位元占比里程碑；制程条目的阶段与已录入事实不变。",
+      "finding": "unchanged"
+    },
+    {
+      "key": "technology:products",
+      "status": "verified",
+      "evidence": [
+        "index_micron_newsroom_20261216",
+        "index_micron_events_20261216",
+        "index_samsung_news_20261216",
+        "index_skhynix_news_20261216",
+        "index_apple_micron_20261216"
+      ],
+      "reviewed_at": "2026-12-17T01:24:26.295Z",
+      "latest_disclosure": {
+        "url": "https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results",
+        "published_at": "2026-10-29"
+      },
+      "reason": "美光 12-16 与 Apple 的合作稿涉及调制解调器用 LPDDR5X，不属于追踪的 DDR5 RDIMM 与 HBM4/HBM4E 产品；美光、三星与 SK 海力士官方入口自 12-13 核查以来无这两类产品的新稿。",
+      "finding": "unchanged"
+    }
+  ],
+  "reads": [
+    {
+      "source_id": "index_tf_press_20261216",
+      "url": "https://www.trendforce.com/presscenter",
+      "sha256": "698d02b0f0caa9393e7a637b7e1f0582b0889661c44a19a0c3f173258ada2f7a",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-17T01:24:16.596Z",
+      "reviewed_at": "2026-12-17T01:24:16.596Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_tf_news_20261216",
+      "url": "https://www.trendforce.com/news/wp-json/wp/v2/posts?after=2026-12-12T00:00:00&per_page=80&_fields=id,date,link,title",
+      "sha256": "5d3b66c4a6c607f0ff17712454720c85b5f241e96c44142765ff9ecb62a287a9",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-17T01:24:16.874Z",
+      "reviewed_at": "2026-12-17T01:24:16.874Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_ecos_bok_20261216",
+      "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/402Y016/M/202604/202612/30911201AA/D",
+      "sha256": "033fef03e814775b6abd4ba9a0dcc71cc0fc1861188187ddfeaa75082a16bf76",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-17T01:24:17.144Z",
+      "reviewed_at": "2026-12-17T01:24:17.144Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_ecos_kostat_20261216",
+      "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/901Y032/M/202604/202612/I11ACQ/4",
+      "sha256": "d4bde7ac5e9dd969545c7018904d23ef68097c4b1fce75958e489d34621675ad",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-17T01:24:17.420Z",
+      "reviewed_at": "2026-12-17T01:24:17.420Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_ecos_kostat_inv_20261216",
+      "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/901Y032/M/202604/202612/I11ACQ/6",
+      "sha256": "74bd49fe512e92cab1d301d6bb363054a1badb82d0f1e3351da3ddddc50f0be9",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-17T01:24:17.720Z",
+      "reviewed_at": "2026-12-17T01:24:17.720Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_motir_20261216",
+      "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
+      "sha256": "97e8c6f427ca635d85f778dc5762549948867acbf154feefe32e1188a5e91594",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-17T01:24:18.014Z",
+      "reviewed_at": "2026-12-17T01:24:18.014Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_motir_p2_20261216",
+      "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c?pageIndex=2",
+      "sha256": "8659b7e1805664a9b1b15c85e0b947b93c01b0eba94b70235607d2dbcb0fcc2e",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-17T01:24:18.326Z",
+      "reviewed_at": "2026-12-17T01:24:18.326Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_customs_20261216",
+      "url": "https://www.customs.go.kr/kcs/na/ntt/selectNttList.do?mi=2891&bbsId=1362",
+      "sha256": "dc4bd229a24d62785707508dbe1bc2a224a08692cda201bee4111e57f3d5e12d",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-17T01:24:18.630Z",
+      "reviewed_at": "2026-12-17T01:24:18.630Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_micron_events_20261216",
+      "url": "https://investors.micron.com/feed/Event.svc/GetEventList?LanguageId=1&eventSelection=3&sortOperator=1&eventDateFilter=3&pageSize=5&pageNumber=0&year=-1",
+      "sha256": "a648d6ba5317553865bc961ae7f8c8ca7f07ca06bf8b5d5c5ba7270e4f2b391a",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-17T01:24:18.927Z",
+      "reviewed_at": "2026-12-17T01:24:18.927Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_samsung_news_20261216",
+      "url": "https://news.samsung.com/global/",
+      "sha256": "4fd2aeabb30d3f073f4ef78317ebdc51ce5bb031ab0106ef0b1d0abae39c988e",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-17T01:24:19.217Z",
+      "reviewed_at": "2026-12-17T01:24:19.217Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_skhynix_news_20261216",
+      "url": "https://news.skhynix.com/en/",
+      "sha256": "690178e303ac1e23039024b95635f8311c2f204c566ab16e80434ffe85b8af4e",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-17T01:24:19.518Z",
+      "reviewed_at": "2026-12-17T01:24:19.518Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_apple_micron_20261216",
+      "url": "https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/",
+      "sha256": "7b45a11ec3ff9481be2b2060951ed6b76511860519a2b466b4173e1d13e76d87",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-17T01:24:19.830Z",
+      "reviewed_at": "2026-12-17T01:24:19.830Z",
+      "status": "read"
+    },
+    {
+      "source_id": "spot",
+      "url": "https://www.trendforce.com/news/2026/12/16/insights-memory-spot-price-update-ddr5-prices-fall-5-28-nand-price-declines-expected-to-moderate/",
+      "sha256": "07d3cfc685644046ac6d4c64faa3440aebc09072d98803de92749396f61441cf",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-17T01:24:20.157Z",
+      "reviewed_at": "2026-12-17T01:24:20.157Z",
+      "status": "read"
+    },
+    {
+      "source_id": "bok_export_price",
+      "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/402Y016/M/202602/202611/30911201AA/D",
+      "sha256": "5436e80a8e456a037967c050f5a91e9e4e60e0433ec6d2092662e7a68b1fc2e7",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-17T01:24:20.455Z",
+      "reviewed_at": "2026-12-17T01:24:20.455Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_dramx_20261216",
+      "url": "https://www.dramexchange.com/",
+      "sha256": "d237e004659fc62f26ab13d2605d946aa990cce22b0723495a06430558df670c",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-17T01:24:23.908Z",
+      "reviewed_at": "2026-12-17T01:24:23.908Z",
+      "status": "read"
+    },
+    {
+      "source_id": "dram_spot",
+      "url": "https://www.dramexchange.com/",
+      "sha256": "d237e004659fc62f26ab13d2605d946aa990cce22b0723495a06430558df670c",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-17T01:24:24.179Z",
+      "reviewed_at": "2026-12-17T01:24:24.179Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_dramx_contract_20261216",
+      "url": "https://www.dramexchange.com/Home/HomePrice?Source=NationalDramContract",
+      "sha256": "fe95813d6d617ea44559992f4909a6d0692b3c2f55b4aa2f67016562574c991c",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-17T01:24:24.483Z",
+      "reviewed_at": "2026-12-17T01:24:24.483Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_micron_newsroom_20261216",
+      "url": "https://investors.micron.com/news/default.aspx",
+      "sha256": "3f481840d7a6c938b6385bf5c4eacaf7f569c1ed7b9131454aa8a569ace217d9",
+      "access": "full",
+      "capture_format": "research_export",
+      "accessed_at": "2026-12-17T01:24:24.795Z",
+      "reviewed_at": "2026-12-17T01:24:24.795Z",
+      "status": "read"
+    }
+  ],
+  "report_bundle": [],
+  "publication_corrections": [
+    "dram_spot"
+  ],
+  "technology_reviews": [],
+  "result": "success",
+  "artifact_sha256": "d5f4723a280112a52650c9dcebaad0e1f9bdec8cae2ee10886414caf5c957e0e",
+  "ledger_sha256": "b7e785c52256c65bda82886c05cf75708fbc76a33318d0e2cbff77aa5f641edc",
+  "evidence_sha256": "a04361c9b69b6d4d0099538bca3567554d1392a1f66030fc2e8465ca27b01b23"
+}
