@@ -25122,5 +25122,202 @@
     "mode": "verified",
     "record_hash": "23c292634a109fbb97cb3590787f0f0dd75d77c8171f9ad91ab0a47deca36272",
     "id": "e-41f9e1fa571dd4205a570df0929c264a1363e305567472bac2de6499f587b700"
+  },
+  "e-e5635b0378c24469e6291586ee1016b4b99b2d2955b36f1a0fff783266f4df1c": {
+    "measurement": "contract",
+    "unit": "USD",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "DDR4 1Gx8 3200 现货",
+    "values": {
+      "current": 40.14,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 40.14,
+        "scale": 1,
+        "source_unit": "US$",
+        "period": "this week (Dec.15)",
+        "locator": "DRAM Spot Price paragraph · average spot price of mainstream chips (DDR4 1Gx8 3200MT/s)",
+        "source_id": "spot"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-17T01:15:06.859Z"
+    },
+    "documents": [
+      {
+        "source_id": "spot",
+        "url": "https://www.trendforce.com/news/2026/12/16/insights-memory-spot-price-update-ddr5-prices-fall-5-28-nand-price-declines-expected-to-moderate/",
+        "sha256": "07d3cfc685644046ac6d4c64faa3440aebc09072d98803de92749396f61441cf",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-17T01:15:00.925Z",
+        "reviewed_at": "2026-12-17T01:15:00.925Z",
+        "status": "read",
+        "locator": "DRAM Spot Price paragraph",
+        "excerpt": "Although sellers in the DRAM spot market have refrained from actively offering quotes this week, spot prices in general are showing a gradual downward correction. For DDR5, prices have kept sliding due to a lack of actual orders. Regarding legacy chips, some buyers have been stocking up in anticipation of tightening supply. This, in turn, has resulted in a short-term rebound for branded DDR4 256×16, DDR4 512×16, and DDR3 256×16 chips, pushing their prices back above official levels. However, due to sluggish end-market demand, this trading momentum has failed to carry through. The average spot price of mainstream chips (i.e., DDR4 1Gx8 3200MT/s) has dropped by 1.36% from US$40.70 last week (Dec. 9) to US$40.14 this week (Dec.15)."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "a1aad887526f2640cb5789142f907b7efca49833a5e7a4db71bd315b73732e0f",
+    "id": "e-e5635b0378c24469e6291586ee1016b4b99b2d2955b36f1a0fff783266f4df1c"
+  },
+  "e-1d807197773e8da4efdeb415a685f9166ef24927c153741e021ae6ae054e4e17": {
+    "measurement": "contract",
+    "unit": "USD",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "DDR5 16Gb (2Gx8) 4800/5600 现货",
+    "values": {
+      "current": 52.5,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 52.5,
+        "scale": 1,
+        "source_unit": "USD",
+        "period": "Dec.16 2026 18:10 (GMT+8)",
+        "locator": "DRAM Spot Price · DDR5 16Gb (2Gx8) 4800/5600 · Session Average",
+        "source_id": "dram_spot"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-17T01:15:06.859Z"
+    },
+    "documents": [
+      {
+        "source_id": "dram_spot",
+        "url": "https://www.dramexchange.com/",
+        "sha256": "d237e004659fc62f26ab13d2605d946aa990cce22b0723495a06430558df670c",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-17T01:15:05.053Z",
+        "reviewed_at": "2026-12-17T01:15:05.053Z",
+        "status": "read",
+        "locator": "DRAM Spot Price · Last Update: Dec.16 2026 18:10 (GMT+8)",
+        "excerpt": "DDR5 16Gb (2Gx8) 4800/5600 66.00 37.00 66.00 37.00 52.500 -1.32 %"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "6a53d7d22fdc1d12b31b4600669962f0c32fa0c8a2a131be16689be7bdca2c63",
+    "id": "e-1d807197773e8da4efdeb415a685f9166ef24927c153741e021ae6ae054e4e17"
+  },
+  "e-7dce13e309d31f4ff06699432c9acd3aaaabfb3fbc62b400b469fe4b8eb2093d": {
+    "measurement": "contract",
+    "unit": "index",
+    "definition_version": 1,
+    "temporal_basis": "calendar_month",
+    "accounting_basis": "as_disclosed",
+    "scope": "韩国央行 DRAM 出口价格指数（美元基准，2020=100）",
+    "values": {
+      "current": 315.45,
+      "previous": 309.97,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 315.45,
+        "scale": 1,
+        "source_unit": "2020=100",
+        "period": "202611",
+        "locator": "402Y016 · DRAM (30911201AA) · 달러기준 · TIME 202611 · DATA_VALUE",
+        "source_id": "bok_export_price"
+      },
+      {
+        "field": "previous",
+        "value": 309.97,
+        "scale": 1,
+        "source_unit": "2020=100",
+        "period": "202610",
+        "locator": "402Y016 · DRAM (30911201AA) · 달러기준 · TIME 202610 · DATA_VALUE",
+        "source_id": "bok_export_price"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-17T01:15:06.859Z"
+    },
+    "documents": [
+      {
+        "source_id": "bok_export_price",
+        "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/402Y016/M/202602/202611/30911201AA/D",
+        "sha256": "5436e80a8e456a037967c050f5a91e9e4e60e0433ec6d2092662e7a68b1fc2e7",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-17T01:15:01.228Z",
+        "reviewed_at": "2026-12-17T01:15:01.228Z",
+        "status": "read",
+        "locator": "StatisticSearch rows · ITEM_NAME1 DRAM · ITEM_NAME2 달러기준",
+        "excerpt": "\"TIME\":\"202610\",\"DATA_VALUE\":\"309.97\" ／ \"TIME\":\"202611\",\"DATA_VALUE\":\"315.45\""
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "2e258e2d7a0d7c1c3de4ce50865198bab5d9c62aa43ccaee5fcc68264b04d146",
+    "id": "e-7dce13e309d31f4ff06699432c9acd3aaaabfb3fbc62b400b469fe4b8eb2093d"
+  },
+  "e-ad34fc47f6aef7763773a3618451ded8bcc738d38404f57562de7f8b75b0b269": {
+    "measurement": "contract",
+    "unit": "USD",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "512Gb TLC 现货",
+    "values": {
+      "current": 9.375,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 9.375,
+        "scale": 1,
+        "source_unit": "US$",
+        "period": "this week (Dec. 14)",
+        "locator": "NAND Flash Spot Price paragraph · 512Gb TLC wafers average quotations",
+        "source_id": "spot"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-17T01:15:06.859Z"
+    },
+    "documents": [
+      {
+        "source_id": "spot",
+        "url": "https://www.trendforce.com/news/2026/12/16/insights-memory-spot-price-update-ddr5-prices-fall-5-28-nand-price-declines-expected-to-moderate/",
+        "sha256": "07d3cfc685644046ac6d4c64faa3440aebc09072d98803de92749396f61441cf",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-17T01:15:00.925Z",
+        "reviewed_at": "2026-12-17T01:15:00.925Z",
+        "status": "read",
+        "locator": "NAND Flash Spot Price paragraph",
+        "excerpt": "After a month of panic-driven price cuts and aggressive selling, the spot market has not seen large-scale buying from buyers at low prices. Some sellers are gradually realizing that, given the current environment of extremely weak demand and excessively high inventory, further price reductions are unlikely to stimulate demand. As a result, they are beginning to hold firm on prices. It is expected that even if prices continue to decline, the magnitude of the drop will narrow significantly, making a repeat of the sharp declines seen in recent weeks unlikely. Spot prices of 512Gb TLC wafers dropped by 6.89% this week (Dec. 14), with average quotations arriving at US$9.375."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "0ea44cc05d5a36e28784c9841eccee7970e48efb8c547fa557b1d4d8c47661ff",
+    "id": "e-ad34fc47f6aef7763773a3618451ded8bcc738d38404f57562de7f8b75b0b269"
   }
 }
