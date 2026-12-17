@@ -811,8 +811,7 @@
       "temporal_basis": "as_disclosed",
       "nature": "actual_or_observation",
       "evidence_types": [
-        "direct",
-        "secondary"
+        "direct"
       ]
     },
     "mu.orders.rpo_quarter_end": {
@@ -845,8 +844,7 @@
       "temporal_basis": "as_disclosed",
       "nature": "actual_or_observation",
       "evidence_types": [
-        "direct",
-        "unavailable"
+        "direct"
       ]
     },
     "mu.orders.contract_liability": {
@@ -3692,8 +3690,7 @@
     ],
     "capex_plan": [
       "mu.capex.guidance",
-      "mu.capex.next_year",
-      "mu.margin.guidance"
+      "mu.capex.next_year"
     ],
     "cash_balance": [
       "mu.capex.net_cash",
@@ -3715,8 +3712,7 @@
     ],
     "orders_cash": [
       "mu.orders.rpo_post_quarter",
-      "mu.orders.deposits_forecast",
-      "mu.orders.rpo_quarter_end"
+      "mu.orders.deposits_forecast"
     ],
     "hbm_highlights": [
       "mu.hbm.hbm4_delivery",
@@ -4145,19 +4141,6 @@
     "eco_oracle_prior": [
       "outlook.oracle.demand",
       "outlook.oracle.revenue"
-    ],
-    "call_qa": [
-      "mu.orders.coverage"
-    ],
-    "tech_fq1_remarks": [
-      "tech.idaho_id1",
-      "tech.dram_1gamma",
-      "tech.nand_g9",
-      "tech.micron_hbm4",
-      "tech.micron_hbm4e"
-    ],
-    "hbm_secondary_prior": [
-      "mu.hbm.revenue_share"
     ]
   },
   "series": {

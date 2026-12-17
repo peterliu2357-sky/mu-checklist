@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
-  "revision": "2026-12-17-e7eaec8a64",
-  "updated_at": "2026-12-17T23:28:13.395Z",
+  "revision": "2026-12-17-b39691bb96",
+  "updated_at": "2026-12-17T07:43:22.559Z",
   "last_successful_check_at": "2026-09-20T23:50:00Z",
   "last_attempt_at": "2026-09-20T23:50:00Z",
-  "financial_period": "FY2027 Q1",
-  "financial_as_of": "2026-12-03",
-  "financial_published_at": "2026-12-17",
+  "financial_period": "FY2026 Q4",
+  "financial_as_of": "2026-09-03",
+  "financial_published_at": "2026-09-30",
   "next_earnings_at": null,
-  "expected_report_review_by": "2026-12-18T21:30:00Z",
+  "expected_report_review_by": null,
   "automation": {
     "enabled": true,
     "cadence": "周日综合巡检 · 周三行业与技术进展",
@@ -76,18 +76,13 @@
   },
   "events": [
     {
-      "date": "2026-12-17",
-      "title": "美光 FY2027 Q1 财报",
+      "date": "2026-09-30",
+      "title": "美光 FY2026 Q4 财报",
       "source_id": "next",
       "id": "next_earnings"
     }
   ],
   "changes": [
-    {
-      "date": "2026-12-17",
-      "title": "更新至 FY2027 Q1",
-      "text": "按 12-17 新闻稿、电话会讲稿与业绩材料更新收入、毛利率、现金流、指引、长单与技术进展；库存构成、贸易应收和完整合同负债待 FY2027 Q1 10-Q。"
-    },
     {
       "date": "2026-10-01",
       "title": "更新至 FY2026 Q4",
@@ -393,21 +388,21 @@
       "locator": "首段：五大厂收入与合同价；第二段：4Q26 展望；Micron 段：美光企业 SSD 收入与份额"
     },
     "hbm_secondary": {
-      "label": "The Korea Times 转引 Counterpoint · 12-13",
-      "short_label": "Korea Times · 转引",
-      "url": "https://koreatimes.co.kr/business/tech-science/20261213/gap-between-sk-samsung-in-hbm-market-share-narrows-to-single-digits",
-      "published_at": "2026-12-13",
-      "checked_at": "2026-12-17",
+      "label": "Financial News 转引 Counterpoint · 09-03",
+      "url": "https://en.fnnews.com/news/202609031610354859",
+      "published_at": "2026-09-03",
+      "checked_at": "2026-10-01",
       "type": "媒体转引，原表未读",
-      "locator": "正文：2026 年第三季度按收入计的 HBM 份额"
+      "short_label": "Financial News · 转引",
+      "locator": "正文 Micron 段；按收入计算的份额"
     },
     "next": {
-      "label": "美光 FY2027 Q1 财报新闻稿",
+      "label": "美光 FY2026 Q4 财报新闻稿（SEC 8-K 附件 99.1）",
       "short_label": "财报 · 电话会时间",
-      "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx",
-      "locator": "Investor Webcast：December 17, 2026 2:30 p.m. Mountain Time",
-      "published_at": "2026-12-17",
-      "checked_at": "2026-12-17",
+      "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
+      "locator": "Investor Webcast：September 30, 2026 2:30 p.m. Mountain Time",
+      "published_at": "2026-09-30",
+      "checked_at": "2026-10-01",
       "type": "公司披露"
     },
     "supply": {
@@ -429,21 +424,21 @@
       "locator": "第 21 页 · Note 14 Revenue and Customer Concentrations"
     },
     "orders": {
-      "label": "美光 FY2027 Q1 电话会讲稿",
-      "short_label": "客户协议 p7",
-      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf#page=7",
-      "locator": "第 2–3 页 · Strategic customer agreements update；第 7 页 · Strategic customer agreements",
-      "published_at": "2026-12-17",
-      "checked_at": "2026-12-17",
+      "label": "美光 FY2026 Q4 电话会讲稿",
+      "short_label": "客户协议 p3",
+      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf#page=3",
+      "locator": "第 3 页 · Strategic customer agreements update",
+      "published_at": "2026-09-30",
+      "checked_at": "2026-10-01",
       "type": "公司披露"
     },
     "hbm_product": {
-      "label": "美光 FY2027 Q1 电话会讲稿 · HBM",
-      "short_label": "HBM 说明 p3",
-      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf#page=3",
-      "locator": "第 3 页 · Data center · HBM",
-      "published_at": "2026-12-17",
-      "checked_at": "2026-12-17",
+      "label": "美光 HBM4 收入与进度",
+      "short_label": "HBM4 说明 p4",
+      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/q3/Q3-FY26-Prepared-Remarks.pdf#page=4",
+      "locator": "第 4 页 · Technology and product leadership",
+      "published_at": "2026-06-24",
+      "checked_at": "2026-10-01",
       "type": "公司披露"
     },
     "mobile": {
@@ -456,21 +451,21 @@
       "locator": "公开摘要 / Key Highlights；未读取付费全文"
     },
     "financial": {
-      "label": "美光 FY2027 Q1 财报新闻稿",
+      "label": "美光 FY2026 Q4 财报新闻稿（SEC 8-K 附件 99.1）",
       "short_label": "财报 · 季度比较",
-      "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx",
-      "locator": "Quarterly Financial Results；Consolidated Statements of Operations（FQ1-27 / FQ4-26 列）",
-      "published_at": "2026-12-17",
-      "checked_at": "2026-12-17",
+      "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
+      "locator": "Quarterly Financial Results；Consolidated Statements of Operations（FQ4-26 / FQ3-26 列）",
+      "published_at": "2026-09-30",
+      "checked_at": "2026-10-01",
       "type": "公司披露"
     },
     "business": {
-      "label": "美光 FY2027 Q1 财报新闻稿",
+      "label": "美光 FY2026 Q4 财报新闻稿（SEC 8-K 附件 99.1）",
       "short_label": "财报 · 部门收入",
-      "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx",
-      "locator": "Quarterly Business Unit Financial Results（FQ1-27 / FQ4-26 列）",
-      "published_at": "2026-12-17",
-      "checked_at": "2026-12-17",
+      "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
+      "locator": "Quarterly Business Unit Financial Results（FQ4-26 / FQ3-26 列）",
+      "published_at": "2026-09-30",
+      "checked_at": "2026-10-01",
       "type": "公司披露"
     },
     "price": {
@@ -483,12 +478,12 @@
       "locator": "At close · 2026-09-21；Historical data · 2026-09-18"
     },
     "technology": {
-      "label": "美光 FY2027 Q1 电话会讲稿",
+      "label": "美光 FY2026 Q4 电话会讲稿",
       "short_label": "讲稿 p7",
-      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf#page=7",
-      "locator": "第 7 页 · Revenue / DRAM / NAND / Gross margin；第 8 页 · MCBU",
-      "published_at": "2026-12-17",
-      "checked_at": "2026-12-17",
+      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf#page=7",
+      "locator": "第 7 页 · Revenue / DRAM / NAND / Gross margin / MCBU",
+      "published_at": "2026-09-30",
+      "checked_at": "2026-10-01",
       "type": "公司披露"
     },
     "mobile_bits": {
@@ -501,48 +496,48 @@
       "type": "公司披露"
     },
     "technology_revenue": {
-      "label": "美光 FY2027 Q1 业绩材料",
-      "short_label": "产品收入 p34",
-      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1-27-Earnings-Deck.pdf#page=34",
-      "locator": "第 34 页 · Revenue by Technology · FQ1-27 / FQ4-26 列",
-      "published_at": "2026-12-17",
-      "checked_at": "2026-12-17",
+      "label": "美光 FY2026 Q4 电话会讲稿",
+      "short_label": "产品收入 p7",
+      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf#page=7",
+      "locator": "第 7 页 · DRAM / NAND revenue",
+      "published_at": "2026-09-30",
+      "checked_at": "2026-10-01",
       "type": "公司披露"
     },
     "cash_table": {
-      "label": "美光 FY2027 Q1 财报新闻稿",
+      "label": "美光 FY2026 Q4 财报新闻稿（SEC 8-K 附件 99.1）",
       "short_label": "财报 · 现金流与 EPS 调节",
-      "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx",
+      "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
       "locator": "Reconciliation of GAAP to Non-GAAP Measures 及其 Continued 表（单季列）",
-      "published_at": "2026-12-17",
-      "checked_at": "2026-12-17",
+      "published_at": "2026-09-30",
+      "checked_at": "2026-10-01",
       "type": "公司披露"
     },
     "cash_balance": {
-      "label": "美光 FY2027 Q1 财报新闻稿",
+      "label": "美光 FY2026 Q4 财报新闻稿（SEC 8-K 附件 99.1）",
       "short_label": "财报 · 资产负债表",
-      "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx",
-      "locator": "Consolidated Balance Sheets（December 3, 2026 / September 3, 2026 列）",
-      "published_at": "2026-12-17",
-      "checked_at": "2026-12-17",
+      "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
+      "locator": "Consolidated Balance Sheets（September 3, 2026 / May 28, 2026 列）",
+      "published_at": "2026-09-30",
+      "checked_at": "2026-10-01",
       "type": "公司披露"
     },
     "guidance": {
-      "label": "美光 FY2027 Q1 财报新闻稿",
+      "label": "美光 FY2026 Q4 财报新闻稿（SEC 8-K 附件 99.1）",
       "short_label": "财报 · 下季指引",
-      "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx",
+      "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
       "locator": "Business Outlook；Reconciliation of GAAP to Non-GAAP Outlook",
-      "published_at": "2026-12-17",
-      "checked_at": "2026-12-17",
+      "published_at": "2026-09-30",
+      "checked_at": "2026-10-01",
       "type": "公司披露"
     },
     "capex_plan": {
-      "label": "美光 FY2027 Q1 电话会讲稿",
-      "short_label": "指引与开支计划 p10",
-      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf#page=10",
-      "locator": "第 10 页 · Guidance",
-      "published_at": "2026-12-17",
-      "checked_at": "2026-12-17",
+      "label": "美光 FY2026 Q4 电话会讲稿",
+      "short_label": "开支计划 p10",
+      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf#page=10",
+      "locator": "第 10 页 · Capex outlook",
+      "published_at": "2026-09-30",
+      "checked_at": "2026-10-01",
       "type": "公司披露"
     },
     "supply_plans": {
@@ -564,30 +559,30 @@
       "type": "公司披露"
     },
     "market_outlook": {
-      "label": "美光行业供需展望（FQ1 业绩讲稿）",
+      "label": "美光行业供需展望（FQ4 业绩讲稿）",
       "short_label": "公司展望 p5",
-      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf#page=5",
-      "locator": "第 1 页 · Intro；第 5 页 · Market outlook",
-      "published_at": "2026-12-17",
-      "checked_at": "2026-12-17",
+      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf#page=5",
+      "locator": "第 5 页 · Market outlook",
+      "published_at": "2026-09-30",
+      "checked_at": "2026-11-14",
       "type": "公司披露"
     },
     "inventory_days": {
-      "label": "美光 FY2027 Q1 电话会讲稿",
-      "short_label": "库存说明 p9",
-      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf#page=9",
-      "locator": "第 9 页 · Inventory",
-      "published_at": "2026-12-17",
-      "checked_at": "2026-12-17",
+      "label": "美光 FY2026 Q4 电话会讲稿",
+      "short_label": "库存说明 p8",
+      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf#page=8",
+      "locator": "第 8 页 · Inventory",
+      "published_at": "2026-09-30",
+      "checked_at": "2026-10-01",
       "type": "公司披露"
     },
     "orders_cash": {
-      "label": "美光 FY2027 Q1 电话会讲稿",
-      "short_label": "RPO 说明 p7",
-      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf#page=7",
-      "locator": "第 7 页 · Strategic customer agreements · RPO",
-      "published_at": "2026-12-17",
-      "checked_at": "2026-12-17",
+      "label": "美光 FY2026 Q4 电话会讲稿",
+      "short_label": "RPO 说明 p6",
+      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf#page=6",
+      "locator": "第 6 页 · RPO",
+      "published_at": "2026-09-30",
+      "checked_at": "2026-10-01",
       "type": "公司披露"
     },
     "hbm_highlights": {
@@ -982,7 +977,7 @@
       "short_label": "美光 · 1γ 发布",
       "url": "https://investors.micron.com/news/press-release/2025/Micron-Announces-Shipment-of-1-1-gamma-DRAM-Pioneering-Memory-Technology-Advancements-for-Future-Compute-Needs-02-25-2025/default.aspx",
       "published_at": "2025-02-25",
-      "checked_at": "2026-12-17",
+      "checked_at": "2026-10-22",
       "locator": "Why this matters / Improved bit-density output；脚注 2、3",
       "type": "公司原始披露"
     },
@@ -991,7 +986,7 @@
       "short_label": "美光 · G9 发布",
       "url": "https://investors.micron.com/news/press-release/2024/Micron-Announces-Volume-Production-of-Ninth-Generation-NAND-Flash-Technology-07-30-2024/default.aspx",
       "published_at": "2024-07-30",
-      "checked_at": "2026-12-17",
+      "checked_at": "2026-10-22",
       "locator": "正文：G9 TLC NAND 随 SSD 出货、3.6 GB/s 接口",
       "type": "公司原始披露"
     },
@@ -1009,7 +1004,7 @@
       "short_label": "美光 · FQ3 产品进展",
       "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-Third-Quarter-of-Fiscal-2026/default.aspx",
       "published_at": "2026-06-24",
-      "checked_at": "2026-12-17",
+      "checked_at": "2026-10-22",
       "locator": "Product highlights：HBM4 / HBM4E / 256GB DDR5 RDIMM",
       "type": "公司原始披露"
     },
@@ -1045,7 +1040,7 @@
       "short_label": "美光 · HBM4 量产",
       "url": "https://investors.micron.com/news/press-release/2026/Micron-in-High-Volume-Production-of-HBM4-Designed-for-NVIDIA-Vera-Rubin-PCIe-Gen6-SSD-and-SOCAMM2-03-16-2026/default.aspx",
       "published_at": "2026-03-16",
-      "checked_at": "2026-12-17",
+      "checked_at": "2026-09-24",
       "locator": "正文：36GB 12H 出货、16H 送样；脚注 1、2、5",
       "type": "公司原始披露"
     },
@@ -1104,12 +1099,12 @@
       "locator": "filings.recent：form、filingDate、reportDate、accessionNumber、primaryDocument；2026-10-01 查询。"
     },
     "fq4_balance_sheet": {
-      "label": "美光 FY2027 Q1 财报新闻稿",
+      "label": "美光 FY2026 Q4 财报新闻稿（SEC 8-K 附件 99.1）",
       "short_label": "财报 · 资产负债表（无附注明细）",
-      "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx",
-      "locator": "Consolidated Balance Sheets：只列 Receivables、Inventories 合计和非流动客户合同负债；库存构成、贸易应收待 10-Q 附注",
-      "published_at": "2026-12-17",
-      "checked_at": "2026-12-17",
+      "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
+      "locator": "Consolidated Balance Sheets：只列 Receivables、Inventories 合计和非流动客户合同负债；库存构成、贸易应收、RPO 待 10-K 附注",
+      "published_at": "2026-09-30",
+      "checked_at": "2026-10-01",
       "type": "公司披露"
     },
     "technology_revenue_prior": {
@@ -1122,12 +1117,12 @@
       "type": "公司披露"
     },
     "orders_cash_prior": {
-      "label": "美光 FY2026 Q4 电话会讲稿",
-      "short_label": "FQ4 合同说明 p3",
-      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf#page=3",
-      "locator": "第 3 页 · Strategic customer agreements update",
-      "published_at": "2026-09-30",
-      "checked_at": "2026-12-17",
+      "label": "美光 FY2026 Q3 电话会讲稿",
+      "short_label": "FQ3 合同说明 p7",
+      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/q3/Q3-FY26-Prepared-Remarks.pdf#page=7",
+      "locator": "第 7 页 · SCAs、RPO 与保证金",
+      "published_at": "2026-06-24",
+      "checked_at": "2026-10-01",
       "type": "公司披露"
     },
     "index_tf_press_20261004": {
@@ -1518,11 +1513,11 @@
       "locator": "活动列表最新为 Fourth Quarter 2026 Risk Factors（2026-10-13），新闻稿最新为 09-30 FQ4 财报，尚无 FY2027 Q1 日期。"
     },
     "fy2026_10k": {
-      "label": "美光 FY2026 10-K（公司投资者网站存档）",
+      "label": "美光 FY2026 10-K（SEC）",
       "short_label": "FY2026 10-K",
-      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/ar/2026-Q4-10-K-As-Filed.pdf",
+      "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm",
       "published_at": "2026-10-09",
-      "checked_at": "2026-12-17",
+      "checked_at": "2026-10-22",
       "type": "原始资料",
       "locator": "Note 5 Receivables / Note 6 Inventories（p76）；Note 16 Revenue and Customer Contract Liabilities（p88）；Item 1 Product Technologies（p7）；本期列为 2026-09-03"
     },
@@ -1738,7 +1733,7 @@
       "short_label": "美光 · 10-21 技术研讨会",
       "url": "https://s25.q4cdn.com/621799436/files/doc_downloads/2026/10/MU-TP-Webinar.pdf",
       "published_at": "2026-10-21",
-      "checked_at": "2026-12-17",
+      "checked_at": "2026-10-22",
       "locator": "p10 技术领先时间线；p16–17 DRAM 路线图与 1δ；p22 HBM 路线图；p23 G11 NAND",
       "type": "公司原始披露"
     },
@@ -4450,33 +4445,6 @@
       "checked_at": "2026-12-17",
       "type": "公司官方入口",
       "locator": "两家公司联合新闻稿全文（美光 IR 站正文页无法直接读取，改读 Apple 官方发布的同一稿）：Apple 自研 5G 调制解调器所用内存将在美光弗吉尼亚州 Manassas 工厂以 1α 制程生产，为美国首次生产 LPDDR5X；合作含约 85 亿美元的直接财务承诺，用于采购该厂的内存产品；预计 2028 年开始生产并持续到 2030 年之后；美光将投资逾 10 亿美元扩充 Manassas 产能，在弗吉尼亚州的累计投资数年内超过 35 亿美元。"
-    },
-    "tech_fq1_remarks": {
-      "label": "美光 · FQ1 电话会讲稿",
-      "short_label": "美光 · FQ1 讲稿",
-      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf",
-      "published_at": "2026-12-17",
-      "checked_at": "2026-12-17",
-      "locator": "p2 技术进展；p3 HBM；p6 制造项目",
-      "type": "公司原始披露"
-    },
-    "hbm_secondary_prior": {
-      "label": "Financial News 转引 Counterpoint · 09-03",
-      "short_label": "Financial News · 转引",
-      "url": "https://en.fnnews.com/news/202609031610354859",
-      "published_at": "2026-09-03",
-      "checked_at": "2026-12-17",
-      "type": "媒体转引，原表未读",
-      "locator": "正文 Micron 段；2026 年第二季度按收入计算的份额"
-    },
-    "call_qa": {
-      "label": "美光 FY2027 Q1 电话会问答文字稿（Stock Analysis，数据来自 Quartr）",
-      "short_label": "电话会问答 · 第三方文字稿",
-      "url": "https://stockanalysis.com/stocks/mu/transcripts/832670-q1-2027/",
-      "published_at": "2026-12-17",
-      "checked_at": "2026-12-17",
-      "type": "第三方文字稿转引，公司未发布问答原文",
-      "locator": "问答环节 · Sanjay Mehrotra 关于合同覆盖的回答"
     }
   },
   "metrics": [
@@ -4487,33 +4455,33 @@
       "rows": [
         {
           "label": "DRAM 售价环比",
-          "current": "约 10% 增长",
+          "current": "十几百分比高段增长",
           "previous": null,
           "unit": "",
           "source_ids": [
             "technology"
           ],
           "kind": "公司披露",
-          "note": "原文：approximately 10%；公司称由 DRAM 行业供应紧张带动。",
-          "period": "FQ1 环比",
+          "note": "原文：high-teens percentage range。",
+          "period": "FQ4 环比",
           "change": null,
-          "location": "讲稿第 7 页 · DRAM · prices。",
+          "location": "讲稿第 7 页 · DRAM · Prices。",
           "evidence_type": "direct",
           "id": "dram"
         },
         {
           "label": "NAND 售价环比",
-          "current": "二十几百分比低段增长",
+          "current": "约 30% 增长",
           "previous": null,
           "unit": "",
           "source_ids": [
             "technology"
           ],
           "kind": "公司披露",
-          "note": "原文：low-20s percentage range；公司称由产品组合和 NAND 行业供应紧张带动。",
-          "period": "FQ1 环比",
+          "note": "原文：approximately 30%。",
+          "period": "FQ4 环比",
           "change": null,
-          "location": "讲稿第 7 页 · NAND · prices。",
+          "location": "讲稿第 7 页 · NAND · Prices。",
           "evidence_type": "direct",
           "id": "nand"
         }
@@ -4521,11 +4489,11 @@
       "limits": [
         "公司未披露精确 ASP 点值及同规格价格序列。"
       ],
-      "period": "FY2027 Q1 · 截至 12-03",
-      "checked_at": "2026-12-17",
-      "next_review": "FY2027 Q2 财报（日期待公布）",
+      "period": "FY2026 Q4 · 截至 09-03",
+      "checked_at": "2026-11-14",
+      "next_review": "FY2027 Q1 财报（日期待公布）",
       "definition": "公司披露的当季实现售价环比变化。",
-      "interpretation": "DRAM 与 NAND 售价继续环比上涨，NAND 涨幅更大；两者涨幅都比 FQ4 小（FQ4 分别为十几百分比高段和约 30%）。"
+      "interpretation": "DRAM 与 NAND 售价继续环比上涨，NAND 涨幅更大；涨幅较 FQ3 收窄。"
     },
     {
       "id": "volume",
@@ -4541,7 +4509,7 @@
             "technology"
           ],
           "kind": "公司披露",
-          "period": "FY2027 FQ1 环比",
+          "period": "FY2026 FQ4 环比",
           "note": "",
           "change": null,
           "location": "讲稿第 7 页 · DRAM · Bit shipments；原文 mid-single-digit percentage range。",
@@ -4550,17 +4518,17 @@
         },
         {
           "label": "NAND 位元出货环比",
-          "current": "低个位数下降",
+          "current": "约 10% 增长",
           "previous": null,
           "unit": "",
           "source_ids": [
             "technology"
           ],
           "kind": "公司披露",
-          "period": "FY2027 FQ1 环比",
-          "note": "公司称反映供给受限。",
+          "period": "FY2026 FQ4 环比",
+          "note": "",
           "change": null,
-          "location": "讲稿第 7 页 · NAND · Bit shipments；原文 decreased in the low-single-digit percentage range, reflecting constrained supply。",
+          "location": "讲稿第 7 页 · NAND · Bit shipments；原文 approximately 10%。",
           "evidence_type": "direct",
           "id": "nand_bits"
         },
@@ -4573,10 +4541,10 @@
             "technology"
           ],
           "kind": "公司披露",
-          "period": "FY2027 FQ1 环比",
+          "period": "FY2026 FQ4 环比",
           "note": "",
           "change": null,
-          "location": "讲稿第 8 页 · MCBU · partially offset by lower bit shipments。",
+          "location": "讲稿第 7 页 · MCBU · partially offset by lower bit shipments。",
           "evidence_type": "direct",
           "id": "mobile_bits"
         }
@@ -4584,11 +4552,11 @@
       "limits": [
         "公司披露定性环比增幅，未公布精确百分比和绝对位元数。"
       ],
-      "period": "FY2027 Q1 · 截至 12-03",
-      "checked_at": "2026-12-17",
-      "next_review": "FY2027 Q2 财报（日期待公布）",
+      "period": "FY2026 Q4 · 截至 09-03",
+      "checked_at": "2026-11-14",
+      "next_review": "FY2027 Q1 财报（日期待公布）",
       "definition": "按位元计量的存储容量出货。",
-      "interpretation": "DRAM 位元出货环比增加；NAND 位元出货环比小幅减少，公司称供给受限；手机与客户端部门位元出货减少。"
+      "interpretation": "DRAM、NAND 交付容量环比增加，NAND 增幅更大；手机与客户端部门位元出货减少。"
     },
     {
       "id": "inventory",
@@ -4597,132 +4565,132 @@
       "rows": [
         {
           "label": "产成品",
-          "current": null,
-          "previous": 958,
+          "current": 958,
+          "previous": 621,
           "unit": "USDm",
           "source_ids": [
-            "fq4_balance_sheet",
-            "fy2026_10k"
+            "fy2026_10k",
+            "q3"
           ],
-          "kind": "缺失",
-          "note": "FQ1 数值待 FY2027 Q1 10-Q 附注；上期为 FY2026 10-K 期末列（2026-09-03）。",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "kind": "实际",
+          "note": "本期为 FY2026 10-K Note 6 期末列（2026-09-03）；上期为 FQ3 10-Q 当前财季列。",
+          "period": "FY2026 FQ3 → FQ4",
           "change": null,
-          "location": "本期：新闻稿资产负债表只列 Inventories 合计；上期：FY2026 10-K Note 6 Inventories · Finished goods（p76）。",
-          "evidence_type": "unavailable",
+          "location": "本期：10-K Note 6 Inventories · Finished goods（p76）；上期：FQ3 10-Q p13 Note 6。",
+          "evidence_type": "direct",
           "id": "finished_goods"
         },
         {
           "label": "总库存",
-          "current": 10993,
-          "previous": 10372,
+          "current": 10372,
+          "previous": 8567,
           "unit": "USDm",
           "source_ids": [
             "fq4_balance_sheet"
           ],
           "kind": "实际",
           "note": "资产负债表 Inventories 两期列。",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "period": "FY2026 FQ3 → FQ4",
           "change": null,
-          "location": "新闻稿 Consolidated Balance Sheets · Inventories · December 3, 2026 / September 3, 2026。",
+          "location": "新闻稿 Consolidated Balance Sheets · Inventories · September 3, 2026 / May 28, 2026。",
           "evidence_type": "direct",
           "id": "total"
         },
         {
           "label": "在制品",
-          "current": null,
-          "previous": 8252,
+          "current": 8252,
+          "previous": 6960,
           "unit": "USDm",
           "source_ids": [
-            "fq4_balance_sheet",
-            "fy2026_10k"
+            "fy2026_10k",
+            "q3"
           ],
-          "kind": "缺失",
-          "note": "FQ1 数值待 FY2027 Q1 10-Q 附注；上期为 FY2026 10-K 期末列（2026-09-03）。",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "kind": "实际",
+          "note": "本期为 FY2026 10-K Note 6 期末列（2026-09-03）；上期为 FQ3 10-Q 当前财季列。",
+          "period": "FY2026 FQ3 → FQ4",
           "change": null,
-          "location": "本期：新闻稿资产负债表只列 Inventories 合计；上期：FY2026 10-K Note 6 Inventories · Work in process（p76）。",
-          "evidence_type": "unavailable",
+          "location": "本期：10-K Note 6 Inventories · Work in process（p76）；上期：FQ3 10-Q p13 Note 6。",
+          "evidence_type": "direct",
           "id": "work_in_process"
         },
         {
           "label": "原材料",
-          "current": null,
-          "previous": 1162,
+          "current": 1162,
+          "previous": 986,
           "unit": "USDm",
           "source_ids": [
-            "fq4_balance_sheet",
-            "fy2026_10k"
+            "fy2026_10k",
+            "q3"
           ],
-          "kind": "缺失",
-          "note": "FQ1 数值待 FY2027 Q1 10-Q 附注；上期为 FY2026 10-K 期末列（2026-09-03）。",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "kind": "实际",
+          "note": "10-K 标签为 Raw materials and supplies；本期为 2026-09-03 期末列，上期为 FQ3 10-Q 当前财季列。",
+          "period": "FY2026 FQ3 → FQ4",
           "change": null,
-          "location": "本期：新闻稿资产负债表只列 Inventories 合计；上期：FY2026 10-K Note 6 Inventories · Raw materials and supplies（p76）。",
-          "evidence_type": "unavailable",
+          "location": "本期：10-K Note 6 Inventories · Raw materials and supplies（p76）；上期：FQ3 10-Q p13 Note 6。",
+          "evidence_type": "direct",
           "id": "raw_materials"
         },
         {
           "label": "库存天数",
-          "current": 115,
+          "current": 129,
           "previous": null,
           "unit": "days",
           "source_ids": [
             "inventory_days"
           ],
           "kind": "实际",
-          "note": "讲稿称较上季减少 14 天；DRAM 库存天数低于 115 天；公司预计到 FY2028 库存天数不高于 FQ1 水平。",
-          "period": "FQ1 期末",
+          "note": "讲稿称较上季增加 9 天。",
+          "period": "FQ4 期末",
           "change": null,
-          "location": "讲稿第 9 页 · Inventory · days of inventory。",
+          "location": "讲稿第 8 页 · Inventory · days of inventory (DIO)。",
           "evidence_type": "direct",
           "id": "days"
         },
         {
           "label": "贸易应收款",
-          "current": null,
-          "previous": 31793,
+          "current": 31793,
+          "previous": 26894,
           "unit": "USDm",
           "source_ids": [
-            "fq4_balance_sheet",
-            "fy2026_10k"
+            "fy2026_10k",
+            "q3"
           ],
-          "kind": "缺失",
-          "note": "FQ1 数值待 FY2027 Q1 10-Q 附注；上期为 FY2026 10-K 期末列（2026-09-03）。",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "kind": "实际",
+          "note": "资产负债表 Receivables 36,197 另含政府激励、税项及其他应收；此行只取贸易应收。",
+          "period": "FY2026 FQ3 → FQ4",
           "change": null,
-          "location": "本期：新闻稿资产负债表只列 Receivables 合计 44,175（含其他应收）；上期：FY2026 10-K Note 5 Receivables · Trade receivables（p76）。",
-          "evidence_type": "unavailable",
+          "location": "本期：10-K Note 5 Receivables · Trade receivables（p76）；上期：FQ3 10-Q p13 Note 5。",
+          "evidence_type": "direct",
           "id": "receivables"
         },
         {
           "label": "期末贸易应收 / 季收入",
-          "current": null,
-          "previous": 58.62730273469915,
+          "current": 58.62730273469915,
+          "previous": 64.87360092628329,
           "unit": "pct",
           "source_ids": [
-            "fq4_balance_sheet",
             "fy2026_10k",
+            "q3",
             "financial"
           ],
-          "kind": "缺失",
-          "note": "FQ1 贸易应收待 FY2027 Q1 10-Q 附注，暂不计算；上期为 FQ4 31,793÷54,229（百万美元）。",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "kind": "计算",
+          "note": "贸易应收÷当季收入：FQ4 31,793÷54,229，FQ3 26,894÷41,456（百万美元）。",
+          "period": "FY2026 FQ3 → FQ4",
           "change": null,
-          "location": "贸易应收：待 10-Q Note；收入：财报季度比较。",
-          "evidence_type": "unavailable",
+          "location": "贸易应收：FY2026 10-K Note 5 / FQ3 10-Q Note 5；收入：财报季度比较。",
+          "evidence_type": "calculated",
           "id": "receivables_revenue"
         }
       ],
       "limits": [
         "库存账面值同时受成本、产品结构和生产节奏影响。",
-        "FQ1 产成品、在制品、原材料与贸易应收待 FY2027 Q1 10-Q 附注披露；新闻稿资产负债表的应收合计含其他应收，不能替代。"
+        "FQ4 产成品、在制品、原材料与贸易应收只在 FY2026 10-K 附注披露；新闻稿资产负债表的应收合计含其他应收，不能替代。"
       ],
-      "period": "FY2027 Q1 · 截至 12-03",
-      "checked_at": "2026-12-17",
-      "next_review": "FY2027 Q2 财报（日期待公布）",
+      "period": "FY2026 Q4 · 截至 09-03",
+      "checked_at": "2026-11-14",
+      "next_review": "FY2027 Q1 财报（日期待公布）",
       "definition": "库存为期末账面价值；应收为贸易应收款，不含补助等其他应收。",
-      "interpretation": "期末库存账面值小幅增加，库存天数由 129 天降至 115 天；公司称 DRAM 与 NAND 库存天数都下降，DRAM 低于 115 天，并预计到 FY2028 库存天数不高于本季水平。产成品、在制品、原材料与贸易应收待 10-Q 披露。"
+      "interpretation": "期末库存账面值增加，库存天数升至 129 天；公司称增加含节点停产前备货及计入库存的制造激励薪酬。10-K 附注显示增量主要在在制品，产成品增幅较快但基数小；贸易应收占当季收入比例较上季下降。"
     },
     {
       "id": "revenue",
@@ -4731,63 +4699,65 @@
       "rows": [
         {
           "label": "总收入",
-          "current": 63613,
-          "previous": 54229,
+          "current": 54229,
+          "previous": 41456,
           "unit": "USDm",
           "source_ids": [
             "financial"
           ],
           "kind": "实际",
           "note": "",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "period": "FY2026 FQ3 → FQ4",
           "change": null,
           "evidence_type": "direct",
-          "location": "新闻稿 Quarterly Financial Results · Revenue · FQ1-27 / FQ4-26。",
+          "location": "新闻稿 Quarterly Financial Results · Revenue · FQ4-26 / FQ3-26。",
           "id": "total"
         },
         {
           "label": "DRAM 收入",
-          "current": 46497,
-          "previous": 39771,
+          "current": 39800,
+          "previous": 31328,
           "unit": "USDm",
           "source_ids": [
-            "technology_revenue"
+            "technology_revenue",
+            "technology_revenue_prior"
           ],
           "kind": "实际",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
-          "note": "两期均为业绩材料精确值；趋势线上的 FQ4 点为当时讲稿的约数 398 亿美元。",
+          "period": "FY2026 FQ3 → FQ4",
+          "note": "本期为讲稿 398 亿美元约数，上期为业绩材料精确值。",
           "change": null,
-          "location": "业绩材料第 34 页 · Revenue by Technology · DRAM · FQ1-27 / FQ4-26。",
+          "location": "本期：讲稿第 7 页 · DRAM revenue；上期：FQ3 业绩材料第 33 页 · DRAM。",
           "evidence_type": "direct",
           "id": "dram"
         },
         {
           "label": "NAND 收入",
-          "current": 16595,
-          "previous": 14102,
+          "current": 14100,
+          "previous": 9943,
           "unit": "USDm",
           "source_ids": [
-            "technology_revenue"
+            "technology_revenue",
+            "technology_revenue_prior"
           ],
           "kind": "实际",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
-          "note": "两期均为业绩材料精确值。",
+          "period": "FY2026 FQ3 → FQ4",
+          "note": "本期为讲稿 141 亿美元约数，上期为业绩材料精确值。",
           "change": null,
-          "location": "业绩材料第 34 页 · Revenue by Technology · NAND · FQ1-27 / FQ4-26。",
+          "location": "本期：讲稿第 7 页 · NAND revenue；上期：FQ3 业绩材料第 33 页 · NAND。",
           "evidence_type": "direct",
           "id": "nand"
         },
         {
           "label": "云内存收入 CMBU",
-          "current": 20909,
-          "previous": 16283,
+          "current": 16283,
+          "previous": 13769,
           "unit": "USDm",
           "source_ids": [
             "business"
           ],
           "kind": "实际",
           "note": "",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "period": "FY2026 FQ3 → FQ4",
           "change": null,
           "evidence_type": "direct",
           "location": "新闻稿 Quarterly Business Unit Financial Results · Cloud Memory Business Unit · Revenue。",
@@ -4795,15 +4765,15 @@
         },
         {
           "label": "核心数据中心收入 CDBU",
-          "current": 20892,
-          "previous": 18002,
+          "current": 18002,
+          "previous": 11524,
           "unit": "USDm",
           "source_ids": [
             "business"
           ],
           "kind": "实际",
           "note": "",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "period": "FY2026 FQ3 → FQ4",
           "change": null,
           "evidence_type": "direct",
           "location": "新闻稿 Quarterly Business Unit Financial Results · Core Data Center Business Unit · Revenue。",
@@ -4811,16 +4781,16 @@
         },
         {
           "label": "CMBU + CDBU 占总收入",
-          "current": 65.71141118953673,
-          "previous": 63.22262995814047,
+          "current": 63.22262995814047,
+          "previous": 61.01167502894636,
           "unit": "pct",
           "source_ids": [
             "business",
             "financial"
           ],
           "kind": "计算",
-          "note": "(CMBU+CDBU)÷总收入：FQ1 (20,909+20,892)÷63,613；FQ4 (16,283+18,002)÷54,229。",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "note": "(CMBU+CDBU)÷总收入：FQ4 (16,283+18,002)÷54,229；FQ3 (13,769+11,524)÷41,456。",
+          "period": "FY2026 FQ3 → FQ4",
           "change": null,
           "evidence_type": "calculated",
           "location": "新闻稿部门收入表；Quarterly Financial Results。",
@@ -4828,14 +4798,14 @@
         },
         {
           "label": "手机与客户端收入 MCBU",
-          "current": 13485,
-          "previous": 13114,
+          "current": 13114,
+          "previous": 11521,
           "unit": "USDm",
           "source_ids": [
             "business"
           ],
           "kind": "实际",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "period": "FY2026 FQ3 → FQ4",
           "note": "",
           "change": null,
           "location": "新闻稿 Quarterly Business Unit Financial Results · Mobile and Client Business Unit · Revenue。",
@@ -4844,14 +4814,14 @@
         },
         {
           "label": "汽车与嵌入式收入 AEBU",
-          "current": 8323,
-          "previous": 6824,
+          "current": 6824,
+          "previous": 4634,
           "unit": "USDm",
           "source_ids": [
             "business"
           ],
           "kind": "实际",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "period": "FY2026 FQ3 → FQ4",
           "note": "",
           "change": null,
           "location": "新闻稿 Quarterly Business Unit Financial Results · Automotive and Embedded Business Unit · Revenue。",
@@ -4860,15 +4830,15 @@
         },
         {
           "label": "非 GAAP 每股盈利",
-          "current": 39.93,
-          "previous": 33.34,
+          "current": 33.42,
+          "previous": 25.11,
           "unit": "USD",
           "source_ids": [
             "cash_table"
           ],
           "kind": "实际",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
-          "note": "自 FY2027 Q1 起非 GAAP 口径剔除股权投资损益，公司已重列历史数；上季按原口径为 33.42。",
+          "period": "FY2026 FQ3 → FQ4",
+          "note": "",
           "change": null,
           "location": "新闻稿 Reconciliation · Non-GAAP diluted earnings per share。",
           "evidence_type": "direct",
@@ -4876,14 +4846,14 @@
         },
         {
           "label": "GAAP 每股盈利",
-          "current": 41.19,
-          "previous": 32.87,
+          "current": 32.87,
+          "previous": 24.67,
           "unit": "USD",
           "source_ids": [
             "cash_table"
           ],
           "kind": "实际",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "period": "FY2026 FQ3 → FQ4",
           "note": "",
           "change": null,
           "location": "新闻稿 Consolidated Statements of Operations · Diluted earnings per share。",
@@ -4894,11 +4864,11 @@
       "limits": [
         "公司财季与行业自然季度的覆盖期间不同。"
       ],
-      "period": "FY2027 Q1 · 截至 12-03",
-      "checked_at": "2026-12-17",
-      "next_review": "FY2027 Q2 财报（日期待公布）",
+      "period": "FY2026 Q4 · 截至 09-03",
+      "checked_at": "2026-11-14",
+      "next_review": "FY2027 Q1 财报（日期待公布）",
       "definition": "收入、业务构成与每股盈利。",
-      "interpretation": "收入与非 GAAP 每股盈利都高于公司上季所给指引区间的上限。四个部门收入均创新高，数据中心两部门合计占比继续上升；手机与客户端部门收入环比只小幅增加。非 GAAP 每股盈利自本季起剔除股权投资损益，上季数为公司按新口径重列后的数值。"
+      "interpretation": "四个部门收入均创新高，数据中心两部门占比升至 63%。收入变化同时反映售价、交付容量与产品组合。"
     },
     {
       "id": "margin",
@@ -4908,62 +4878,62 @@
         {
           "label": "非 GAAP 毛利率",
           "current": 87,
-          "previous": 87,
+          "previous": 84.9,
           "unit": "pct",
           "source_ids": [
             "financial"
           ],
           "kind": "实际",
           "note": "",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "period": "FY2026 FQ3 → FQ4",
           "change": null,
-          "location": "新闻稿 Quarterly Financial Results · Non-GAAP · Percent of revenue；FQ1-27 / FQ4-26。",
+          "location": "新闻稿 Quarterly Financial Results / 利润表；FQ4-26 → FQ3-26。",
           "evidence_type": "direct",
           "id": "nongaap"
         },
         {
           "label": "GAAP 毛利率",
-          "current": 86.7,
-          "previous": 86.8,
+          "current": 86.8,
+          "previous": 84.6,
           "unit": "pct",
           "source_ids": [
             "financial"
           ],
           "kind": "实际",
           "note": "",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "period": "FY2026 FQ3 → FQ4",
           "change": null,
-          "location": "新闻稿 Quarterly Financial Results · GAAP · Percent of revenue；FQ1-27 / FQ4-26。",
+          "location": "新闻稿 Quarterly Financial Results / 利润表；FQ4-26 → FQ3-26。",
           "evidence_type": "direct",
           "id": "gaap"
         },
         {
           "label": "收入",
-          "current": 63613,
-          "previous": 54229,
+          "current": 54229,
+          "previous": 41456,
           "unit": "USDm",
           "source_ids": [
             "financial"
           ],
           "kind": "实际",
           "note": "",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "period": "FY2026 FQ3 → FQ4",
           "change": null,
-          "location": "新闻稿 Quarterly Financial Results / 利润表；FQ1-27 / FQ4-26。",
+          "location": "新闻稿 Quarterly Financial Results / 利润表；FQ4-26 → FQ3-26。",
           "evidence_type": "direct",
           "id": "revenue"
         },
         {
           "label": "GAAP 销售成本",
-          "current": 8448,
-          "previous": 7182,
+          "current": 7182,
+          "previous": 6400,
           "unit": "USDm",
           "source_ids": [
             "financial"
           ],
           "kind": "实际",
           "note": "",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "period": "FY2026 FQ3 → FQ4",
           "change": null,
           "location": "新闻稿 Consolidated Statements of Operations · Cost of goods sold。",
           "evidence_type": "direct",
@@ -4971,18 +4941,17 @@
         },
         {
           "label": "下季非 GAAP 毛利率指引",
-          "current": 87,
+          "current": 86.25,
           "previous": null,
           "unit": "pct",
           "source_ids": [
-            "guidance",
-            "capex_plan"
+            "guidance"
           ],
           "kind": "公司指引",
-          "note": "原文：Approximately 87%。讲稿称 FQ2 指引已计入公司所述需求因素的估计影响，毛利率指引还计入激励薪酬及供应链紧张带来的原材料等成本上升。",
-          "period": "FY2027 Q2",
+          "note": "原文：approximately 86.25%。",
+          "period": "FY2027 Q1",
           "change": null,
-          "location": "新闻稿 Business Outlook · Gross margin · Non-GAAP；讲稿第 10 页 · Guidance。",
+          "location": "新闻稿 Business Outlook · Gross margin · Non-GAAP。",
           "evidence_type": "direct",
           "id": "guidance"
         },
@@ -4996,9 +4965,9 @@
           ],
           "kind": "缺失",
           "note": "未取得可比较的量化值。",
-          "period": "FQ1 环比",
+          "period": "FQ4 环比",
           "change": null,
-          "location": "讲稿第 7 页 Gross margin 段只给价格、组合和成本的定性归因。",
+          "location": "讲稿第 7 页 Gross margin 段只给价格、执行和组合的定性归因。",
           "evidence_type": "unavailable",
           "id": "bit_cost"
         }
@@ -5006,11 +4975,11 @@
       "limits": [
         "同组合每位元成本的可比数据尚未披露。"
       ],
-      "period": "FY2027 Q1 · 截至 12-03",
-      "checked_at": "2026-12-17",
-      "next_review": "FY2027 Q2 财报（日期待公布）",
+      "period": "FY2026 Q4 · 截至 09-03",
+      "checked_at": "2026-11-14",
+      "next_review": "FY2027 Q1 财报（日期待公布）",
       "definition": "GAAP 和非 GAAP 分列。",
-      "interpretation": "非 GAAP 毛利率与上季持平，下季指引也在同一水平。公司称涨价和产品组合抵消了包括激励薪酬在内的成本上升。",
+      "interpretation": "两种口径的毛利率均提高。管理层将改善主要归因于售价和执行，产品组合部分抵消。",
       "interpretation_sources": [
         "technology",
         "financial"
@@ -5023,71 +4992,71 @@
       "rows": [
         {
           "label": "调整后自由现金流",
-          "current": 36515,
-          "previous": 33199,
+          "current": 33199,
+          "previous": 18304,
           "unit": "USDm",
           "source_ids": [
             "cash_table"
           ],
           "kind": "实际",
           "note": "",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "period": "FY2026 FQ3 → FQ4",
           "change": null,
-          "location": "新闻稿 Reconciliation Continued · 单季现金流调节表 · FQ1-27 / FQ4-26。",
+          "location": "新闻稿 Reconciliation Continued · 单季现金流调节表 · FQ4-26 / FQ3-26。",
           "evidence_type": "direct",
           "id": "adjusted_fcf"
         },
         {
           "label": "经营现金流",
-          "current": 48248,
-          "previous": 43973,
+          "current": 43973,
+          "previous": 25388,
           "unit": "USDm",
           "source_ids": [
             "cash_table"
           ],
           "kind": "实际",
           "note": "",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "period": "FY2026 FQ3 → FQ4",
           "change": null,
-          "location": "新闻稿 Reconciliation Continued · 单季现金流调节表 · FQ1-27 / FQ4-26。",
+          "location": "新闻稿 Reconciliation Continued · 单季现金流调节表 · FQ4-26 / FQ3-26。",
           "evidence_type": "direct",
           "id": "operating"
         },
         {
           "label": "设备购置现金流出",
-          "current": 13210,
-          "previous": 11110,
+          "current": 11110,
+          "previous": 7826,
           "unit": "USDm",
           "source_ids": [
             "cash_table"
           ],
           "kind": "实际",
           "note": "",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "period": "FY2026 FQ3 → FQ4",
           "change": null,
-          "location": "新闻稿 Reconciliation Continued · 单季现金流调节表 · FQ1-27 / FQ4-26。",
+          "location": "新闻稿 Reconciliation Continued · 单季现金流调节表 · FQ4-26 / FQ3-26。",
           "evidence_type": "direct",
           "id": "ppe"
         },
         {
           "label": "收到的政府补助",
-          "current": 1446,
-          "previous": 327,
+          "current": 327,
+          "previous": 733,
           "unit": "USDm",
           "source_ids": [
             "cash_table"
           ],
           "kind": "实际",
           "note": "",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "period": "FY2026 FQ3 → FQ4",
           "change": null,
-          "location": "新闻稿 Reconciliation Continued · 单季现金流调节表 · FQ1-27 / FQ4-26。",
+          "location": "新闻稿 Reconciliation Continued · 单季现金流调节表 · FQ4-26 / FQ3-26。",
           "evidence_type": "direct",
           "id": "grants"
         },
         {
           "label": "资产出售收入",
-          "current": 31,
+          "current": 9,
           "previous": 9,
           "unit": "USDm",
           "source_ids": [
@@ -5095,40 +5064,40 @@
           ],
           "kind": "实际",
           "note": "",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "period": "FY2026 FQ3 → FQ4",
           "change": null,
-          "location": "新闻稿 Reconciliation Continued · 单季现金流调节表 · FQ1-27 / FQ4-26。",
+          "location": "新闻稿 Reconciliation Continued · 单季现金流调节表 · FQ4-26 / FQ3-26。",
           "evidence_type": "direct",
           "id": "disposals"
         },
         {
           "label": "经营现金流 − 设备购置",
-          "current": 35038,
-          "previous": 32863,
+          "current": 32863,
+          "previous": 17562,
           "unit": "USDm",
           "source_ids": [
             "cash_table"
           ],
           "kind": "计算",
-          "note": "FQ1 48,248−13,210；FQ4 43,973−11,110（百万美元）。",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "note": "FQ4 43,973−11,110；FQ3 25,388−7,826（百万美元）。",
+          "period": "FY2026 FQ3 → FQ4",
           "change": null,
-          "location": "新闻稿 Reconciliation Continued · 单季现金流调节表 · FQ1-27 / FQ4-26。",
+          "location": "新闻稿 Reconciliation Continued · 单季现金流调节表 · FQ4-26 / FQ3-26。",
           "evidence_type": "calculated",
           "id": "gross_fcf"
         },
         {
           "label": "经营现金流 / GAAP 净利润",
-          "current": 102.19652199699223,
-          "previous": 116.63616349698947,
+          "current": 116.63616349698947,
+          "previous": 89.89130049923875,
           "unit": "pct",
           "source_ids": [
             "cash_table",
             "financial"
           ],
           "kind": "计算",
-          "note": "FQ1 48,248÷47,211；FQ4 43,973÷37,701（百万美元）。",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "note": "FQ4 43,973÷37,701；FQ3 25,388÷28,243（百万美元）。",
+          "period": "FY2026 FQ3 → FQ4",
           "change": null,
           "location": "经营现金流：新闻稿现金流调节表；净利润：利润表。",
           "evidence_type": "calculated",
@@ -5138,11 +5107,11 @@
       "limits": [
         "经营现金流受应收、应付及其他营运资金变化影响。"
       ],
-      "period": "FY2027 Q1 · 截至 12-03",
-      "checked_at": "2026-12-17",
-      "next_review": "FY2027 Q2 财报（日期待公布）",
+      "period": "FY2026 Q4 · 截至 09-03",
+      "checked_at": "2026-11-14",
+      "next_review": "FY2027 Q1 财报（日期待公布）",
       "definition": "单个财季的现金流。",
-      "interpretation": "经营现金流和调整后自由现金流继续增加，收到的政府补助增加。客户保证金计入筹资活动，不进入自由现金流；公司称本季收到约 137 亿美元。"
+      "interpretation": "经营现金流和调整后自由现金流增加；政府补助减少。客户保证金计入筹资活动，不进入自由现金流。"
     },
     {
       "id": "capex",
@@ -5151,15 +5120,15 @@
       "rows": [
         {
           "label": "净资本开支",
-          "current": 11733,
-          "previous": 10774,
+          "current": 10774,
+          "previous": 7084,
           "unit": "USDm",
           "source_ids": [
             "cash_table"
           ],
           "kind": "实际",
           "note": "设备购置支出 − 政府补助 − 资产出售收入。",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "period": "FY2026 FQ3 → FQ4",
           "change": null,
           "location": "新闻稿 Reconciliation Continued · Investments in capital expenditures, net。",
           "evidence_type": "direct",
@@ -5167,16 +5136,16 @@
         },
         {
           "label": "净资本开支 / 收入",
-          "current": 18.44434313740902,
-          "previous": 19.86759851739844,
+          "current": 19.86759851739844,
+          "previous": 17.087996912389038,
           "unit": "pct",
           "source_ids": [
             "cash_table",
             "financial"
           ],
           "kind": "计算",
-          "note": "FQ1 11,733÷63,613；FQ4 10,774÷54,229（百万美元）。",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "note": "FQ4 10,774÷54,229；FQ3 7,084÷41,456（百万美元）。",
+          "period": "FY2026 FQ3 → FQ4",
           "change": null,
           "location": "净开支：新闻稿现金流调节表；收入：财报季度比较。",
           "evidence_type": "calculated",
@@ -5184,15 +5153,15 @@
         },
         {
           "label": "经营现金流 / 净开支",
-          "current": 4.112162277337425,
-          "previous": 4.081399665862261,
+          "current": 4.081399665862261,
+          "previous": 3.5838509316770186,
           "unit": "multiple",
           "source_ids": [
             "cash_table"
           ],
           "kind": "计算",
-          "note": "FQ1 48,248÷11,733；FQ4 43,973÷10,774。",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "note": "FQ4 43,973÷10,774；FQ3 25,388÷7,084。",
+          "period": "FY2026 FQ3 → FQ4",
           "change": null,
           "location": "新闻稿现金流调节表 · 同季经营现金流与净资本开支。",
           "evidence_type": "calculated",
@@ -5200,47 +5169,47 @@
         },
         {
           "label": "下一季净资本开支",
-          "current": 11700,
+          "current": 11500,
           "previous": null,
           "unit": "USDm",
           "source_ids": [
             "capex_plan"
           ],
           "kind": "公司指引",
-          "note": "原文：at a similar level to fiscal Q1（FQ1 净资本开支约 117 亿美元）；公司同时称上半财年合计约 240 亿美元。净额口径，已扣除预计政府补助。",
-          "period": "FY2027 Q2",
+          "note": "原文：around $11.5 billion；净额口径，已扣除预计政府补助。",
+          "period": "FY2027 Q1",
           "change": null,
-          "location": "讲稿第 10 页 · fiscal Q2 capex；第 8 页 · Net capital expenditures。",
+          "location": "讲稿第 10 页 · fiscal Q1 capex。",
           "evidence_type": "direct",
           "id": "guidance"
         },
         {
           "label": "FY2027 资本开支",
-          "current": "上半财年约 240 亿美元（此前约 250 亿）；下半财年更高，接近此前预期",
+          "current": "上半财年约 250 亿美元；下半财年更高",
           "previous": null,
           "unit": "",
           "source_ids": [
             "capex_plan"
           ],
           "kind": "公司指引",
-          "note": "原文：first half capex to approximately $24 billion, below our prior estimate；second half higher than the first half, and near our prior expectations, driven by growth in construction spend。",
+          "note": "原文：first-half fiscal 2027 capex approximately $25 billion；higher in the second half。",
           "period": "FY2027",
           "change": null,
-          "location": "讲稿第 10 页 · Guidance · capex。",
+          "location": "讲稿第 10 页 · Capex outlook。",
           "evidence_type": "direct",
           "id": "next_year"
         },
         {
           "label": "净现金（现金投资减债务）",
-          "current": 114389,
-          "previous": 68274,
+          "current": 68274,
+          "previous": 24406,
           "unit": "USDm",
           "source_ids": [
             "cash_balance"
           ],
           "kind": "计算",
-          "note": "FQ1 (62,493+8,911+47,729)−4,744；FQ4 (38,364+5,070+30,019)−5,179（百万美元）；不含受限现金。",
-          "period": "FY2026 FQ4 → FY2027 FQ1",
+          "note": "FQ4 (38,364+5,070+30,019)−5,179；FQ3 (24,995+1,027+4,106)−5,722（百万美元）；不含受限现金。",
+          "period": "FY2026 FQ3 → FQ4",
           "change": null,
           "location": "新闻稿 Consolidated Balance Sheets · 现金、短长期投资及当期与长期债务。",
           "evidence_type": "calculated",
@@ -5250,11 +5219,11 @@
       "limits": [
         "净资本开支已扣除政府补助和资产出售收入。"
       ],
-      "period": "FY2027 Q1 · 截至 12-03",
-      "checked_at": "2026-12-17",
-      "next_review": "FY2027 Q2 财报（日期待公布）",
+      "period": "FY2026 Q4 · 截至 09-03",
+      "checked_at": "2026-11-14",
+      "next_review": "FY2027 Q1 财报（日期待公布）",
       "definition": "资本开支、现金流覆盖与净现金。",
-      "interpretation": "净资本开支增加，当季经营现金流对净开支的覆盖倍数略有提高。公司把 FY2027 上半财年开支预期由约 250 亿美元调低到约 240 亿美元，下半财年更高并接近此前预期；净现金继续增加。"
+      "interpretation": "净资本开支增加，当季经营现金流对净开支的覆盖倍数也提高；公司计划 FY2027 资本开支高于原计划。"
     },
     {
       "id": "orders",
@@ -5263,129 +5232,131 @@
       "rows": [
         {
           "label": "已签战略协议",
-          "current": 29,
-          "previous": 26,
+          "current": 26,
+          "previous": 16,
           "unit": "份",
-          "source_ids": [
-            "orders"
-          ],
-          "kind": "实际",
-          "note": "本期为财季末（12-03）口径；讲稿称上季末（09-03）为 19 份，9 月电话会时为 26 份。",
-          "period": "截至 09-30 → 12-03",
-          "change": null,
-          "location": "讲稿第 7 页 · 29 signed SCAs, up from 19 reported last quarter-end and 26 at the time of our September earnings call。",
-          "evidence_type": "direct",
-          "id": "agreements"
-        },
-        {
-          "label": "合同已覆盖销量",
-          "current": "FY2027 约 80% 销量已有合同；FY2028 约一半",
-          "previous": null,
-          "unit": "",
-          "source_ids": [
-            "call_qa"
-          ],
-          "kind": "转引",
-          "note": "管理层在电话会问答中的口头说法，取自第三方文字稿；含战略协议、年度合同及其他合同承诺，按销量计。上季口径为战略协议占 2030 年前收入的 35% 以上，两者不可比。",
-          "period": "FY2027、FY2028",
-          "change": null,
-          "location": "电话会问答 · Sanjay Mehrotra · 80% of our volume is already committed。",
-          "evidence_type": "secondary",
-          "id": "coverage"
-        },
-        {
-          "label": "财季末 RPO",
-          "current": 172000,
-          "previous": 134000,
-          "unit": "USDm",
-          "source_ids": [
-            "orders_cash",
-            "fy2026_10k"
-          ],
-          "kind": "实际",
-          "note": "两期均为约数；只含已确定定价框架的协议，按承诺量和最低价计。",
-          "period": "截至 09-03 → 12-03",
-          "change": null,
-          "location": "本期：讲稿第 7 页 · RPO total approximately $172 billion at the end of fiscal Q1；上期：FY2026 10-K Note 16（p88）。",
-          "evidence_type": "direct",
-          "id": "rpo_quarter_end"
-        },
-        {
-          "label": "含季后协议的 RPO",
-          "current": null,
-          "previous": 150000,
-          "unit": "USDm",
-          "source_ids": [
-            "orders_cash",
-            "orders_cash_prior"
-          ],
-          "kind": "缺失",
-          "note": "本季公司只披露财季末 RPO（见上一行），未给含季后协议的数值；上期为 09-30 电话会口径约数。",
-          "period": "截至 09-30 → 12-17",
-          "change": null,
-          "location": "本期：讲稿第 7 页只给财季末 RPO；上期：FQ4 讲稿（09-30）。",
-          "evidence_type": "unavailable",
-          "id": "rpo_post_quarter"
-        },
-        {
-          "label": "期末非流动客户合同负债",
-          "current": 26551,
-          "previous": 12895,
-          "unit": "USDm",
-          "source_ids": [
-            "fq4_balance_sheet"
-          ],
-          "kind": "实际",
-          "period": "截至 09-03 → 12-03",
-          "note": "资产负债表 Noncurrent customer contract liabilities 一行，不含流动部分；FY2026 10-K 口径的上季末已确认合同负债约为 130 亿美元。本季现金流量表列示收到客户合同负债保证金 13,655（百万美元）。",
-          "change": null,
-          "location": "新闻稿 Consolidated Balance Sheets · Noncurrent customer contract liabilities · December 3, 2026 / September 3, 2026。",
-          "evidence_type": "direct",
-          "id": "contract_liability"
-        },
-        {
-          "label": "协议保证金及相关财务承诺",
-          "current": 41000,
-          "previous": 32000,
-          "unit": "USDm",
           "source_ids": [
             "orders",
             "orders_cash_prior"
           ],
-          "kind": "公司指引",
-          "note": "战略协议及其他销售协议下的累计财务承诺；绝大部分为现金保证金。",
-          "period": "截至 09-30 → 12-03",
+          "kind": "实际",
+          "note": "",
+          "period": "截至 06-24 → 09-30",
           "change": null,
-          "location": "本期：讲稿第 7 页 · Cumulative financial commitments increased to $41 billion at the end of fiscal Q1；上期：FQ4 讲稿第 3 页 · $32 billion。",
+          "location": "本期：讲稿第 3 页 · signed 26 SCAs；上期：FQ3 讲稿第 7 页 · 16 strategic customer agreements。",
           "evidence_type": "direct",
-          "id": "deposits_forecast"
+          "id": "agreements"
         },
         {
-          "label": "合同量价约束",
-          "current": "多年期 take-or-pay；可逐年展期，多家客户已展期至 2030 年后",
+          "label": "协议收入覆盖",
+          "current": "超过 2030 年前收入的 35%（公司估计）",
           "previous": null,
           "unit": "",
           "source_ids": [
             "orders"
           ],
           "kind": "公司披露",
-          "note": "RPO 只含已确定定价框架的协议，按最低价计；公司称预计实际收入远高于 RPO。",
-          "period": "财季末已签 29 份协议",
+          "note": "口径为收入占比，与 FQ3 按 DRAM/NAND 位元列示的覆盖量不同。",
+          "period": "至 2030 年",
           "change": null,
-          "location": "讲稿第 2–3 页 · Strategic customer agreements update；第 7 页 · Strategic customer agreements。",
+          "location": "讲稿第 3 页 · over 35% of our revenue through 2030。",
+          "evidence_type": "direct",
+          "id": "coverage"
+        },
+        {
+          "label": "财季末 RPO",
+          "current": 134000,
+          "previous": 5000,
+          "unit": "USDm",
+          "source_ids": [
+            "fy2026_10k",
+            "q3_orders"
+          ],
+          "kind": "实际",
+          "note": "两期均为约数；10-K 称约四分之一预计在未来 12 个月确认为收入，全部在五年内确认；只含有固定价格或价格区间的协议。",
+          "period": "截至 05-28 → 09-03",
+          "change": null,
+          "location": "本期：10-K Note 16 · remaining performance obligations approximately $134 billion（p88）；上期：FQ3 10-Q 第 21 页 · Note 14。",
+          "evidence_type": "direct",
+          "id": "rpo_quarter_end"
+        },
+        {
+          "label": "含季后协议的 RPO",
+          "current": 150000,
+          "previous": 100000,
+          "unit": "USDm",
+          "source_ids": [
+            "orders_cash",
+            "orders_cash_prior"
+          ],
+          "kind": "公司披露",
+          "note": "两期均为约数；只含已确定定价框架的协议。",
+          "period": "截至 06-24 → 09-30",
+          "change": null,
+          "location": "本期：讲稿第 6 页 · RPO is approximately $150 billion；上期：FQ3 讲稿第 7 页。",
+          "evidence_type": "direct",
+          "id": "rpo_post_quarter"
+        },
+        {
+          "label": "期末已确认合同负债",
+          "current": 13000,
+          "previous": 422,
+          "unit": "USDm",
+          "source_ids": [
+            "fy2026_10k",
+            "q3_orders"
+          ],
+          "kind": "实际",
+          "period": "截至 05-28 → 09-03",
+          "note": "本期为约数（10-K 称其中 130 亿美元已确认为合同负债，主要为战略协议客户保证金，几乎全部计划于 2029–2031 年返还）；资产负债表非流动客户合同负债为 12,895（百万美元）。",
+          "change": null,
+          "location": "本期：10-K Note 16 · $13 billion has been recognized as contract liabilities（p88）；上期：FQ3 10-Q 第 21 页 · Note 14。",
+          "evidence_type": "direct",
+          "id": "contract_liability"
+        },
+        {
+          "label": "协议保证金及相关财务承诺",
+          "current": 32000,
+          "previous": 22000,
+          "unit": "USDm",
+          "source_ids": [
+            "orders",
+            "orders_cash_prior"
+          ],
+          "kind": "公司指引",
+          "note": "多数为现金保证金；FQ3 时其中约 180 亿美元为现金保证金。",
+          "period": "截至 06-24 → 09-30",
+          "change": null,
+          "location": "本期：讲稿第 3 页 · financial commitments increased to $32 billion；上期：FQ3 讲稿第 7 页 · $22 billion。",
+          "evidence_type": "direct",
+          "id": "deposits_forecast"
+        },
+        {
+          "label": "合同量价约束",
+          "current": "全部为 take-or-pay；约四分之三有定价框架",
+          "previous": null,
+          "unit": "",
+          "source_ids": [
+            "orders"
+          ],
+          "kind": "公司披露",
+          "note": "有定价框架的部分多数设价格上下限，其余约四分之一按市场价定期协商。",
+          "period": "已签 26 份协议",
+          "change": null,
+          "location": "讲稿第 3 页 · Strategic customer agreements update。",
           "evidence_type": "direct",
           "id": "terms"
         }
       ],
       "limits": [
         "RPO 按部分合同的最低采购量和最低定价计算。",
-        "合同负债取资产负债表的非流动客户合同负债一行；含流动部分的完整金额待 FY2027 Q1 10-Q 附注披露。"
+        "FQ4 季末 RPO 与完整合同负债在 FY2026 10-K 附注披露。"
       ],
-      "period": "合同与财务期末均截至 12-03",
-      "checked_at": "2026-12-17",
-      "next_review": "FY2027 Q2 财报（日期待公布）",
+      "period": "合同截至 09-30；财务期末 09-03",
+      "checked_at": "2026-11-14",
+      "next_review": "FY2027 Q1 财报（日期待公布）",
       "definition": "战略客户协议、待履约金额与保证金。",
-      "interpretation": "财季末已签战略协议 29 份，RPO 约 1,720 亿美元，高于上季末的约 1,340 亿美元；累计财务承诺增至 410 亿美元，绝大部分为现金保证金，资产负债表上的非流动客户合同负债约增加一倍。本季公司只给财季末口径，未再给含季后协议的 RPO。"
+      "interpretation": "已签战略协议增至 26 份，含季后协议的 RPO 约 1,500 亿美元。10-K 披露财季末 RPO 约 1,340 亿美元，其中约 130 亿美元已确认为合同负债，主要为客户保证金。"
     },
     {
       "id": "hbm",
@@ -5394,18 +5365,17 @@
       "rows": [
         {
           "label": "HBM 营收份额（转引）",
-          "current": 21,
-          "previous": 18,
+          "current": 18,
+          "previous": 21,
           "unit": "pct",
           "source_ids": [
-            "hbm_secondary",
-            "hbm_secondary_prior"
+            "hbm_secondary"
           ],
           "kind": "转引",
-          "note": "Counterpoint 原表未读取；同期 SK 海力士 44%、三星 35%。",
-          "period": "2026 Q2 → Q3",
+          "note": "Counterpoint 原表未读取。",
+          "period": "2026 Q1 → Q2",
           "change": null,
-          "location": "本期：Korea Times 正文 · Micron ranked third with 21 percent；上期：Financial News 正文 Micron 段。",
+          "location": "媒体正文 Micron 段；2026 自然年 Q1 → Q2。",
           "evidence_type": "secondary",
           "id": "revenue_share"
         },
@@ -5421,7 +5391,7 @@
           "note": "只有定性进展，未披露可比较数字。",
           "period": "截至本次核查",
           "change": null,
-          "location": "讲稿第 3 页 HBM 段只给定性进展。",
+          "location": "本次查阅的管理层说明只含定性良率进度。",
           "evidence_type": "unavailable",
           "id": "yield"
         }
@@ -5429,15 +5399,11 @@
       "limits": [
         "份额采用媒体转引，Counterpoint 原始表格待核实。"
       ],
-      "period": "HBM 披露 12-17；份额转引 12-13",
-      "checked_at": "2026-12-17",
+      "period": "HBM 披露 06-24；份额转引 09-03；DDR5 进展 09-15",
+      "checked_at": "2026-11-14",
       "next_review": "新的 HBM 份额披露",
       "definition": "HBM 收入、交付阶段与服务器内存产品进度。",
-      "interpretation": "媒体转引的 Counterpoint 数据显示，美光 HBM 营收份额由 2026 年二季度的 18% 回升到三季度的 21%。公司称 2027 年 HBM 已售罄且量价已定，并预计 HBM4 位元出货在 2027 年初超过 HBM3E；各家 HBM4 进度见“周期 · 供给”的 HBM 三家进度。",
-      "interpretation_sources": [
-        "hbm_secondary",
-        "hbm_product"
-      ]
+      "interpretation": "营收份额为媒体转引的 2026 年二季度数据，三季度 HBM 分厂商份额尚未见公开来源；各家 HBM4 的量产与出货进度见“周期 · 供给”的 HBM 三家进度。"
     },
     {
       "id": "contract",
@@ -5628,17 +5594,17 @@
         },
         {
           "label": "美光对 DRAM / NAND 的展望",
-          "current": "2027、2028 年供需仍紧：DRAM 比 2026 年更紧，NAND 与 2026 年相当；需求展望已受出口管制等因素影响",
+          "current": "2027、2028 年供需比 2026 年紧得多；DRAM 看不到供需恢复平衡的时点",
           "previous": null,
           "unit": "",
           "source_ids": [
             "market_outlook"
           ],
           "kind": "公司预测",
-          "note": "公司称出口管制许可、数据中心监管与融资、消费市场疲软已影响其需求展望，对近期 NAND 影响更明显；同时上调 2027、2028 年数据中心 DRAM 需求预测。预计行业 DRAM 位元出货 2027、2028 年各增长 20% 出头，NAND 增长 20% 出头至中段；并称这两年预计的客户需求高于其可供应量。",
-          "period": "美光 12-17 展望",
+          "note": "公司预计 2027、2028 自然年行业 DRAM 位元出货增长约 20% 出头、NAND 约 20% 中段，两年均受供给约束。",
+          "period": "美光 09-30 展望",
           "change": null,
-          "location": "FQ1 业绩讲稿第 1 页 · Intro；第 5 页 · Market outlook。",
+          "location": "FQ4 业绩讲稿第 5 页 · Market outlook。",
           "evidence_type": "direct",
           "id": "micron_outlook"
         },
@@ -5684,7 +5650,7 @@
       "checked_at": "2026-12-17",
       "next_review": "新行业报告",
       "definition": "机构供需预测及公司产能计划。",
-      "interpretation": "TrendForce 预计 2027 年 NAND 转为供过于求、合同价下跌；DRAM 在 2027 年仍偏紧，但位元供给到 2028 年都保持较快增长，若服务器出货增速如预期放缓，短缺在 2028 年缓解（合同价情景见“合同价”卡）。韩国电子零件业 10 月出货指数环比下降、库存指数明显上升，库存相对出货由降转升；该指数还含显示与通信设备，单月波动大，要看之后几个月是否延续。美光 12-17 的展望仍称 2027、2028 年 DRAM 与 NAND 供需偏紧，对 NAND 的看法与 TrendForce 不同，但承认需求展望已受影响。",
+      "interpretation": "TrendForce 预计 2027 年 NAND 转为供过于求、合同价下跌；DRAM 在 2027 年仍偏紧，但位元供给到 2028 年都保持较快增长，若服务器出货增速如预期放缓，短缺在 2028 年缓解（合同价情景见“合同价”卡）。韩国电子零件业 10 月出货指数环比下降、库存指数明显上升，库存相对出货由降转升；该指数还含显示与通信设备，单月波动大，要看之后几个月是否延续。美光自身对行业供需的展望列在“公司”页。",
       "interpretation_sources": [
         "mem_2027_1125",
         "dram_2028_1127"
@@ -6047,12 +6013,6 @@
     "产业链指引和管理层展望按原披露日期及目标期间记录，文字为中文摘要；同比由原始金额计算，百分点与百分比区分。"
   ],
   "check_log": [
-    {
-      "at": "2026-12-17T23:28:13.395Z",
-      "status": "success",
-      "scope": "batch",
-      "text": "美光 FY2027 Q1 财报：公司数据、指引、长单与技术进展更新至新财季。"
-    },
     {
       "at": "2026-12-17T07:43:22.559Z",
       "status": "success",
@@ -6646,19 +6606,25 @@
       "status": "success",
       "scope": "calendar",
       "text": "新增 TSMC 2026 Q3 已确认财报日程；其余八家公司保留待确认状态。"
+    },
+    {
+      "at": "2026-09-28T00:25:00Z",
+      "status": "success",
+      "scope": "news",
+      "text": "新增 Microsoft Copilot 持续工作 agent 与 Meta Muse AI 眼镜两项官方动态；未改动公司财报与技术记录。"
     }
   ],
   "guidance": [
     {
       "label": "收入",
-      "current": 68000,
+      "current": 61500,
       "previous": null,
       "unit": "USDm",
       "source_ids": [
         "guidance"
       ],
       "kind": "公司指引",
-      "period": "FY2027 Q2",
+      "period": "FY2027 Q1",
       "note": "",
       "change": null,
       "location": "新闻稿 Business Outlook · Revenue。",
@@ -6667,14 +6633,14 @@
       "approximate": false,
       "actuals": [
         {
-          "period": "FY2026 Q4",
+          "period": "FY2026 Q3",
           "metric_id": "revenue",
           "row_label": "总收入",
           "field": "previous",
           "row_id": "total"
         },
         {
-          "period": "FY2027 Q1",
+          "period": "FY2026 Q4",
           "metric_id": "revenue",
           "row_label": "总收入",
           "field": "current",
@@ -6685,14 +6651,14 @@
     },
     {
       "label": "非 GAAP 毛利率",
-      "current": 87,
+      "current": 86.25,
       "previous": null,
       "unit": "pct",
       "source_ids": [
         "guidance"
       ],
       "kind": "公司指引",
-      "period": "FY2027 Q2",
+      "period": "FY2027 Q1",
       "note": "",
       "change": null,
       "location": "新闻稿 Business Outlook · Gross margin · Non-GAAP。",
@@ -6701,14 +6667,14 @@
       "approximate": true,
       "actuals": [
         {
-          "period": "FY2026 Q4",
+          "period": "FY2026 Q3",
           "metric_id": "margin",
           "row_label": "非 GAAP 毛利率",
           "field": "previous",
           "row_id": "nongaap"
         },
         {
-          "period": "FY2027 Q1",
+          "period": "FY2026 Q4",
           "metric_id": "margin",
           "row_label": "非 GAAP 毛利率",
           "field": "current",
@@ -6719,14 +6685,14 @@
     },
     {
       "label": "非 GAAP EPS",
-      "current": 43.5,
+      "current": 38.15,
       "previous": null,
       "unit": "USD",
       "source_ids": [
         "guidance"
       ],
       "kind": "公司指引",
-      "period": "FY2027 Q2",
+      "period": "FY2027 Q1",
       "note": "",
       "change": null,
       "location": "新闻稿 Business Outlook · Diluted earnings per share · Non-GAAP。",
@@ -6735,14 +6701,14 @@
       "approximate": false,
       "actuals": [
         {
-          "period": "FY2026 Q4",
+          "period": "FY2026 Q3",
           "metric_id": "revenue",
           "row_label": "非 GAAP 每股盈利",
           "field": "previous",
           "row_id": "eps_nongaap"
         },
         {
-          "period": "FY2027 Q1",
+          "period": "FY2026 Q4",
           "metric_id": "revenue",
           "row_label": "非 GAAP 每股盈利",
           "field": "current",
@@ -8845,16 +8811,16 @@
         "family": "DRAM",
         "role": "wafer_fab",
         "stage": "construction",
-        "as_of": "2026-12-17",
+        "as_of": "2026-06-24",
         "date_basis": "disclosure",
         "period": "截至所列披露日",
-        "summary": "FQ1 首批设备已进厂；首批晶圆仍计划在 2027 年中产出。",
+        "summary": "新厂建设推进中。",
         "kind": "公司披露",
         "evidence_type": "direct",
         "source_ids": [
-          "tech_fq1_remarks"
+          "tech_q3_deck"
         ],
-        "location": "FQ1 讲稿 p6 制造项目",
+        "location": "p11 技术进展；p17–19 制造项目",
         "note": "首批晶圆为制造起点；后续可销售出货取决于爬坡与认证。",
         "facts": [
           {
@@ -8865,13 +8831,13 @@
             "qualifier": "",
             "nature": "plan",
             "period": "2027 年中首批晶圆",
-            "as_of": "2026-12-17",
+            "as_of": "2026-06-24",
             "source_ids": [
-              "tech_fq1_remarks"
+              "tech_q3_deck"
             ],
-            "location": "FQ1 讲稿 p6 · initial wafer output from ID1 in mid-calendar 2027",
+            "location": "p18 Micron Supply Efforts",
             "baseline": "",
-            "note": "公司称 FQ1 已举行首批设备进厂仪式，进度符合计划；ID2 预计 2028 年底达到洁净室就绪。"
+            "note": ""
           },
           {
             "id": "capacity",
@@ -8880,12 +8846,12 @@
             "unit": "wafers/month",
             "qualifier": "",
             "nature": "unavailable",
-            "period": "2026-12-17",
-            "as_of": "2026-12-17",
+            "period": "2026-06-24",
+            "as_of": "2026-06-24",
             "source_ids": [
-              "tech_fq1_remarks"
+              "tech_q3_deck"
             ],
-            "location": "FQ1 讲稿 p6 制造项目",
+            "location": "p18 Micron Supply Efforts",
             "baseline": "",
             "note": ""
           }
@@ -9010,18 +8976,19 @@
         "family": "DRAM",
         "role": "",
         "stage": "ramping",
-        "as_of": "2026-12-17",
+        "as_of": "2026-10-21",
         "date_basis": "disclosure",
         "period": "截至所列披露日",
-        "summary": "1γ 量产已超过一年，目前占美光 DRAM 位元产出的三分之二以上；下一代 1δ 仍计划 2027 年下半年开始爬坡，在美国生产。",
+        "summary": "1γ 已进入大规模量产，FY2026 第四季度已占美光多数 DRAM 位元产出；下一代 1δ 处于良率爬升阶段，美光计划 2027 年下半年开始爬坡，在美国生产。",
         "kind": "公司披露",
         "evidence_type": "direct",
         "source_ids": [
           "tech_gamma",
-          "tech_webinar_1021",
-          "tech_fq1_remarks"
+          "tech_q3_deck",
+          "fy2026_10k",
+          "tech_webinar_1021"
         ],
-        "location": "Why this matters / Improved bit-density output；脚注 2、3；10-21 技术研讨会 p16–17 DRAM 路线图与 1δ；FQ1 讲稿 p2 技术进展",
+        "location": "Why this matters / Improved bit-density output；脚注 2、3；p11 技术进展；p17–19 制造项目；FY2026 10-K Item 1 · Product Technologies · DRAM（p7）；10-21 技术研讨会 p16–17 DRAM 路线图与 1δ",
         "note": "位元密度改善发生在制程层面；实际供给还取决于转产比例、晶圆投入、良率和产品组合。",
         "facts": [
           {
@@ -9058,19 +9025,19 @@
           },
           {
             "id": "adoption",
-            "label": "当前位元产出占比",
-            "value": 66.7,
+            "label": "FY2026 Q4 位元产出占比",
+            "value": 50,
             "unit": "pct",
             "qualifier": ">",
             "nature": "actual",
-            "period": "截至 2026-12-17",
-            "as_of": "2026-12-17",
+            "period": "FY2026 Q4（截至 2026-09-03）",
+            "as_of": "2026-10-09",
             "source_ids": [
-              "tech_fq1_remarks"
+              "fy2026_10k"
             ],
-            "location": "FQ1 讲稿 p2 · more than two-thirds of our DRAM bit output today",
+            "location": "FY2026 10-K Item 1 · Product Technologies · DRAM（p7）",
             "baseline": "美光 DRAM 位元产出（非晶圆数）",
-            "note": "原文为超过三分之二，未给具体比例。"
+            "note": "原文为 majority（多数）位元产出，未给具体比例。"
           },
           {
             "id": "yield",
@@ -9079,12 +9046,12 @@
             "unit": "pct",
             "qualifier": "",
             "nature": "unavailable",
-            "period": "2026-12-17",
-            "as_of": "2026-12-17",
+            "period": "2026-06-24",
+            "as_of": "2026-06-24",
             "source_ids": [
-              "tech_fq1_remarks"
+              "tech_q3_deck"
             ],
-            "location": "FQ1 讲稿 p2 技术进展",
+            "location": "p11 技术进展；p17–19 制造项目",
             "baseline": "",
             "note": ""
           },
@@ -9095,12 +9062,12 @@
             "unit": "pct",
             "qualifier": "",
             "nature": "unavailable",
-            "period": "2026-12-17",
-            "as_of": "2026-12-17",
+            "period": "2026-06-24",
+            "as_of": "2026-06-24",
             "source_ids": [
-              "tech_fq1_remarks"
+              "tech_q3_deck"
             ],
-            "location": "FQ1 讲稿 p2 技术进展",
+            "location": "p11 技术进展；p17–19 制造项目",
             "baseline": "",
             "note": ""
           },
@@ -9131,18 +9098,18 @@
         "family": "NAND",
         "role": "",
         "stage": "ramping",
-        "as_of": "2026-12-17",
+        "as_of": "2026-10-21",
         "date_basis": "disclosure",
         "period": "截至所列披露日",
-        "summary": "G9 目前占美光 NAND 位元出货的一半以上、数据中心 NAND 位元的近三分之二；下一代 G11 超过 400 层，仍计划 2027 年下半年开始爬坡。",
+        "summary": "G9 已随 SSD 出货，FQ3 财报披露仍在扩大生产；美光 10-21 技术研讨会称下一代 G11 超过 400 层，美光计划 2027 年下半年开始量产爬坡。",
         "kind": "公司披露",
         "evidence_type": "direct",
         "source_ids": [
           "tech_g9",
-          "tech_webinar_1021",
-          "tech_fq1_remarks"
+          "tech_q3_deck",
+          "tech_webinar_1021"
         ],
-        "location": "正文：G9 TLC NAND 随 SSD 出货、3.6 GB/s 接口；10-21 技术研讨会 p23 G11 NAND；FQ1 讲稿 p2 技术进展",
+        "location": "正文：G9 TLC NAND 随 SSD 出货、3.6 GB/s 接口；p11 技术进展；p17–19 制造项目；10-21 技术研讨会 p23 G11 NAND",
         "note": "接口速度反映数据传输能力；供给数量以位元出货和产能披露跟踪。",
         "facts": [
           {
@@ -9168,30 +9135,30 @@
             "unit": "bits/wafer_pct",
             "qualifier": "",
             "nature": "unavailable",
-            "period": "2026-12-17",
-            "as_of": "2026-12-17",
+            "period": "2026-06-24",
+            "as_of": "2026-06-24",
             "source_ids": [
-              "tech_fq1_remarks"
+              "tech_q3_deck"
             ],
-            "location": "FQ1 讲稿 p2 技术进展",
+            "location": "p11 技术进展；p17–19 制造项目",
             "baseline": "",
             "note": ""
           },
           {
             "id": "adoption",
-            "label": "当前位元出货占比",
-            "value": 50,
+            "label": "当前产出占比",
+            "value": null,
             "unit": "pct",
-            "qualifier": ">",
-            "nature": "actual",
-            "period": "截至 2026-12-17",
-            "as_of": "2026-12-17",
+            "qualifier": "",
+            "nature": "unavailable",
+            "period": "2026-06-24",
+            "as_of": "2026-06-24",
             "source_ids": [
-              "tech_fq1_remarks"
+              "tech_q3_deck"
             ],
-            "location": "FQ1 讲稿 p2 · over half of our NAND bit shipments",
-            "baseline": "美光 NAND 位元出货",
-            "note": "原文为超过一半；数据中心 NAND 位元中近三分之二。"
+            "location": "p11 技术进展；p17–19 制造项目",
+            "baseline": "",
+            "note": ""
           },
           {
             "id": "yield",
@@ -9200,12 +9167,12 @@
             "unit": "pct",
             "qualifier": "",
             "nature": "unavailable",
-            "period": "2026-12-17",
-            "as_of": "2026-12-17",
+            "period": "2026-06-24",
+            "as_of": "2026-06-24",
             "source_ids": [
-              "tech_fq1_remarks"
+              "tech_q3_deck"
             ],
-            "location": "FQ1 讲稿 p2 技术进展",
+            "location": "p11 技术进展；p17–19 制造项目",
             "baseline": "",
             "note": ""
           },
@@ -9216,12 +9183,12 @@
             "unit": "pct",
             "qualifier": "",
             "nature": "unavailable",
-            "period": "2026-12-17",
-            "as_of": "2026-12-17",
+            "period": "2026-06-24",
+            "as_of": "2026-06-24",
             "source_ids": [
-              "tech_fq1_remarks"
+              "tech_q3_deck"
             ],
-            "location": "FQ1 讲稿 p2 技术进展",
+            "location": "p11 技术进展；p17–19 制造项目",
             "baseline": "",
             "note": ""
           },
@@ -9732,18 +9699,18 @@
         "family": "hbm4",
         "role": "",
         "stage": "ramping",
-        "as_of": "2026-12-17",
+        "as_of": "2026-06-24",
         "date_basis": "disclosure",
         "period": "截至所列披露日",
-        "summary": "持续爬坡；美光预计 HBM4 位元出货在 2027 年初超过 HBM3E，并称 2027 年 HBM 已售罄、量价已定。",
+        "summary": "已高量出货；12H 爬坡速度约为前代 12H 的两倍。",
         "kind": "公司披露",
         "evidence_type": "direct",
         "source_ids": [
           "tech_mu_hbm4",
           "tech_mu_q3",
-          "tech_fq1_remarks"
+          "tech_q3_deck"
         ],
-        "location": "正文：36GB 12H 出货、16H 送样；脚注 1、2、5；Product highlights：HBM4 / HBM4E / 256GB DDR5 RDIMM；FQ1 讲稿 p3 HBM",
+        "location": "正文：36GB 12H 出货、16H 送样；脚注 1、2、5；Product highlights：HBM4 / HBM4E / 256GB DDR5 RDIMM；p11 技术进展；p17–19 制造项目",
         "note": "",
         "facts": [
           {
@@ -10215,19 +10182,18 @@
         "family": "hbm4e",
         "role": "",
         "stage": "sampling",
-        "as_of": "2026-12-17",
+        "as_of": "2026-10-21",
         "date_basis": "disclosure",
         "period": "截至所列披露日",
-        "summary": "已开始向多家客户送样；采用 1γ 制程和 32Gb 裸片，设计单针速率最高 16Gbps；与 Nvidia 合作的定制版 NVHBM 在开发中。",
+        "summary": "美光称已向主要客户送样 HBM4E，路线图称自 HBM4E 起提供 JEDEC 标准与定制版本；计划采用 1γ DRAM。",
         "kind": "公司披露",
         "evidence_type": "direct",
         "source_ids": [
           "tech_mu_q3",
-          "tech_webinar_1021",
-          "tech_fq1_remarks"
+          "tech_webinar_1021"
         ],
-        "location": "Product highlights：HBM4 / HBM4E / 256GB DDR5 RDIMM；10-21 技术研讨会 p22 HBM 路线图；FQ1 讲稿 p3 HBM",
-        "note": "讲稿给出裸片容量（32Gb，较 HBM4 的 24Gb 增加 33%），未给出单堆栈容量与层数。",
+        "location": "Product highlights：HBM4 / HBM4E / 256GB DDR5 RDIMM；10-21 技术研讨会 p10 技术领先时间线、p22 HBM 路线图",
+        "note": "送样见于演示稿 2026 年时间线，未给出具体送样日期与规格。",
         "facts": [
           {
             "id": "capacity",
@@ -10236,12 +10202,12 @@
             "unit": "GB",
             "qualifier": "",
             "nature": "unavailable",
-            "period": "2026-12-17",
-            "as_of": "2026-12-17",
+            "period": "2026-06-24",
+            "as_of": "2026-06-24",
             "source_ids": [
-              "tech_fq1_remarks"
+              "tech_mu_q3"
             ],
-            "location": "FQ1 讲稿 p3 HBM",
+            "location": "Product highlights：HBM4 / HBM4E / 256GB DDR5 RDIMM",
             "baseline": "",
             "note": ""
           },
@@ -10252,30 +10218,30 @@
             "unit": "layers",
             "qualifier": "",
             "nature": "unavailable",
-            "period": "2026-12-17",
-            "as_of": "2026-12-17",
+            "period": "2026-06-24",
+            "as_of": "2026-06-24",
             "source_ids": [
-              "tech_fq1_remarks"
+              "tech_mu_q3"
             ],
-            "location": "FQ1 讲稿 p3 HBM",
+            "location": "Product highlights：HBM4 / HBM4E / 256GB DDR5 RDIMM",
             "baseline": "",
             "note": ""
           },
           {
             "id": "speed",
-            "label": "设计单针速率",
-            "value": 16,
+            "label": "单针速率",
+            "value": null,
             "unit": "Gbps",
-            "qualifier": "最高 ",
-            "nature": "plan",
-            "period": "设计规格",
-            "as_of": "2026-12-17",
+            "qualifier": "",
+            "nature": "unavailable",
+            "period": "2026-06-24",
+            "as_of": "2026-06-24",
             "source_ids": [
-              "tech_fq1_remarks"
+              "tech_mu_q3"
             ],
-            "location": "FQ1 讲稿 p3 · pin speeds of up to 16Gbps",
+            "location": "Product highlights：HBM4 / HBM4E / 256GB DDR5 RDIMM",
             "baseline": "",
-            "note": "原文称比 HBM4 高 45% 以上。"
+            "note": ""
           },
           {
             "id": "bandwidth",
@@ -10284,12 +10250,12 @@
             "unit": "TBps",
             "qualifier": "",
             "nature": "unavailable",
-            "period": "2026-12-17",
-            "as_of": "2026-12-17",
+            "period": "2026-06-24",
+            "as_of": "2026-06-24",
             "source_ids": [
-              "tech_fq1_remarks"
+              "tech_mu_q3"
             ],
-            "location": "FQ1 讲稿 p3 HBM",
+            "location": "Product highlights：HBM4 / HBM4E / 256GB DDR5 RDIMM",
             "baseline": "",
             "note": ""
           },
@@ -10300,12 +10266,12 @@
             "unit": "",
             "qualifier": "",
             "nature": "actual",
-            "period": "2026-12-17",
-            "as_of": "2026-12-17",
+            "period": "2026-06-24",
+            "as_of": "2026-06-24",
             "source_ids": [
-              "tech_fq1_remarks"
+              "tech_mu_q3"
             ],
-            "location": "FQ1 讲稿 p3 · Built on our industry-leading 1γ EUV DRAM technology",
+            "location": "Product highlights：HBM4 / HBM4E / 256GB DDR5 RDIMM",
             "baseline": "",
             "note": ""
           },
@@ -10316,12 +10282,12 @@
             "unit": "W",
             "qualifier": "",
             "nature": "unavailable",
-            "period": "2026-12-17",
-            "as_of": "2026-12-17",
+            "period": "2026-06-24",
+            "as_of": "2026-06-24",
             "source_ids": [
-              "tech_fq1_remarks"
+              "tech_mu_q3"
             ],
-            "location": "FQ1 讲稿 p3 HBM",
+            "location": "Product highlights：HBM4 / HBM4E / 256GB DDR5 RDIMM",
             "baseline": "",
             "note": ""
           },
@@ -10781,71 +10747,6 @@
       ],
       "idaho_id1": [
         {
-          "record_id": "cf8a5366b46148a587939b0e0d1cac351eda0a3593fc80ef5df179c8e09b3e2e",
-          "payload": {
-            "id": "idaho_id1",
-            "type": "facility",
-            "company_id": "micron",
-            "name": "Idaho ID1 · 美国",
-            "family": "DRAM",
-            "role": "wafer_fab",
-            "stage": "construction",
-            "as_of": "2026-12-17",
-            "date_basis": "disclosure",
-            "period": "截至所列披露日",
-            "summary": "FQ1 首批设备已进厂；首批晶圆仍计划在 2027 年中产出。",
-            "kind": "公司披露",
-            "evidence_type": "direct",
-            "source_ids": [
-              "tech_fq1_remarks"
-            ],
-            "location": "FQ1 讲稿 p6 制造项目",
-            "note": "首批晶圆为制造起点；后续可销售出货取决于爬坡与认证。",
-            "facts": [
-              {
-                "id": "next_milestone",
-                "label": "下一里程碑",
-                "value": "2027 年中首批晶圆",
-                "unit": "",
-                "qualifier": "",
-                "nature": "plan",
-                "period": "2027 年中首批晶圆",
-                "as_of": "2026-12-17",
-                "source_ids": [
-                  "tech_fq1_remarks"
-                ],
-                "location": "FQ1 讲稿 p6 · initial wafer output from ID1 in mid-calendar 2027",
-                "baseline": "",
-                "note": "公司称 FQ1 已举行首批设备进厂仪式，进度符合计划；ID2 预计 2028 年底达到洁净室就绪。"
-              },
-              {
-                "id": "capacity",
-                "label": "规划产能数值",
-                "value": null,
-                "unit": "wafers/month",
-                "qualifier": "",
-                "nature": "unavailable",
-                "period": "2026-12-17",
-                "as_of": "2026-12-17",
-                "source_ids": [
-                  "tech_fq1_remarks"
-                ],
-                "location": "FQ1 讲稿 p6 制造项目",
-                "baseline": "",
-                "note": ""
-              }
-            ],
-            "power_test": null
-          },
-          "sources": [
-            {
-              "id": "tech_fq1_remarks",
-              "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf",
-              "published_at": "2026-12-17"
-            }
-          ]
-        },
-        {
           "record_id": "6e35183ef44e0662de4f3f3f6c9a1cab1bfaf987f877ca8191297ba35c1238f8",
           "payload": {
             "id": "idaho_id1",
@@ -11046,147 +10947,6 @@
         }
       ],
       "dram_1gamma": [
-        {
-          "record_id": "929ca136dfcb1b1ebe20c43ecf1fab2d871ae1568d6a1247ee55de6fba1c6471",
-          "payload": {
-            "id": "dram_1gamma",
-            "type": "process",
-            "company_id": "micron",
-            "name": "DRAM · 1β → 1γ",
-            "family": "DRAM",
-            "role": "",
-            "stage": "ramping",
-            "as_of": "2026-12-17",
-            "date_basis": "disclosure",
-            "period": "截至所列披露日",
-            "summary": "1γ 量产已超过一年，目前占美光 DRAM 位元产出的三分之二以上；下一代 1δ 仍计划 2027 年下半年开始爬坡，在美国生产。",
-            "kind": "公司披露",
-            "evidence_type": "direct",
-            "source_ids": [
-              "tech_gamma",
-              "tech_webinar_1021",
-              "tech_fq1_remarks"
-            ],
-            "location": "Why this matters / Improved bit-density output；脚注 2、3；10-21 技术研讨会 p16–17 DRAM 路线图与 1δ；FQ1 讲稿 p2 技术进展",
-            "note": "位元密度改善发生在制程层面；实际供给还取决于转产比例、晶圆投入、良率和产品组合。",
-            "facts": [
-              {
-                "id": "bit_density",
-                "label": "每片晶圆位元提升",
-                "value": 30,
-                "unit": "bits/wafer_pct",
-                "qualifier": ">",
-                "nature": "vendor_claim",
-                "period": "2025-02-25",
-                "as_of": "2025-02-25",
-                "source_ids": [
-                  "tech_gamma"
-                ],
-                "location": "Why this matters / Improved bit-density output；脚注 2、3",
-                "baseline": "美光 1β → 1γ，整体晶圆位元密度",
-                "note": "原文为超过 30%。"
-              },
-              {
-                "id": "process",
-                "label": "关键技术",
-                "value": "EUV；第六代 10nm 级",
-                "unit": "",
-                "qualifier": "",
-                "nature": "actual",
-                "period": "2025-02-25",
-                "as_of": "2025-02-25",
-                "source_ids": [
-                  "tech_gamma"
-                ],
-                "location": "Why this matters / Improved bit-density output；脚注 2、3",
-                "baseline": "",
-                "note": ""
-              },
-              {
-                "id": "adoption",
-                "label": "当前位元产出占比",
-                "value": 66.7,
-                "unit": "pct",
-                "qualifier": ">",
-                "nature": "actual",
-                "period": "截至 2026-12-17",
-                "as_of": "2026-12-17",
-                "source_ids": [
-                  "tech_fq1_remarks"
-                ],
-                "location": "FQ1 讲稿 p2 · more than two-thirds of our DRAM bit output today",
-                "baseline": "美光 DRAM 位元产出（非晶圆数）",
-                "note": "原文为超过三分之二，未给具体比例。"
-              },
-              {
-                "id": "yield",
-                "label": "良率",
-                "value": null,
-                "unit": "pct",
-                "qualifier": "",
-                "nature": "unavailable",
-                "period": "2026-12-17",
-                "as_of": "2026-12-17",
-                "source_ids": [
-                  "tech_fq1_remarks"
-                ],
-                "location": "FQ1 讲稿 p2 技术进展",
-                "baseline": "",
-                "note": ""
-              },
-              {
-                "id": "supply_growth",
-                "label": "公司供给增幅归因",
-                "value": null,
-                "unit": "pct",
-                "qualifier": "",
-                "nature": "unavailable",
-                "period": "2026-12-17",
-                "as_of": "2026-12-17",
-                "source_ids": [
-                  "tech_fq1_remarks"
-                ],
-                "location": "FQ1 讲稿 p2 技术进展",
-                "baseline": "",
-                "note": ""
-              },
-              {
-                "id": "next_milestone",
-                "label": "下一代量产计划",
-                "value": "1δ · 2027 年下半年爬坡",
-                "unit": "",
-                "qualifier": "",
-                "nature": "plan",
-                "period": "自然年 2027 下半年",
-                "as_of": "2026-10-21",
-                "source_ids": [
-                  "tech_webinar_1021"
-                ],
-                "location": "10-21 技术研讨会 p16–17",
-                "baseline": "",
-                "note": "原文：1δ ramping in the second half of 2027；美光称位元密度较 1γ 提升约二成五（原文 mid-20s percentage，未给具体数值），在美国生产；p16 称不采用 4F²。"
-              }
-            ],
-            "power_test": null
-          },
-          "sources": [
-            {
-              "id": "tech_gamma",
-              "url": "https://investors.micron.com/news/press-release/2025/Micron-Announces-Shipment-of-1-1-gamma-DRAM-Pioneering-Memory-Technology-Advancements-for-Future-Compute-Needs-02-25-2025/default.aspx",
-              "published_at": "2025-02-25"
-            },
-            {
-              "id": "tech_webinar_1021",
-              "url": "https://s25.q4cdn.com/621799436/files/doc_downloads/2026/10/MU-TP-Webinar.pdf",
-              "published_at": "2026-10-21"
-            },
-            {
-              "id": "tech_fq1_remarks",
-              "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf",
-              "published_at": "2026-12-17"
-            }
-          ]
-        },
         {
           "record_id": "ea50b204b018acb9bef2be10b78e6241bbc15d2dcd1f1f2a51a41a12610ece51",
           "payload": {
@@ -11612,147 +11372,6 @@
         }
       ],
       "nand_g9": [
-        {
-          "record_id": "eb5467c163921c10e7b5baa1baa9bd09db626c6c0e9ce6774e191f57c0d99d25",
-          "payload": {
-            "id": "nand_g9",
-            "type": "process",
-            "company_id": "micron",
-            "name": "NAND · G9",
-            "family": "NAND",
-            "role": "",
-            "stage": "ramping",
-            "as_of": "2026-12-17",
-            "date_basis": "disclosure",
-            "period": "截至所列披露日",
-            "summary": "G9 目前占美光 NAND 位元出货的一半以上、数据中心 NAND 位元的近三分之二；下一代 G11 超过 400 层，仍计划 2027 年下半年开始爬坡。",
-            "kind": "公司披露",
-            "evidence_type": "direct",
-            "source_ids": [
-              "tech_g9",
-              "tech_webinar_1021",
-              "tech_fq1_remarks"
-            ],
-            "location": "正文：G9 TLC NAND 随 SSD 出货、3.6 GB/s 接口；10-21 技术研讨会 p23 G11 NAND；FQ1 讲稿 p2 技术进展",
-            "note": "接口速度反映数据传输能力；供给数量以位元出货和产能披露跟踪。",
-            "facts": [
-              {
-                "id": "io_speed",
-                "label": "NAND 接口速率",
-                "value": 3.6,
-                "unit": "GB/s",
-                "qualifier": "",
-                "nature": "actual",
-                "period": "2024-07-30",
-                "as_of": "2024-07-30",
-                "source_ids": [
-                  "tech_g9"
-                ],
-                "location": "正文：G9 TLC NAND 随 SSD 出货、3.6 GB/s 接口",
-                "baseline": "",
-                "note": ""
-              },
-              {
-                "id": "bit_density",
-                "label": "每片晶圆位元提升",
-                "value": null,
-                "unit": "bits/wafer_pct",
-                "qualifier": "",
-                "nature": "unavailable",
-                "period": "2026-12-17",
-                "as_of": "2026-12-17",
-                "source_ids": [
-                  "tech_fq1_remarks"
-                ],
-                "location": "FQ1 讲稿 p2 技术进展",
-                "baseline": "",
-                "note": ""
-              },
-              {
-                "id": "adoption",
-                "label": "当前位元出货占比",
-                "value": 50,
-                "unit": "pct",
-                "qualifier": ">",
-                "nature": "actual",
-                "period": "截至 2026-12-17",
-                "as_of": "2026-12-17",
-                "source_ids": [
-                  "tech_fq1_remarks"
-                ],
-                "location": "FQ1 讲稿 p2 · over half of our NAND bit shipments",
-                "baseline": "美光 NAND 位元出货",
-                "note": "原文为超过一半；数据中心 NAND 位元中近三分之二。"
-              },
-              {
-                "id": "yield",
-                "label": "良率",
-                "value": null,
-                "unit": "pct",
-                "qualifier": "",
-                "nature": "unavailable",
-                "period": "2026-12-17",
-                "as_of": "2026-12-17",
-                "source_ids": [
-                  "tech_fq1_remarks"
-                ],
-                "location": "FQ1 讲稿 p2 技术进展",
-                "baseline": "",
-                "note": ""
-              },
-              {
-                "id": "supply_growth",
-                "label": "公司供给增幅归因",
-                "value": null,
-                "unit": "pct",
-                "qualifier": "",
-                "nature": "unavailable",
-                "period": "2026-12-17",
-                "as_of": "2026-12-17",
-                "source_ids": [
-                  "tech_fq1_remarks"
-                ],
-                "location": "FQ1 讲稿 p2 技术进展",
-                "baseline": "",
-                "note": ""
-              },
-              {
-                "id": "next_milestone",
-                "label": "下一代量产计划",
-                "value": "G11 · 2027 年下半年量产爬坡",
-                "unit": "",
-                "qualifier": "",
-                "nature": "plan",
-                "period": "自然年 2027 下半年",
-                "as_of": "2026-10-21",
-                "source_ids": [
-                  "tech_webinar_1021"
-                ],
-                "location": "10-21 技术研讨会 p23",
-                "baseline": "",
-                "note": "原文：Volume ramp in 2H 2027；美光称 G11 超过 400 层，位元密度约为 G9 的两倍，接口速度最高为 G9 的 1.5 倍，每位元数据传输能耗较 G9 低 25% 以上（均为美光对比 G9 的说法）。"
-              }
-            ],
-            "power_test": null
-          },
-          "sources": [
-            {
-              "id": "tech_g9",
-              "url": "https://investors.micron.com/news/press-release/2024/Micron-Announces-Volume-Production-of-Ninth-Generation-NAND-Flash-Technology-07-30-2024/default.aspx",
-              "published_at": "2024-07-30"
-            },
-            {
-              "id": "tech_webinar_1021",
-              "url": "https://s25.q4cdn.com/621799436/files/doc_downloads/2026/10/MU-TP-Webinar.pdf",
-              "published_at": "2026-10-21"
-            },
-            {
-              "id": "tech_fq1_remarks",
-              "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf",
-              "published_at": "2026-12-17"
-            }
-          ]
-        },
         {
           "record_id": "3350d9975b025856bdc3a4bc587cf254234519920ac850ef91f3688e9691a53f",
           "payload": {
@@ -12560,188 +12179,6 @@
       ],
       "micron_hbm4": [
         {
-          "record_id": "b7ed6ba0eb33f5dab90d4c895b93234b0501324449b04c36346a32240c836729",
-          "payload": {
-            "id": "micron_hbm4",
-            "type": "product",
-            "company_id": "micron",
-            "name": "HBM4 · 36GB 12H",
-            "family": "hbm4",
-            "role": "",
-            "stage": "ramping",
-            "as_of": "2026-12-17",
-            "date_basis": "disclosure",
-            "period": "截至所列披露日",
-            "summary": "持续爬坡；美光预计 HBM4 位元出货在 2027 年初超过 HBM3E，并称 2027 年 HBM 已售罄、量价已定。",
-            "kind": "公司披露",
-            "evidence_type": "direct",
-            "source_ids": [
-              "tech_mu_hbm4",
-              "tech_mu_q3",
-              "tech_fq1_remarks"
-            ],
-            "location": "正文：36GB 12H 出货、16H 送样；脚注 1、2、5；Product highlights：HBM4 / HBM4E / 256GB DDR5 RDIMM；FQ1 讲稿 p3 HBM",
-            "note": "",
-            "facts": [
-              {
-                "id": "capacity",
-                "label": "单堆栈容量",
-                "value": 36,
-                "unit": "GB",
-                "qualifier": "",
-                "nature": "actual",
-                "period": "2026-03-16",
-                "as_of": "2026-03-16",
-                "source_ids": [
-                  "tech_mu_hbm4"
-                ],
-                "location": "正文：36GB 12H 出货、16H 送样；脚注 1、2、5",
-                "baseline": "",
-                "note": ""
-              },
-              {
-                "id": "stack",
-                "label": "堆叠层数",
-                "value": 12,
-                "unit": "layers",
-                "qualifier": "",
-                "nature": "actual",
-                "period": "2026-03-16",
-                "as_of": "2026-03-16",
-                "source_ids": [
-                  "tech_mu_hbm4"
-                ],
-                "location": "正文：36GB 12H 出货、16H 送样；脚注 1、2、5",
-                "baseline": "",
-                "note": ""
-              },
-              {
-                "id": "speed",
-                "label": "单针速率",
-                "value": 11,
-                "unit": "Gbps",
-                "qualifier": ">",
-                "nature": "actual",
-                "period": "2026-03-16",
-                "as_of": "2026-03-16",
-                "source_ids": [
-                  "tech_mu_hbm4"
-                ],
-                "location": "正文：36GB 12H 出货、16H 送样；脚注 1、2、5",
-                "baseline": "",
-                "note": ""
-              },
-              {
-                "id": "bandwidth",
-                "label": "堆栈带宽",
-                "value": 2.8,
-                "unit": "TBps",
-                "qualifier": ">",
-                "nature": "actual",
-                "period": "2026-03-16",
-                "as_of": "2026-03-16",
-                "source_ids": [
-                  "tech_mu_hbm4"
-                ],
-                "location": "正文：36GB 12H 出货、16H 送样；脚注 1、2、5",
-                "baseline": "",
-                "note": ""
-              },
-              {
-                "id": "process",
-                "label": "DRAM 制程",
-                "value": "1β",
-                "unit": "",
-                "qualifier": "",
-                "nature": "actual",
-                "period": "2026-06-24",
-                "as_of": "2026-06-24",
-                "source_ids": [
-                  "tech_mu_q3"
-                ],
-                "location": "Product highlights：HBM4 / HBM4E / 256GB DDR5 RDIMM",
-                "baseline": "",
-                "note": ""
-              },
-              {
-                "id": "power",
-                "label": "运行功耗",
-                "value": null,
-                "unit": "W",
-                "qualifier": "",
-                "nature": "unavailable",
-                "period": "2026-03-16",
-                "as_of": "2026-03-16",
-                "source_ids": [
-                  "tech_mu_hbm4"
-                ],
-                "location": "正文：36GB 12H 出货、16H 送样；脚注 1、2、5",
-                "baseline": "",
-                "note": ""
-              },
-              {
-                "id": "power_change",
-                "label": "能效提升",
-                "value": 20,
-                "unit": "pct",
-                "qualifier": ">",
-                "nature": "vendor_claim",
-                "period": "2026-03-16",
-                "as_of": "2026-03-16",
-                "source_ids": [
-                  "tech_mu_hbm4"
-                ],
-                "location": "正文：36GB 12H 出货、16H 送样；脚注 1、2、5",
-                "baseline": "自家 HBM3E 12H，9.2Gbps；60/30/10/75 负载模式，内部功耗计算器",
-                "note": ""
-              },
-              {
-                "id": "next_milestone",
-                "label": "容量扩展",
-                "value": "48GB 16H 已送样",
-                "unit": "",
-                "qualifier": "",
-                "nature": "actual",
-                "period": "2026-03-16",
-                "as_of": "2026-03-16",
-                "source_ids": [
-                  "tech_mu_hbm4"
-                ],
-                "location": "正文：36GB 12H 出货、16H 送样；脚注 1、2、5",
-                "baseline": "",
-                "note": ""
-              }
-            ],
-            "power_test": {
-              "metric": "vendor_relative",
-              "capacity_gb": null,
-              "speed_mtps": null,
-              "platform": null,
-              "workload": null,
-              "voltage": null,
-              "temperature_c": null,
-              "method": null
-            }
-          },
-          "sources": [
-            {
-              "id": "tech_mu_hbm4",
-              "url": "https://investors.micron.com/news/press-release/2026/Micron-in-High-Volume-Production-of-HBM4-Designed-for-NVIDIA-Vera-Rubin-PCIe-Gen6-SSD-and-SOCAMM2-03-16-2026/default.aspx",
-              "published_at": "2026-03-16"
-            },
-            {
-              "id": "tech_mu_q3",
-              "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-Third-Quarter-of-Fiscal-2026/default.aspx",
-              "published_at": "2026-06-24"
-            },
-            {
-              "id": "tech_fq1_remarks",
-              "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf",
-              "published_at": "2026-12-17"
-            }
-          ]
-        },
-        {
           "record_id": "0dcfe9c4c87d2b922006a53ddffd9c51d27fe3fa42ea095676266d09cfd4a480",
           "payload": {
             "id": "micron_hbm4",
@@ -13451,172 +12888,6 @@
         }
       ],
       "micron_hbm4e": [
-        {
-          "record_id": "bbc372b2cf6fa002eb04532beb79637c55278afd42805ef227bdc659be911129",
-          "payload": {
-            "id": "micron_hbm4e",
-            "type": "product",
-            "company_id": "micron",
-            "name": "HBM4E",
-            "family": "hbm4e",
-            "role": "",
-            "stage": "sampling",
-            "as_of": "2026-12-17",
-            "date_basis": "disclosure",
-            "period": "截至所列披露日",
-            "summary": "已开始向多家客户送样；采用 1γ 制程和 32Gb 裸片，设计单针速率最高 16Gbps；与 Nvidia 合作的定制版 NVHBM 在开发中。",
-            "kind": "公司披露",
-            "evidence_type": "direct",
-            "source_ids": [
-              "tech_mu_q3",
-              "tech_webinar_1021",
-              "tech_fq1_remarks"
-            ],
-            "location": "Product highlights：HBM4 / HBM4E / 256GB DDR5 RDIMM；10-21 技术研讨会 p22 HBM 路线图；FQ1 讲稿 p3 HBM",
-            "note": "讲稿给出裸片容量（32Gb，较 HBM4 的 24Gb 增加 33%），未给出单堆栈容量与层数。",
-            "facts": [
-              {
-                "id": "capacity",
-                "label": "单堆栈容量",
-                "value": null,
-                "unit": "GB",
-                "qualifier": "",
-                "nature": "unavailable",
-                "period": "2026-12-17",
-                "as_of": "2026-12-17",
-                "source_ids": [
-                  "tech_fq1_remarks"
-                ],
-                "location": "FQ1 讲稿 p3 HBM",
-                "baseline": "",
-                "note": ""
-              },
-              {
-                "id": "stack",
-                "label": "堆叠层数",
-                "value": null,
-                "unit": "layers",
-                "qualifier": "",
-                "nature": "unavailable",
-                "period": "2026-12-17",
-                "as_of": "2026-12-17",
-                "source_ids": [
-                  "tech_fq1_remarks"
-                ],
-                "location": "FQ1 讲稿 p3 HBM",
-                "baseline": "",
-                "note": ""
-              },
-              {
-                "id": "speed",
-                "label": "设计单针速率",
-                "value": 16,
-                "unit": "Gbps",
-                "qualifier": "最高 ",
-                "nature": "plan",
-                "period": "设计规格",
-                "as_of": "2026-12-17",
-                "source_ids": [
-                  "tech_fq1_remarks"
-                ],
-                "location": "FQ1 讲稿 p3 · pin speeds of up to 16Gbps",
-                "baseline": "",
-                "note": "原文称比 HBM4 高 45% 以上。"
-              },
-              {
-                "id": "bandwidth",
-                "label": "堆栈带宽",
-                "value": null,
-                "unit": "TBps",
-                "qualifier": "",
-                "nature": "unavailable",
-                "period": "2026-12-17",
-                "as_of": "2026-12-17",
-                "source_ids": [
-                  "tech_fq1_remarks"
-                ],
-                "location": "FQ1 讲稿 p3 HBM",
-                "baseline": "",
-                "note": ""
-              },
-              {
-                "id": "process",
-                "label": "DRAM 制程",
-                "value": "1γ",
-                "unit": "",
-                "qualifier": "",
-                "nature": "actual",
-                "period": "2026-12-17",
-                "as_of": "2026-12-17",
-                "source_ids": [
-                  "tech_fq1_remarks"
-                ],
-                "location": "FQ1 讲稿 p3 · Built on our industry-leading 1γ EUV DRAM technology",
-                "baseline": "",
-                "note": ""
-              },
-              {
-                "id": "power",
-                "label": "运行功耗",
-                "value": null,
-                "unit": "W",
-                "qualifier": "",
-                "nature": "unavailable",
-                "period": "2026-12-17",
-                "as_of": "2026-12-17",
-                "source_ids": [
-                  "tech_fq1_remarks"
-                ],
-                "location": "FQ1 讲稿 p3 HBM",
-                "baseline": "",
-                "note": ""
-              },
-              {
-                "id": "next_milestone",
-                "label": "量产计划",
-                "value": "2027 年",
-                "unit": "",
-                "qualifier": "",
-                "nature": "plan",
-                "period": "自然年 2027",
-                "as_of": "2026-06-24",
-                "source_ids": [
-                  "tech_mu_q3"
-                ],
-                "location": "Product highlights：HBM4 / HBM4E / 256GB DDR5 RDIMM",
-                "baseline": "",
-                "note": ""
-              }
-            ],
-            "power_test": {
-              "metric": "unavailable",
-              "capacity_gb": null,
-              "speed_mtps": null,
-              "platform": null,
-              "workload": null,
-              "voltage": null,
-              "temperature_c": null,
-              "method": null
-            }
-          },
-          "sources": [
-            {
-              "id": "tech_mu_q3",
-              "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-Third-Quarter-of-Fiscal-2026/default.aspx",
-              "published_at": "2026-06-24"
-            },
-            {
-              "id": "tech_webinar_1021",
-              "url": "https://s25.q4cdn.com/621799436/files/doc_downloads/2026/10/MU-TP-Webinar.pdf",
-              "published_at": "2026-10-21"
-            },
-            {
-              "id": "tech_fq1_remarks",
-              "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf",
-              "published_at": "2026-12-17"
-            }
-          ]
-        },
         {
           "record_id": "a885ca7b381f7a1c695c16c64ed4ed40636131615aed63d1e0aaba2f826cb635",
           "payload": {
@@ -14377,20 +13648,6 @@
           }
         ],
         "record_id": "7fed8ce2eb6f884238ab5f0e0981a9f206673e3c16afc4feeaaeef744b82e486"
-      },
-      {
-        "financial_period": "FY2026 Q4",
-        "period_end": "2026-09-03",
-        "value": 54229,
-        "unit": "USDm",
-        "sources": [
-          {
-            "id": "financial",
-            "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
-            "published_at": "2026-09-30"
-          }
-        ],
-        "record_id": "306c3a9c0d18d4a0a038c0bab2b97d3a35eb2c508339e3ca0d23b18f52b9d82e"
       }
     ],
     "mu.revenue.dram": [
@@ -14491,25 +13748,6 @@
           }
         ],
         "record_id": "a867e0fa1ca4c10301d60b201ebb0061414fd49f0c1f1446efee7e906b75264d"
-      },
-      {
-        "financial_period": "FY2026 Q4",
-        "period_end": "2026-09-03",
-        "value": 39800,
-        "unit": "USDm",
-        "sources": [
-          {
-            "id": "technology_revenue",
-            "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf#page=7",
-            "published_at": "2026-09-30"
-          },
-          {
-            "id": "technology_revenue_prior",
-            "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/q3/Micron_Q3_26_Earnings_Deck.pdf#page=33",
-            "published_at": "2026-06-24"
-          }
-        ],
-        "record_id": "1a5e12fec4ded6ff06e4947bcf15c68bb576613af909ec5b0d6f8dba9cf909b1"
       }
     ],
     "mu.margin.nongaap": [
@@ -14610,20 +13848,6 @@
           }
         ],
         "record_id": "c3be7b49a44ab3ef41b633d6ce75e51c3015f40fd7567827d6341ec62ba5f992"
-      },
-      {
-        "financial_period": "FY2026 Q4",
-        "period_end": "2026-09-03",
-        "value": 87,
-        "unit": "pct",
-        "sources": [
-          {
-            "id": "financial",
-            "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
-            "published_at": "2026-09-30"
-          }
-        ],
-        "record_id": "9ea63788a1175b3013136aff6019cf31058e622b50d6403450caff4c0e303d54"
       }
     ],
     "mu.inventory.days": [
@@ -14724,20 +13948,6 @@
           }
         ],
         "record_id": "95a61a68a55d7b376a5556f21dd0c38e7fde76b81088f01451caf57594f792d3"
-      },
-      {
-        "financial_period": "FY2026 Q4",
-        "period_end": "2026-09-03",
-        "value": 129,
-        "unit": "days",
-        "sources": [
-          {
-            "id": "inventory_days",
-            "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf#page=8",
-            "published_at": "2026-09-30"
-          }
-        ],
-        "record_id": "ee45eeeef54e2cac67967f4cec6aaf872991a9603f97acd8b9da6f93fbbe2e5d"
       }
     ],
     "mu.capex.net": [
@@ -14838,20 +14048,6 @@
           }
         ],
         "record_id": "7b9e28eed4b715b67e868edce16125c43a471be199e4d123d5d22088d40eb0aa"
-      },
-      {
-        "financial_period": "FY2026 Q4",
-        "period_end": "2026-09-03",
-        "value": 10774,
-        "unit": "USDm",
-        "sources": [
-          {
-            "id": "cash_table",
-            "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000018/a2026q4ex991-pressrelease.htm",
-            "published_at": "2026-09-30"
-          }
-        ],
-        "record_id": "09ef051dfd78949cef1a82174644a4fc882e805d2ddb4f40a760c8042096c36d"
       }
     ],
     "mu.contract.ddr4_spot": [
@@ -16976,20 +16172,6 @@
           }
         ],
         "record_id": "0d465878cc99f18b5c4637adf8eebffdc03d416c8d4d7aa8dd0bfc55ff80622a"
-      },
-      {
-        "financial_period": "FY2026 Q4",
-        "period_end": "2026-09-03",
-        "value": "十几百分比高段增长",
-        "unit": "",
-        "sources": [
-          {
-            "id": "technology",
-            "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf#page=7",
-            "published_at": "2026-09-30"
-          }
-        ],
-        "record_id": "7be7bea049a6e01c77d727bc27fc967d383a083743976543f155a1623a46da2b"
       }
     ],
     "mu.volume.dram_bits": [
@@ -17090,20 +16272,6 @@
           }
         ],
         "record_id": "5d7eeacbfb485a6051b557eabee3ffbc61e23f66a3ea9da707d9b160ec473900"
-      },
-      {
-        "financial_period": "FY2026 Q4",
-        "period_end": "2026-09-03",
-        "value": "中个位数增长",
-        "unit": "",
-        "sources": [
-          {
-            "id": "technology",
-            "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf#page=7",
-            "published_at": "2026-09-30"
-          }
-        ],
-        "record_id": "585d0dc26e280529b08900dd3092b6244c729abba6890cfdaa9e6b52710a4bab"
       }
     ],
     "mu.asp.nand": [
@@ -17204,20 +16372,6 @@
           }
         ],
         "record_id": "50ef0e7e5b31553f6b2d6d530da2fb11aa45a69a40529ea904806f63e6914da8"
-      },
-      {
-        "financial_period": "FY2026 Q4",
-        "period_end": "2026-09-03",
-        "value": "约 30% 增长",
-        "unit": "",
-        "sources": [
-          {
-            "id": "technology",
-            "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf#page=7",
-            "published_at": "2026-09-30"
-          }
-        ],
-        "record_id": "4ee17f832ec411089755102dd15b1ada8315a35a263c0f0e52293a22b4df2a6a"
       }
     ],
     "mu.volume.nand_bits": [
@@ -17318,20 +16472,6 @@
           }
         ],
         "record_id": "ea3fed575e515a32fb613b187f6357457afd20b76886da0c57c2875bffb8f671"
-      },
-      {
-        "financial_period": "FY2026 Q4",
-        "period_end": "2026-09-03",
-        "value": "约 10% 增长",
-        "unit": "",
-        "sources": [
-          {
-            "id": "technology",
-            "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf#page=7",
-            "published_at": "2026-09-30"
-          }
-        ],
-        "record_id": "0fe5b5ddf96a18d337fa8bb7e1a5afbeba4d453cce8f59f561d95b0f1ff3cf62"
       }
     ]
   }
