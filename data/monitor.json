@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "revision": "2026-12-17-f59be271d5",
-  "updated_at": "2026-12-17T01:24:26.632Z",
+  "revision": "2026-12-17-b39691bb96",
+  "updated_at": "2026-12-17T07:43:22.559Z",
   "last_successful_check_at": "2026-09-20T23:50:00Z",
   "last_attempt_at": "2026-09-20T23:50:00Z",
   "financial_period": "FY2026 Q4",
@@ -15,14 +15,14 @@
     "note": "财报按新披露更新；已确认财报日程安排单公司核查，也可按需更新。行情为标注交易日收盘。"
   },
   "quote": {
-    "price": 743.260009765625,
-    "previous_close": 739.6500244140625,
+    "price": 801.7899780273438,
+    "previous_close": 743.260009765625,
     "high_52w": 1213.56005859375,
     "high_52w_date": "2026-06-25",
-    "as_of": "2026-12-15T21:00:00.000Z",
+    "as_of": "2026-12-16T21:00:00.000Z",
     "session": "regular_close",
     "source_id": "price_auto",
-    "checked_at": "2026-12-16T21:35:56.129Z"
+    "checked_at": "2026-12-17T07:43:22.559Z"
   },
   "overview": {
     "fact_cards": [
@@ -1373,8 +1373,8 @@
       "short_label": "MU 历史行情",
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?range=1y&interval=1d&events=splits",
       "locator": "chart.result[0] · timestamp / indicators.quote[0].close；最近两个已完成交易日，以及近 365 天内的最高日收盘。",
-      "published_at": "2026-12-15",
-      "checked_at": "2026-12-16",
+      "published_at": "2026-12-16",
+      "checked_at": "2026-12-17",
       "type": "行情供应商结构化数据"
     },
     "index_tf_press_20261015": {
@@ -6014,6 +6014,12 @@
   ],
   "check_log": [
     {
+      "at": "2026-12-17T07:43:22.559Z",
+      "status": "success",
+      "scope": "quote",
+      "text": "更新 MU 2026-12-16 常规收盘；财报与新闻核查时间保持不变。"
+    },
+    {
       "at": "2026-12-17T01:24:26.632Z",
       "status": "success",
       "scope": "batch",
@@ -6606,12 +6612,6 @@
       "status": "success",
       "scope": "news",
       "text": "新增 Microsoft Copilot 持续工作 agent 与 Meta Muse AI 眼镜两项官方动态；未改动公司财报与技术记录。"
-    },
-    {
-      "at": "2026-09-28T00:18:00Z",
-      "status": "success",
-      "scope": "discovery",
-      "text": "完成行业、AI 动态与三类制造技术入口查新；发现两项待录入 AI 应用披露，技术记录与行业长期指标保持不变。"
     }
   ],
   "guidance": [
