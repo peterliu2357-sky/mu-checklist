@@ -49,7 +49,8 @@ test('the live quarter and untracked metrics cannot enter a series',()=>{
   has(run('quote',{'mu.inventory.days':{'FY2024 Q4':point}}).issues,'SCOPE');
 });
 test('a quarter rollover keeps the outgoing quarter as a series point',()=>{
-  const proposal=clone(d);proposal.financial_period='FY2027 Q1';proposal.financial_as_of='2026-11-26';
+  // A quarter after the live one, whatever the live one is.
+  const proposal=clone(d);proposal.financial_period='FY2099 Q1';proposal.financial_as_of='2098-11-26';
   const r=buildCandidate({previousLedger:ledger,previousEvidence:evidence,proposal,supporting,history:{},evidenceInput:{},manifest:manifest('micron'),catalog,legacy});
   for(const m of tracked)assert.equal(r.ledger.series[m][d.financial_period],activeRecords(ledger).find(x=>x.metric_id===m).id);
 });

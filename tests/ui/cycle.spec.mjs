@@ -87,7 +87,7 @@ test('the cycle read, spot premium and inventory ratio render from stored rows',
   await page.goto('/#cycle');
   const read=page.locator('#cycle-read');
   await expect(read.locator('.cr-head .cr-call')).toHaveText('上行');
-  await expect(read.locator('.cr-line')).toContainText('129 天');
+  await expect(read.locator('.cr-line')).toContainText(`${d.metrics.find(m=>m.id==='inventory').rows.find(r=>r.id==='days').current} 天`);
   await read.locator('.cr-log summary').click();
   await expect(read.locator('.cr-log li')).toHaveCount(1);
   await expect(read.locator('.cr-log li .cr-grade')).toHaveText('待评分');

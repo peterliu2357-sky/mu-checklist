@@ -1,31 +1,32 @@
 {
   "format_version": 1,
   "stance": "wait",
-  "summary": "待更多数据：指引与长约仍支撑近期业绩，韩国半导体出口创新高；DRAM 合同价涨幅变小，DDR5 现货跌幅扩大、接近合同价，NAND 现货跌幅收窄。机构下修 AI 服务器与云资本开支预估，预计 DRAM 2028 年转跌；库存天数已触发预警。",
+  "summary": "待更多数据：美光 FY2027 Q1 收入高于指引上限，下季指引更高，长约增加，库存天数回落；但涨价放缓，毛利率不再上升，公司称出口管制等因素已影响需求展望。DDR5 现货接近合同价，机构预计 DRAM 2028 年转跌的预测未上修。",
   "summary_refs": [
+    "mu.revenue.total",
     "guidance.revenue",
-    "mu.orders.rpo_post_quarter",
-    "mu.demand.korea_semi_exports",
-    "mu.contract.ddr5_contract",
-    "mu.contract.ddr4_contract",
-    "mu.contract.ddr5_spot",
-    "mu.contract.ddr4_spot",
+    "mu.orders.rpo_quarter_end",
+    "mu.orders.agreements",
     "mu.inventory.days",
-    "mu.contract.dram_outlook",
-    "mu.demand.ai_server_outlook",
-    "mu.contract.tlc_spot"
+    "mu.asp.dram",
+    "mu.margin.nongaap",
+    "guidance.margin_nongaap",
+    "mu.supply.micron_outlook",
+    "mu.contract.ddr5_spot",
+    "mu.contract.ddr5_contract",
+    "mu.contract.dram_outlook"
   ],
   "sections": [
     {
       "id": "earnings",
       "title": "收入与利润",
-      "lead": "收入环比大增，主要靠涨价；毛利率已在高位，下季收入指引更高、毛利率指引略低。",
+      "lead": "收入与每股盈利高于指引上限，增长仍主要靠涨价；毛利率持平，下季指引收入续增、毛利率持平。",
       "points": [
         {
-          "text": "FY2026 Q4 总收入 {{mu.revenue.total}}，环比 {{mu.revenue.total|change}}；一年前的 FY2025 Q4 为 {{series.mu.revenue.total@FY2025 Q4}}。增长主要靠涨价，出货贡献较小：DRAM 售价环比{{mu.asp.dram}}，位元出货只有{{mu.volume.dram_bits}}；NAND 售价环比{{mu.asp.nand}}，位元出货{{mu.volume.nand_bits}}。",
+          "text": "FY2027 Q1 总收入 {{mu.revenue.total}}，环比 {{mu.revenue.total|change}}，高于公司上季所给指引区间的上限；一年前的 FY2026 Q1 为 {{series.mu.revenue.total@FY2026 Q1}}。增长仍主要靠涨价：DRAM 售价环比{{mu.asp.dram}}，位元出货{{mu.volume.dram_bits}}；NAND 售价环比{{mu.asp.nand}}，位元出货{{mu.volume.nand_bits}}，公司称 NAND 供给受限。",
           "refs": [
             "mu.revenue.total",
-            "series.mu.revenue.total@FY2025 Q4",
+            "series.mu.revenue.total@FY2026 Q1",
             "mu.asp.dram",
             "mu.volume.dram_bits",
             "mu.asp.nand",
@@ -33,32 +34,29 @@
           ]
         },
         {
-          "text": "非 GAAP 毛利率 {{mu.margin.nongaap}}，自 FY2025 Q2 的 {{series.mu.margin.nongaap@FY2025 Q2}} 起逐季上升。本季 GAAP 销售成本环比 {{mu.margin.cogs|change}}，收入环比 {{mu.revenue.total|change}}，利润扩张主要来自售价。毛利率已在高位，继续上升的空间有限，往后主要取决于售价方向。",
+          "text": "非 GAAP 毛利率 {{mu.margin.nongaap}}，与上季的 {{mu.margin.nongaap|previous}} 持平，自 FY2025 Q2（{{series.mu.margin.nongaap@FY2025 Q2}}）以来的逐季上升在本季停住；GAAP 毛利率由 {{mu.margin.gaap|previous}} 微降至 {{mu.margin.gaap}}。公司称涨价和产品组合抵消了包括激励薪酬在内的成本上升。本季 GAAP 销售成本环比 {{mu.margin.cogs|change}}，与收入环比 {{mu.revenue.total|change}} 大致同步。毛利率能否维持，取决于售价涨幅能否继续盖过成本上升。",
           "refs": [
             "mu.margin.nongaap",
             "series.mu.margin.nongaap@FY2025 Q2",
+            "mu.margin.gaap",
             "mu.margin.cogs",
-            "mu.revenue.total",
-            "series.mu.margin.nongaap@FY2025 Q3",
-            "series.mu.margin.nongaap@FY2025 Q4",
-            "series.mu.margin.nongaap@FY2026 Q1",
-            "series.mu.margin.nongaap@FY2026 Q2",
-            "series.mu.margin.nongaap@FY2026 Q3"
+            "mu.revenue.total"
           ]
         },
         {
-          "text": "FY2027 Q1 指引：收入 {{guidance.revenue}}，高于本季；非 GAAP EPS {{guidance.eps_nongaap}}（本季 {{mu.revenue.eps_nongaap}}）。毛利率指引 {{guidance.margin_nongaap}} 则略低于本季，见下文转折信号。",
+          "text": "FY2027 Q2 指引：收入 {{guidance.revenue}}，高于本季，但按指引中值算，环比增幅比本季小；非 GAAP 每股盈利 {{guidance.eps_nongaap}}（本季 {{mu.revenue.eps_nongaap}}）；毛利率指引 {{guidance.margin_nongaap}}，与本季持平。公司称下季指引已计入其所述需求因素的估计影响，毛利率指引还计入了激励薪酬和原材料等成本上升。非 GAAP 每股盈利自本季起剔除股权投资损益。",
           "refs": [
             "guidance.revenue",
             "guidance.eps_nongaap",
             "mu.revenue.eps_nongaap",
             "guidance.margin_nongaap",
             "mu.revenue.total",
-            "mu.margin.nongaap"
+            "mu.margin.nongaap",
+            "mu.margin.guidance"
           ]
         },
         {
-          "text": "现金创造强：经营现金流 {{mu.cash.operating}}，相当于 GAAP 净利润的 {{mu.cash.profit_conversion}}；调整后自由现金流 {{mu.cash.adjusted_fcf}}，净现金升至 {{mu.capex.net_cash}}，其中包含长约客户支付的保证金（期末合同负债 {{mu.orders.contract_liability}}，主要为保证金），这部分不属于经营所得。经营现金流是净资本开支的 {{mu.capex.coverage}}，扩产目前靠自身现金即可覆盖。",
+          "text": "现金创造强：经营现金流 {{mu.cash.operating}}，相当于 GAAP 净利润的 {{mu.cash.profit_conversion}}；调整后自由现金流 {{mu.cash.adjusted_fcf}}，净现金升至 {{mu.capex.net_cash}}。净现金中包含长约客户支付的保证金：资产负债表上的非流动客户合同负债由 {{mu.orders.contract_liability|previous}} 增至 {{mu.orders.contract_liability}}，这部分不属于经营所得。经营现金流是净资本开支的 {{mu.capex.coverage}}，扩产靠自身现金即可覆盖。",
           "refs": [
             "mu.cash.operating",
             "mu.cash.profit_conversion",
@@ -73,26 +71,33 @@
     {
       "id": "demand",
       "title": "需求与订单",
-      "lead": "增长集中在数据中心，云资本开支与韩国半导体出口仍在增加；但 Oracle 因芯片新规取消部分合同，机构下修数据中心预估。",
+      "lead": "增长仍集中在数据中心，长约覆盖扩大；但美光称出口管制等因素已影响其需求展望，机构也下修了数据中心预估。",
       "points": [
         {
-          "text": "增长集中在数据中心：云内存 CMBU 与核心数据中心 CDBU 两个部门合计占收入 {{mu.revenue.datacenter_share}}，CDBU 环比 {{mu.revenue.cdbu|change}}，在四个部门中最快；手机与客户端部门 MCBU 最慢，环比 {{mu.revenue.mcbu|change}}。",
+          "text": "增长集中在数据中心：云内存 CMBU 与核心数据中心 CDBU 两个部门合计占收入 {{mu.revenue.datacenter_share}}（上季 {{mu.revenue.datacenter_share|previous}}）。CMBU 环比 {{mu.revenue.cmbu|change}}，在四个部门中最快；汽车与嵌入式 AEBU 环比 {{mu.revenue.aebu|change}}，CDBU 环比 {{mu.revenue.cdbu|change}}；手机与客户端 MCBU 最慢，环比 {{mu.revenue.mcbu|change}}，位元出货{{mu.volume.mobile_bits}}。",
           "refs": [
             "mu.revenue.datacenter_share",
+            "mu.revenue.cmbu",
+            "mu.revenue.aebu",
             "mu.revenue.cdbu",
             "mu.revenue.mcbu",
-            "mu.revenue.cmbu",
-            "mu.revenue.aebu"
+            "mu.volume.mobile_bits"
           ]
         },
         {
-          "text": "长约把一部分需求变成了合同义务：已签战略协议由 {{mu.orders.agreements|previous}} 增至 {{mu.orders.agreements}}，{{mu.orders.terms}}（take-or-pay 即照付不议）。财季末剩余履约义务 RPO 约 {{mu.orders.rpo_quarter_end}}，含季后协议约 {{mu.orders.rpo_post_quarter}}；协议收入覆盖{{mu.orders.coverage}}。这降低了出货量下滑的风险。价格风险仍在：有定价框架的协议多数设的是价格上下限，没有定价框架的协议按市场价定期协商。",
+          "text": "长约把一部分需求变成了合同义务：已签战略协议由 {{mu.orders.agreements|previous}} 增至 {{mu.orders.agreements}}，{{mu.orders.terms}}（take-or-pay 即照付不议）。财季末剩余履约义务 RPO 由 {{mu.orders.rpo_quarter_end|previous}} 增至 {{mu.orders.rpo_quarter_end}}，只含已确定定价框架的协议，并按最低价计；累计财务承诺 {{mu.orders.deposits_forecast}}，绝大部分为现金保证金。管理层在电话会问答中称 {{mu.orders.coverage}}（取自第三方文字稿）。这降低了出货量下滑的风险，但合同保障的主要是量：RPO 按最低价计，实际成交价仍取决于市场。",
           "refs": [
             "mu.orders.agreements",
             "mu.orders.terms",
             "mu.orders.rpo_quarter_end",
-            "mu.orders.rpo_post_quarter",
+            "mu.orders.deposits_forecast",
             "mu.orders.coverage"
+          ]
+        },
+        {
+          "text": "美光这次自己点出了需求侧的不利因素。公司十二月财报的展望是：{{mu.supply.micron_outlook}}。公司列出的因素是出口管制许可、数据中心监管与融资、消费市场疲软，称对近期 NAND 需求影响更明显；同时上调了 2027 年和 2028 年数据中心 DRAM 需求预测，并称这两年预计的客户需求仍高于其可供应量。这与下文 TrendForce 下修预估时列出的理由大体一致。卖方自己在展望里写入需求侧的影响，是需要逐季紧盯的变化。",
+          "refs": [
+            "mu.supply.micron_outlook"
           ]
         },
         {
@@ -200,9 +205,10 @@
           ]
         },
         {
-          "text": "厂商对供需的表述一致偏紧。美光的展望是：{{mu.supply.micron_outlook}}。SK 海力士预计 2027 年需求位元增长为{{mu.peers.skhynix_demand_outlook}}。这些都是卖方自己的预测，尚未实现；第三方机构 TrendForce 的看法是：位元供给到 2028 年都将保持较快增长，基准情景下 2027 年 DRAM 仍供不应求，若服务器出货增速如预期放缓，短缺在 2028 年缓解、合同价转跌；NAND 则在 2027 年转为供过于求，见下文转折信号。",
+          "text": "厂商对供需的表述仍偏紧，但美光对 DRAM 和 NAND 的说法已有区别。美光十二月财报的展望是：{{mu.supply.micron_outlook}}；公司预计到 FY2028 库存天数都不高于本季的 {{mu.inventory.days}}。SK 海力士预计 2027 年需求位元增长为{{mu.peers.skhynix_demand_outlook}}。这些都是卖方自己的预测，尚未实现；第三方机构 TrendForce 的看法是：位元供给到 2028 年都将保持较快增长，基准情景下 2027 年 DRAM 仍供不应求，若服务器出货增速如预期放缓，短缺在 2028 年缓解、合同价转跌；NAND 则在 2027 年转为供过于求，见下文转折信号。",
           "refs": [
             "mu.supply.micron_outlook",
+            "mu.inventory.days",
             "mu.peers.skhynix_demand_outlook",
             "outlook.samsung.demand",
             "mu.contract.dram_forecast",
@@ -221,39 +227,37 @@
     {
       "id": "turning",
       "title": "需要紧盯的转折信号",
-      "lead": "库存天数触发预警，涨价放缓，消费端走弱，DDR5 现货跌幅扩大，数据中心预估下修；机构预计 DRAM 2028 年转跌。",
+      "lead": "库存天数回落但预警仍有效；涨价继续放缓，毛利率不再上升，NAND 出货下降；机构预计 DRAM 2028 年转跌。",
       "points": [
         {
-          "text": "库存天数由 FY2026 Q3 的 {{series.mu.inventory.days@FY2026 Q3}} 回升至 {{mu.inventory.days}}，按本站回测规则已发出见顶预警；回测中这一预警在 2018 年和 2022 年都早于美光毛利率见顶。有缓和因素：增量主要在在制品（{{mu.inventory.work_in_process|previous}} 增至 {{mu.inventory.work_in_process}}），公司称含节点停产前备货；贸易应收占季收入由 {{mu.inventory.receivables_revenue|previous}} 降至 {{mu.inventory.receivables_revenue}}，没有靠放宽账期推高出货的迹象。但产成品环比 {{mu.inventory.finished_goods|change}}，是各类库存中最快的，不过基数小（{{mu.inventory.finished_goods}}，总库存 {{mu.inventory.total}}）；下季若继续快速增加，上述解释就不够用了。",
+          "text": "库存天数由 FY2026 Q4 的 {{series.mu.inventory.days@FY2026 Q4}} 降至 {{mu.inventory.days}}，本季不再满足回测规则的触发条件；按回测，预警自 FY2026 Q4 触发起保留六个季度，所以仍算有效，但这一条的证据比上季弱。公司称 DRAM 与 NAND 库存天数都下降，并预计到 FY2028 库存天数不高于本季。总库存账面值 {{mu.inventory.total}}，环比 {{mu.inventory.total|change}}，低于收入增速。产成品、在制品和贸易应收要等 季报；上季提出的「产成品是否继续快速增加」（上季末为 {{mu.inventory.finished_goods|previous}}）这次还无法回答。",
           "refs": [
-            "series.mu.inventory.days@FY2026 Q3",
+            "series.mu.inventory.days@FY2026 Q4",
             "mu.inventory.days",
-            "mu.inventory.work_in_process",
-            "mu.inventory.receivables_revenue",
-            "mu.inventory.finished_goods",
             "mu.inventory.total",
-            "mu.inventory.raw_materials",
-            "series.mu.inventory.days@FY2025 Q4",
-            "series.mu.inventory.days@FY2026 Q2"
+            "mu.inventory.finished_goods"
           ]
         },
         {
-          "text": "涨价最快的阶段已过：美光 DRAM 售价环比由 FY2026 Q2 的{{series.mu.asp.dram@FY2026 Q2}}、FY2026 Q3 的{{series.mu.asp.dram@FY2026 Q3}}，降到本季的{{mu.asp.dram}}；NAND 由{{series.mu.asp.nand@FY2026 Q3}}降到{{mu.asp.nand}}。价格仍在上涨，只是涨幅明显收窄。",
+          "text": "涨价继续放缓：美光 DRAM 售价环比由 FY2026 Q3 的{{series.mu.asp.dram@FY2026 Q3}}、FY2026 Q4 的{{series.mu.asp.dram@FY2026 Q4}}，降到本季的{{mu.asp.dram}}；NAND 由{{series.mu.asp.nand@FY2026 Q3}}、{{series.mu.asp.nand@FY2026 Q4}}降到{{mu.asp.nand}}，位元出货转为{{mu.volume.nand_bits}}。价格仍在上涨，但每一季的涨幅都比上一季小；离「接近持平」还有距离，需要逐季核对。",
           "refs": [
-            "series.mu.asp.dram@FY2026 Q2",
             "series.mu.asp.dram@FY2026 Q3",
+            "series.mu.asp.dram@FY2026 Q4",
             "mu.asp.dram",
             "series.mu.asp.nand@FY2026 Q3",
-            "mu.asp.nand"
+            "series.mu.asp.nand@FY2026 Q4",
+            "mu.asp.nand",
+            "mu.volume.nand_bits"
           ]
         },
         {
-          "text": "下季毛利率指引 {{guidance.margin_nongaap}}，低于本季的 {{mu.margin.nongaap}}。若兑现，将是 FY2025 Q2 以来首次环比下降。本站回测以美光（GAAP）毛利率作为周期的标尺，所以这是最直接的一条。",
+          "text": "毛利率不再上升：本季非 GAAP 毛利率 {{mu.margin.nongaap}}，与上季持平，下季指引 {{guidance.margin_nongaap}} 也持平。上季列出的「下季毛利率指引低于本季」这一条现在不成立：本季实际毛利率高于当时的指引，新指引也不低于本季。但本站回测用作周期标尺的 GAAP 毛利率由 {{mu.margin.gaap|previous}} 微降至 {{mu.margin.gaap}}，FY2025 Q2 以来的逐季上升已经停住；公司把原因归于包括激励薪酬在内的成本上升，而不是售价。",
           "refs": [
-            "guidance.margin_nongaap",
             "mu.margin.nongaap",
-            "series.mu.margin.nongaap@FY2025 Q1",
-            "series.mu.margin.nongaap@FY2025 Q2"
+            "guidance.margin_nongaap",
+            "mu.margin.gaap",
+            "series.mu.margin.nongaap@FY2025 Q2",
+            "series.mu.margin.nongaap@FY2026 Q4"
           ]
         },
         {
@@ -269,23 +273,24 @@
           ]
         },
         {
-          "text": "NAND 是最早出现的转弱信号，DRAM 的预测也已跟着转弱。TrendForce 十一月的新闻稿对 2027 年 NAND 的展望是「{{mu.supply.nand_outlook}}」：供给增长明显快于需求，中国云厂商削减企业 SSD 订单的幅度超过北美云厂商上调的需求；同一稿把 2026 Q4 NAND 合同价涨幅预测下修为 {{mu.contract.nand_forecast}}。现货已先走弱：TLC 晶圆现货由十一月初的 {{series.mu.contract.tlc_spot@2026-11-02}} 降至 {{mu.contract.tlc_spot}}，最新一周跌幅收窄，{{mu.contract.tlc_spot|change}}，仍明显低于八月高点 {{series.mu.contract.tlc_spot@2026-08-17}}；TrendForce 最新周报称经过一个月的恐慌性降价与抛售，低价处仍没有出现大量买盘，部分卖方开始守价，预计即使继续下跌，跌幅也会明显收窄，但需求极弱、库存过高。已实现价格中也有一档开始回落：韩国产业通商部月度出口发布所列的一档 NAND 固定价格十一月转为下降，同比仍远高于上年。对 DRAM，TrendForce 之后的新闻稿预计 2027 年仍供不应求，但合同价涨幅逐季收窄、下半年可能持平，并下修了 2027 年 DRAM 产业营收预测；部分中国云厂商削减了长约以外的服务器 DRAM 需求，这部分供给被北美云厂商吸收。十一月底的新闻稿把展望延伸到 2028 年：基准情景下 DRAM 合同价 2027 年下半年可能持平、2028 Q1 起各品类下跌；悲观情景假设服务器厂商进一步削减采购并引发供应链去库存，普通型 DRAM 合同价 2027 Q4 即转跌。TrendForce 列出的不确定因素包括美国中期选举后的数据中心政策、英伟达对新兴云厂商的融资支持，以及美国新的先进芯片出口限制。这些是机构预测，不是已实现价格。NAND 收入 {{mu.revenue.nand}}，DRAM 收入 {{mu.revenue.dram}}，NAND 占比较小；美光本季 NAND 售价仍在上涨（环比{{mu.asp.nand}}），预测是否兑现要看之后的财报。",
+          "text": "NAND 是最早出现的转弱信号，DRAM 的预测也已跟着转弱。TrendForce 十一月的新闻稿对 2027 年 NAND 的展望是「{{mu.supply.nand_outlook}}」：供给增长明显快于需求，中国云厂商削减企业 SSD 订单的幅度超过北美云厂商上调的需求；同一稿把 2026 Q4 NAND 合同价涨幅预测下修为 {{mu.contract.nand_forecast}}。现货已先走弱：TLC 晶圆现货由十一月初的 {{series.mu.contract.tlc_spot@2026-11-02}} 降至 {{mu.contract.tlc_spot}}，最新一周跌幅收窄，{{mu.contract.tlc_spot|change}}，仍明显低于八月高点 {{series.mu.contract.tlc_spot@2026-08-17}}；TrendForce 最新周报称经过一个月的恐慌性降价与抛售，低价处仍没有出现大量买盘，部分卖方开始守价，预计即使继续下跌，跌幅也会明显收窄，但需求极弱、库存过高。已实现价格中也有一档开始回落：韩国产业通商部月度出口发布所列的一档 NAND 固定价格十一月转为下降，同比仍远高于上年。对 DRAM，TrendForce 之后的新闻稿预计 2027 年仍供不应求，但合同价涨幅逐季收窄、下半年可能持平，并下修了 2027 年 DRAM 产业营收预测；部分中国云厂商削减了长约以外的服务器 DRAM 需求，这部分供给被北美云厂商吸收。十一月底的新闻稿把展望延伸到 2028 年：基准情景下 DRAM 合同价 2027 年下半年可能持平、2028 Q1 起各品类下跌；悲观情景假设服务器厂商进一步削减采购并引发供应链去库存，普通型 DRAM 合同价 2027 Q4 即转跌。TrendForce 列出的不确定因素包括美国中期选举后的数据中心政策、英伟达对新兴云厂商的融资支持，以及美国新的先进芯片出口限制。这些是机构预测，不是已实现价格。NAND 收入 {{mu.revenue.nand}}，DRAM 收入 {{mu.revenue.dram}}，NAND 占比较小；美光本季 NAND 售价仍在上涨（环比{{mu.asp.nand}}），但位元出货{{mu.volume.nand_bits}}，公司也称需求侧的不利因素对近期 NAND 影响更明显；预测是否兑现要看之后的财报。",
           "refs": [
             "mu.supply.nand_outlook",
             "mu.contract.nand_forecast",
-            "mu.contract.tlc_spot",
             "series.mu.contract.tlc_spot@2026-11-02",
+            "mu.contract.tlc_spot",
             "series.mu.contract.tlc_spot@2026-08-17",
             "mu.revenue.nand",
             "mu.revenue.dram",
             "mu.asp.nand",
+            "mu.volume.nand_bits",
             "mu.contract.dram_forecast",
             "mu.contract.dram_outlook",
             "mu.contract.ddr5_contract"
           ]
         },
         {
-          "text": "扩产投入在加速：美光净资本开支 {{mu.capex.net}}，占收入 {{mu.capex.revenue_ratio}}，下季指引 {{mu.capex.guidance}}，FY2027 计划{{mu.capex.next_year}}。最近一季现金资本开支同比，SK 海力士 {{eco.skhynix.capex|change}}，三星集团 {{eco.samsung.capex|change}}；SK 海力士称 2027 年龙仁一期全面投产、投资大幅增加。长鑫存储前三季度营收{{mu.peers.cxmt_revenue|change}}，其中量价无法拆分。这些产能何时形成出货，决定供需何时转松。",
+          "text": "扩产投入仍在增加，上半财年的计划略有下调：美光净资本开支 {{mu.capex.net}}，占收入 {{mu.capex.revenue_ratio}}，下季指引与本季相近（约 {{mu.capex.guidance}}），FY2027 计划{{mu.capex.next_year}}。最近一季现金资本开支同比，SK 海力士 {{eco.skhynix.capex|change}}，三星集团 {{eco.samsung.capex|change}}；SK 海力士称 2027 年龙仁一期全面投产、投资大幅增加。长鑫存储前三季度营收{{mu.peers.cxmt_revenue|change}}，其中量价无法拆分。这些产能何时形成出货，决定供需何时转松。",
           "refs": [
             "mu.capex.net",
             "mu.capex.revenue_ratio",
@@ -306,7 +311,7 @@
           ]
         },
         {
-          "text": "美光 HBM 营收份额（媒体转引）由 {{mu.hbm.revenue_share|previous}} 降至 {{mu.hbm.revenue_share}}，数据只到 2026 Q2。SK 海力士预计第四季 HBM4 出货量与收入均超过 HBM3E，三星也计划进一步增加 HBM 销售；美光份额之后的变化尚无公开数据。",
+          "text": "美光 HBM 营收份额（媒体转引的 Counterpoint 数据）由 2026 Q2 的 {{mu.hbm.revenue_share|previous}} 回升至 Q3 的 {{mu.hbm.revenue_share}}。SK 海力士预计第四季 HBM4 出货量与收入均超过 HBM3E，三星也计划进一步增加 HBM 销售；三家 HBM4 的进度见“周期 · 供给”。",
           "refs": [
             "mu.hbm.revenue_share",
             "outlook.skhynix.hbm",
@@ -318,7 +323,7 @@
     {
       "id": "gaps",
       "title": "还无法判断的部分",
-      "lead": "客户库存、每位元成本和 HBM 良率仍无数据；美光自身数据要等 FY2027 Q1 财报更新。",
+      "lead": "客户库存、每位元成本和 HBM 良率仍无数据；库存构成与贸易应收要等 季报。",
       "points": [
         {
           "text": "客户实际内存库存、同组合每位元成本和 HBM 良率，站内仍未取得。缺少客户库存，就无法区分终端真实消耗与客户提前备货，而这正是判断涨价能否持续的关键；take-or-pay 条款保障的是出货，说明不了客户收货后是否用掉。",
@@ -330,12 +335,15 @@
           ]
         },
         {
-          "text": "美光自己的数据只到 FY2026 Q4。此后的判断依靠行业价格、出口和同业财报等间接指标，要等 FY2027 Q1 财报才能核对售价、库存和毛利率的实际走向。",
+          "text": "FY2027 Q1 的产成品、在制品、原材料和贸易应收要等 季报 才有数；资产负债表只给了总库存 {{mu.inventory.total}}。含流动部分的完整合同负债也在 季报 附注里。公司本季只给了财季末 RPO（{{mu.orders.rpo_quarter_end}}），没有再给含季后协议的数值。合同覆盖比例（{{mu.orders.coverage}}）是管理层在问答中的口头说法，取自第三方文字稿，公司没有发布问答原文。",
           "refs": [
-            "mu.revenue.total",
-            "guidance.revenue",
-            "mu.inventory.days",
-            "guidance.margin_nongaap"
+            "mu.inventory.total",
+            "mu.orders.rpo_quarter_end",
+            "mu.orders.coverage",
+            "mu.inventory.finished_goods",
+            "mu.inventory.receivables",
+            "mu.orders.rpo_post_quarter",
+            "mu.orders.contract_liability"
           ]
         }
       ]
@@ -343,27 +351,29 @@
     {
       "id": "watch",
       "title": "什么会改变判断",
-      "lead": "DRAM 合同价仍涨，但预测转弱、DDR5 现货跌幅扩大，机构下修数据中心预估，所以是「待更多数据」；下列条件决定转向。",
+      "lead": "业绩达标、长约增加，但 DRAM 合同价预测未上修，美光也称需求展望受影响，所以维持「待更多数据」。",
       "points": [
         {
-          "text": "判断维持「待更多数据」，这是十一月底由「整体向好」改过来的。原因：此前列出的条件之一「DRAM 合同价预测转为持平或下跌」已经成立，TrendForce 的基准情景预计 DRAM 合同价 2027 年下半年可能持平、2028 年起下跌，悲观情景更早；NAND 合同价此前已被预测自 2027 Q1 起下跌。十二月以来的新数据两面都有：韩国半导体出口创单月新高，DRAM 合同价仍在上调，韩国央行 DRAM 出口价格指数十一月继续上升；但合同价与该指数的涨幅都变小，DRAM 现货继续回落，DDR5 现货的周跌幅还在扩大、已接近合同价，NAND 晶圆现货跌幅收窄但仍在下跌，韩国行业库存指数单月明显上升。TrendForce 还下修了 2027 年 AI 服务器出货增速和云厂商合计资本开支的预估（{{mu.demand.ai_server_outlook}}）；这是机构预估，云厂商自己的指引没有因需求下调，这加重了转弱的证据，但下一条里的「云厂商下调资本开支指引并归因于需求」本身尚未出现。已实现的 DRAM 合同价仍在上涨，DDR5 现货仍略高于合同价，所以不是「整体偏弱」。此前列出的其余条件尚未出现；若再出现，会加重转弱的证据，但要到下一条的条件成立才会改为「整体偏弱」：FY2027 Q1 库存天数继续上升或产成品继续快速增加；DRAM 售价环比涨幅收窄到接近持平；DDR5 现货跌破合同价；客户库存数据显示备货偏高。",
+          "text": "判断维持「待更多数据」。上季写下的回到「整体向好」的条件，这次财报满足了其中多数：FY2027 Q1 收入高于指引上限，毛利率高于指引，战略协议与 RPO 继续增加，云厂商给出的 2027 年资本开支计划也没有下调。但这些条件要同时成立，其中一项没有满足：DRAM 合同价预测需要上修、不再预计转跌，而 TrendForce 的判断仍是「{{mu.contract.dram_outlook}}」。同时出现了新的转弱证据：美光自己称出口管制、数据中心监管与融资、消费疲软已影响需求展望；毛利率停止上升；NAND 位元出货{{mu.volume.nand_bits}}；DDR5 现货继续回落、已接近合同价（现货 {{mu.contract.ddr5_spot}}，合同价 {{mu.contract.ddr5_contract}}）；TrendForce 下修了 AI 服务器与云资本开支预估（{{mu.demand.ai_server_outlook}}）。另一面，转向「整体偏弱」的条件一项都没有出现：DRAM 售价仍在上涨（环比{{mu.asp.dram}}），收入指引 {{guidance.revenue}} 高于本季的 {{mu.revenue.total}}，云厂商自己的指引没有因需求下调；上季担心的库存天数继续上升也没有发生（本季 {{mu.inventory.days}}）。会加重转弱证据、但要到下一条成立才改为「整体偏弱」的条件：DRAM 售价环比涨幅收窄到接近持平；DDR5 现货跌破合同价；季报 显示产成品继续快速增加；客户库存数据显示备货偏高。",
           "refs": [
-            "mu.inventory.days",
-            "mu.inventory.finished_goods",
-            "mu.asp.dram",
+            "mu.contract.dram_outlook",
+            "mu.volume.nand_bits",
             "mu.contract.ddr5_spot",
             "mu.contract.ddr5_contract",
-            "mu.demand.customer_inventory",
-            "mu.supply.nand_outlook",
-            "mu.contract.bok_dram_price",
-            "mu.contract.ddr4_contract",
-            "mu.contract.dram_outlook",
-            "mu.demand.korea_semi_exports",
-            "mu.contract.ddr4_spot",
-            "mu.supply.korea_ic_inventory",
-            "mu.supply.korea_ic_shipment",
             "mu.demand.ai_server_outlook",
-            "mu.contract.tlc_spot"
+            "mu.asp.dram",
+            "guidance.revenue",
+            "mu.revenue.total",
+            "mu.inventory.days",
+            "mu.margin.nongaap",
+            "guidance.margin_nongaap",
+            "mu.orders.rpo_quarter_end",
+            "mu.orders.agreements",
+            "mu.supply.micron_outlook",
+            "mu.inventory.finished_goods",
+            "mu.demand.customer_inventory",
+            "outlook.alphabet.next_year",
+            "outlook.amazon.next_year"
           ]
         },
         {
@@ -379,11 +389,11 @@
           ]
         },
         {
-          "text": "回到「整体向好」：FY2027 Q1 收入达到指引，毛利率不低于指引，长约与 RPO 继续增加，云厂商给出的 2027 年资本开支计划继续增加，并且 DRAM 合同价预测上修、不再预计转跌。",
+          "text": "回到「整体向好」：FY2027 Q2 收入达到指引，毛利率不低于指引，长约与 RPO 继续增加，云厂商给出的 2027 年资本开支计划继续增加，并且 DRAM 合同价预测上修、不再预计转跌。",
           "refs": [
             "guidance.revenue",
             "guidance.margin_nongaap",
-            "mu.orders.rpo_post_quarter",
+            "mu.orders.rpo_quarter_end",
             "mu.orders.agreements",
             "outlook.alphabet.next_year",
             "outlook.amazon.next_year",
@@ -399,16 +409,16 @@
       {
         "label": "库存天数回升，触发回测预警",
         "state": "met",
-        "now": "{{mu.inventory.days}}，上季 {{series.mu.inventory.days@FY2026 Q3}}",
+        "now": "{{mu.inventory.days}}，上季 {{series.mu.inventory.days@FY2026 Q4}}；本季条件不再成立，预警仍有效",
         "refs": [
           "mu.inventory.days",
-          "series.mu.inventory.days@FY2026 Q3"
+          "series.mu.inventory.days@FY2026 Q4"
         ]
       },
       {
         "label": "下季毛利率指引低于本季",
-        "state": "met",
-        "now": "指引 {{guidance.margin_nongaap}}，本季 {{mu.margin.nongaap}}",
+        "state": "unmet",
+        "now": "指引 {{guidance.margin_nongaap}}，本季 {{mu.margin.nongaap}}，持平",
         "refs": [
           "guidance.margin_nongaap",
           "mu.margin.nongaap"
@@ -424,11 +434,12 @@
         ]
       },
       {
-        "label": "机构下修 AI 服务器与云资本开支预估",
+        "label": "机构下修数据中心预估，美光称需求受影响",
         "state": "met",
-        "now": "TrendForce：{{mu.demand.ai_server_outlook}}",
+        "now": "TrendForce：{{mu.demand.ai_server_outlook}}；美光称出口管制等已影响需求展望",
         "refs": [
-          "mu.demand.ai_server_outlook"
+          "mu.demand.ai_server_outlook",
+          "mu.supply.micron_outlook"
         ]
       },
       {
@@ -443,10 +454,10 @@
       {
         "label": "美光 DRAM 售价涨幅收窄到接近持平",
         "state": "unmet",
-        "now": "涨幅已收窄，本季仍为{{mu.asp.dram}}",
+        "now": "涨幅继续收窄：上季{{series.mu.asp.dram@FY2026 Q4}}，本季{{mu.asp.dram}}",
         "refs": [
-          "mu.asp.dram",
-          "series.mu.asp.dram@FY2026 Q3"
+          "series.mu.asp.dram@FY2026 Q4",
+          "mu.asp.dram"
         ]
       },
       {
@@ -506,73 +517,68 @@
       }
     ]
   },
-  "generated_at": "2026-12-17T01:24:32.966Z",
-  "data_revision": "2026-12-17-f59be271d5",
-  "financial_period": "FY2026 Q4",
+  "generated_at": "2026-12-17T23:29:25.147Z",
+  "data_revision": "2026-12-17-e7eaec8a64",
+  "financial_period": "FY2027 Q1",
   "cited": {
+    "mu.revenue.total": {
+      "current": 63613,
+      "previous": 54229,
+      "change": "+17.3%"
+    },
     "guidance.revenue": {
-      "current": 61500,
+      "current": 68000,
       "previous": null,
-      "display": "615 ± 15 亿美元"
+      "display": "680 ± 15 亿美元"
     },
-    "mu.orders.rpo_post_quarter": {
-      "current": 150000,
-      "previous": 100000,
-      "change": "+50.0%"
+    "mu.orders.rpo_quarter_end": {
+      "current": 172000,
+      "previous": 134000,
+      "change": "+28.4%"
     },
-    "mu.demand.korea_semi_exports": {
-      "current": 62977,
-      "previous": 17258,
-      "change": "同比 +264.9%（官方披露）"
+    "mu.orders.agreements": {
+      "current": 29,
+      "previous": 26,
+      "change": "+11.5%"
     },
-    "mu.contract.ddr5_contract": {
-      "current": 51,
-      "previous": 50,
-      "change": "+2.0%"
+    "mu.inventory.days": {
+      "current": 115,
+      "previous": null
     },
-    "mu.contract.ddr4_contract": {
-      "current": 28,
-      "previous": 27.5,
-      "change": "+1.8%"
+    "mu.asp.dram": {
+      "current": "约 10% 增长",
+      "previous": null
+    },
+    "mu.margin.nongaap": {
+      "current": 87,
+      "previous": 87,
+      "change": "0.0 个百分点"
+    },
+    "guidance.margin_nongaap": {
+      "current": 87,
+      "previous": null,
+      "display": "约 87%"
+    },
+    "mu.supply.micron_outlook": {
+      "current": "2027、2028 年供需仍紧：DRAM 比 2026 年更紧，NAND 与 2026 年相当；需求展望已受出口管制等因素影响",
+      "previous": null
     },
     "mu.contract.ddr5_spot": {
       "current": 52.5,
       "previous": null,
       "change": "日变动 −1.32%（DRAMeXchange 披露）"
     },
-    "mu.contract.ddr4_spot": {
-      "current": 40.14,
-      "previous": null,
-      "change": "周变动 −1.36%（报告值）"
-    },
-    "mu.inventory.days": {
-      "current": 129,
-      "previous": null
+    "mu.contract.ddr5_contract": {
+      "current": 51,
+      "previous": 50,
+      "change": "+2.0%"
     },
     "mu.contract.dram_outlook": {
       "current": "2027 年涨幅逐季收窄，2028 年转跌",
       "previous": null
     },
-    "mu.demand.ai_server_outlook": {
-      "current": "2027 年 AI 服务器出货增速下修至近 30%",
-      "previous": null
-    },
-    "mu.contract.tlc_spot": {
-      "current": 9.375,
-      "previous": null,
-      "change": "周变动 −6.89%（报告值）"
-    },
-    "mu.revenue.total": {
-      "current": 54229,
-      "previous": 41456,
-      "change": "+30.8%"
-    },
-    "series.mu.revenue.total@FY2025 Q4": {
-      "current": 11315,
-      "previous": null
-    },
-    "mu.asp.dram": {
-      "current": "十几百分比高段增长",
+    "series.mu.revenue.total@FY2026 Q1": {
+      "current": 13643,
       "previous": null
     },
     "mu.volume.dram_bits": {
@@ -580,133 +586,111 @@
       "previous": null
     },
     "mu.asp.nand": {
-      "current": "约 30% 增长",
+      "current": "二十几百分比低段增长",
       "previous": null
     },
     "mu.volume.nand_bits": {
-      "current": "约 10% 增长",
+      "current": "低个位数下降",
       "previous": null
-    },
-    "mu.margin.nongaap": {
-      "current": 87,
-      "previous": 84.9,
-      "change": "+2.1 个百分点"
     },
     "series.mu.margin.nongaap@FY2025 Q2": {
       "current": 37.9,
       "previous": null
     },
+    "mu.margin.gaap": {
+      "current": 86.7,
+      "previous": 86.8,
+      "change": "−0.1 个百分点"
+    },
     "mu.margin.cogs": {
-      "current": 7182,
-      "previous": 6400,
-      "change": "+12.2%"
-    },
-    "series.mu.margin.nongaap@FY2025 Q3": {
-      "current": 39,
-      "previous": null
-    },
-    "series.mu.margin.nongaap@FY2025 Q4": {
-      "current": 45.7,
-      "previous": null
-    },
-    "series.mu.margin.nongaap@FY2026 Q1": {
-      "current": 56.8,
-      "previous": null
-    },
-    "series.mu.margin.nongaap@FY2026 Q2": {
-      "current": 74.9,
-      "previous": null
-    },
-    "series.mu.margin.nongaap@FY2026 Q3": {
-      "current": 84.9,
-      "previous": null
+      "current": 8448,
+      "previous": 7182,
+      "change": "+17.6%"
     },
     "guidance.eps_nongaap": {
-      "current": 38.15,
+      "current": 43.5,
       "previous": null,
-      "display": "38.15 ± 1 美元"
+      "display": "43.5 ± 1 美元"
     },
     "mu.revenue.eps_nongaap": {
-      "current": 33.42,
-      "previous": 25.11,
-      "change": "+33.1%"
+      "current": 39.93,
+      "previous": 33.34,
+      "change": "+19.8%"
     },
-    "guidance.margin_nongaap": {
-      "current": 86.25,
-      "previous": null,
-      "display": "约 86.25%"
-    },
-    "mu.cash.operating": {
-      "current": 43973,
-      "previous": 25388,
-      "change": "+73.2%"
-    },
-    "mu.cash.profit_conversion": {
-      "current": 116.63616349698947,
-      "previous": 89.89130049923875,
-      "change": "+26.7 个百分点"
-    },
-    "mu.cash.adjusted_fcf": {
-      "current": 33199,
-      "previous": 18304,
-      "change": "+81.4%"
-    },
-    "mu.capex.net_cash": {
-      "current": 68274,
-      "previous": 24406,
-      "change": "+179.7%"
-    },
-    "mu.orders.contract_liability": {
-      "current": 13000,
-      "previous": 422,
-      "change": "+2,980.6%"
-    },
-    "mu.capex.coverage": {
-      "current": 4.081399665862261,
-      "previous": 3.5838509316770186,
-      "change": "+13.9%"
-    },
-    "mu.revenue.datacenter_share": {
-      "current": 63.22262995814047,
-      "previous": 61.01167502894636,
-      "change": "+2.2 个百分点"
-    },
-    "mu.revenue.cdbu": {
-      "current": 18002,
-      "previous": 11524,
-      "change": "+56.2%"
-    },
-    "mu.revenue.mcbu": {
-      "current": 13114,
-      "previous": 11521,
-      "change": "+13.8%"
-    },
-    "mu.revenue.cmbu": {
-      "current": 16283,
-      "previous": 13769,
-      "change": "+18.3%"
-    },
-    "mu.revenue.aebu": {
-      "current": 6824,
-      "previous": 4634,
-      "change": "+47.3%"
-    },
-    "mu.orders.agreements": {
-      "current": 26,
-      "previous": 16,
-      "change": "+62.5%"
-    },
-    "mu.orders.terms": {
-      "current": "全部为 take-or-pay；约四分之三有定价框架",
+    "mu.margin.guidance": {
+      "current": 87,
       "previous": null
     },
-    "mu.orders.rpo_quarter_end": {
-      "current": 134000,
-      "previous": 5000,
-      "change": "+2,580.0%"
+    "mu.cash.operating": {
+      "current": 48248,
+      "previous": 43973,
+      "change": "+9.7%"
+    },
+    "mu.cash.profit_conversion": {
+      "current": 102.19652199699223,
+      "previous": 116.63616349698947,
+      "change": "−14.4 个百分点"
+    },
+    "mu.cash.adjusted_fcf": {
+      "current": 36515,
+      "previous": 33199,
+      "change": "+10.0%"
+    },
+    "mu.capex.net_cash": {
+      "current": 114389,
+      "previous": 68274,
+      "change": "+67.5%"
+    },
+    "mu.orders.contract_liability": {
+      "current": 26551,
+      "previous": 12895,
+      "change": "+105.9%"
+    },
+    "mu.capex.coverage": {
+      "current": 4.112162277337425,
+      "previous": 4.081399665862261,
+      "change": "+0.8%"
+    },
+    "mu.revenue.datacenter_share": {
+      "current": 65.71141118953673,
+      "previous": 63.22262995814047,
+      "change": "+2.5 个百分点"
+    },
+    "mu.revenue.cmbu": {
+      "current": 20909,
+      "previous": 16283,
+      "change": "+28.4%"
+    },
+    "mu.revenue.aebu": {
+      "current": 8323,
+      "previous": 6824,
+      "change": "+22.0%"
+    },
+    "mu.revenue.cdbu": {
+      "current": 20892,
+      "previous": 18002,
+      "change": "+16.1%"
+    },
+    "mu.revenue.mcbu": {
+      "current": 13485,
+      "previous": 13114,
+      "change": "+2.8%"
+    },
+    "mu.volume.mobile_bits": {
+      "current": "环比减少",
+      "previous": null
+    },
+    "mu.orders.terms": {
+      "current": "多年期 take-or-pay；可逐年展期，多家客户已展期至 2030 年后",
+      "previous": null
+    },
+    "mu.orders.deposits_forecast": {
+      "current": 41000,
+      "previous": 32000,
+      "change": "+28.1%"
     },
     "mu.orders.coverage": {
-      "current": "超过 2030 年前收入的 35%（公司估计）",
+      "current": "FY2027 约 80% 销量已有合同；FY2028 约一半",
       "previous": null
     },
     "eco.microsoft.capex": {
@@ -789,6 +773,10 @@
         "公司维持全年指引，净现金投入约 700 亿美元，称本季开支提前不改变全年总额；CFO 称第三、四财季各季的资本开支都会低于本季。",
         ""
       ]
+    },
+    "mu.demand.ai_server_outlook": {
+      "current": "2027 年 AI 服务器出货增速下修至近 30%",
+      "previous": null
     },
     "eco.nvidia.datacenter": {
       "current": 107600,
@@ -892,6 +880,11 @@
         "加快 M15X 量产；龙仁一期洁净室 2027 年初开放"
       ]
     },
+    "mu.demand.korea_semi_exports": {
+      "current": 62977,
+      "previous": 17258,
+      "change": "同比 +264.9%（官方披露）"
+    },
     "series.mu.demand.korea_semi_exports@2026-10": {
       "current": 56438,
       "previous": null
@@ -919,6 +912,11 @@
       "current": 48,
       "previous": null
     },
+    "mu.contract.ddr4_contract": {
+      "current": 28,
+      "previous": 27.5,
+      "change": "+1.8%"
+    },
     "series.mu.contract.ddr4_contract@2026-09": {
       "current": 26,
       "previous": null
@@ -931,6 +929,11 @@
     "series.mu.contract.bok_dram_price@2026-09": {
       "current": 289.16,
       "previous": null
+    },
+    "mu.contract.ddr4_spot": {
+      "current": 40.14,
+      "previous": null,
+      "change": "周变动 −1.36%（报告值）"
     },
     "series.mu.contract.ddr5_spot@2026-10-30": {
       "current": 61.5,
@@ -980,10 +983,6 @@
       "current": "二十几百分比中段增长",
       "previous": null
     },
-    "mu.supply.micron_outlook": {
-      "current": "2027、2028 年供需比 2026 年紧得多；DRAM 看不到供需恢复平衡的时点",
-      "previous": null
-    },
     "mu.peers.skhynix_demand_outlook": {
       "current": "DRAM 二十几百分比中段；NAND 十几百分比高段",
       "previous": null
@@ -998,57 +997,37 @@
       "previous": 116.1,
       "change": "+10.9%"
     },
-    "series.mu.inventory.days@FY2026 Q3": {
-      "current": 120,
+    "series.mu.inventory.days@FY2026 Q4": {
+      "current": 129,
       "previous": null
-    },
-    "mu.inventory.work_in_process": {
-      "current": 8252,
-      "previous": 6960,
-      "change": "+18.6%"
-    },
-    "mu.inventory.receivables_revenue": {
-      "current": 58.62730273469915,
-      "previous": 64.87360092628329,
-      "change": "−6.2 个百分点"
-    },
-    "mu.inventory.finished_goods": {
-      "current": 958,
-      "previous": 621,
-      "change": "+54.3%"
     },
     "mu.inventory.total": {
-      "current": 10372,
-      "previous": 8567,
-      "change": "+21.1%"
+      "current": 10993,
+      "previous": 10372,
+      "change": "+6.0%"
     },
-    "mu.inventory.raw_materials": {
-      "current": 1162,
-      "previous": 986,
-      "change": "+17.8%"
-    },
-    "series.mu.inventory.days@FY2025 Q4": {
-      "current": 124,
-      "previous": null
-    },
-    "series.mu.inventory.days@FY2026 Q2": {
-      "current": 123,
-      "previous": null
-    },
-    "series.mu.asp.dram@FY2026 Q2": {
-      "current": "六十几百分比中段增长",
-      "previous": null
+    "mu.inventory.finished_goods": {
+      "current": null,
+      "previous": 958
     },
     "series.mu.asp.dram@FY2026 Q3": {
       "current": "六十几百分比低段增长",
+      "previous": null
+    },
+    "series.mu.asp.dram@FY2026 Q4": {
+      "current": "十几百分比高段增长",
       "previous": null
     },
     "series.mu.asp.nand@FY2026 Q3": {
       "current": "八十几百分比中段增长",
       "previous": null
     },
-    "series.mu.margin.nongaap@FY2025 Q1": {
-      "current": 39.5,
+    "series.mu.asp.nand@FY2026 Q4": {
+      "current": "约 30% 增长",
+      "previous": null
+    },
+    "series.mu.margin.nongaap@FY2026 Q4": {
+      "current": 87,
       "previous": null
     },
     "mu.demand.smartphone_shipments": {
@@ -1060,10 +1039,6 @@
       "current": 62.7,
       "previous": 78.5,
       "change": "同比 −20.1%（IDC 披露）"
-    },
-    "mu.volume.mobile_bits": {
-      "current": "环比减少",
-      "previous": null
     },
     "mu.demand.mobile_inventory_proxy": {
       "current": "品牌库存偏高，内存采购放缓",
@@ -1081,36 +1056,41 @@
       "current": 16.152,
       "previous": null
     },
+    "mu.contract.tlc_spot": {
+      "current": 9.375,
+      "previous": null,
+      "change": "周变动 −6.89%（报告值）"
+    },
     "series.mu.contract.tlc_spot@2026-08-17": {
       "current": 21.208,
       "previous": null
     },
     "mu.revenue.nand": {
-      "current": 14100,
-      "previous": 9943,
-      "change": "+41.8%"
+      "current": 16595,
+      "previous": 14102,
+      "change": "+17.7%"
     },
     "mu.revenue.dram": {
-      "current": 39800,
-      "previous": 31328,
-      "change": "+27.0%"
+      "current": 46497,
+      "previous": 39771,
+      "change": "+16.9%"
     },
     "mu.capex.net": {
-      "current": 10774,
-      "previous": 7084,
-      "change": "+52.1%"
+      "current": 11733,
+      "previous": 10774,
+      "change": "+8.9%"
     },
     "mu.capex.revenue_ratio": {
-      "current": 19.86759851739844,
-      "previous": 17.087996912389038,
-      "change": "+2.8 个百分点"
+      "current": 18.44434313740902,
+      "previous": 19.86759851739844,
+      "change": "−1.4 个百分点"
     },
     "mu.capex.guidance": {
-      "current": 11500,
+      "current": 11700,
       "previous": null
     },
     "mu.capex.next_year": {
-      "current": "上半财年约 250 亿美元；下半财年更高",
+      "current": "上半财年约 240 亿美元（此前约 250 亿）；下半财年更高，接近此前预期",
       "previous": null
     },
     "eco.skhynix.capex": {
@@ -1139,9 +1119,9 @@
       "change": "+43.0%"
     },
     "mu.hbm.revenue_share": {
-      "current": 18,
-      "previous": 21,
-      "change": "−3.0 个百分点"
+      "current": 21,
+      "previous": 18,
+      "change": "+3.0 个百分点"
     },
     "outlook.skhynix.hbm": {
       "current": "M15X 将于年底前达到满产以增加 HBM4 产量；预计第四季度 HBM4 出货量与收入均超过 HBM3E，成为主流产品。",
@@ -1171,6 +1151,14 @@
       "current": null,
       "previous": null
     },
+    "mu.inventory.receivables": {
+      "current": null,
+      "previous": 31793
+    },
+    "mu.orders.rpo_post_quarter": {
+      "current": null,
+      "previous": 150000
+    },
     "outlook.amazon.next_year": {
       "current": "CEO 预计 AWS 收入在 2027 年和 2028 年的增速均超过 40%。",
       "previous": null,
@@ -1182,15 +1170,14 @@
   },
   "cycle_read": {
     "call": "slowing",
-    "text": "库存天数触发预警；韩国半导体出口创新高；DRAM 合同价涨幅变小，DDR5 现货跌幅扩大、接近合同价，NAND 跌幅收窄；机构预计 DRAM 2028 年转跌。",
+    "text": "库存天数回落但预警仍有效；美光涨价继续放缓、毛利率持平，并称需求展望受影响；DDR5 现货接近合同价，机构预计 DRAM 2028 年转跌。",
     "refs": [
       "mu.inventory.days",
-      "mu.demand.korea_semi_exports",
-      "mu.contract.ddr5_contract",
-      "mu.contract.ddr4_contract",
+      "mu.asp.dram",
+      "mu.margin.nongaap",
+      "mu.supply.micron_outlook",
       "mu.contract.ddr5_spot",
-      "mu.contract.ddr4_spot",
-      "mu.contract.tlc_spot",
+      "mu.contract.ddr5_contract",
       "mu.contract.dram_outlook"
     ]
   },
@@ -1367,7 +1354,7 @@
       "at": "2026-12-17",
       "call": "slowing",
       "stance": "wait",
-      "text": "库存天数触发预警；韩国半导体出口创新高；DRAM 合同价涨幅变小，DDR5 现货跌幅扩大、接近合同价，NAND 跌幅收窄；机构预计 DRAM 2028 年转跌。",
+      "text": "库存天数回落但预警仍有效；美光涨价继续放缓、毛利率持平，并称需求展望受影响；DDR5 现货接近合同价，机构预计 DRAM 2028 年转跌。",
       "values": {},
       "grade": null
     }
