@@ -574,24 +574,6 @@
         "unavailable"
       ]
     },
-    "mu.margin.call_outlook": {
-      "version": 1,
-      "active": true,
-      "required": true,
-      "supporting": false,
-      "entity": "micron",
-      "unit": "",
-      "accounting_basis": "as_disclosed",
-      "temporal_basis": "as_disclosed",
-      "nature": "forecast",
-      "evidence_types": [
-        "secondary",
-        "direct",
-        "unavailable"
-      ],
-      "measurement": "margin",
-      "scope": "管理层问答：后续毛利率"
-    },
     "mu.cash.adjusted_fcf": {
       "version": 1,
       "active": true,
@@ -829,27 +811,8 @@
       "temporal_basis": "as_disclosed",
       "nature": "actual_or_observation",
       "evidence_types": [
-        "direct",
-        "secondary"
+        "direct"
       ]
-    },
-    "mu.orders.call_outlook": {
-      "version": 1,
-      "active": true,
-      "required": true,
-      "supporting": false,
-      "entity": "micron",
-      "unit": "",
-      "accounting_basis": "as_disclosed",
-      "temporal_basis": "as_disclosed",
-      "nature": "forecast",
-      "evidence_types": [
-        "secondary",
-        "direct",
-        "unavailable"
-      ],
-      "measurement": "orders",
-      "scope": "管理层问答：下季位元出货与需求影响"
     },
     "mu.orders.rpo_quarter_end": {
       "version": 1,
@@ -881,8 +844,7 @@
       "temporal_basis": "as_disclosed",
       "nature": "actual_or_observation",
       "evidence_types": [
-        "direct",
-        "unavailable"
+        "direct"
       ]
     },
     "mu.orders.contract_liability": {
@@ -893,7 +855,7 @@
       "entity": "micron",
       "measurement": "orders",
       "unit": "USDm",
-      "scope": "期末非流动客户合同负债",
+      "scope": "期末已确认合同负债",
       "accounting_basis": "as_disclosed",
       "temporal_basis": "as_disclosed",
       "nature": "actual_or_observation",
@@ -3728,8 +3690,7 @@
     ],
     "capex_plan": [
       "mu.capex.guidance",
-      "mu.capex.next_year",
-      "mu.margin.guidance"
+      "mu.capex.next_year"
     ],
     "cash_balance": [
       "mu.capex.net_cash",
@@ -3751,8 +3712,7 @@
     ],
     "orders_cash": [
       "mu.orders.rpo_post_quarter",
-      "mu.orders.deposits_forecast",
-      "mu.orders.rpo_quarter_end"
+      "mu.orders.deposits_forecast"
     ],
     "hbm_highlights": [
       "mu.hbm.hbm4_delivery",
@@ -4119,8 +4079,7 @@
     "orders_cash_prior": [
       "mu.orders.agreements",
       "mu.orders.rpo_post_quarter",
-      "mu.orders.deposits_forecast",
-      "mu.orders.terms"
+      "mu.orders.deposits_forecast"
     ],
     "dram_contract": [
       "mu.contract.ddr4_contract"
@@ -4182,25 +4141,6 @@
     "eco_oracle_prior": [
       "outlook.oracle.demand",
       "outlook.oracle.revenue"
-    ],
-    "call_qa": [
-      "mu.orders.coverage",
-      "mu.margin.call_outlook",
-      "mu.orders.call_outlook"
-    ],
-    "tech_fq1_remarks": [
-      "tech.idaho_id1",
-      "tech.dram_1gamma",
-      "tech.nand_g9",
-      "tech.micron_hbm4",
-      "tech.micron_hbm4e"
-    ],
-    "hbm_secondary_prior": [
-      "mu.hbm.revenue_share"
-    ],
-    "market_outlook_prior": [
-      "mu.supply.micron_outlook",
-      "mu.margin.guidance"
     ]
   },
   "series": {

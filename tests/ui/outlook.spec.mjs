@@ -21,9 +21,7 @@ for(const width of [320,390,860])test(`总览 opens on the agent analysis, with 
   await page.screenshot({path:test.info().outputPath(`outlook-${width}.png`),fullPage:false});
   await sections.first().locator('summary').click();
   await expect(sections.first().locator('li')).toHaveCount(outlook.sections[0].points.length);
-  // The first point cites the live quarter's revenue, so read it from the data.
-  const revenue=data.metrics.find(m=>m.id==='revenue').rows.find(r=>r.id==='total').current;
-  await expect(sections.first().locator('li').first()).toContainText(`${(revenue/100).toFixed(2)} 亿美元`);
+  await expect(sections.first().locator('li').first()).toContainText('542.29 亿美元');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await page.locator('[data-overview-view="data"]').click();
   await expect(page.locator('.fact-card').first()).toBeVisible();
