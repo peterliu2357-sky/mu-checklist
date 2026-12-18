@@ -4201,14 +4201,6 @@
     "market_outlook_prior": [
       "mu.supply.micron_outlook",
       "mu.margin.guidance"
-    ],
-    "fq1_10q_xbrl": [
-      "mu.inventory.finished_goods",
-      "mu.inventory.work_in_process",
-      "mu.inventory.raw_materials",
-      "mu.inventory.receivables",
-      "mu.orders.contract_liability",
-      "mu.inventory.receivables_revenue"
     ]
   },
   "series": {
