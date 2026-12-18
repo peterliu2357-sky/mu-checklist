@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "scope": "batch",
+  "base_commit": "bd39d3cfd02278748971517248cf52bb47821349",
+  "base_revision": "2026-12-18-d94162be81",
+  "base_sha256": "ff17baf1186f6ad40b878995b9ec1e7f753fd955db99e9f282baa8348eec5a59",
+  "catalog_sha256": "81aa8fc293294cffcb49588ba5f0f42ca36083c9377c7a43871663968cc5af90",
+  "created_at": "2026-12-18T21:38:52.581Z",
+  "completed_at": "2026-12-18T21:38:57.443Z",
+  "state": "verified",
+  "targets": [
+    "micron"
+  ],
+  "coverage": [
+    {
+      "key": "micron",
+      "status": "verified",
+      "evidence": [
+        "fq1_10q_xbrl",
+        "fy2026_10k",
+        "call_qa"
+      ],
+      "reviewed_at": "2026-12-18T21:38:57.139Z",
+      "latest_disclosure": {
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json",
+        "published_at": "2026-12-18"
+      },
+      "reason": "美光 FY2027 Q1 10-Q 已于 12-18 提交（登记号 0000723125-26-000044）。本次经 SEC XBRL 数据接口读取其中的产成品、在制品、原材料、贸易应收和客户合同负债，补入此前列为缺口的各行；三项库存之和与资产负债表存货合计一致。10-Q 正文在本环境无法读取（sec.gov 拒绝访问，公司网站尚无 PDF），附注文字、RPO 说明与期后事项未读；含季后协议的 RPO 仍为缺口。同时按问答原文修正两处措辞，并注明 FY2026 Q4 为 14 周财季。XBRL 另显示客户价格调整与退货的应计负债增加、本季收到客户保证金 13,780（新闻稿为 13,655），本站暂无对应指标。同日另有一份 S-3ASR 储架注册文件，本站无对应指标。下次财报日期尚未公布。",
+      "finding": "new_disclosure"
+    }
+  ],
+  "reads": [
+    {
+      "source_id": "fy2026_10k",
+      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/ar/2026-Q4-10-K-As-Filed.pdf",
+      "sha256": "e0b65bd6e497be8f8945cf3bd7020794071d7d328cdfba72e36ec189540d00cb",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-18T21:38:54.654Z",
+      "reviewed_at": "2026-12-18T21:38:54.654Z",
+      "status": "read"
+    },
+    {
+      "source_id": "fq1_10q_xbrl",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json",
+      "sha256": "3fa636e9b2d1c3bc9f8df30000a7423cd418b7b4d55e0dd3e6d563fda8869680",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-18T21:38:54.928Z",
+      "reviewed_at": "2026-12-18T21:38:54.928Z",
+      "status": "read"
+    },
+    {
+      "source_id": "call_qa",
+      "url": "https://stockanalysis.com/stocks/mu/transcripts/832670-q1-2027/",
+      "sha256": "1692e0a580ead2b65edc790c3679a7ac94126f101ce02a83c6e5bbe4fbb083fd",
+      "access": "secondary",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-18T21:38:55.240Z",
+      "reviewed_at": "2026-12-18T21:38:55.240Z",
+      "status": "read"
+    }
+  ],
+  "report_bundle": [],
+  "publication_corrections": [],
+  "technology_reviews": [
+    {
+      "id": "sanand",
+      "status": "pending",
+      "evidence": [],
+      "reason": ""
+    },
+    {
+      "id": "idaho_id1",
+      "status": "pending",
+      "evidence": [],
+      "reason": ""
+    },
+    {
+      "id": "tongluo",
+      "status": "pending",
+      "evidence": [],
+      "reason": ""
+    },
+    {
+      "id": "singapore_hbm",
+      "status": "pending",
+      "evidence": [],
+      "reason": ""
+    },
+    {
+      "id": "dram_1gamma",
+      "status": "pending",
+      "evidence": [],
+      "reason": ""
+    },
+    {
+      "id": "nand_g9",
+      "status": "pending",
+      "evidence": [],
+      "reason": ""
+    },
+    {
+      "id": "micron_rdimm512",
+      "status": "pending",
+      "evidence": [],
+      "reason": ""
+    },
+    {
+      "id": "micron_rdimm256",
+      "status": "pending",
+      "evidence": [],
+      "reason": ""
+    },
+    {
+      "id": "micron_hbm4",
+      "status": "pending",
+      "evidence": [],
+      "reason": ""
+    },
+    {
+      "id": "micron_hbm4e",
+      "status": "pending",
+      "evidence": [],
+      "reason": ""
+    }
+  ],
+  "summary": "美光 FY2027 Q1 10-Q：补入库存构成、贸易应收与完整合同负债。",
+  "result": "success",
+  "artifact_sha256": "aeef1a727aefe3fb20d8681329ab983212d7fbc78a6b4318ed167b99a2a88348",
+  "ledger_sha256": "c7a3b2afd940773a8ca924297c252b8c516a9c2b43eab3bdfc11e9fe90eeaddd",
+  "evidence_sha256": "8a984d915cdb49c7599d2f2ee2c26077a8bd6e122d3f32b0c101d2cece614a1f"
+}
