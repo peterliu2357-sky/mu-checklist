@@ -2,15 +2,15 @@
   "format_version": 1,
   "document": {
     "schema_version": 2,
-    "revision": "2026-12-18-d94162be81",
-    "updated_at": "2026-12-18T07:06:26.894Z",
+    "revision": "2026-12-18-a1235b9dd9",
+    "updated_at": "2026-12-18T21:34:09.851Z",
     "last_successful_check_at": "2026-09-20T23:50:00Z",
     "last_attempt_at": "2026-09-20T23:50:00Z",
     "financial_period": "FY2027 Q1",
     "financial_as_of": "2026-12-03",
     "financial_published_at": "2026-12-17",
     "next_earnings_at": null,
-    "expected_report_review_by": "2026-12-18T21:30:00Z",
+    "expected_report_review_by": null,
     "automation": {
       "enabled": true,
       "cadence": "周日综合巡检 · 周三行业与技术进展",
@@ -75,6 +75,11 @@
       }
     ],
     "changes": [
+      {
+        "date": "2026-12-18",
+        "title": "补入 FY2027 Q1 10-Q 数据",
+        "text": "按 12-18 提交的 10-Q（SEC XBRL 数据）补入产成品、在制品、原材料、贸易应收和完整合同负债；10-Q 正文尚未读取。"
+      },
       {
         "date": "2026-12-17",
         "title": "更新至 FY2027 Q1",
@@ -1514,7 +1519,7 @@
         "short_label": "FY2026 10-K",
         "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/ar/2026-Q4-10-K-As-Filed.pdf",
         "published_at": "2026-10-09",
-        "checked_at": "2026-12-17",
+        "checked_at": "2026-12-18",
         "type": "原始资料",
         "locator": "Note 5 Receivables / Note 6 Inventories（p76）；Note 16 Revenue and Customer Contract Liabilities（p88）；Item 1 Product Technologies（p7）；本期列为 2026-09-03"
       },
@@ -4475,9 +4480,18 @@
         "short_label": "电话会问答 · 第三方文字稿",
         "url": "https://stockanalysis.com/stocks/mu/transcripts/832670-q1-2027/",
         "published_at": "2026-12-17",
-        "checked_at": "2026-12-17",
+        "checked_at": "2026-12-18",
         "type": "第三方文字稿转引，公司未发布问答原文",
         "locator": "问答环节 · 管理层关于合同覆盖与定价、毛利率、位元出货、需求影响和中国市场的回答"
+      },
+      "fq1_10q_xbrl": {
+        "label": "SEC XBRL 数据接口 · 美光 FY2027 Q1 10-Q（登记号 0000723125-26-000044，12-18 提交）",
+        "short_label": "FQ1 10-Q · XBRL 数据",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json",
+        "locator": "accn 0000723125-26-000044 的各项事实；期末 2026-12-03 与比较期 2026-09-03",
+        "published_at": "2026-12-18",
+        "checked_at": "2026-12-18",
+        "type": "公司申报文件的结构化数据；10-Q 正文本次未能读取"
       }
     },
     "metrics": [
@@ -4497,7 +4511,7 @@
           "公司未披露精确 ASP 点值及同规格价格序列。"
         ],
         "period": "FY2027 Q1 · 截至 12-03",
-        "checked_at": "2026-12-17",
+        "checked_at": "2026-12-18",
         "next_review": "FY2027 Q2 财报（日期待公布）",
         "definition": "公司披露的当季实现售价环比变化。",
         "interpretation": "DRAM 与 NAND 售价继续环比上涨，NAND 涨幅更大；两者涨幅都比 FQ4 小（FQ4 分别为十几百分比高段和约 30%）。"
@@ -4521,10 +4535,10 @@
           "公司披露定性环比增幅，未公布精确百分比和绝对位元数。"
         ],
         "period": "FY2027 Q1 · 截至 12-03",
-        "checked_at": "2026-12-17",
+        "checked_at": "2026-12-18",
         "next_review": "FY2027 Q2 财报（日期待公布）",
         "definition": "按位元计量的存储容量出货。",
-        "interpretation": "DRAM 位元出货环比增加；NAND 位元出货环比小幅减少，公司称供给受限，问答中另提到产能转向数据中心 SSD 需要几个季度、部分消费类客户 NAND 库存偏高，并预计下季 NAND 位元出货继续下降、DRAM 增加；手机与客户端部门位元出货减少。"
+        "interpretation": "DRAM 位元出货环比增加；NAND 位元出货环比小幅减少，公司称供给受限，问答中另提到产能转向数据中心 SSD 需要两个季度左右、部分消费类客户 NAND 库存偏高，并预计下季 NAND 位元出货继续下降、DRAM 增加；手机与客户端部门位元出货减少。"
       },
       {
         "id": "inventory",
@@ -4532,36 +4546,36 @@
         "category": "business",
         "rows": [
           {
-            "record_ref": "72d59472125c5ce674e872bfaeacad262e7d36f3d99a9ad1fde2dedb0d21bc62"
+            "record_ref": "39a7a4830520ba6a869991464da54f949bd231966ad2818ef3416474b4d2f958"
           },
           {
             "record_ref": "6d338705bf674aa0e69a2ac9e6103f25672cd44fc105cc58904dfe763516ba01"
           },
           {
-            "record_ref": "32ce5b59403fce0906a0fdf63ad343d298dd3e47fbc8e460fa23ce2eec39c5ff"
+            "record_ref": "3f406ed7a8f846d6fc0b7a59a3d61b1823622e5a14d76ac2c0e4e7783aeab00a"
           },
           {
-            "record_ref": "ed5f4bcc767e2f998cbfe58e3b454ac716e880b62a1799d8a6fc253f4e7e9b12"
+            "record_ref": "1132ecf1ff1a372c9c98d38dac08fd63c0b707455c751042dad75cc3b326b41b"
           },
           {
             "record_ref": "8b063d94b395f3eaaaf776ddf0568334afdf1b582c82493183a2b90c309bf6b8"
           },
           {
-            "record_ref": "593eb993c73da4cf01b984c465387ddfa67482faf2cb9e0ff36cf1d2b0abcb1c"
+            "record_ref": "29cfb096bdec864851ad507837ac086680bb491e29243ab798e9f58941dd122a"
           },
           {
-            "record_ref": "2d9e211f390d613d1c29e3d5f5cc415bded7c6ce9fd07fdf70891d652707d7ad"
+            "record_ref": "e6d06f269ae7684fa83bf2d87e99e6d14bd79348026cea08c98cdeff5f20cf67"
           }
         ],
         "limits": [
           "库存账面值同时受成本、产品结构和生产节奏影响。",
-          "FQ1 产成品、在制品、原材料与贸易应收待 FY2027 Q1 10-Q 附注披露；新闻稿资产负债表的应收合计含其他应收，不能替代。"
+          "FQ1 产成品、在制品、原材料与贸易应收取自 10-Q 的 SEC XBRL 数据；10-Q 正文（附注文字）本次未能读取。"
         ],
         "period": "FY2027 Q1 · 截至 12-03",
-        "checked_at": "2026-12-17",
+        "checked_at": "2026-12-18",
         "next_review": "FY2027 Q2 财报（日期待公布）",
         "definition": "库存为期末账面价值；应收为贸易应收款，不含补助等其他应收。",
-        "interpretation": "期末库存账面值小幅增加，库存天数由 129 天降至 115 天；公司称 DRAM 与 NAND 库存天数都下降，DRAM 低于 115 天，并预计到 FY2028 库存天数不高于本季水平。产成品、在制品、原材料与贸易应收待 10-Q 披露。"
+        "interpretation": "期末库存账面值小幅增加，库存天数由 129 天降至 115 天；公司称 DRAM 与 NAND 库存天数都下降，并预计到 FY2028 不高于本季水平。10-Q 数据显示增量主要在在制品，产成品增加约 8%，慢于收入；贸易应收增加约 23%，占当季收入的比例高于上季。"
       },
       {
         "id": "revenue",
@@ -4603,7 +4617,7 @@
           "公司财季与行业自然季度的覆盖期间不同。"
         ],
         "period": "FY2027 Q1 · 截至 12-03",
-        "checked_at": "2026-12-17",
+        "checked_at": "2026-12-18",
         "next_review": "FY2027 Q2 财报（日期待公布）",
         "definition": "收入、业务构成与每股盈利。",
         "interpretation": "收入与非 GAAP 每股盈利都高于公司上季所给指引区间的上限。四个部门收入均创新高，数据中心两部门合计占比继续上升；手机与客户端部门收入环比只小幅增加。非 GAAP 每股盈利自本季起剔除股权投资损益，上季数为公司按新口径重列后的数值。"
@@ -4639,7 +4653,7 @@
           "同组合每位元成本的可比数据尚未披露。"
         ],
         "period": "FY2027 Q1 · 截至 12-03",
-        "checked_at": "2026-12-17",
+        "checked_at": "2026-12-18",
         "next_review": "FY2027 Q2 财报（日期待公布）",
         "definition": "GAAP 和非 GAAP 分列。",
         "interpretation": "非 GAAP 毛利率与上季持平，下季指引也在同一水平。公司称涨价和产品组合抵消了包括激励薪酬在内的成本上升。CFO 在问答中预计 FY2027 余下季度毛利率与此水平相近；上季讲稿的说法是 FQ1 为全年低点、之后更高。",
@@ -4681,7 +4695,7 @@
           "经营现金流受应收、应付及其他营运资金变化影响。"
         ],
         "period": "FY2027 Q1 · 截至 12-03",
-        "checked_at": "2026-12-17",
+        "checked_at": "2026-12-18",
         "next_review": "FY2027 Q2 财报（日期待公布）",
         "definition": "单个财季的现金流。",
         "interpretation": "经营现金流和调整后自由现金流继续增加，收到的政府补助增加。客户保证金计入筹资活动，不进入自由现金流；公司称本季收到约 137 亿美元。"
@@ -4714,7 +4728,7 @@
           "净资本开支已扣除政府补助和资产出售收入。"
         ],
         "period": "FY2027 Q1 · 截至 12-03",
-        "checked_at": "2026-12-17",
+        "checked_at": "2026-12-18",
         "next_review": "FY2027 Q2 财报（日期待公布）",
         "definition": "资本开支、现金流覆盖与净现金。",
         "interpretation": "净资本开支增加，当季经营现金流对净开支的覆盖倍数略有提高。公司把 FY2027 上半财年开支预期由约 250 亿美元调低到约 240 亿美元，下半财年更高并接近此前预期。净现金继续增加，但为 12-03 期末数：公司称 12-09 起至 12-17 已回购约 190 亿美元股票，未反映在内。",
@@ -4741,7 +4755,7 @@
             "record_ref": "a7c2049705edad3e356bf36035020b6ec3cffc9b465b55bc0f16833f043a5175"
           },
           {
-            "record_ref": "ee41d37b6eddefcc03b904d650177da24e57b80baa4f9518c36d843053ae1190"
+            "record_ref": "1e9f044d372dd780003fcbef44e22096ced41dcad3ae0c10f588455c11dacc51"
           },
           {
             "record_ref": "af6b000b61e14590eac108196b472aea15692e4b00407128ba14c04e95578a0b"
@@ -4750,18 +4764,18 @@
             "record_ref": "96564f8bfbb8b63fa85951d486262ddba31289cbce4203e1b21ce95654ebe863"
           },
           {
-            "record_ref": "09696ac3a49018074ef4dc05c3cc316ed0e05c4cfed7842719c469a301d285c7"
+            "record_ref": "139f47ca28c3bebc2b230884215c9e7a903eb4685cfc0aae9744608540de5ee3"
           }
         ],
         "limits": [
           "RPO 按部分合同的最低采购量和最低定价计算。",
-          "合同负债取资产负债表的非流动客户合同负债一行；含流动部分的完整金额待 FY2027 Q1 10-Q 附注披露。"
+          "合同负债取自 10-Q 的 SEC XBRL 数据；10-Q 附注文字本次未能读取。"
         ],
         "period": "合同与财务期末均截至 12-03",
-        "checked_at": "2026-12-17",
+        "checked_at": "2026-12-18",
         "next_review": "FY2027 Q2 财报（日期待公布）",
         "definition": "战略客户协议、待履约金额与保证金。",
-        "interpretation": "财季末已签战略协议 29 份，RPO 约 1,720 亿美元，高于上季末的约 1,340 亿美元；累计财务承诺增至 410 亿美元，绝大部分为现金保证金，资产负债表上的非流动客户合同负债约增加一倍。本季公司只给财季末口径，未再给含季后协议的 RPO。"
+        "interpretation": "财季末已签战略协议 29 份，RPO 约 1,720 亿美元，高于上季末的约 1,340 亿美元；累计财务承诺增至 410 亿美元，绝大部分为现金保证金，已确认的客户合同负债约增加一倍。本季公司只给财季末口径，未再给含季后协议的 RPO。"
       },
       {
         "id": "hbm",
@@ -4779,7 +4793,7 @@
           "份额采用媒体转引，Counterpoint 原始表格待核实。"
         ],
         "period": "HBM 披露 12-17；份额转引 12-13",
-        "checked_at": "2026-12-17",
+        "checked_at": "2026-12-18",
         "next_review": "新的 HBM 份额披露",
         "definition": "HBM 收入、交付阶段与服务器内存产品进度。",
         "interpretation": "媒体转引的 Counterpoint 数据显示，美光 HBM 营收份额由 2026 年二季度的 18% 回升到三季度的 21%。公司称 2027 年 HBM 已售罄且量价已定，并预计 HBM4 位元出货在 2027 年初超过 HBM3E，2027 年 HBM 行业规模约为 2026 年的三倍、接近 2,000 亿美元；各家 HBM4 进度见“周期 · 供给”的 HBM 三家进度。",
@@ -4968,6 +4982,12 @@
       "产业链指引和管理层展望按原披露日期及目标期间记录，文字为中文摘要；同比由原始金额计算，百分点与百分比区分。"
     ],
     "check_log": [
+      {
+        "at": "2026-12-18T21:34:09.851Z",
+        "status": "success",
+        "scope": "batch",
+        "text": "美光 FY2027 Q1 10-Q：补入库存构成、贸易应收与完整合同负债。"
+      },
       {
         "at": "2026-12-18T07:06:26.894Z",
         "status": "success",
@@ -5561,12 +5581,6 @@
         "status": "success",
         "scope": "micron",
         "text": "美光 FY2026 Q4：按 09-30 新闻稿与讲稿更新收入、毛利率、现金流、资本开支、长单与 FQ1 指引；库存构成、贸易应收、季末 RPO 与完整合同负债待 FY2026 10-K。"
-      },
-      {
-        "at": "2026-10-01T21:04:09.439Z",
-        "status": "success",
-        "scope": "discovery",
-        "text": "美光 FY2026 10-K 补查：SEC 暂未列出新年报，附注明细继续待核；已发布财报仍为 FQ3，保留 FQ4 待处理状态及原有事实。"
       }
     ],
     "guidance": [
@@ -38525,6 +38539,336 @@
         "e-8e672a6af27e77e95b69e4ef748274ecb19d2347d8a49ee984c285f88a9b3d78"
       ],
       "id": "741c41aace2bdb0b15ac1338fda355e65a76825d76456ec47714ee6c35c18f73"
+    },
+    "39a7a4830520ba6a869991464da54f949bd231966ad2818ef3416474b4d2f958": {
+      "metric_id": "mu.inventory.finished_goods",
+      "definition_version": 1,
+      "context": {
+        "entity": "micron",
+        "period": "FY2027 Q1 · 截至 12-03",
+        "financial_period": "FY2027 Q1",
+        "period_end": "2026-12-03",
+        "measurement": "inventory",
+        "unit": "USDm",
+        "scope": "产成品",
+        "accounting_basis": "as_disclosed",
+        "temporal_basis": "point_in_time",
+        "sources": [
+          {
+            "id": "fq1_10q_xbrl",
+            "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json",
+            "published_at": "2026-12-18"
+          },
+          {
+            "id": "fy2026_10k",
+            "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/ar/2026-Q4-10-K-As-Filed.pdf",
+            "published_at": "2026-10-09"
+          }
+        ]
+      },
+      "payload": {
+        "label": "产成品",
+        "current": 1033,
+        "previous": 958,
+        "unit": "USDm",
+        "source_ids": [
+          "fq1_10q_xbrl",
+          "fy2026_10k"
+        ],
+        "kind": "实际",
+        "note": "本期为 FY2027 Q1 10-Q 的 XBRL 数据（期末 2026-12-03）；上期为 FY2026 10-K 期末列（2026-09-03）。",
+        "period": "FY2026 FQ4 → FY2027 FQ1",
+        "change": null,
+        "location": "本期：SEC XBRL · InventoryFinishedGoodsNetOfReserves · 2026-12-03；上期：FY2026 10-K Note 6 Inventories · Finished goods（p76）。",
+        "evidence_type": "direct",
+        "id": "finished_goods"
+      },
+      "evidence_ids": [
+        "e-6128fb8d7db5c543926223654524a91b164f2ecbaaa2f40b532b5e0a67ff9fb5"
+      ],
+      "id": "39a7a4830520ba6a869991464da54f949bd231966ad2818ef3416474b4d2f958"
+    },
+    "3f406ed7a8f846d6fc0b7a59a3d61b1823622e5a14d76ac2c0e4e7783aeab00a": {
+      "metric_id": "mu.inventory.work_in_process",
+      "definition_version": 1,
+      "context": {
+        "entity": "micron",
+        "period": "FY2027 Q1 · 截至 12-03",
+        "financial_period": "FY2027 Q1",
+        "period_end": "2026-12-03",
+        "measurement": "inventory",
+        "unit": "USDm",
+        "scope": "在制品",
+        "accounting_basis": "as_disclosed",
+        "temporal_basis": "point_in_time",
+        "sources": [
+          {
+            "id": "fq1_10q_xbrl",
+            "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json",
+            "published_at": "2026-12-18"
+          },
+          {
+            "id": "fy2026_10k",
+            "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/ar/2026-Q4-10-K-As-Filed.pdf",
+            "published_at": "2026-10-09"
+          }
+        ]
+      },
+      "payload": {
+        "label": "在制品",
+        "current": 8609,
+        "previous": 8252,
+        "unit": "USDm",
+        "source_ids": [
+          "fq1_10q_xbrl",
+          "fy2026_10k"
+        ],
+        "kind": "实际",
+        "note": "本期为 FY2027 Q1 10-Q 的 XBRL 数据（期末 2026-12-03）；上期为 FY2026 10-K 期末列（2026-09-03）。",
+        "period": "FY2026 FQ4 → FY2027 FQ1",
+        "change": null,
+        "location": "本期：SEC XBRL · InventoryWorkInProcessNetOfReserves · 2026-12-03；上期：FY2026 10-K Note 6 Inventories · Work in process（p76）。",
+        "evidence_type": "direct",
+        "id": "work_in_process"
+      },
+      "evidence_ids": [
+        "e-3257fe58834dd1538b81d5bacba3e84244ec31e72ac4f10e485fc4319d2c280a"
+      ],
+      "id": "3f406ed7a8f846d6fc0b7a59a3d61b1823622e5a14d76ac2c0e4e7783aeab00a"
+    },
+    "1132ecf1ff1a372c9c98d38dac08fd63c0b707455c751042dad75cc3b326b41b": {
+      "metric_id": "mu.inventory.raw_materials",
+      "definition_version": 1,
+      "context": {
+        "entity": "micron",
+        "period": "FY2027 Q1 · 截至 12-03",
+        "financial_period": "FY2027 Q1",
+        "period_end": "2026-12-03",
+        "measurement": "inventory",
+        "unit": "USDm",
+        "scope": "原材料",
+        "accounting_basis": "as_disclosed",
+        "temporal_basis": "point_in_time",
+        "sources": [
+          {
+            "id": "fq1_10q_xbrl",
+            "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json",
+            "published_at": "2026-12-18"
+          },
+          {
+            "id": "fy2026_10k",
+            "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/ar/2026-Q4-10-K-As-Filed.pdf",
+            "published_at": "2026-10-09"
+          }
+        ]
+      },
+      "payload": {
+        "label": "原材料",
+        "current": 1351,
+        "previous": 1162,
+        "unit": "USDm",
+        "source_ids": [
+          "fq1_10q_xbrl",
+          "fy2026_10k"
+        ],
+        "kind": "实际",
+        "note": "本期为 FY2027 Q1 10-Q 的 XBRL 数据（期末 2026-12-03）；上期为 FY2026 10-K 期末列（2026-09-03）。",
+        "period": "FY2026 FQ4 → FY2027 FQ1",
+        "change": null,
+        "location": "本期：SEC XBRL · InventoryRawMaterialsAndSuppliesNetOfReserves · 2026-12-03；上期：FY2026 10-K Note 6 Inventories · Raw materials and supplies（p76）。",
+        "evidence_type": "direct",
+        "id": "raw_materials"
+      },
+      "evidence_ids": [
+        "e-67e7dcdccf51b4472e3eebd6df86e0a832b89ae089a0e6f64a365387efaab09b"
+      ],
+      "id": "1132ecf1ff1a372c9c98d38dac08fd63c0b707455c751042dad75cc3b326b41b"
+    },
+    "29cfb096bdec864851ad507837ac086680bb491e29243ab798e9f58941dd122a": {
+      "metric_id": "mu.inventory.receivables",
+      "definition_version": 1,
+      "context": {
+        "entity": "micron",
+        "period": "FY2027 Q1 · 截至 12-03",
+        "financial_period": "FY2027 Q1",
+        "period_end": "2026-12-03",
+        "measurement": "inventory",
+        "unit": "USDm",
+        "scope": "贸易应收款",
+        "accounting_basis": "as_disclosed",
+        "temporal_basis": "point_in_time",
+        "sources": [
+          {
+            "id": "fq1_10q_xbrl",
+            "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json",
+            "published_at": "2026-12-18"
+          },
+          {
+            "id": "fy2026_10k",
+            "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/ar/2026-Q4-10-K-As-Filed.pdf",
+            "published_at": "2026-10-09"
+          }
+        ]
+      },
+      "payload": {
+        "label": "贸易应收款",
+        "current": 38982,
+        "previous": 31793,
+        "unit": "USDm",
+        "source_ids": [
+          "fq1_10q_xbrl",
+          "fy2026_10k"
+        ],
+        "kind": "实际",
+        "note": "资产负债表 Receivables 44,175 另含政府激励、税项及其他应收；此行只取贸易应收。本期为 10-Q 的 XBRL 数据，上期为 FY2026 10-K 期末列。",
+        "period": "FY2026 FQ4 → FY2027 FQ1",
+        "change": null,
+        "location": "本期：SEC XBRL · AccountsReceivableNetCurrent · 2026-12-03；上期：FY2026 10-K Note 5 Receivables · Trade receivables（p76）。",
+        "evidence_type": "direct",
+        "id": "receivables"
+      },
+      "evidence_ids": [
+        "e-a971cbbc4396e5f063324183d5f64afe620af7df44b89c7a3c29c08354e3cb1f"
+      ],
+      "id": "29cfb096bdec864851ad507837ac086680bb491e29243ab798e9f58941dd122a"
+    },
+    "e6d06f269ae7684fa83bf2d87e99e6d14bd79348026cea08c98cdeff5f20cf67": {
+      "metric_id": "mu.inventory.receivables_revenue",
+      "definition_version": 1,
+      "context": {
+        "entity": "micron",
+        "period": "FY2027 Q1 · 截至 12-03",
+        "financial_period": "FY2027 Q1",
+        "period_end": "2026-12-03",
+        "measurement": "revenue",
+        "unit": "pct",
+        "scope": "期末贸易应收 / 季收入",
+        "accounting_basis": "as_disclosed",
+        "temporal_basis": "period_end",
+        "sources": [
+          {
+            "id": "fq1_10q_xbrl",
+            "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json",
+            "published_at": "2026-12-18"
+          },
+          {
+            "id": "fy2026_10k",
+            "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/ar/2026-Q4-10-K-As-Filed.pdf",
+            "published_at": "2026-10-09"
+          },
+          {
+            "id": "financial",
+            "url": "https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx",
+            "published_at": "2026-12-17"
+          }
+        ]
+      },
+      "payload": {
+        "label": "期末贸易应收 / 季收入",
+        "current": 61.27992705893449,
+        "previous": 58.62730273469915,
+        "unit": "pct",
+        "source_ids": [
+          "fq1_10q_xbrl",
+          "fy2026_10k",
+          "financial"
+        ],
+        "kind": "计算",
+        "note": "贸易应收÷当季收入：FQ1 38,982÷63,613，FQ4 31,793÷54,229（百万美元）。",
+        "period": "FY2026 FQ4 → FY2027 FQ1",
+        "change": null,
+        "location": "贸易应收：FQ1 10-Q XBRL / FY2026 10-K Note 5；收入：财报季度比较。",
+        "evidence_type": "calculated",
+        "id": "receivables_revenue"
+      },
+      "evidence_ids": [
+        "e-e05266f5be029b20e55bd7f9f4cefb11c7b044cb86063c76d372c80b331e4f7c"
+      ],
+      "id": "e6d06f269ae7684fa83bf2d87e99e6d14bd79348026cea08c98cdeff5f20cf67"
+    },
+    "1e9f044d372dd780003fcbef44e22096ced41dcad3ae0c10f588455c11dacc51": {
+      "metric_id": "mu.orders.contract_liability",
+      "definition_version": 1,
+      "context": {
+        "entity": "micron",
+        "period": "合同与财务期末均截至 12-03",
+        "financial_period": "FY2027 Q1",
+        "period_end": "2026-12-03",
+        "measurement": "orders",
+        "unit": "USDm",
+        "scope": "期末已确认合同负债",
+        "accounting_basis": "as_disclosed",
+        "temporal_basis": "as_disclosed",
+        "sources": [
+          {
+            "id": "fq1_10q_xbrl",
+            "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json",
+            "published_at": "2026-12-18"
+          }
+        ]
+      },
+      "payload": {
+        "label": "期末已确认合同负债",
+        "current": 26690,
+        "previous": 12910,
+        "unit": "USDm",
+        "source_ids": [
+          "fq1_10q_xbrl"
+        ],
+        "kind": "实际",
+        "period": "截至 09-03 → 12-03",
+        "note": "两期均为 FY2027 Q1 10-Q 的 XBRL 数据（ContractWithCustomerLiability）；其中非流动部分为 26,551 / 12,895。FY2026 10-K 对上季末的表述为约 130 亿美元。新闻稿现金流量表列示本季收到客户合同负债保证金 13,655（百万美元）。",
+        "change": null,
+        "location": "SEC XBRL · ContractWithCustomerLiability · 2026-12-03 / 2026-09-03（accn 0000723125-26-000044）。",
+        "evidence_type": "direct",
+        "id": "contract_liability"
+      },
+      "evidence_ids": [
+        "e-5182c55410c29a94ab71f9573ebad196a94d720cd917e451fdbe5d14b2f855b8"
+      ],
+      "id": "1e9f044d372dd780003fcbef44e22096ced41dcad3ae0c10f588455c11dacc51"
+    },
+    "139f47ca28c3bebc2b230884215c9e7a903eb4685cfc0aae9744608540de5ee3": {
+      "metric_id": "mu.orders.call_outlook",
+      "definition_version": 1,
+      "context": {
+        "entity": "micron",
+        "period": "合同与财务期末均截至 12-03",
+        "financial_period": "FY2027 Q1",
+        "period_end": "2026-12-03",
+        "measurement": "orders",
+        "unit": "",
+        "scope": "管理层问答：下季位元出货与需求影响",
+        "accounting_basis": "as_disclosed",
+        "temporal_basis": "as_disclosed",
+        "sources": [
+          {
+            "id": "call_qa",
+            "url": "https://stockanalysis.com/stocks/mu/transcripts/832670-q1-2027/",
+            "published_at": "2026-12-17"
+          }
+        ]
+      },
+      "payload": {
+        "label": "问答：下季出货与需求影响",
+        "current": "FQ2 NAND 位元出货预计继续环比下降，DRAM 增加；需求因素合计影响 2027、2028 年行业位元需求个位数百分比",
+        "previous": null,
+        "unit": "",
+        "source_ids": [
+          "call_qa"
+        ],
+        "kind": "管理层预测（转引）",
+        "note": "管理层在电话会问答中的口头说法，取自第三方文字稿。NAND：把原供客户端 SSD 的产能转向数据中心 SSD 需要两个季度左右，影响了 NAND 出货；部分消费类客户 NAND 库存偏高，尤其是中国客户。需求因素指出口管制、数据中心融资与监管、消费市场。美光 FY2027 来自中国市场的收入为个位数水平（原文 single-digit range，一年前为两位数），与中国客户没有战略协议；东南亚与新兴云厂商的需求受影响，但被其他大型数据中心客户的增量抵消有余。",
+        "period": "12-17 电话会",
+        "change": null,
+        "location": "电话会问答 · Mark Murphy（FQ2 位元出货）；Sanjay Mehrotra（需求影响、中国市场、NAND）。",
+        "evidence_type": "secondary",
+        "id": "call_outlook"
+      },
+      "evidence_ids": [
+        "e-4316399ab36490fd7d2012c4bf6ff68a305806489e114ddac5c48369930ecfd3"
+      ],
+      "id": "139f47ca28c3bebc2b230884215c9e7a903eb4685cfc0aae9744608540de5ee3"
     }
   },
   "supporting": {

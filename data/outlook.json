@@ -23,7 +23,7 @@
       "lead": "收入与每股盈利高于指引上限，增长仍主要靠涨价；毛利率持平，下季指引收入续增、毛利率持平。",
       "points": [
         {
-          "text": "FY2027 Q1 总收入 {{mu.revenue.total}}，环比 {{mu.revenue.total|change}}，高于公司上季所给指引区间的上限；一年前的 FY2026 Q1 为 {{series.mu.revenue.total@FY2026 Q1}}。增长仍主要靠涨价：DRAM 售价环比{{mu.asp.dram}}，位元出货{{mu.volume.dram_bits}}；NAND 售价环比{{mu.asp.nand}}，位元出货{{mu.volume.nand_bits}}，公司称 NAND 供给受限，问答中还提到产能转向数据中心 SSD 需要几个季度、部分消费类客户 NAND 库存偏高，并预计下季 NAND 位元出货继续下降、DRAM 增加。",
+          "text": "FY2027 Q1 总收入 {{mu.revenue.total}}，环比 {{mu.revenue.total|change}}，高于公司上季所给指引区间的上限；一年前的 FY2026 Q1 为 {{series.mu.revenue.total@FY2026 Q1}}。增长仍主要靠涨价：DRAM 售价环比{{mu.asp.dram}}，位元出货{{mu.volume.dram_bits}}；NAND 售价环比{{mu.asp.nand}}，位元出货{{mu.volume.nand_bits}}，公司称 NAND 供给受限，问答中还提到产能转向数据中心 SSD 需要两个季度左右、部分消费类客户 NAND 库存偏高，并预计下季 NAND 位元出货继续下降、DRAM 增加。",
           "refs": [
             "mu.revenue.total",
             "series.mu.revenue.total@FY2026 Q1",
@@ -59,7 +59,7 @@
           ]
         },
         {
-          "text": "现金创造强：经营现金流 {{mu.cash.operating}}，相当于 GAAP 净利润的 {{mu.cash.profit_conversion}}；调整后自由现金流 {{mu.cash.adjusted_fcf}}，净现金升至 {{mu.capex.net_cash}}（期末数；公司称期末之后已开始大额回购股票，未反映在内）。净现金中包含长约客户支付的保证金：资产负债表上的非流动客户合同负债由 {{mu.orders.contract_liability|previous}} 增至 {{mu.orders.contract_liability}}，这部分不属于经营所得。经营现金流是净资本开支的 {{mu.capex.coverage}}，扩产靠自身现金即可覆盖。",
+          "text": "现金创造强：经营现金流 {{mu.cash.operating}}，相当于 GAAP 净利润的 {{mu.cash.profit_conversion}}；调整后自由现金流 {{mu.cash.adjusted_fcf}}，净现金升至 {{mu.capex.net_cash}}（期末数；公司称期末之后已开始大额回购股票，未反映在内）。净现金中包含长约客户支付的保证金：已确认的客户合同负债由 {{mu.orders.contract_liability|previous}} 增至 {{mu.orders.contract_liability}}，这部分不属于经营所得。经营现金流是净资本开支的 {{mu.capex.coverage}}，扩产靠自身现金即可覆盖。",
           "refs": [
             "mu.cash.operating",
             "mu.cash.profit_conversion",
@@ -98,7 +98,7 @@
           ]
         },
         {
-          "text": "美光这次自己点出了需求侧的不利因素。公司十二月财报的展望是：{{mu.supply.micron_outlook}}。公司列出的因素是出口管制许可、数据中心监管与融资、消费市场疲软，称对近期 NAND 需求影响更明显；问答中管理层称这些因素合计对 2027 年和 2028 年行业位元需求的影响为个位数百分比，美光来自中国市场的收入占比已降到个位数，东南亚与新兴云厂商的需求受影响但被其他大型数据中心客户抵消有余。对 NAND 的展望比上季下调：上季称这两年供需都比 2026 年紧得多，现在称 NAND 只与 2026 年相当，并预计美光 2027 年 NAND 位元出货增速低于行业。公司同时上调了 2027 年和 2028 年数据中心 DRAM 需求预测，并称这两年预计的客户需求仍高于其可供应量。这与下文 TrendForce 下修预估时列出的理由大体一致。卖方自己在展望里写入需求侧的影响，是需要逐季紧盯的变化。",
+          "text": "美光这次自己点出了需求侧的不利因素。公司十二月财报的展望是：{{mu.supply.micron_outlook}}。公司列出的因素是出口管制许可、数据中心监管与融资、消费市场疲软，称对近期 NAND 需求影响更明显；问答中管理层称这些因素合计对 2027 年和 2028 年行业位元需求的影响为个位数百分比，美光称 FY2027 来自中国市场的收入为个位数水平（一年前为两位数），东南亚与新兴云厂商的需求受影响但被其他大型数据中心客户抵消有余。对 NAND 的展望比上季下调：上季称这两年供需都比 2026 年紧得多，现在称 NAND 只与 2026 年相当，并预计美光 2027 年 NAND 位元出货增速低于行业。公司同时上调了 2027 年和 2028 年数据中心 DRAM 需求预测，并称这两年预计的客户需求仍高于其可供应量。这与下文 TrendForce 下修预估时列出的理由大体一致。卖方自己在展望里写入需求侧的影响，是需要逐季紧盯的变化。",
           "refs": [
             "mu.supply.micron_outlook",
             "mu.orders.call_outlook"
@@ -234,12 +234,15 @@
       "lead": "库存天数回落但预警仍有效；涨价继续放缓，毛利率不再上升，NAND 出货下降；机构预计 DRAM 2028 年转跌。",
       "points": [
         {
-          "text": "库存天数由 FY2026 Q4 的 {{series.mu.inventory.days@FY2026 Q4}} 降至 {{mu.inventory.days}}，本季不再满足回测规则的触发条件；按回测，预警自 FY2026 Q4 触发起保留六个季度，所以仍算有效，但这一条的证据比上季弱。公司称 DRAM 与 NAND 库存天数都下降，并预计到 FY2028 库存天数不高于本季。总库存账面值 {{mu.inventory.total}}，环比 {{mu.inventory.total|change}}，低于收入增速。产成品、在制品和贸易应收要等季报；上季提出的「产成品是否继续快速增加」（上季末为 {{mu.inventory.finished_goods|previous}}）这次还无法回答。",
+          "text": "库存天数由 FY2026 Q4 的 {{series.mu.inventory.days@FY2026 Q4}} 降至 {{mu.inventory.days}}，本季不再满足回测规则的触发条件；按回测，预警自 FY2026 Q4 触发起保留六个季度，所以仍算有效，但这一条的证据比上季弱。公司称 DRAM 与 NAND 库存天数都下降，并预计到 FY2028 库存天数不高于本季。总库存账面值 {{mu.inventory.total}}，环比 {{mu.inventory.total|change}}，低于收入增速。季报补充了库存构成：产成品由 {{mu.inventory.finished_goods|previous}} 增至 {{mu.inventory.finished_goods}}，环比 {{mu.inventory.finished_goods|change}}，慢于收入，上季提出的「产成品是否继续快速增加」这次没有成立；增量主要在在制品（{{mu.inventory.work_in_process}}，环比 {{mu.inventory.work_in_process|change}}）。贸易应收 {{mu.inventory.receivables}}，环比 {{mu.inventory.receivables|change}}，快于收入，占当季收入的 {{mu.inventory.receivables_revenue}}（上季 {{mu.inventory.receivables_revenue|previous}}）。",
           "refs": [
             "series.mu.inventory.days@FY2026 Q4",
             "mu.inventory.days",
             "mu.inventory.total",
-            "mu.inventory.finished_goods"
+            "mu.inventory.finished_goods",
+            "mu.inventory.work_in_process",
+            "mu.inventory.receivables",
+            "mu.inventory.receivables_revenue"
           ]
         },
         {
@@ -329,7 +332,7 @@
     {
       "id": "gaps",
       "title": "还无法判断的部分",
-      "lead": "客户库存、每位元成本和 HBM 良率仍无数据；库存构成与贸易应收要等季报。",
+      "lead": "客户库存、每位元成本和 HBM 良率仍无数据；季报正文的附注文字尚未读取。",
       "points": [
         {
           "text": "客户实际内存库存、同组合每位元成本和 HBM 良率，站内仍未取得。缺少客户库存，就无法区分终端真实消耗与客户提前备货，而这正是判断涨价能否持续的关键；take-or-pay 条款保障的是出货，说明不了客户收货后是否用掉。",
@@ -341,9 +344,8 @@
           ]
         },
         {
-          "text": "FY2027 Q1 的产成品、在制品、原材料和贸易应收要等季报才有数；资产负债表只给了总库存 {{mu.inventory.total}}。含流动部分的完整合同负债也在季报附注里。公司本季只给了财季末 RPO（{{mu.orders.rpo_quarter_end}}），没有再给含季后协议的数值。合同覆盖比例（{{mu.orders.coverage}}）是管理层在问答中的口头说法，取自第三方文字稿，公司没有发布问答原文。",
+          "text": "FY2027 Q1 的库存构成、贸易应收和合同负债已按季报的结构化数据补入；季报正文暂时读取不到，附注文字、RPO 说明和期后事项没有核对。公司本季只给了财季末 RPO（{{mu.orders.rpo_quarter_end}}），没有再给含季后协议的数值。合同覆盖比例（{{mu.orders.coverage}}）是管理层在问答中的口头说法，取自第三方文字稿，公司没有发布问答原文。",
           "refs": [
-            "mu.inventory.total",
             "mu.orders.rpo_quarter_end",
             "mu.orders.coverage",
             "mu.inventory.finished_goods",
@@ -360,7 +362,7 @@
       "lead": "业绩达标、长约增加，但 DRAM 合同价预测未上修，美光也称需求展望受影响，所以维持「待更多数据」。",
       "points": [
         {
-          "text": "判断维持「待更多数据」。上季写下的回到「整体向好」的条件，这次财报满足了其中多数：FY2027 Q1 收入高于指引上限，毛利率高于指引，战略协议与 RPO 继续增加，云厂商上一轮财报给出的 2027 年资本开支计划仍是继续增加。但这些条件要同时成立，其中一项没有满足：DRAM 合同价预测需要上修、不再预计转跌，而 TrendForce 的判断仍是「{{mu.contract.dram_outlook}}」。同时出现了新的转弱证据：美光自己称出口管制、数据中心监管与融资、消费疲软已影响需求展望；毛利率停止上升；NAND 位元出货{{mu.volume.nand_bits}}；DDR5 现货继续回落、已接近合同价（现货 {{mu.contract.ddr5_spot}}，合同价 {{mu.contract.ddr5_contract}}）；TrendForce 下修了 AI 服务器与云资本开支预估（{{mu.demand.ai_server_outlook}}）。另一面，转向「整体偏弱」的条件一项都没有出现：DRAM 售价仍在上涨（环比{{mu.asp.dram}}），收入指引 {{guidance.revenue}} 高于本季的 {{mu.revenue.total}}，云厂商自己的指引没有因需求下调；上季担心的库存天数继续上升也没有发生（本季 {{mu.inventory.days}}）。会加重转弱证据、但要到下一条成立才改为「整体偏弱」的条件：FY2027 Q2 库存天数回升到本季水平以上（公司预计不高于本季）或产成品继续快速增加；DRAM 售价环比涨幅收窄到接近持平；DDR5 现货跌破合同价；客户库存数据显示备货偏高。",
+          "text": "判断维持「待更多数据」。上季写下的回到「整体向好」的条件，这次财报满足了其中多数：FY2027 Q1 收入高于指引上限，毛利率高于指引，战略协议与 RPO 继续增加，云厂商上一轮财报给出的 2027 年资本开支计划仍是继续增加。但这些条件要同时成立，其中一项没有满足：DRAM 合同价预测需要上修、不再预计转跌，而 TrendForce 的判断仍是「{{mu.contract.dram_outlook}}」。同时出现了新的转弱证据：美光自己称出口管制、数据中心监管与融资、消费疲软已影响需求展望；毛利率停止上升；NAND 位元出货{{mu.volume.nand_bits}}；DDR5 现货继续回落、已接近合同价（现货 {{mu.contract.ddr5_spot}}，合同价 {{mu.contract.ddr5_contract}}）；TrendForce 下修了 AI 服务器与云资本开支预估（{{mu.demand.ai_server_outlook}}）。另一面，转向「整体偏弱」的条件一项都没有出现：DRAM 售价仍在上涨（环比{{mu.asp.dram}}），收入指引 {{guidance.revenue}} 高于本季的 {{mu.revenue.total}}，云厂商自己的指引没有因需求下调；上季担心的库存天数继续上升也没有发生（本季 {{mu.inventory.days}}），产成品也没有继续快速增加（环比 {{mu.inventory.finished_goods|change}}）。会加重转弱证据、但要到下一条成立才改为「整体偏弱」的条件：FY2027 Q2 库存天数回升到本季水平以上（公司预计不高于本季）或产成品继续快速增加；DRAM 售价环比涨幅收窄到接近持平；DDR5 现货跌破合同价；客户库存数据显示备货偏高。",
           "refs": [
             "mu.contract.dram_outlook",
             "mu.volume.nand_bits",
@@ -371,12 +373,12 @@
             "guidance.revenue",
             "mu.revenue.total",
             "mu.inventory.days",
+            "mu.inventory.finished_goods",
             "mu.margin.nongaap",
             "guidance.margin_nongaap",
             "mu.orders.rpo_quarter_end",
             "mu.orders.agreements",
             "mu.supply.micron_outlook",
-            "mu.inventory.finished_goods",
             "mu.demand.customer_inventory",
             "outlook.alphabet.next_year",
             "outlook.amazon.next_year"
@@ -523,8 +525,8 @@
       }
     ]
   },
-  "generated_at": "2026-12-17T23:49:32.469Z",
-  "data_revision": "2026-12-17-04a609a4fc",
+  "generated_at": "2026-12-18T21:34:11.039Z",
+  "data_revision": "2026-12-18-a1235b9dd9",
   "financial_period": "FY2027 Q1",
   "cited": {
     "mu.revenue.total": {
@@ -656,9 +658,9 @@
       "change": "+67.5%"
     },
     "mu.orders.contract_liability": {
-      "current": 26551,
-      "previous": 12895,
-      "change": "+105.9%"
+      "current": 26690,
+      "previous": 12910,
+      "change": "+106.7%"
     },
     "mu.capex.coverage": {
       "current": 4.112162277337425,
@@ -1021,8 +1023,24 @@
       "change": "+6.0%"
     },
     "mu.inventory.finished_goods": {
-      "current": null,
-      "previous": 958
+      "current": 1033,
+      "previous": 958,
+      "change": "+7.8%"
+    },
+    "mu.inventory.work_in_process": {
+      "current": 8609,
+      "previous": 8252,
+      "change": "+4.3%"
+    },
+    "mu.inventory.receivables": {
+      "current": 38982,
+      "previous": 31793,
+      "change": "+22.6%"
+    },
+    "mu.inventory.receivables_revenue": {
+      "current": 61.27992705893449,
+      "previous": 58.62730273469915,
+      "change": "+2.7 个百分点"
     },
     "series.mu.asp.dram@FY2026 Q3": {
       "current": "六十几百分比低段增长",
@@ -1164,10 +1182,6 @@
     "mu.hbm.yield": {
       "current": null,
       "previous": null
-    },
-    "mu.inventory.receivables": {
-      "current": null,
-      "previous": 31793
     },
     "mu.orders.rpo_post_quarter": {
       "current": null,
@@ -1366,6 +1380,14 @@
     },
     {
       "at": "2026-12-17",
+      "call": "slowing",
+      "stance": "wait",
+      "text": "库存天数回落但预警仍有效；美光涨价继续放缓、毛利率持平，并称需求展望受影响；DDR5 现货接近合同价，机构预计 DRAM 2028 年转跌。",
+      "values": {},
+      "grade": null
+    },
+    {
+      "at": "2026-12-18",
       "call": "slowing",
       "stance": "wait",
       "text": "库存天数回落但预警仍有效；美光涨价继续放缓、毛利率持平，并称需求展望受影响；DDR5 现货接近合同价，机构预计 DRAM 2028 年转跌。",
