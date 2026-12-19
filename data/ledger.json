@@ -2,8 +2,8 @@
   "format_version": 1,
   "document": {
     "schema_version": 2,
-    "revision": "2026-12-18-f3a3a6a86c",
-    "updated_at": "2026-12-18T21:38:57.443Z",
+    "revision": "2026-12-19-4740e413a7",
+    "updated_at": "2026-12-19T06:53:37.292Z",
     "last_successful_check_at": "2026-09-20T23:50:00Z",
     "last_attempt_at": "2026-09-20T23:50:00Z",
     "financial_period": "FY2027 Q1",
@@ -17,7 +17,7 @@
       "note": "财报按新披露更新；已确认财报日程安排单公司核查，也可按需更新。行情为标注交易日收盘。"
     },
     "quote": {
-      "record_ref": "741c41aace2bdb0b15ac1338fda355e65a76825d76456ec47714ee6c35c18f73"
+      "record_ref": "c25e1eee7d8a17d10f0eb1b148574978fb871c3dec7dcfe1d170ec1028bb82d8"
     },
     "overview": {
       "fact_cards": [
@@ -1375,8 +1375,8 @@
         "short_label": "MU 历史行情",
         "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?range=1y&interval=1d&events=splits",
         "locator": "chart.result[0] · timestamp / indicators.quote[0].close；最近两个已完成交易日，以及近 365 天内的最高日收盘。",
-        "published_at": "2026-12-17",
-        "checked_at": "2026-12-18",
+        "published_at": "2026-12-18",
+        "checked_at": "2026-12-19",
         "type": "行情供应商结构化数据"
       },
       "index_tf_press_20261015": {
@@ -4985,6 +4985,12 @@
     ],
     "check_log": [
       {
+        "at": "2026-12-19T06:53:37.292Z",
+        "status": "success",
+        "scope": "quote",
+        "text": "更新 MU 2026-12-18 常规收盘；财报与新闻核查时间保持不变。"
+      },
+      {
         "at": "2026-12-18T21:38:57.443Z",
         "status": "success",
         "scope": "batch",
@@ -5577,12 +5583,6 @@
         "status": "success",
         "scope": "maintenance",
         "text": "季度走势：以账本中已有的 FY2026 Q3 核实记录建立美光收入、DRAM 收入、非 GAAP 毛利率、库存天数与净资本开支的历史点；未新增数值。"
-      },
-      {
-        "at": "2026-10-01T22:09:31.689Z",
-        "status": "success",
-        "scope": "micron",
-        "text": "美光 FY2026 Q4：按 09-30 新闻稿与讲稿更新收入、毛利率、现金流、资本开支、长单与 FQ1 指引；库存构成、贸易应收、季末 RPO 与完整合同负债待 FY2026 10-K。"
       }
     ],
     "guidance": [
@@ -38871,6 +38871,40 @@
         "e-d67853ed96236c748a2aec080f0058531a55ceec952c70e5a666b1d0d44ff1f5"
       ],
       "id": "139f47ca28c3bebc2b230884215c9e7a903eb4685cfc0aae9744608540de5ee3"
+    },
+    "c25e1eee7d8a17d10f0eb1b148574978fb871c3dec7dcfe1d170ec1028bb82d8": {
+      "metric_id": "quote.mu",
+      "definition_version": 1,
+      "context": {
+        "entity": "micron",
+        "session": "regular_close",
+        "measurement": "regular_close",
+        "unit": "",
+        "scope": "quote.mu",
+        "accounting_basis": "as_disclosed",
+        "temporal_basis": "as_disclosed",
+        "sources": [
+          {
+            "id": "price_auto",
+            "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?range=1y&interval=1d&events=splits",
+            "published_at": "2026-12-18"
+          }
+        ]
+      },
+      "payload": {
+        "price": 806.3699951171875,
+        "previous_close": 859.8099975585938,
+        "high_52w": 1213.56005859375,
+        "high_52w_date": "2026-06-25",
+        "as_of": "2026-12-18T21:00:00.000Z",
+        "session": "regular_close",
+        "source_id": "price_auto",
+        "checked_at": "2026-12-19T06:53:37.292Z"
+      },
+      "evidence_ids": [
+        "e-768e390c8213053125c1d225a75e75d2196420f66ada5f16355cb870d5f07adc"
+      ],
+      "id": "c25e1eee7d8a17d10f0eb1b148574978fb871c3dec7dcfe1d170ec1028bb82d8"
     }
   },
   "supporting": {
