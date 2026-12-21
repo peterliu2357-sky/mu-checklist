@@ -269,7 +269,7 @@
           ]
         },
         {
-          "text": "消费端走弱，涨价开始抑制需求：IDC 统计的最近一季全球智能手机出货量{{mu.demand.smartphone_shipments|change}}，PC 出货量{{mu.demand.pc_shipments|change}}；美光手机与客户端位元出货{{mu.volume.mobile_bits}}。TrendForce 十二月上旬的手机市场摘要称{{mu.demand.mobile_inventory_proxy}}，LPDRAM 合同价持平只是年末的暂时休战、不是反转，2027 年智能手机产量可能跌破一个关键门槛（摘要未给数值），但刚性需求与端侧 AI 应可避免急跌；其十二月初的 Mobile DRAM 分析摘要称 Mobile DRAM 合同价涨幅收窄、年末终端需求冻结、市场有价无市，LPDDR4X 与 NAND 可能在 2027 年早于预期进入跌价；十一月底的摘要称手机与 PC 库存偏高、零售价高，卖压首先出现在长鑫存储与长江存储，低端手机减产与翻新料竞争推高长鑫存储和 SK 海力士的 LPDDR4X 库存（十二月初的分析摘要重申），NAND 价格将先于 DRAM 下跌，聚焦 HBM 与美国云厂商的供应商价格支撑应相对较强，该摘要还称美国收紧出口管制与中国云厂商收紧现金流管理，可能使 2027 年服务器采购下修，拖累 DRAM 与 NAND 需求；十二月中旬的新闻稿称三季度全球智能手机产量同比明显下降、旺季异常疲弱，低价内存库存已大体耗尽。PC 厂商的 DRAM 库存周数{{mu.demand.pc_oem_inventory}}，此前涨价使部分品牌超额下单，部分厂商计划调整采购。台积电也提到消费及价格敏感市场受零部件涨价影响。目前数据中心的增长盖过了这一块；但 TrendForce 十二月初也下修了对数据中心的预估（{{mu.demand.ai_server_outlook}}），多数系统厂商新接订单大致未变，见需求一节。",
+          "text": "消费端走弱，涨价开始抑制需求：IDC 统计的最近一季全球智能手机出货量{{mu.demand.smartphone_shipments|change}}，PC 出货量{{mu.demand.pc_shipments|change}}；美光手机与客户端位元出货{{mu.volume.mobile_bits}}。TrendForce 十二月上旬的手机市场摘要称{{mu.demand.mobile_inventory_proxy}}，LPDRAM 合同价持平只是年末的暂时休战、不是反转，2027 年智能手机产量可能跌破一个关键门槛（摘要未给数值），但刚性需求与端侧 AI 应可避免急跌；其十二月初的 Mobile DRAM 分析摘要称 Mobile DRAM 合同价涨幅收窄、年末终端需求冻结、市场有价无市，LPDDR4X 与 NAND 可能在 2027 年早于预期进入跌价；十一月下旬的手机市场双周报摘要称手机与 PC 库存偏高、零售价高，卖压首先出现在长鑫存储与长江存储，低端手机减产与翻新料竞争推高长鑫存储和 SK 海力士的 LPDDR4X 库存（十二月初的分析摘要重申），NAND 价格将先于 DRAM 下跌，聚焦 HBM 与美国云厂商的供应商价格支撑应相对较强，该摘要还称美国收紧出口管制与中国云厂商收紧现金流管理，可能使 2027 年服务器采购下修，拖累 DRAM 与 NAND 需求；十二月中旬的新闻稿称三季度全球智能手机产量同比明显下降、旺季异常疲弱，低价内存库存已大体耗尽。PC 厂商的 DRAM 库存周数{{mu.demand.pc_oem_inventory}}，此前涨价使部分品牌超额下单，部分厂商计划调整采购。台积电也提到消费及价格敏感市场受零部件涨价影响。目前数据中心的增长盖过了这一块；但 TrendForce 十二月初也下修了对数据中心的预估（{{mu.demand.ai_server_outlook}}），多数系统厂商新接订单大致未变，见需求一节。",
           "refs": [
             "mu.demand.smartphone_shipments",
             "mu.demand.pc_shipments",
@@ -452,7 +452,7 @@
       {
         "label": "PC 与手机厂商内存库存偏高",
         "state": "met",
-        "now": "PC 库存周数{{mu.demand.pc_oem_inventory}}；手机：{{mu.demand.mobile_inventory_proxy}}；摘要称手机与 PC 库存偏高，低价内存库存已大体耗尽",
+        "now": "PC 库存周数{{mu.demand.pc_oem_inventory}}；手机：{{mu.demand.mobile_inventory_proxy}}；摘要称手机与 PC 库存偏高、低价内存库存已用尽",
         "refs": [
           "mu.demand.pc_oem_inventory",
           "mu.demand.mobile_inventory_proxy"
@@ -524,7 +524,7 @@
       }
     ]
   },
-  "generated_at": "2026-12-21T01:44:30.901Z",
+  "generated_at": "2026-12-21T01:48:32.720Z",
   "data_revision": "2026-12-21-9de824ee75",
   "financial_period": "FY2027 Q1",
   "cited": {
