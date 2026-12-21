@@ -4209,6 +4209,18 @@
       "mu.inventory.receivables",
       "mu.orders.contract_liability",
       "mu.inventory.receivables_revenue"
+    ],
+    "tf_smartphone_1217": [
+      "mu.demand.mobile_inventory_proxy"
+    ],
+    "tf_bulletin_1126": [
+      "mu.demand.mobile_inventory_proxy"
+    ],
+    "tf_mobile_dram_1203": [
+      "mu.demand.mobile_inventory_proxy"
+    ],
+    "tf_outlook_1130": [
+      "mu.demand.mobile_inventory_proxy"
     ]
   },
   "series": {

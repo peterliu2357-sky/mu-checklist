@@ -29196,5 +29196,243 @@
     "mode": "verified",
     "record_hash": "c25e1eee7d8a17d10f0eb1b148574978fb871c3dec7dcfe1d170ec1028bb82d8",
     "id": "e-768e390c8213053125c1d225a75e75d2196420f66ada5f16355cb870d5f07adc"
+  },
+  "e-aa5f11a3d5d72441ca064ba387a02e5fd1e945095ad3131e5c4a5b258bc5802c": {
+    "measurement": "contract",
+    "unit": "USD",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "DDR4 1Gx8 3200 现货",
+    "values": {
+      "current": 40.14,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 40.14,
+        "scale": 1,
+        "source_unit": "US$",
+        "period": "this week (Dec.15)",
+        "locator": "DRAM Spot Price paragraph · average spot price of mainstream chips (DDR4 1Gx8 3200MT/s)",
+        "source_id": "spot"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-21T01:44:24.913Z"
+    },
+    "documents": [
+      {
+        "source_id": "spot",
+        "url": "https://www.trendforce.com/news/2026/12/16/insights-memory-spot-price-update-ddr5-prices-fall-5-28-nand-price-declines-expected-to-moderate/",
+        "sha256": "07d3cfc685644046ac6d4c64faa3440aebc09072d98803de92749396f61441cf",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-21T01:44:21.745Z",
+        "reviewed_at": "2026-12-21T01:44:21.745Z",
+        "status": "read",
+        "locator": "DRAM Spot Price paragraph",
+        "excerpt": "Although sellers in the DRAM spot market have refrained from actively offering quotes this week, spot prices in general are showing a gradual downward correction. For DDR5, prices have kept sliding due to a lack of actual orders. Regarding legacy chips, some buyers have been stocking up in anticipation of tightening supply. This, in turn, has resulted in a short-term rebound for branded DDR4 256×16, DDR4 512×16, and DDR3 256×16 chips, pushing their prices back above official levels. However, due to sluggish end-market demand, this trading momentum has failed to carry through. The average spot price of mainstream chips (i.e., DDR4 1Gx8 3200MT/s) has dropped by 1.36% from US$40.70 last week (Dec. 9) to US$40.14 this week (Dec.15)."
+      },
+      {
+        "source_id": "dram_spot",
+        "url": "https://www.dramexchange.com/",
+        "sha256": "883c3626ef7ffa318f064a8db1812718c6cd2d200c75bb222802529da5a110e9",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-21T01:44:22.882Z",
+        "reviewed_at": "2026-12-21T01:44:22.882Z",
+        "status": "read",
+        "locator": "DRAM Spot Price · Last Update: Dec.18 2026 18:10 (GMT+8) · DDR4 8Gb (1Gx8) 3200 · Session Average / Session Change",
+        "excerpt": "DDR4 8Gb (1Gx8) 3200 65.00 23.50 65.00 23.50 39.000 -0.92 %"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "1d6fa886bb51822f3de174e45062b086fd522fab7233e4334eddec15630b7a75",
+    "id": "e-aa5f11a3d5d72441ca064ba387a02e5fd1e945095ad3131e5c4a5b258bc5802c"
+  },
+  "e-cc6ed31a95fea539ac494306238dd0d3b86161ea12fe5d5cc4914221616b54da": {
+    "measurement": "contract",
+    "unit": "USD",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "DDR5 16Gb (2Gx8) 4800/5600 现货",
+    "values": {
+      "current": 51.333,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 51.333,
+        "scale": 1,
+        "source_unit": "USD",
+        "period": "Dec.18 2026 18:10 (GMT+8)",
+        "locator": "DRAM Spot Price · DDR5 16Gb (2Gx8) 4800/5600 · Session Average",
+        "source_id": "dram_spot"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-21T01:44:24.913Z"
+    },
+    "documents": [
+      {
+        "source_id": "dram_spot",
+        "url": "https://www.dramexchange.com/",
+        "sha256": "883c3626ef7ffa318f064a8db1812718c6cd2d200c75bb222802529da5a110e9",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-21T01:44:22.882Z",
+        "reviewed_at": "2026-12-21T01:44:22.882Z",
+        "status": "read",
+        "locator": "DRAM Spot Price · Last Update: Dec.18 2026 18:10 (GMT+8)",
+        "excerpt": "DDR5 16Gb (2Gx8) 4800/5600 65.00 35.00 65.00 35.00 51.333 -1.28 %"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "5a2c283d4dbd98aa7bbefc22d6c2c83971916e2d7ae94f631a9e70b5bd409d55",
+    "id": "e-cc6ed31a95fea539ac494306238dd0d3b86161ea12fe5d5cc4914221616b54da"
+  },
+  "e-a064365c6a7a1f673acc85fc02c5ae417630455cfebeba2fe94cb5f9c7f77375": {
+    "measurement": "end_consumption_proxy",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "手机客户库存 / 提前采购",
+    "values": {
+      "current": "中国品牌持有高成本库存，压制终端售价与销量",
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-21T01:44:24.913Z"
+    },
+    "documents": [
+      {
+        "source_id": "mobile_inventory",
+        "url": "https://www.trendforce.com/research/download/RP261210LZ",
+        "sha256": "bc4a5ac7d5f6fc028c4069e0272868eb616fa9c553f7d15b5f174c1c588f6dc6",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-21T01:44:20.305Z",
+        "reviewed_at": "2026-12-21T01:44:20.305Z",
+        "status": "read",
+        "locator": "Smartphone Market Bulletin - Dec. 10, 2026 · 公开摘要与 Key Highlights",
+        "excerpt": "Flat LPDRAM pricing is only a year-end truce. With Chinese brands holding costly inventory and consumers turning cautious, smartphone output next year may slip below a key threshold and enter slower growth. Still, essential demand and on-device AI should prevent a freefall. Key Highlights LPDRAM contract prices flatten as a temporary truce, not a reversal Chinese brands' high-cost inventory weighs on end pricing and sales Smartphone output may fall below a key threshold, signaling slower growth Essential demand and on-device AI trends limit the downside"
+      },
+      {
+        "source_id": "tf_mobile_dram_1203",
+        "url": "https://www.trendforce.com/research/download/RP261203JA",
+        "sha256": "c1b7b79022520e53bdd5b8d939dca9537f5cf3ad49ed9420a7bcae5aea211779",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-21T01:44:20.877Z",
+        "reviewed_at": "2026-12-21T01:44:20.877Z",
+        "status": "read",
+        "locator": "Mobile DRAM Industry Analysis－4Q26 · Key Highlights",
+        "excerpt": "High memory prices are weighing on smartphone production, so the peak season has underperformed. The Android camp may face stronger headwinds in 2027. Mobile DRAM contract price increases are narrowing, and revenue growth momentum is slowing. End-market demand froze at year-end, and the market has become one with prices but no buyers. AI servers crowding out production capacity drove this memory price supercycle. However, tighter US chip export controls on China and stricter cash-flow management among Chinese CSPs are starting to loosen the rally. Brands are cutting production of entry-level models, and reballed parts are displacing demand for new, genuine components. As a result, LPDDR4X inventory is rising at CXMT and SK hynix. LPDDR4X and NAND Flash may enter a price decline earlier than expected in 2027, with NAND Flash turning before DRAM. Prices should hold up better for suppliers focused on HBM and US CSP customers."
+      },
+      {
+        "source_id": "tf_outlook_1130",
+        "url": "https://www.trendforce.com/research/download/RP261130QQ",
+        "sha256": "362bcacf5ceb407d9c84046f7e18acde859e40e32ddc621e86defd76020b16ae",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-21T01:44:21.162Z",
+        "reviewed_at": "2026-12-21T01:44:21.162Z",
+        "status": "read",
+        "locator": "Smartphone Outlook: Memory Costs Cloud 2027 · Key Highlights",
+        "excerpt": "Key Highlights 3Q 2026: Low-cost memory inventory has run out and contract prices keep rising, so production fell both quarter-on-quarter and year-on-year. Early buying ahead of 2027 price hikes lifted output above forecasts. Apple: New launches made Apple the global leader, and its fourth quarter will be its peak of the year. Price hikes to cover costs will still weigh on sales. Samsung: Flagship stock-building has ended and foldables add little volume. Samsung will cut production further to control inventory. Chinese brands: Xiaomi, OPPO, Vivo and Honor put profit first and will cut fourth-quarter production across the board. Huawei's push for share is squeezing them. Price-sensitive brands: Transsion saw the steepest decline, and Lenovo's sales fell after it raised prices. Huawei: Price increases to protect profit hurt its sales."
+      },
+      {
+        "source_id": "tf_bulletin_1126",
+        "url": "https://www.trendforce.com/research/download/RP261126FW",
+        "sha256": "d1077681dd2f42629df3600700a0ec1424891d8348d1bf4d4eb40ff899627c12",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-21T01:44:20.584Z",
+        "reviewed_at": "2026-12-21T01:44:20.584Z",
+        "status": "read",
+        "locator": "Smartphone Market Bulletin - Nov. 26, 2026 · Key Highlights",
+        "excerpt": "Tighter US export controls and stricter cash-flow management among Chinese CSPs may lead to downward revisions in next year's server procurement, weighing on DRAM and NAND Flash demand. Elevated smartphone and PC inventories, coupled with high retail prices, are causing selling pressure to surface first at CXMT and YMTC. With YMTC leading in capacity expansion, NAND Flash prices are set to fall ahead of DRAM, and YMTC has already signaled room for price negotiation. Production cuts for low-end smartphones, along with competition from reballed parts, are driving up LPDDR4X inventory at CXMT and SK hynix. CXMT must realign its product mix and expansion pace; SK hynix is more resilient thanks to its diverse customer base; YMTC will slow, but not halt, its capacity expansion. Suppliers focused on HBM and US CSPs should see firmer price support, while policy moves by the new US Congress remain a key variable."
+      },
+      {
+        "source_id": "tf_smartphone_1217",
+        "url": "https://www.trendforce.com/presscenter/news/20261217-13359.html",
+        "sha256": "955943d74f4061f1221ac6aed6a589202230f60c10f441bb8c9386e1d6c71b3f",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-21T01:44:21.447Z",
+        "reviewed_at": "2026-12-21T01:44:21.447Z",
+        "status": "read",
+        "locator": "新闻稿正文第一至三段",
+        "excerpt": "TrendForce’s latest smartphone industry research indicates that low-cost memory inventories were largely depleted in the third quarter of 2026, while memory contract prices continued to climb. Against this backdrop, global smartphone production fell to 263 million units, down approximately 4.5% QoQ and 19.9% YoY, reflecting an unusually weak peak season. The downward quarterly trend remains unchanged, despite Apple’s new iPhone models helping support fourth-quarter production. Full-year smartphone production is projected to reach 1.06 to 1.08 billion units in 2026. Looking ahead to 2027, the effects of consumers bringing forward smartphone purchases, coupled with potentially sustained DRAM price increases throughout the first half of the year, are expected to place upward pressure on smartphone prices across all segments. Some budget-conscious consumers may consequently turn to the secondhand market or extend their replacement cycles, adding to the structural challenges facing the smartphone market in 2027."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "33d491cdfc1d4f4531c95683d712415f3ba2e8966cef084e237813ece4a1e4d0",
+    "id": "e-a064365c6a7a1f673acc85fc02c5ae417630455cfebeba2fe94cb5f9c7f77375"
+  },
+  "e-5bfea33c8d4cc5b22778bcb3c1562e0bd7c101bfc22f98a200c421543866c534": {
+    "measurement": "end_consumption_proxy",
+    "unit": "USDm",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "韩国半导体出口月内初值（关税厅 1–10 日或 1–20 日通关口径）",
+    "values": {
+      "current": 39279,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 39279,
+        "scale": 1,
+        "source_unit": "백만 달러",
+        "period": "2026.12.1.~12.20.",
+        "locator": "PDF 第 4 页 · 주요 품목 · 수출 · 반도체 · 금액",
+        "source_id": "korea_customs"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-21T01:44:24.913Z"
+    },
+    "documents": [
+      {
+        "source_id": "korea_customs",
+        "url": "https://www.customs.go.kr/common/nttFileDownload.do?fileKey=0c88b13f22ad4e973fd7233a8cc686e0",
+        "sha256": "2b048061b3940315f94da170ee8b682667116c563abb18ea313a1d2c0d2827f2",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-21T01:44:22.023Z",
+        "reviewed_at": "2026-12-21T01:44:22.023Z",
+        "status": "read",
+        "locator": "PDF 第 4 页「붙임 12.1~20일 수출입 통계」主要品目表；第 1 页与第 2 页摘要",
+        "excerpt": "반도체 39,279 237.3 ／ 반도체(393억 달러) 수출 동기간 역대최대 ／ 반도체 수출 비중은 49.8%로 22.7%p 증가"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "98330072b142e5fef049986f7cfa1272a259ade1811c5fd006ed2fbbd97f648f",
+    "id": "e-5bfea33c8d4cc5b22778bcb3c1562e0bd7c101bfc22f98a200c421543866c534"
   }
 }
