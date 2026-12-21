@@ -1,0 +1,456 @@
+{
+  "version": 1,
+  "scope": "batch",
+  "base_commit": "d7a15a5062ba649abc161ceedc502e7512b24414",
+  "base_revision": "2026-12-19-4740e413a7",
+  "base_sha256": "b1390c7f1671f336a6f05d4a82925d826bb02711bb8bdfbb02bca8b86efae096",
+  "catalog_sha256": "80346e404cb8f64164f6d016928b7e1ec1a1155750f9002c6eac11ab3eda3c65",
+  "created_at": "2026-12-21T01:34:03.168Z",
+  "completed_at": "2026-12-21T01:35:12.350Z",
+  "state": "verified",
+  "targets": [
+    "industry",
+    "calendar",
+    "technology:facilities",
+    "technology:processes",
+    "technology:products"
+  ],
+  "coverage": [
+    {
+      "key": "industry",
+      "status": "verified",
+      "evidence": [
+        "index_tf_press_20261220",
+        "index_tf_news_20261220",
+        "index_dramx_20261220",
+        "index_dramx_contract_20261220",
+        "index_ecos_bok_20261220",
+        "index_ecos_kostat_20261220",
+        "index_ecos_kostat_inv_20261220",
+        "index_motir_20261220",
+        "index_motir_p2_20261220",
+        "index_customs_20261220",
+        "dram_spot",
+        "korea_customs",
+        "mobile_inventory",
+        "tf_mobile_dram_1203",
+        "tf_bulletin_1126",
+        "tf_smartphone_1217",
+        "index_tf_outlook1130_20261220",
+        "index_tf_micron1218_20261220"
+      ],
+      "reviewed_at": "2026-12-21T01:35:12.035Z",
+      "latest_disclosure": {
+        "url": "https://www.customs.go.kr/common/nttFileDownload.do?fileKey=0c88b13f22ad4e973fd7233a8cc686e0",
+        "published_at": "2026-12-21"
+      },
+      "reason": "已检查行业入口。DRAMeXchange 12-18 DDR5 16Gb 现货 51.333 美元（日变动 −1.28%），已录入；其晶圆现货表头已更新至 12-14，512Gb TLC 9.375 美元，与本站已录读数一致；合同价表仍至 2026-10-30；同表 DDR4 8Gb (1Gx8) 3200 为 39.000 美元（日变动 −0.92%），低于本站按 TrendForce 周报录入的 40.14 美元（12-15），本站 DDR4 行按周报口径，不取此值。TrendForce 在 12-16 之后没有新一期现货周报，DDR4 与 TLC 现货行不变；其 Daily Express 12-17 称 DRAM 现货需求未见改善、完全没有买盘支撑（日报口径，未录入）。关税厅 12-21 发布 12 月 1–20 日暂定值：半导体出口 392.79 亿美元，同比 +237.3%，已录入。TrendForce 12-17 新闻稿（三季度智能手机产量）以及此前未录入的 12-10、11-26 两期手机市场双周报与 12-03 的 4Q26 Mobile DRAM 产业分析公开摘要，已记入手机品牌库存一行；11-30 的手机展望报告摘要与 12-17 新闻稿内容一致，未另设数据行；同页所列 12-17 的 DRAM 与 NAND 月度数据表为付费数据，未读取。TrendForce 12-18 的媒体转引稿转引 The Information 称阿里巴巴、字节跳动、腾讯寻求削减与三星、SK 海力士多年期协议下的采购并与长江存储、长鑫存储重谈合同，属媒体报道，未录入数据行。12-18 两篇新闻稿（IC 设计营收排名、AR 眼镜）无可录入的内存数据。ECOS 出口价格指数 DRAM 项最新仍为 11 月，KSIC 26 出货与库存指数最新仍为 10 月。产业通商部报道资料列表第 1、2 页无新的月度进出口动向。DRAMeXchange 页面对流水线抓取返回 503，沿用以同一标识直接下载原始字节后登记的做法。",
+      "finding": "new_disclosure"
+    },
+    {
+      "key": "calendar",
+      "status": "verified",
+      "evidence": [
+        "calendar_index_alphabet_20261220",
+        "calendar_index_tsmc_20261220",
+        "calendar_index_microsoft_20261220",
+        "calendar_index_amazon_20261220",
+        "calendar_index_oracle_20261220",
+        "calendar_index_meta_20261220",
+        "calendar_index_samsung_20261220",
+        "calendar_index_skhynix_20261220",
+        "calendar_index_nvidia_20261220",
+        "index_micron_events_20261220"
+      ],
+      "reviewed_at": "2026-12-21T01:35:12.035Z",
+      "latest_disclosure": {
+        "url": "https://investor.tsmc.com/english/financial-calendar",
+        "published_at": null
+      },
+      "reason": "已读取台积电、Alphabet、Microsoft、Amazon、Oracle、Meta、三星、SK 海力士、NVIDIA 与美光的官方日程或新闻稿入口，均未列出下一次财报日期：台积电仅列逐月的月营收发布；Microsoft 页面写明下一次财报日期即将公布；其余入口最新仍为上一季财报或非财报稿件。各公司日期保持待确认。",
+      "finding": "unchanged"
+    },
+    {
+      "key": "technology:facilities",
+      "status": "verified",
+      "evidence": [
+        "index_micron_newsroom_20261220",
+        "index_micron_events_20261220",
+        "index_micron_marcy_20261220"
+      ],
+      "reviewed_at": "2026-12-21T01:35:12.035Z",
+      "latest_disclosure": {
+        "url": "https://investors.micron.com/news/press-release/2026/Micron-to-Invest-25-Billion-in-Marcy-New-York-for-its-First-U-S--Advanced-Packaging-Site-for-High-Bandwidth-Memory/default.aspx",
+        "published_at": "2026-12-17"
+      },
+      "reason": "美光 12-17 发布新稿：计划在纽约州 Marcy 投资 250 亿美元建设其首个美国先进封装基地，用于未来的 HBM 产品，预计 2031 年开始支持 HBM 生产；并租用 Wolfspeed Marcy 工厂的部分现有洁净室，在 2028 年前建立先进封装研发与小批量试产线。Marcy 不在本站登记的工厂项目内，已登记项目（Sanand、Idaho ID1、铜锣、新加坡 HBM 封装）无新里程碑。同日的季度财报稿已于 12-17 处理。",
+      "finding": "unchanged"
+    },
+    {
+      "key": "technology:processes",
+      "status": "verified",
+      "evidence": [
+        "index_micron_newsroom_20261220",
+        "index_micron_events_20261220",
+        "index_micron_marcy_20261220"
+      ],
+      "reviewed_at": "2026-12-21T01:35:12.035Z",
+      "latest_disclosure": {
+        "url": "https://s25.q4cdn.com/621799436/files/doc_downloads/2026/10/MU-TP-Webinar.pdf",
+        "published_at": "2026-10-21"
+      },
+      "reason": "美光 12-17 的 Marcy 先进封装稿不涉及本站追踪的 1γ DRAM 与 G9 NAND 的良率、产能或位元占比里程碑；制程条目的阶段与已录入事实不变。",
+      "finding": "unchanged"
+    },
+    {
+      "key": "technology:products",
+      "status": "verified",
+      "evidence": [
+        "index_micron_newsroom_20261220",
+        "index_micron_events_20261220",
+        "index_micron_marcy_20261220",
+        "index_samsung_news_20261220",
+        "index_skhynix_news_20261220",
+        "index_tf_micron1218_20261220"
+      ],
+      "reviewed_at": "2026-12-21T01:35:12.035Z",
+      "latest_disclosure": {
+        "url": "https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results",
+        "published_at": "2026-10-29"
+      },
+      "reason": "美光 12-17 的 Marcy 稿针对未来 HBM 产品的封装产能（2031 年起），未给出 HBM4/HBM4E 或 DDR5 RDIMM 的产品阶段变化；三星新闻入口 12-17 以来为 CES 预告与显示、游戏类稿件，SK 海力士最新为 IEDM 技术报道（HBM STCO 平台），均无这两类产品的阶段公告。TrendForce 12-18 转引稿转述美光讲稿称 HBM4E 向多家客户送样、取得首个定制 HBM5 项目；HBM4E 送样本站已按公司材料录入，HBM5 不在本站追踪的产品条目内。",
+      "finding": "unchanged"
+    }
+  ],
+  "reads": [
+    {
+      "source_id": "index_tf_press_20261220",
+      "url": "https://www.trendforce.com/presscenter",
+      "sha256": "1c5abdd426d5ab4c2838941d0e14c49d64e5073605288143db8913c1d22c8c7f",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:02.056Z",
+      "reviewed_at": "2026-12-21T01:35:02.056Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_tf_news_20261220",
+      "url": "https://www.trendforce.com/news/wp-json/wp/v2/posts?after=2026-12-16T00:00:00&per_page=80&_fields=id,date,link,title",
+      "sha256": "4b2dc15e95edd2080a48c36e17698a7393fd325b3f1171deec30e2ebeb847762",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:02.352Z",
+      "reviewed_at": "2026-12-21T01:35:02.352Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_ecos_bok_20261220",
+      "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/402Y016/M/202604/202612/30911201AA/D",
+      "sha256": "033fef03e814775b6abd4ba9a0dcc71cc0fc1861188187ddfeaa75082a16bf76",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:02.625Z",
+      "reviewed_at": "2026-12-21T01:35:02.625Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_ecos_kostat_20261220",
+      "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/901Y032/M/202604/202612/I11ACQ/4",
+      "sha256": "d4bde7ac5e9dd969545c7018904d23ef68097c4b1fce75958e489d34621675ad",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:02.917Z",
+      "reviewed_at": "2026-12-21T01:35:02.917Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_ecos_kostat_inv_20261220",
+      "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/901Y032/M/202604/202612/I11ACQ/6",
+      "sha256": "74bd49fe512e92cab1d301d6bb363054a1badb82d0f1e3351da3ddddc50f0be9",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:03.194Z",
+      "reviewed_at": "2026-12-21T01:35:03.194Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_motir_20261220",
+      "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
+      "sha256": "7f9302a797d45297041291519e34f351c9ed22fa4ff5c0088552c0c20a31ed3c",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:03.459Z",
+      "reviewed_at": "2026-12-21T01:35:03.459Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_motir_p2_20261220",
+      "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c?pageIndex=2",
+      "sha256": "53937e199563048e72e054ea5e9ba6fed4fff829c19d5719299b122d303f51ea",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:03.750Z",
+      "reviewed_at": "2026-12-21T01:35:03.750Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_customs_20261220",
+      "url": "https://www.customs.go.kr/kcs/na/ntt/selectNttList.do?mi=2891&bbsId=1362",
+      "sha256": "89783900349e91ab37df00fea83afc63c628154dd52ef26b4628aa594f337f80",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:04.020Z",
+      "reviewed_at": "2026-12-21T01:35:04.020Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_micron_events_20261220",
+      "url": "https://investors.micron.com/feed/Event.svc/GetEventList?LanguageId=1&eventSelection=3&sortOperator=1&eventDateFilter=3&pageSize=5&pageNumber=0&year=-1",
+      "sha256": "1613f0a3fc47823b87eab57f626b9905e4e16525f6ece1c83a7edcddc23b5c7d",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:04.323Z",
+      "reviewed_at": "2026-12-21T01:35:04.323Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_samsung_news_20261220",
+      "url": "https://news.samsung.com/global/",
+      "sha256": "ee12efae7a74f94b9dc5975d8ab89825da34286843cba04904d32620ce6d815d",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:04.620Z",
+      "reviewed_at": "2026-12-21T01:35:04.620Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_skhynix_news_20261220",
+      "url": "https://news.skhynix.com/en/",
+      "sha256": "cf38fa879ce91730c592430da8b630a4dee5779f6232d4a0185998f4f6aba83f",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:04.912Z",
+      "reviewed_at": "2026-12-21T01:35:04.912Z",
+      "status": "read"
+    },
+    {
+      "source_id": "calendar_index_alphabet_20261220",
+      "url": "https://abc.xyz/investor/",
+      "sha256": "ba4f7eedd634795672780821a0e008a7e789abd950f82436ad8a324e1b397170",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:05.187Z",
+      "reviewed_at": "2026-12-21T01:35:05.187Z",
+      "status": "read"
+    },
+    {
+      "source_id": "calendar_index_microsoft_20261220",
+      "url": "https://www.microsoft.com/en-us/investor/default",
+      "sha256": "d3fb28ae1120b840b328547f07ac4700bbdd9ae6bd995e106e6dd906021bdf19",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:05.492Z",
+      "reviewed_at": "2026-12-21T01:35:05.492Z",
+      "status": "read"
+    },
+    {
+      "source_id": "calendar_index_amazon_20261220",
+      "url": "https://ir.aboutamazon.com/feed/PressRelease.svc/GetPressReleaseList?LanguageId=1&bodyType=0&pressReleaseDateFilter=3&pageSize=12&pageNumber=0&year=-1",
+      "sha256": "9918c63862fabcfa6841bdb57f7d91da1ade1acf32d79564749bc286f15088f8",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:05.789Z",
+      "reviewed_at": "2026-12-21T01:35:05.789Z",
+      "status": "read"
+    },
+    {
+      "source_id": "calendar_index_oracle_20261220",
+      "url": "https://investor.oracle.com/feed/PressRelease.svc/GetPressReleaseList?LanguageId=1&bodyType=0&pressReleaseDateFilter=3&pageSize=12&pageNumber=0&year=-1",
+      "sha256": "06144603f2d7cbf30f1baa515efa6820f4c7ef0cd2a4c0906446f9ac40ced0b7",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:06.085Z",
+      "reviewed_at": "2026-12-21T01:35:06.085Z",
+      "status": "read"
+    },
+    {
+      "source_id": "calendar_index_meta_20261220",
+      "url": "https://investor.atmeta.com/feed/Event.svc/GetEventList?apiKey=F37D4FC40D0E4774887D6827E95013D5&eventSelection=0&eventDateFilter=0&includeFinancialReports=true&includePresentations=true&includePressReleases=true&sortOperator=1&pageSize=-1&tagList=&includeTags=true&year=-1&excludeSelection=0",
+      "sha256": "e1c153c01038f8118964444b34bb5d865cd98194428efce62cc2684e52a5c299",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:06.387Z",
+      "reviewed_at": "2026-12-21T01:35:06.387Z",
+      "status": "read"
+    },
+    {
+      "source_id": "calendar_index_samsung_20261220",
+      "url": "https://www.samsung.com/global/ir/ir-events-presentations/events/",
+      "sha256": "6128e473042cfa4a9e949616355f1ff20507127f64717a34b95bfd78dc22963f",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:06.691Z",
+      "reviewed_at": "2026-12-21T01:35:06.691Z",
+      "status": "read"
+    },
+    {
+      "source_id": "calendar_index_skhynix_20261220",
+      "url": "https://news.skhynix.com/en/wp-json/wp/v2/posts?search=earnings%20conference%20call&per_page=5&_fields=id,date,link,title",
+      "sha256": "8a4112171a743480a72e6f879816be1e3ea3e65004a68b24601c2699040d5ce0",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:06.973Z",
+      "reviewed_at": "2026-12-21T01:35:06.973Z",
+      "status": "read"
+    },
+    {
+      "source_id": "calendar_index_nvidia_20261220",
+      "url": "https://investor.nvidia.com/feed/PressRelease.svc/GetPressReleaseList?LanguageId=1&bodyType=0&pressReleaseDateFilter=3&pageSize=12&pageNumber=0&year=-1",
+      "sha256": "8c399dba5cc3349b8f335d62200436a841952019557f1ee8ffa33926c1a40f26",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:07.259Z",
+      "reviewed_at": "2026-12-21T01:35:07.259Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_tf_outlook1130_20261220",
+      "url": "https://www.trendforce.com/research/download/RP261130QQ",
+      "sha256": "06486fb192410137cada97092f2502169bac182ccc7e6640f02683b0aefc3889",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:07.530Z",
+      "reviewed_at": "2026-12-21T01:35:07.530Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_tf_micron1218_20261220",
+      "url": "https://www.trendforce.com/news/2026/12/18/news-micron-flags-near-term-nand-risks-and-elevated-consumer-inventories-in-china-lands-first-custom-hbm5-program/",
+      "sha256": "d1202fab20429e362de96376be32b01023e486375efeafce7d56100e2d2dda1c",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:07.825Z",
+      "reviewed_at": "2026-12-21T01:35:07.825Z",
+      "status": "read"
+    },
+    {
+      "source_id": "mobile_inventory",
+      "url": "https://www.trendforce.com/research/download/RP261210LZ",
+      "sha256": "85943e4b5dbfecc158c454935b9c5162306bc7cf7be12413d03b8e48e5d0dbf5",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:08.112Z",
+      "reviewed_at": "2026-12-21T01:35:08.112Z",
+      "status": "read"
+    },
+    {
+      "source_id": "tf_bulletin_1126",
+      "url": "https://www.trendforce.com/research/download/RP261126FW",
+      "sha256": "62e0f53ba030350f56b4f67339459824726efae43e701291c2bb1f24f79562f6",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:08.399Z",
+      "reviewed_at": "2026-12-21T01:35:08.399Z",
+      "status": "read"
+    },
+    {
+      "source_id": "tf_mobile_dram_1203",
+      "url": "https://www.trendforce.com/research/download/RP261203JA",
+      "sha256": "938d3650034604326e61d58dc3c52c1aaa969ffcac25080377d18d965cbb539f",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:08.696Z",
+      "reviewed_at": "2026-12-21T01:35:08.696Z",
+      "status": "read"
+    },
+    {
+      "source_id": "tf_smartphone_1217",
+      "url": "https://www.trendforce.com/presscenter/news/20261217-13359.html",
+      "sha256": "f9bd6ad960934bf7f9b5e4683adb3bfa52edcb362091d3cadad3e35b19877eea",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:08.991Z",
+      "reviewed_at": "2026-12-21T01:35:08.991Z",
+      "status": "read"
+    },
+    {
+      "source_id": "korea_customs",
+      "url": "https://www.customs.go.kr/common/nttFileDownload.do?fileKey=0c88b13f22ad4e973fd7233a8cc686e0",
+      "sha256": "2b048061b3940315f94da170ee8b682667116c563abb18ea313a1d2c0d2827f2",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:09.295Z",
+      "reviewed_at": "2026-12-21T01:35:09.295Z",
+      "status": "read"
+    },
+    {
+      "source_id": "calendar_index_tsmc_20261220",
+      "url": "https://investor.tsmc.com/english/financial-calendar",
+      "sha256": "7531492606dfb4fedb8f1209b3f70aa2f05d909dca90f5e649645c9c630fbdb5",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:09.625Z",
+      "reviewed_at": "2026-12-21T01:35:09.625Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_dramx_20261220",
+      "url": "https://www.dramexchange.com/",
+      "sha256": "883c3626ef7ffa318f064a8db1812718c6cd2d200c75bb222802529da5a110e9",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:09.923Z",
+      "reviewed_at": "2026-12-21T01:35:09.923Z",
+      "status": "read"
+    },
+    {
+      "source_id": "dram_spot",
+      "url": "https://www.dramexchange.com/",
+      "sha256": "883c3626ef7ffa318f064a8db1812718c6cd2d200c75bb222802529da5a110e9",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:10.215Z",
+      "reviewed_at": "2026-12-21T01:35:10.215Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_dramx_contract_20261220",
+      "url": "https://www.dramexchange.com/Home/HomePrice?Source=NationalDramContract",
+      "sha256": "fe95813d6d617ea44559992f4909a6d0692b3c2f55b4aa2f67016562574c991c",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-21T01:35:10.498Z",
+      "reviewed_at": "2026-12-21T01:35:10.498Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_micron_newsroom_20261220",
+      "url": "https://investors.micron.com/news/default.aspx",
+      "sha256": "83f6dce44eec60e1b7e4dcb4af31d3a31364b264d8d691df882b6ea9e0c60fbb",
+      "access": "full",
+      "capture_format": "research_export",
+      "accessed_at": "2026-12-21T01:35:10.783Z",
+      "reviewed_at": "2026-12-21T01:35:10.783Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_micron_marcy_20261220",
+      "url": "https://investors.micron.com/news/press-release/2026/Micron-to-Invest-25-Billion-in-Marcy-New-York-for-its-First-U-S--Advanced-Packaging-Site-for-High-Bandwidth-Memory/default.aspx",
+      "sha256": "b93f2fe7cd02dc585de5af51232878f4530dcfe9e0d9edc2a6f0ff964b36b10b",
+      "access": "full",
+      "capture_format": "research_export",
+      "accessed_at": "2026-12-21T01:35:11.073Z",
+      "reviewed_at": "2026-12-21T01:35:11.073Z",
+      "status": "read"
+    }
+  ],
+  "report_bundle": [],
+  "publication_corrections": [
+    "dram_spot"
+  ],
+  "technology_reviews": [],
+  "result": "success",
+  "artifact_sha256": "9bcf48f6a1125eef35cc8946221f23c5a55a7b992c310f9689bf288a9c866b75",
+  "ledger_sha256": "c95b5bb07180234488f8c4f24835ddc357fd99991fca9e1d29ea898f9939bf7d",
+  "evidence_sha256": "8babdaaa755ab64ffde820231b500e983042f65cc2bc5f864220c666060b4576"
+}

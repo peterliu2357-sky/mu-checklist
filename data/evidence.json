@@ -29196,5 +29196,172 @@
     "mode": "verified",
     "record_hash": "c25e1eee7d8a17d10f0eb1b148574978fb871c3dec7dcfe1d170ec1028bb82d8",
     "id": "e-768e390c8213053125c1d225a75e75d2196420f66ada5f16355cb870d5f07adc"
+  },
+  "e-bbddcde58701bd06317fdf235029b367fbc5c65a5b69a605b11fafaacc3bdee4": {
+    "measurement": "contract",
+    "unit": "USD",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "DDR5 16Gb (2Gx8) 4800/5600 现货",
+    "values": {
+      "current": 51.333,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 51.333,
+        "scale": 1,
+        "source_unit": "USD",
+        "period": "Dec.18 2026 18:10 (GMT+8)",
+        "locator": "DRAM Spot Price · DDR5 16Gb (2Gx8) 4800/5600 · Session Average",
+        "source_id": "dram_spot"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-21T01:35:12.035Z"
+    },
+    "documents": [
+      {
+        "source_id": "dram_spot",
+        "url": "https://www.dramexchange.com/",
+        "sha256": "883c3626ef7ffa318f064a8db1812718c6cd2d200c75bb222802529da5a110e9",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-21T01:35:10.215Z",
+        "reviewed_at": "2026-12-21T01:35:10.215Z",
+        "status": "read",
+        "locator": "DRAM Spot Price · Last Update: Dec.18 2026 18:10 (GMT+8)",
+        "excerpt": "DDR5 16Gb (2Gx8) 4800/5600 65.00 35.00 65.00 35.00 51.333 -1.28 %"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "5a2c283d4dbd98aa7bbefc22d6c2c83971916e2d7ae94f631a9e70b5bd409d55",
+    "id": "e-bbddcde58701bd06317fdf235029b367fbc5c65a5b69a605b11fafaacc3bdee4"
+  },
+  "e-35101dc241cb1be4cd40a694481c3066ca797ae7b93dbdb7b2f1427c0adf2160": {
+    "measurement": "end_consumption_proxy",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "手机客户库存 / 提前采购",
+    "values": {
+      "current": "中国品牌持有高成本库存，压制终端售价与销量",
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-21T01:35:12.035Z"
+    },
+    "documents": [
+      {
+        "source_id": "mobile_inventory",
+        "url": "https://www.trendforce.com/research/download/RP261210LZ",
+        "sha256": "85943e4b5dbfecc158c454935b9c5162306bc7cf7be12413d03b8e48e5d0dbf5",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-21T01:35:08.112Z",
+        "reviewed_at": "2026-12-21T01:35:08.112Z",
+        "status": "read",
+        "locator": "Smartphone Market Bulletin - Dec. 10, 2026 · 公开摘要与 Key Highlights",
+        "excerpt": "Flat LPDRAM pricing is only a year-end truce. With Chinese brands holding costly inventory and consumers turning cautious, smartphone output next year may slip below a key threshold and enter slower growth. Still, essential demand and on-device AI should prevent a freefall. Key Highlights LPDRAM contract prices flatten as a temporary truce, not a reversal Chinese brands' high-cost inventory weighs on end pricing and sales Smartphone output may fall below a key threshold, signaling slower growth Essential demand and on-device AI trends limit the downside"
+      },
+      {
+        "source_id": "tf_mobile_dram_1203",
+        "url": "https://www.trendforce.com/research/download/RP261203JA",
+        "sha256": "938d3650034604326e61d58dc3c52c1aaa969ffcac25080377d18d965cbb539f",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-21T01:35:08.696Z",
+        "reviewed_at": "2026-12-21T01:35:08.696Z",
+        "status": "read",
+        "locator": "Mobile DRAM Industry Analysis－4Q26 · Key Highlights",
+        "excerpt": "High memory prices are weighing on smartphone production, so the peak season has underperformed. The Android camp may face stronger headwinds in 2027. Mobile DRAM contract price increases are narrowing, and revenue growth momentum is slowing. End-market demand froze at year-end, and the market has become one with prices but no buyers. AI servers crowding out production capacity drove this memory price supercycle. However, tighter US chip export controls on China and stricter cash-flow management among Chinese CSPs are starting to loosen the rally. Brands are cutting production of entry-level models, and reballed parts are displacing demand for new, genuine components. As a result, LPDDR4X inventory is rising at CXMT and SK hynix. LPDDR4X and NAND Flash may enter a price decline earlier than expected in 2027, with NAND Flash turning before DRAM. Prices should hold up better for suppliers focused on HBM and US CSP customers."
+      },
+      {
+        "source_id": "tf_bulletin_1126",
+        "url": "https://www.trendforce.com/research/download/RP261126FW",
+        "sha256": "62e0f53ba030350f56b4f67339459824726efae43e701291c2bb1f24f79562f6",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-21T01:35:08.399Z",
+        "reviewed_at": "2026-12-21T01:35:08.399Z",
+        "status": "read",
+        "locator": "Smartphone Market Bulletin - Nov. 26, 2026 · Key Highlights",
+        "excerpt": "Tighter US export controls and stricter cash-flow management among Chinese CSPs may lead to downward revisions in next year's server procurement, weighing on DRAM and NAND Flash demand. Elevated smartphone and PC inventories, coupled with high retail prices, are causing selling pressure to surface first at CXMT and YMTC. With YMTC leading in capacity expansion, NAND Flash prices are set to fall ahead of DRAM, and YMTC has already signaled room for price negotiation. Production cuts for low-end smartphones, along with competition from reballed parts, are driving up LPDDR4X inventory at CXMT and SK hynix. CXMT must realign its product mix and expansion pace; SK hynix is more resilient thanks to its diverse customer base; YMTC will slow, but not halt, its capacity expansion. Suppliers focused on HBM and US CSPs should see firmer price support, while policy moves by the new US Congress remain a key variable."
+      },
+      {
+        "source_id": "tf_smartphone_1217",
+        "url": "https://www.trendforce.com/presscenter/news/20261217-13359.html",
+        "sha256": "f9bd6ad960934bf7f9b5e4683adb3bfa52edcb362091d3cadad3e35b19877eea",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-21T01:35:08.991Z",
+        "reviewed_at": "2026-12-21T01:35:08.991Z",
+        "status": "read",
+        "locator": "新闻稿正文第一至三段",
+        "excerpt": "TrendForce’s latest smartphone industry research indicates that low-cost memory inventories were largely depleted in the third quarter of 2026, while memory contract prices continued to climb. Against this backdrop, global smartphone production fell to 263 million units, down approximately 4.5% QoQ and 19.9% YoY, reflecting an unusually weak peak season. The downward quarterly trend remains unchanged, despite Apple’s new iPhone models helping support fourth-quarter production. Full-year smartphone production is projected to reach 1.06 to 1.08 billion units in 2026. Looking ahead to 2027, the effects of consumers bringing forward smartphone purchases, coupled with potentially sustained DRAM price increases throughout the first half of the year, are expected to place upward pressure on smartphone prices across all segments. Some budget-conscious consumers may consequently turn to the secondhand market or extend their replacement cycles, adding to the structural challenges facing the smartphone market in 2027."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "246195fcb42190511131a2d1814d32759a5a6055e394648ac74a5fb714dc6c6c",
+    "id": "e-35101dc241cb1be4cd40a694481c3066ca797ae7b93dbdb7b2f1427c0adf2160"
+  },
+  "e-bb8e76b90f659543354b7ad597a9de73088adf289c9c177dc40a57c3f0b1fdcd": {
+    "measurement": "end_consumption_proxy",
+    "unit": "USDm",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "韩国半导体出口月内初值（关税厅 1–10 日或 1–20 日通关口径）",
+    "values": {
+      "current": 39279,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 39279,
+        "scale": 1,
+        "source_unit": "백만 달러",
+        "period": "2026.12.1.~12.20.",
+        "locator": "PDF 第 4 页 · 주요 품목 · 수출 · 반도체 · 금액",
+        "source_id": "korea_customs"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-21T01:35:12.035Z"
+    },
+    "documents": [
+      {
+        "source_id": "korea_customs",
+        "url": "https://www.customs.go.kr/common/nttFileDownload.do?fileKey=0c88b13f22ad4e973fd7233a8cc686e0",
+        "sha256": "2b048061b3940315f94da170ee8b682667116c563abb18ea313a1d2c0d2827f2",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-21T01:35:09.295Z",
+        "reviewed_at": "2026-12-21T01:35:09.295Z",
+        "status": "read",
+        "locator": "PDF 第 4 页「붙임 12.1~20일 수출입 통계」主要品目表；第 1 页与第 2 页摘要",
+        "excerpt": "반도체 39,279 237.3 ／ 반도체(393억 달러) 수출 동기간 역대최대 ／ 반도체 수출 비중은 49.8%로 22.7%p 증가"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "98330072b142e5fef049986f7cfa1272a259ade1811c5fd006ed2fbbd97f648f",
+    "id": "e-bb8e76b90f659543354b7ad597a9de73088adf289c9c177dc40a57c3f0b1fdcd"
   }
 }
