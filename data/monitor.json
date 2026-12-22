@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "revision": "2026-12-21-9de824ee75",
-  "updated_at": "2026-12-21T01:44:25.213Z",
+  "revision": "2026-12-22-e9c770c7c5",
+  "updated_at": "2026-12-22T03:19:01.766Z",
   "last_successful_check_at": "2026-09-20T23:50:00Z",
   "last_attempt_at": "2026-09-20T23:50:00Z",
   "financial_period": "FY2027 Q1",
@@ -15,14 +15,14 @@
     "note": "财报按新披露更新；已确认财报日程安排单公司核查，也可按需更新。行情为标注交易日收盘。"
   },
   "quote": {
-    "price": 806.3699951171875,
-    "previous_close": 859.8099975585938,
+    "price": 800,
+    "previous_close": 806.3699951171875,
     "high_52w": 1213.56005859375,
     "high_52w_date": "2026-06-25",
-    "as_of": "2026-12-18T21:00:00.000Z",
+    "as_of": "2026-12-21T21:00:00.000Z",
     "session": "regular_close",
     "source_id": "price_auto",
-    "checked_at": "2026-12-19T06:53:37.292Z"
+    "checked_at": "2026-12-22T03:19:01.766Z"
   },
   "overview": {
     "fact_cards": [
@@ -1383,8 +1383,8 @@
       "short_label": "MU 历史行情",
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?range=1y&interval=1d&events=splits",
       "locator": "chart.result[0] · timestamp / indicators.quote[0].close；最近两个已完成交易日，以及近 365 天内的最高日收盘。",
-      "published_at": "2026-12-18",
-      "checked_at": "2026-12-19",
+      "published_at": "2026-12-21",
+      "checked_at": "2026-12-22",
       "type": "行情供应商结构化数据"
     },
     "index_tf_press_20261015": {
@@ -6380,6 +6380,12 @@
   ],
   "check_log": [
     {
+      "at": "2026-12-22T03:19:01.766Z",
+      "status": "success",
+      "scope": "quote",
+      "text": "更新 MU 2026-12-21 常规收盘；财报与新闻核查时间保持不变。"
+    },
+    {
       "at": "2026-12-21T01:44:25.213Z",
       "status": "success",
       "scope": "batch",
@@ -6972,12 +6978,6 @@
       "status": "success",
       "scope": "discovery",
       "text": "核查范围：discovery；完成 5 / 5 项。"
-    },
-    {
-      "at": "2026-10-01T23:13:44.787Z",
-      "status": "success",
-      "scope": "micron",
-      "text": "美光季度走势回填：按各季新闻稿、10-Q、讲稿与 FQ4-26 业绩材料，补入 FY2025 Q1 至 FY2026 Q2 的收入、DRAM 收入、非 GAAP 毛利率、库存天数与净资本开支；最新财报仍为 FY2026 Q4，现有数值不变。"
     }
   ],
   "guidance": [
