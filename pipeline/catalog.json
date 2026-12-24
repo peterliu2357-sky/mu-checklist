@@ -4221,6 +4221,9 @@
     ],
     "tf_outlook_1130": [
       "mu.demand.mobile_inventory_proxy"
+    ],
+    "ai_server_1223": [
+      "mu.demand.ai_server_outlook"
     ]
   },
   "series": {

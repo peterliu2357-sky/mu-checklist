@@ -29499,5 +29499,207 @@
     "mode": "verified",
     "record_hash": "88d65c856ae04649f8ee633079fceaa6e7cbebd6c9d35bc225f2ad243ac157f9",
     "id": "e-6f718c3bfdf0200922dd45390e32c8e836038bc200c7e4b16c82396b5ab6ba45"
+  },
+  "e-833d56c050353de5d7a7b6308d27f329a8b6957281f14ab1dccce1e767de2128": {
+    "measurement": "contract",
+    "unit": "USD",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "DDR4 1Gx8 3200 现货",
+    "values": {
+      "current": 38.56,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 38.56,
+        "scale": 1,
+        "source_unit": "US$",
+        "period": "this week (December 22)",
+        "locator": "DRAM Spot Price paragraph · average spot price of mainstream chips (DDR4 1Gx8 3200MT/s)",
+        "source_id": "spot"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-24T01:20:49.232Z"
+    },
+    "documents": [
+      {
+        "source_id": "spot",
+        "url": "https://www.trendforce.com/news/2026/12/23/insights-memory-spot-price-update-dram-selling-pressure-mounts-as-ddr5-2gx8-prices-slide-16-since-early-december/",
+        "sha256": "81cc5583da51a9626718d398bf01d57bdc15ce53ac95023322ae38802360272a",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-24T01:20:46.138Z",
+        "reviewed_at": "2026-12-24T01:20:46.138Z",
+        "status": "read",
+        "locator": "DRAM Spot Price paragraph",
+        "excerpt": "In late December, pressure from year-end financial settlements and inventory clearance among some sellers has led spot buyers to anticipate further price declines, keeping them firmly on the sidelines. Spot prices of both DDR4 and DDR5 chips have generally trended downward. For instance, DDR5 2Gx8 prices fell by 16% between early December and December 22, signaling mounting downward pressure across the spot market. Even when sellers offer substantial price concessions, buyers have shown muted interest, keeping actual transaction volumes low. The average spot price of mainstream chips (i.e., DDR4 1Gx8 3200MT/s) has dropped by 3.12% from US$39.80 last week (December 16) to US$38.56 this week (December 22)."
+      },
+      {
+        "source_id": "dram_spot",
+        "url": "https://www.dramexchange.com/",
+        "sha256": "7b815fac19c6e70cc81dda7bd5084c0710b553b5349a828d9fdcb73cc101fd4d",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-24T01:20:47.512Z",
+        "reviewed_at": "2026-12-24T01:20:47.512Z",
+        "status": "read",
+        "locator": "DRAM Spot Price · Last Update: Dec.23 2026 18:10 (GMT+8) · DDR4 8Gb (1Gx8) 3200 · Session Average / Session Change",
+        "excerpt": "DDR4 8Gb (1Gx8) 3200 61.00 23.40 61.00 23.40 38.300 -0.67 %"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "b03c42980184bfe6db797f4a9fdd97c5b5389d65e30d19440c49e136285a7ed1",
+    "id": "e-833d56c050353de5d7a7b6308d27f329a8b6957281f14ab1dccce1e767de2128"
+  },
+  "e-ea0599aa753d71b450a4e06114eb171a1684377a9967c2db376c3635bd4f065c": {
+    "measurement": "contract",
+    "unit": "USD",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "DDR5 16Gb (2Gx8) 4800/5600 现货",
+    "values": {
+      "current": 49.5,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 49.5,
+        "scale": 1,
+        "source_unit": "USD",
+        "period": "Dec.23 2026 18:10 (GMT+8)",
+        "locator": "DRAM Spot Price · DDR5 16Gb (2Gx8) 4800/5600 · Session Average",
+        "source_id": "dram_spot"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-24T01:20:49.232Z"
+    },
+    "documents": [
+      {
+        "source_id": "dram_spot",
+        "url": "https://www.dramexchange.com/",
+        "sha256": "7b815fac19c6e70cc81dda7bd5084c0710b553b5349a828d9fdcb73cc101fd4d",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-24T01:20:47.512Z",
+        "reviewed_at": "2026-12-24T01:20:47.512Z",
+        "status": "read",
+        "locator": "DRAM Spot Price · Last Update: Dec.23 2026 18:10 (GMT+8)",
+        "excerpt": "DDR5 16Gb (2Gx8) 4800/5600 63.00 34.50 62.00 34.50 49.500 -1.33 %"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "240caaf5603a0ae2a773f4e0c902c4184280e3bd5c6171fedcd7ea1d7de27c46",
+    "id": "e-ea0599aa753d71b450a4e06114eb171a1684377a9967c2db376c3635bd4f065c"
+  },
+  "e-52176966e11d423c2c921e0ffe6947867d2dbd9689b472aa263427da1e25ac97": {
+    "measurement": "contract",
+    "unit": "USD",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "512Gb TLC 现货",
+    "values": {
+      "current": 9.236,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 9.236,
+        "scale": 1,
+        "source_unit": "US$",
+        "period": "this week (December 21)",
+        "locator": "NAND Flash Spot Price paragraph · 512Gb TLC wafers average quotations",
+        "source_id": "spot"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-24T01:20:49.232Z"
+    },
+    "documents": [
+      {
+        "source_id": "spot",
+        "url": "https://www.trendforce.com/news/2026/12/23/insights-memory-spot-price-update-dram-selling-pressure-mounts-as-ddr5-2gx8-prices-slide-16-since-early-december/",
+        "sha256": "81cc5583da51a9626718d398bf01d57bdc15ce53ac95023322ae38802360272a",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-24T01:20:46.138Z",
+        "reviewed_at": "2026-12-24T01:20:46.138Z",
+        "status": "read",
+        "locator": "NAND Flash Spot Price paragraph",
+        "excerpt": "The spot market shows signs of bottoming after earlier panic selling. 512Gb wafer prices have fallen from a high of US$22 to around US$9. Sellers have become more firm on pricing, recognizing that further cuts have not generated orders. However, buyers’ bids remain below sellers’ minimum acceptable levels. Combined with unclear inventory destocking progress and ongoing funding pressure at module houses, actual transaction volume remains weak. Spot prices of 512Gb TLC wafers dropped by 1.48% this week (December 21), with average quotations arriving at US$9.236."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "395f1366bb0e9761ebda2b427f56eb08d2f17ae338c2045aab216903f4499830",
+    "id": "e-52176966e11d423c2c921e0ffe6947867d2dbd9689b472aa263427da1e25ac97"
+  },
+  "e-18415601b311a895541a9289365358fc3ac1b2fdb9406c7179a9a0c262d9dac1": {
+    "measurement": "end_consumption_proxy",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "AI 服务器出货与云厂商资本开支展望",
+    "values": {
+      "current": "2027 年 AI 服务器出货增速再下修至 28%–29%",
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-24T01:20:49.232Z"
+    },
+    "documents": [
+      {
+        "source_id": "ai_server_1223",
+        "url": "https://www.trendforce.com/presscenter/news/20261223-13370.html",
+        "sha256": "688f896b9268dcebdddbe8951abdf994589a1d5e6154fbb81badacb68f9501e8",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-24T01:20:46.408Z",
+        "reviewed_at": "2026-12-24T01:20:46.408Z",
+        "status": "read",
+        "locator": "Press release 2026-12-23: summary bullets and full text",
+        "excerpt": "TrendForce has lowered its forecast for global AI server shipment growth to 28–29% YoY in 2027 and to approximately 8% in 2028. Further escalation of supply- and demand-side risks could lead to additional downward revisions. [...] In November 2026, the U.S. Department of Commerce’s Bureau of Industry and Security (BIS) issued an interim final rule (IFR) on remote access, affecting the ability of data centers in four Southeast Asian countries and Brazil to lease computing capacity to Chinese customers. [...] the time required to reallocate this capacity could delay some infrastructure projects in 2H27 and reduce order visibility for neocloud providers. Major CSPs such as Oracle could also face headwinds as restrictions limit their ability to serve Chinese customers. Some server manufacturers have reportedly begun preemptively suspending or postponing shipments in response to U.S. restrictions to mitigate regulatory risks. [...] uncertainty surrounding U.S. AI data center policies, which could have a particularly significant impact on infrastructure deployment in 2028. [...] critical server components, including HBM, CPUs, IC substrates, and high-end MLCCs, remain in short supply. [...] while the AI server market is expected to maintain its growth momentum in 2027 and 2028, a higher comparison base and increasingly stringent U.S. restrictions will moderate the pace of expansion."
+      },
+      {
+        "source_id": "ai_server_1204",
+        "url": "https://www.trendforce.com/presscenter/news/20261204-13338.html",
+        "sha256": "600fa444e785deae1e4ba449d6f1fbe7331ff4a51327da0bbbca54a709304942",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-24T01:20:46.680Z",
+        "reviewed_at": "2026-12-24T01:20:46.680Z",
+        "status": "read",
+        "locator": "Press release 2026-12-04, paragraph 1, section 1 paragraphs 1-3, section 2 paragraph 1 and section 3 paragraphs 2-3",
+        "excerpt": "Factoring in these potential risks, TrendForce has revised its shipment outlooks for AI servers and GPUs, as well as its capex estimates for the top nine CSPs. Notably, the YoY growth forecast for 2027 AI server shipments has been lowered from 36% to nearly 30%. [...] following the US midterm elections, the supply chain broadly anticipates a risk of construction delays for AI data centers starting in 2028. If end customers adopt a more conservative investment stance, these delays could emerge as early as 2H27 [...] while incoming orders for most server system OEMs and ODMs remain largely unchanged for now, shortages of upstream components—such as GPUs, CPUs, and substrates—have caused component mismatches (kitting issues). [...] global AI server shipment growth is projected to narrow to around 10% YoY in 2028. [...] TrendForce observes that most data center construction plans for 2027 are already under contract, which should sustain AI chip shipment growth for the year. [...] rising prices for components and next-generation AI server racks will continue to drive up investment costs in 2027, though some players will decelerate their expansion pace. [...] TrendForce has revised downward its 2027 estimate for the combined capex of the global top nine CSPs to approximately US$1.46 trillion, with YoY growth moderating to around 55%, while slightly adjusting the 2028 projection to nearly US$1.67 trillion."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "d3145239930380e7142f973100ea6a42086c33ee01679d17be7ccba222f3b2c3",
+    "id": "e-18415601b311a895541a9289365358fc3ac1b2fdb9406c7179a9a0c262d9dac1"
   }
 }
