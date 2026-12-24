@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "scope": "quote",
+  "base_commit": "b79cecc5dd729331852df4095e63371cd8300968",
+  "base_revision": "2026-12-24-feb7cf44b1",
+  "base_sha256": "9bb12822174b83ecfad87c17b037c28b4fa06138a34d1ee18054e3a677feda9e",
+  "catalog_sha256": "c21a40450df04d67e420af351450e47d54fb14e209e3b0469f21a816429c8010",
+  "created_at": "2026-12-24T02:35:07.853Z",
+  "completed_at": "2026-12-24T02:35:08.116Z",
+  "state": "verified",
+  "targets": null,
+  "coverage": [
+    {
+      "key": "quote",
+      "status": "failed",
+      "evidence": [],
+      "reviewed_at": null,
+      "latest_disclosure": null,
+      "reason": "Source HTTP 429"
+    }
+  ],
+  "reads": [
+    {
+      "source_id": "price_auto",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?range=1y&interval=1d&events=splits",
+      "status": "failed",
+      "attempted_at": "2026-12-24T02:35:07.948Z",
+      "error": "Source HTTP 429"
+    }
+  ],
+  "report_bundle": [],
+  "publication_corrections": [],
+  "technology_reviews": [],
+  "summary": "常规收盘更新未完成，保留上次行情。",
+  "result": "failed",
+  "artifact_sha256": "fa4ad54ccd8fee3540d15b95e700aaa89b3b6c80a30b99f12b21702b274ca147",
+  "ledger_sha256": "63079f2e0b75c7a38b2a7b3361bad88995139fc33f159e39908b5e31a1acd19a",
+  "evidence_sha256": "3f10b190604810ac8461a91a0be8c26bc942267f4a69174fe2518acd1977436b"
+}
