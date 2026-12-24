@@ -1,20 +1,19 @@
 {
   "format_version": 1,
   "stance": "wait",
-  "summary": "待更多数据：美光 FY2027 Q1 收入高于指引上限，下季指引更高，长约增加，库存天数回落；但涨价放缓，毛利率不再上升，公司称出口管制等因素已影响需求展望。DDR5 现货已贴近合同价，机构预计 DRAM 2028 年转跌的预测未上修。",
+  "summary": "待更多数据：美光 FY2027 Q1 收入高于指引上限，长约增加；但涨价放缓，毛利率不再上升，公司称需求展望已受出口管制等影响。DDR5 现货已跌破合同价，机构再次下修 AI 服务器出货预估，DRAM 2028 年转跌的预测未上修。",
   "summary_refs": [
     "mu.revenue.total",
-    "guidance.revenue",
     "mu.orders.rpo_quarter_end",
     "mu.orders.agreements",
-    "mu.inventory.days",
     "mu.asp.dram",
     "mu.margin.nongaap",
     "guidance.margin_nongaap",
     "mu.supply.micron_outlook",
     "mu.contract.ddr5_spot",
     "mu.contract.ddr5_contract",
-    "mu.contract.dram_outlook"
+    "mu.contract.dram_outlook",
+    "mu.demand.ai_server_outlook"
   ],
   "sections": [
     {
@@ -74,7 +73,7 @@
     {
       "id": "demand",
       "title": "需求与订单",
-      "lead": "增长仍集中在数据中心，长约覆盖扩大；但美光称出口管制等因素已影响其需求展望，机构也下修了数据中心预估。",
+      "lead": "增长仍集中在数据中心，长约覆盖扩大；但美光称出口管制等因素已影响其需求展望，机构十二月两次下修数据中心预估。",
       "points": [
         {
           "text": "增长集中在数据中心：云内存 CMBU 与核心数据中心 CDBU 两个部门合计占收入 {{mu.revenue.datacenter_share}}（上季 {{mu.revenue.datacenter_share|previous}}）。CMBU 环比 {{mu.revenue.cmbu|change}}，在四个部门中最快；汽车与嵌入式 AEBU 环比 {{mu.revenue.aebu|change}}，CDBU 环比 {{mu.revenue.cdbu|change}}；手机与客户端 MCBU 最慢，环比 {{mu.revenue.mcbu|change}}，位元出货{{mu.volume.mobile_bits}}。",
@@ -122,7 +121,7 @@
           ]
         },
         {
-          "text": "第三方机构开始下修对数据中心的预估：TrendForce 十二月初的新闻稿称「{{mu.demand.ai_server_outlook}}」，并预计 2028 年增速进一步收窄；同一稿下修了全球前九大云厂商 2027 年合计资本开支的预估，同比增速放缓。理由是美国收紧高端芯片出口管制、中期选举后数据中心建设存在延后风险、上游零部件短缺造成齐套问题，以及部分云厂商放慢扩张。该稿也称多数服务器系统厂商的新接订单目前大致未变，2027 年的数据中心建设计划多已签约。这是机构预估，不是云厂商自己的指引，稿中也没有涉及内存用量或价格；上一条所列各家的指引目前没有因需求下调。之所以要紧盯：消费端已经走弱，数据中心是目前支撑需求的主要一块。",
+          "text": "第三方机构在十二月两次下修对数据中心的预估：TrendForce 十二月下旬的新闻稿称「{{mu.demand.ai_server_outlook}}」，对 2028 年增速的预测也再次调低，并称若供需两侧的风险升级还可能继续下修。该稿列出三项风险：一是美国把出口管制扩大到算力的远程使用，国会近期通过新的出口管制法案、待总统签署，原本分配给中国客户的算力短期内可由其他客户吸收，但重新分配需要时间，可能推迟 2027 年下半年的部分基础设施项目、降低新兴云厂商的订单能见度，Oracle 等大型云厂商也可能受阻，据称部分服务器厂商已预先暂停或推迟出货；二是美国 AI 数据中心政策的不确定性，对 2028 年的建设影响尤其大；三是 HBM、CPU、载板与高端 MLCC 等关键零部件仍然短缺，出货延迟可能延续到 2027 年。该稿同时称 2027 年和 2028 年 AI 服务器市场预计仍保持增长。其十二月初的新闻稿还下修了全球前九大云厂商 2027 年合计资本开支的预估，当时称多数服务器系统厂商的新接订单大致未变、2027 年的数据中心建设计划多已签约；十二月下旬的稿件没有更新资本开支预估。这是机构预估，不是云厂商自己的指引，两稿都没有给出内存用量或价格的预测；上一条所列各家的指引目前没有因需求下调。之所以要紧盯：消费端已经走弱，数据中心是目前支撑需求的主要一块，而机构在同一个月内两次下修。",
           "refs": [
             "mu.demand.ai_server_outlook"
           ]
@@ -168,7 +167,7 @@
     {
       "id": "pricing",
       "title": "价格与供给",
-      "lead": "DRAM 合同价涨幅变小，DDR5 现货跌幅扩大、贴近合同价，NAND 跌幅收窄；机构预计 DRAM 2028 年转跌。",
+      "lead": "合同价涨幅变小；DDR5 现货跌破合同价，DDR4 跌幅扩大，NAND 初现筑底；机构预计 DRAM 2028 年转跌。",
       "points": [
         {
           "text": "已实现的合同价还在上涨，但十一月的涨幅变小：DDR5 合同价由 {{mu.contract.ddr5_contract|previous}} 升至 {{mu.contract.ddr5_contract}}，而十月是由 {{series.mu.contract.ddr5_contract@2026-09}} 升到 {{mu.contract.ddr5_contract|previous}}；DDR4 合同价由 {{mu.contract.ddr4_contract|previous}} 升至 {{mu.contract.ddr4_contract}}，十月是由 {{series.mu.contract.ddr4_contract@2026-09}} 升到 {{mu.contract.ddr4_contract|previous}}。韩国产业通商部在同一发布中称存储价格涨幅有所放缓，其所列的一档 NAND 固定价格十一月转为下降，同比仍远高于上年；该发布称 DRAM 与 NAND 的固定价格都维持在高位。韩国央行 DRAM 出口价格指数十一月由十月的 {{mu.contract.bok_dram_price|previous}} 升至 {{mu.contract.bok_dram_price}}，环比 {{mu.contract.bok_dram_price|change}}，涨幅明显小于十月（十月是由九月的 {{series.mu.contract.bok_dram_price@2026-09}} 升到 {{mu.contract.bok_dram_price|previous}}）；该指数在回测中与美光毛利率同步，是本站的价格基准。",
@@ -182,7 +181,7 @@
           ]
         },
         {
-          "text": "DRAM 现货仍高于合同价（本站口径：现货高于合同价表示短期买盘更紧），但现货继续回落，DDR5 的跌幅还在扩大，最新读数只略高于十一月合同价：DDR5 现货 {{mu.contract.ddr5_spot}}，十一月合同价 {{mu.contract.ddr5_contract}}；DDR4 现货 {{mu.contract.ddr4_spot}}，十一月合同价 {{mu.contract.ddr4_contract}}。DDR5 现货十月底为 {{series.mu.contract.ddr5_spot@2026-10-30}}，十一月底为 {{series.mu.contract.ddr5_spot@2026-11-27}}，十二月初为 {{series.mu.contract.ddr5_spot@2026-12-04}}，其后一周为 {{series.mu.contract.ddr5_spot@2026-12-11}}，之后继续回落；DDR4 由十一月初的 {{series.mu.contract.ddr4_spot@2026-11-03}} 连续降至 {{mu.contract.ddr4_spot}}。本站的 DDR5 读数自十一月下旬起连续回落，按相隔一周的读数看跌幅逐步扩大：十一月底的一周由 {{series.mu.contract.ddr5_spot@2026-11-27}} 降到 {{series.mu.contract.ddr5_spot@2026-12-04}}，其后一周降到 {{series.mu.contract.ddr5_spot@2026-12-11}}，最近一周再降到 {{mu.contract.ddr5_spot}}，一周比一周跌得多。按 TrendForce 周报口径，DDR4 的周跌幅在十二月中旬的一期里收窄（其后还没有新周报；同规格日报价在该期之后继续走低，三个交易日的累计跌幅已超过该期的周跌幅，收窄未获印证）：前一周由 {{series.mu.contract.ddr4_spot@2026-12-01}} 降到 {{series.mu.contract.ddr4_spot@2026-12-08}}，最近一周再降到 {{mu.contract.ddr4_spot}}。TrendForce 十二月中旬的周报称 DRAM 现货整体逐步下修，卖方未积极报价，DDR5 因缺少实际订单继续下滑；部分买方预期供应收紧而囤积旧规格颗粒，带动部分品牌颗粒短暂反弹、价格回到官价之上，但终端需求疲弱，交易动能未能延续；该周报标题点出 DDR5 价格下跌，正文未给出对应的规格与价格。现货与合同价的读数日期不同，只能看方向。",
+          "text": "DDR5 现货已跌破合同价（本站口径：现货高于合同价表示短期买盘更紧，现货跌破合同价是本站列出的转弱条件之一）：DDR5 现货 {{mu.contract.ddr5_spot}}，十一月合同价 {{mu.contract.ddr5_contract}}；DDR4 现货 {{mu.contract.ddr4_spot}}，仍高于十一月合同价 {{mu.contract.ddr4_contract}}。DDR5 现货十月底为 {{series.mu.contract.ddr5_spot@2026-10-30}}，十一月底为 {{series.mu.contract.ddr5_spot@2026-11-27}}，十二月初为 {{series.mu.contract.ddr5_spot@2026-12-04}}，十二月中旬为 {{series.mu.contract.ddr5_spot@2026-12-16}}；DDR4 由十一月初的 {{series.mu.contract.ddr4_spot@2026-11-03}} 连续降至 {{mu.contract.ddr4_spot}}。本站的 DDR5 读数自十一月下旬起连续回落；按相隔一周的读数看，十二月上旬的一周由 {{series.mu.contract.ddr5_spot@2026-12-02}} 降到 {{series.mu.contract.ddr5_spot@2026-12-09}}，其后一周降到 {{series.mu.contract.ddr5_spot@2026-12-16}}，最近一周再降到 {{mu.contract.ddr5_spot}}：最近一周的跌幅略小于前一周，仍大于十二月上旬的那一周。DDR4 的周跌幅重新扩大：前一周由 {{series.mu.contract.ddr4_spot@2026-12-08}} 降到 {{series.mu.contract.ddr4_spot@2026-12-15}}，最近一周再降到 {{mu.contract.ddr4_spot}}，上期周报里的跌幅收窄没有延续。TrendForce 十二月下旬的周报称，部分卖方面临年终结算与清库存压力，现货买方预期价格继续下跌而观望，DDR4 与 DDR5 颗粒现货价普遍走低，即使卖方大幅让价，买方兴趣仍淡、实际成交量低。现货与合同价的读数日期不同：合同价是十一月的月度值，十二月的合同价尚未公布，下一步要看合同价是否跟随现货走弱。",
           "refs": [
             "mu.contract.ddr5_spot",
             "mu.contract.ddr5_contract",
@@ -191,10 +190,12 @@
             "series.mu.contract.ddr5_spot@2026-10-30",
             "series.mu.contract.ddr5_spot@2026-11-27",
             "series.mu.contract.ddr5_spot@2026-12-04",
+            "series.mu.contract.ddr5_spot@2026-12-16",
+            "series.mu.contract.ddr5_spot@2026-12-02",
+            "series.mu.contract.ddr5_spot@2026-12-09",
             "series.mu.contract.ddr4_spot@2026-11-03",
-            "series.mu.contract.ddr5_spot@2026-12-11",
-            "series.mu.contract.ddr4_spot@2026-12-01",
-            "series.mu.contract.ddr4_spot@2026-12-08"
+            "series.mu.contract.ddr4_spot@2026-12-08",
+            "series.mu.contract.ddr4_spot@2026-12-15"
           ]
         },
         {
@@ -230,7 +231,7 @@
     {
       "id": "turning",
       "title": "需要紧盯的转折信号",
-      "lead": "库存天数回落但预警仍有效；涨价继续放缓，毛利率不再上升，NAND 出货下降；机构预计 DRAM 2028 年转跌。",
+      "lead": "DDR5 现货跌破合同价；库存天数预警仍有效；涨价放缓，毛利率不再上升；机构预计 DRAM 2028 年转跌。",
       "points": [
         {
           "text": "库存天数由 FY2026 Q4 的 {{series.mu.inventory.days@FY2026 Q4}} 降至 {{mu.inventory.days}}，本季不再满足回测规则的触发条件；按回测，预警自 FY2026 Q4 触发起保留六个季度，所以仍算有效，但这一条的证据比上季弱。公司称 DRAM 与 NAND 库存天数都下降，并预计到 FY2028 库存天数不高于本季。总库存账面值 {{mu.inventory.total}}，环比 {{mu.inventory.total|change}}，低于收入增速。季报补充了库存构成：产成品由 {{mu.inventory.finished_goods|previous}} 增至 {{mu.inventory.finished_goods}}，环比 {{mu.inventory.finished_goods|change}}，慢于收入，上季提出的「产成品是否继续快速增加」这次没有成立；增量主要在在制品（{{mu.inventory.work_in_process}}，环比 {{mu.inventory.work_in_process|change}}）。贸易应收 {{mu.inventory.receivables}}，环比 {{mu.inventory.receivables|change}}，占当季收入的 {{mu.inventory.receivables_revenue}}（上季 {{mu.inventory.receivables_revenue|previous}}）；但上季财季比本季多一周，按日均收入算，应收增速低于收入，不构成转弱信号。",
@@ -269,7 +270,7 @@
           ]
         },
         {
-          "text": "消费端走弱，涨价开始抑制需求：IDC 统计的最近一季全球智能手机出货量{{mu.demand.smartphone_shipments|change}}，PC 出货量{{mu.demand.pc_shipments|change}}；美光手机与客户端位元出货{{mu.volume.mobile_bits}}。TrendForce 十二月上旬的手机市场摘要称{{mu.demand.mobile_inventory_proxy}}，LPDRAM 合同价持平只是年末的暂时休战、不是反转，2027 年智能手机产量可能跌破一个关键门槛（摘要未给数值），但刚性需求与端侧 AI 应可避免急跌；其十二月初的 Mobile DRAM 分析摘要称 Mobile DRAM 合同价涨幅收窄、年末终端需求冻结、市场有价无市，LPDDR4X 与 NAND 可能在 2027 年早于预期进入跌价；十一月下旬的手机市场双周报摘要称手机与 PC 库存偏高、零售价高，卖压首先出现在长鑫存储与长江存储，低端手机减产与翻新料竞争推高长鑫存储和 SK 海力士的 LPDDR4X 库存（十二月初的分析摘要重申），NAND 价格将先于 DRAM 下跌，聚焦 HBM 与美国云厂商的供应商价格支撑应相对较强，该摘要还称美国收紧出口管制与中国云厂商收紧现金流管理，可能使 2027 年服务器采购下修，拖累 DRAM 与 NAND 需求；十二月中旬的新闻稿称三季度全球智能手机产量同比明显下降、旺季异常疲弱，低价内存库存已大体耗尽。PC 厂商的 DRAM 库存周数{{mu.demand.pc_oem_inventory}}，此前涨价使部分品牌超额下单，部分厂商计划调整采购。台积电也提到消费及价格敏感市场受零部件涨价影响。目前数据中心的增长盖过了这一块；但 TrendForce 十二月初也下修了对数据中心的预估（{{mu.demand.ai_server_outlook}}），多数系统厂商新接订单大致未变，见需求一节。",
+          "text": "消费端走弱，涨价开始抑制需求：IDC 统计的最近一季全球智能手机出货量{{mu.demand.smartphone_shipments|change}}，PC 出货量{{mu.demand.pc_shipments|change}}；美光手机与客户端位元出货{{mu.volume.mobile_bits}}。TrendForce 十二月上旬的手机市场摘要称{{mu.demand.mobile_inventory_proxy}}，LPDRAM 合同价持平只是年末的暂时休战、不是反转，2027 年智能手机产量可能跌破一个关键门槛（摘要未给数值），但刚性需求与端侧 AI 应可避免急跌；其十二月初的 Mobile DRAM 分析摘要称 Mobile DRAM 合同价涨幅收窄、年末终端需求冻结、市场有价无市，LPDDR4X 与 NAND 可能在 2027 年早于预期进入跌价；十一月下旬的手机市场双周报摘要称手机与 PC 库存偏高、零售价高，卖压首先出现在长鑫存储与长江存储，低端手机减产与翻新料竞争推高长鑫存储和 SK 海力士的 LPDDR4X 库存（十二月初的分析摘要重申），NAND 价格将先于 DRAM 下跌，聚焦 HBM 与美国云厂商的供应商价格支撑应相对较强，该摘要还称美国收紧出口管制与中国云厂商收紧现金流管理，可能使 2027 年服务器采购下修，拖累 DRAM 与 NAND 需求；十二月中旬的新闻稿称三季度全球智能手机产量同比明显下降、旺季异常疲弱，低价内存库存已大体耗尽。PC 厂商的 DRAM 库存周数{{mu.demand.pc_oem_inventory}}，此前涨价使部分品牌超额下单，部分厂商计划调整采购。台积电也提到消费及价格敏感市场受零部件涨价影响。目前数据中心的增长盖过了这一块；但 TrendForce 十二月两次下修了对数据中心的预估（{{mu.demand.ai_server_outlook}}），见需求一节。",
           "refs": [
             "mu.demand.smartphone_shipments",
             "mu.demand.pc_shipments",
@@ -281,7 +282,7 @@
           ]
         },
         {
-          "text": "NAND 是最早出现的转弱信号，DRAM 的预测也已跟着转弱。TrendForce 十一月的新闻稿对 2027 年 NAND 的展望是「{{mu.supply.nand_outlook}}」：供给增长明显快于需求，中国云厂商削减企业 SSD 订单的幅度超过北美云厂商上调的需求；同一稿把 2026 Q4 NAND 合同价涨幅预测下修为 {{mu.contract.nand_forecast}}。现货已先走弱：TLC 晶圆现货由十一月初的 {{series.mu.contract.tlc_spot@2026-11-02}} 降至 {{mu.contract.tlc_spot}}，最新一周跌幅收窄，{{mu.contract.tlc_spot|change}}，仍明显低于八月高点 {{series.mu.contract.tlc_spot@2026-08-17}}；TrendForce 最新周报称经过一个月的恐慌性降价与抛售，低价处仍没有出现大量买盘，部分卖方开始守价，预计即使继续下跌，跌幅也会明显收窄，但需求极弱、库存过高。已实现价格中也有一档开始回落：韩国产业通商部月度出口发布所列的一档 NAND 固定价格十一月转为下降，同比仍远高于上年。对 DRAM，TrendForce 之后的新闻稿预计 2027 年仍供不应求，但合同价涨幅逐季收窄、下半年可能持平，并下修了 2027 年 DRAM 产业营收预测；部分中国云厂商削减了长约以外的服务器 DRAM 需求，这部分供给被北美云厂商吸收。十一月底的新闻稿把展望延伸到 2028 年：基准情景下 DRAM 合同价 2027 年下半年可能持平、2028 Q1 起各品类下跌；悲观情景假设服务器厂商进一步削减采购并引发供应链去库存，普通型 DRAM 合同价 2027 Q4 即转跌。TrendForce 列出的不确定因素包括美国中期选举后的数据中心政策、英伟达对新兴云厂商的融资支持，以及美国新的先进芯片出口限制。这些是机构预测，不是已实现价格。NAND 收入 {{mu.revenue.nand}}，DRAM 收入 {{mu.revenue.dram}}，NAND 占比较小；美光本季 NAND 售价仍在上涨（环比{{mu.asp.nand}}），但位元出货{{mu.volume.nand_bits}}，公司预计下季继续下降，也称需求侧的不利因素对近期 NAND 影响更明显；预测是否兑现要看之后的财报。",
+          "text": "NAND 是最早出现的转弱信号，DRAM 的预测也已跟着转弱。TrendForce 十一月的新闻稿对 2027 年 NAND 的展望是「{{mu.supply.nand_outlook}}」：供给增长明显快于需求，中国云厂商削减企业 SSD 订单的幅度超过北美云厂商上调的需求；同一稿把 2026 Q4 NAND 合同价涨幅预测下修为 {{mu.contract.nand_forecast}}。现货已先走弱：TLC 晶圆现货由十一月初的 {{series.mu.contract.tlc_spot@2026-11-02}} 降至 {{mu.contract.tlc_spot}}，最新一周跌幅继续收窄，{{mu.contract.tlc_spot|change}}，仍明显低于八月高点 {{series.mu.contract.tlc_spot@2026-08-17}}；TrendForce 最新周报称现货市场在此前的恐慌性抛售后出现筑底迹象，卖方报价更坚定，但买方出价仍低于卖方可接受的底线，库存去化进度不明、模组厂资金压力持续，实际成交量仍弱。已实现价格中也有一档开始回落：韩国产业通商部月度出口发布所列的一档 NAND 固定价格十一月转为下降，同比仍远高于上年。对 DRAM，TrendForce 之后的新闻稿预计 2027 年仍供不应求，但合同价涨幅逐季收窄、下半年可能持平，并下修了 2027 年 DRAM 产业营收预测；部分中国云厂商削减了长约以外的服务器 DRAM 需求，这部分供给被北美云厂商吸收。十一月底的新闻稿把展望延伸到 2028 年：基准情景下 DRAM 合同价 2027 年下半年可能持平、2028 Q1 起各品类下跌；悲观情景假设服务器厂商进一步削减采购并引发供应链去库存，普通型 DRAM 合同价 2027 Q4 即转跌。TrendForce 列出的不确定因素包括美国中期选举后的数据中心政策、英伟达对新兴云厂商的融资支持，以及美国新的先进芯片出口限制。这些是机构预测，不是已实现价格。NAND 收入 {{mu.revenue.nand}}，DRAM 收入 {{mu.revenue.dram}}，NAND 占比较小；美光本季 NAND 售价仍在上涨（环比{{mu.asp.nand}}），但位元出货{{mu.volume.nand_bits}}，公司预计下季继续下降，也称需求侧的不利因素对近期 NAND 影响更明显；预测是否兑现要看之后的财报。",
           "refs": [
             "mu.supply.nand_outlook",
             "mu.contract.nand_forecast",
@@ -358,10 +359,10 @@
     {
       "id": "watch",
       "title": "什么会改变判断",
-      "lead": "业绩达标、长约增加，但 DRAM 合同价预测未上修，美光也称需求展望受影响，所以维持「待更多数据」。",
+      "lead": "业绩达标、长约增加，但 DDR5 现货已跌破合同价，合同价预测未上修，美光称需求展望受影响，维持「待更多数据」。",
       "points": [
         {
-          "text": "判断维持「待更多数据」。上季写下的回到「整体向好」的条件，这次财报满足了其中多数：FY2027 Q1 收入高于指引上限，毛利率高于指引，战略协议与 RPO 继续增加，云厂商上一轮财报给出的 2027 年资本开支计划仍是继续增加。但这些条件要同时成立，其中一项没有满足：DRAM 合同价预测需要上修、不再预计转跌，而 TrendForce 的判断仍是「{{mu.contract.dram_outlook}}」。同时出现了新的转弱证据：美光自己称出口管制、数据中心监管与融资、消费疲软已影响需求展望；毛利率停止上升；NAND 位元出货{{mu.volume.nand_bits}}；DDR5 现货继续回落、已贴近合同价（现货 {{mu.contract.ddr5_spot}}，合同价 {{mu.contract.ddr5_contract}}）；TrendForce 下修了 AI 服务器与云资本开支预估（{{mu.demand.ai_server_outlook}}）。另一面，转向「整体偏弱」的条件一项都没有出现：DRAM 售价仍在上涨（环比{{mu.asp.dram}}），收入指引 {{guidance.revenue}} 高于本季的 {{mu.revenue.total}}，云厂商自己的指引没有因需求下调；上季担心的库存天数继续上升也没有发生（本季 {{mu.inventory.days}}），产成品也没有继续快速增加（环比 {{mu.inventory.finished_goods|change}}）。会加重转弱证据、但要到下一条成立才改为「整体偏弱」的条件：FY2027 Q2 库存天数回升到本季水平以上（公司预计不高于本季）或产成品继续快速增加；DRAM 售价环比涨幅收窄到接近持平；DDR5 现货跌破合同价；客户库存数据显示备货偏高。",
+          "text": "判断维持「待更多数据」。上季写下的回到「整体向好」的条件，这次财报满足了其中多数：FY2027 Q1 收入高于指引上限，毛利率高于指引，战略协议与 RPO 继续增加，云厂商上一轮财报给出的 2027 年资本开支计划仍是继续增加。但这些条件要同时成立，其中一项没有满足：DRAM 合同价预测需要上修、不再预计转跌，而 TrendForce 的判断仍是「{{mu.contract.dram_outlook}}」。同时出现了新的转弱证据：美光自己称出口管制、数据中心监管与融资、消费疲软已影响需求展望；毛利率停止上升；NAND 位元出货{{mu.volume.nand_bits}}；DDR5 现货已跌破合同价（现货 {{mu.contract.ddr5_spot}}，合同价 {{mu.contract.ddr5_contract}}）；TrendForce 十二月两次下修 AI 服务器出货预估（{{mu.demand.ai_server_outlook}}）。另一面，转向「整体偏弱」的条件一项都没有出现：DRAM 售价仍在上涨（环比{{mu.asp.dram}}），收入指引 {{guidance.revenue}} 高于本季的 {{mu.revenue.total}}，云厂商自己的指引没有因需求下调；上季担心的库存天数继续上升也没有发生（本季 {{mu.inventory.days}}），产成品也没有继续快速增加（环比 {{mu.inventory.finished_goods|change}}）。会加重转弱证据、但要到下一条成立才改为「整体偏弱」的条件里，DDR5 现货跌破合同价已经出现；其余尚未出现：FY2027 Q2 库存天数回升到本季水平以上（公司预计不高于本季）或产成品继续快速增加；DRAM 售价环比涨幅收窄到接近持平；客户库存数据显示备货偏高。",
           "refs": [
             "mu.contract.dram_outlook",
             "mu.volume.nand_bits",
@@ -469,8 +470,8 @@
       },
       {
         "label": "DDR5 现货跌破合同价",
-        "state": "unmet",
-        "now": "现货 {{mu.contract.ddr5_spot}}，合同价 {{mu.contract.ddr5_contract}}，差距进一步缩小",
+        "state": "met",
+        "now": "现货 {{mu.contract.ddr5_spot}}，低于十一月合同价 {{mu.contract.ddr5_contract}}",
         "refs": [
           "mu.contract.ddr5_spot",
           "mu.contract.ddr5_contract"
@@ -524,19 +525,14 @@
       }
     ]
   },
-  "generated_at": "2026-12-21T01:48:32.720Z",
-  "data_revision": "2026-12-21-9de824ee75",
+  "generated_at": "2026-12-24T01:12:56.795Z",
+  "data_revision": "2026-12-24-b6746dcaba",
   "financial_period": "FY2027 Q1",
   "cited": {
     "mu.revenue.total": {
       "current": 63613,
       "previous": 54229,
       "change": "+17.3%"
-    },
-    "guidance.revenue": {
-      "current": 68000,
-      "previous": null,
-      "display": "680 ± 15 亿美元"
     },
     "mu.orders.rpo_quarter_end": {
       "current": 172000,
@@ -547,10 +543,6 @@
       "current": 29,
       "previous": 26,
       "change": "+11.5%"
-    },
-    "mu.inventory.days": {
-      "current": 115,
-      "previous": null
     },
     "mu.asp.dram": {
       "current": "约 10% 增长",
@@ -571,9 +563,9 @@
       "previous": null
     },
     "mu.contract.ddr5_spot": {
-      "current": 51.333,
+      "current": 49.5,
       "previous": null,
-      "change": "日变动 −1.28%（DRAMeXchange 披露）"
+      "change": "日变动 −1.33%（DRAMeXchange 披露）"
     },
     "mu.contract.ddr5_contract": {
       "current": 51,
@@ -582,6 +574,14 @@
     },
     "mu.contract.dram_outlook": {
       "current": "2027 年涨幅逐季收窄，2028 年转跌",
+      "previous": null
+    },
+    "mu.demand.ai_server_outlook": {
+      "current": "2027 年 AI 服务器出货增速再下修至 28%–29%",
+      "previous": null
+    },
+    "mu.inventory.days": {
+      "current": 115,
       "previous": null
     },
     "series.mu.revenue.total@FY2026 Q1": {
@@ -625,6 +625,11 @@
     "mu.margin.call_outlook": {
       "current": "FY2027 余下季度毛利率预计与 FQ2 指引水平相近；FQ2 涨价大体被成本上升抵消",
       "previous": null
+    },
+    "guidance.revenue": {
+      "current": 68000,
+      "previous": null,
+      "display": "680 ± 15 亿美元"
     },
     "guidance.eps_nongaap": {
       "current": 43.5,
@@ -789,10 +794,6 @@
         ""
       ]
     },
-    "mu.demand.ai_server_outlook": {
-      "current": "2027 年 AI 服务器出货增速下修至近 30%",
-      "previous": null
-    },
     "eco.nvidia.datacenter": {
       "current": 107600,
       "previous": 51200,
@@ -946,9 +947,9 @@
       "previous": null
     },
     "mu.contract.ddr4_spot": {
-      "current": 40.14,
+      "current": 38.56,
       "previous": null,
-      "change": "周变动 −1.36%（报告值）"
+      "change": "周变动 −3.12%（报告值）"
     },
     "series.mu.contract.ddr5_spot@2026-10-30": {
       "current": 61.5,
@@ -962,20 +963,28 @@
       "current": 57.833,
       "previous": null
     },
+    "series.mu.contract.ddr5_spot@2026-12-16": {
+      "current": 52.5,
+      "previous": null
+    },
+    "series.mu.contract.ddr5_spot@2026-12-02": {
+      "current": 59,
+      "previous": null
+    },
+    "series.mu.contract.ddr5_spot@2026-12-09": {
+      "current": 56.167,
+      "previous": null
+    },
     "series.mu.contract.ddr4_spot@2026-11-03": {
       "current": 46.82,
       "previous": null
     },
-    "series.mu.contract.ddr5_spot@2026-12-11": {
-      "current": 54.833,
-      "previous": null
-    },
-    "series.mu.contract.ddr4_spot@2026-12-01": {
-      "current": 42.06,
-      "previous": null
-    },
     "series.mu.contract.ddr4_spot@2026-12-08": {
       "current": 40.8,
+      "previous": null
+    },
+    "series.mu.contract.ddr4_spot@2026-12-15": {
+      "current": 40.14,
       "previous": null
     },
     "mu.contract.dram_forecast": {
@@ -1084,9 +1093,9 @@
       "previous": null
     },
     "mu.contract.tlc_spot": {
-      "current": 9.375,
+      "current": 9.236,
       "previous": null,
-      "change": "周变动 −6.89%（报告值）"
+      "change": "周变动 −1.48%（报告值）"
     },
     "series.mu.contract.tlc_spot@2026-08-17": {
       "current": 21.208,
@@ -1193,14 +1202,14 @@
   },
   "cycle_read": {
     "call": "slowing",
-    "text": "库存天数回落但预警仍有效；美光涨价继续放缓、毛利率持平，并称需求展望受影响；DDR5 现货贴近合同价，机构预计 DRAM 2028 年转跌。",
+    "text": "DDR5 现货跌破合同价；库存天数预警仍有效；美光涨价放缓、毛利率持平；机构再次下修 AI 服务器预估，并预计 DRAM 2028 年转跌。",
     "refs": [
+      "mu.contract.ddr5_spot",
+      "mu.contract.ddr5_contract",
       "mu.inventory.days",
       "mu.asp.dram",
       "mu.margin.nongaap",
-      "mu.supply.micron_outlook",
-      "mu.contract.ddr5_spot",
-      "mu.contract.ddr5_contract",
+      "mu.demand.ai_server_outlook",
       "mu.contract.dram_outlook"
     ]
   },
@@ -1394,6 +1403,14 @@
       "call": "slowing",
       "stance": "wait",
       "text": "库存天数回落但预警仍有效；美光涨价继续放缓、毛利率持平，并称需求展望受影响；DDR5 现货贴近合同价，机构预计 DRAM 2028 年转跌。",
+      "values": {},
+      "grade": null
+    },
+    {
+      "at": "2026-12-24",
+      "call": "slowing",
+      "stance": "wait",
+      "text": "DDR5 现货跌破合同价；库存天数预警仍有效；美光涨价放缓、毛利率持平；机构再次下修 AI 服务器预估，并预计 DRAM 2028 年转跌。",
       "values": {},
       "grade": null
     }
