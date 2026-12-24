@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "scope": "quote",
+  "base_commit": "554b89cb1435d8afbd72d6baeb8ddff9342799bd",
+  "base_revision": "2026-12-24-5359a5bdb6",
+  "base_sha256": "8d5ad92020158e477461aef0eacf0a70db1d3f77d31399d706b4bfa9e8311b10",
+  "catalog_sha256": "c21a40450df04d67e420af351450e47d54fb14e209e3b0469f21a816429c8010",
+  "created_at": "2026-12-24T19:27:39.881Z",
+  "completed_at": "2026-12-24T19:27:40.263Z",
+  "state": "verified",
+  "targets": null,
+  "coverage": [
+    {
+      "key": "quote",
+      "status": "verified",
+      "evidence": [
+        "price_auto"
+      ],
+      "reviewed_at": "2026-12-24T19:27:40.052Z",
+      "latest_disclosure": {
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?range=1y&interval=1d&events=splits",
+        "published_at": "2026-12-24"
+      },
+      "reason": "Validated final regular-session daily OHLC data."
+    }
+  ],
+  "reads": [
+    {
+      "source_id": "price_auto",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?range=1y&interval=1d&events=splits",
+      "sha256": "2eb5bcb796991214d8f6f8b9b87550d2e06170a0801e1c5daf13f04e32fed25f",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-24T19:27:40.052Z",
+      "reviewed_at": "2026-12-24T19:27:40.052Z",
+      "status": "read"
+    }
+  ],
+  "report_bundle": [],
+  "publication_corrections": [
+    "price_auto"
+  ],
+  "technology_reviews": [],
+  "summary": "更新 MU 2026-12-24 常规收盘；财报与新闻核查时间保持不变。",
+  "result": "success",
+  "artifact_sha256": "666fb7891a9a57a922e4bab6dfe48fe32e71c78d4fa16f2140688f0dcdee3db4",
+  "ledger_sha256": "57282f802e8f608b1b04bd5a3e281ddae06081ad031d8828ef2f26498487a03d",
+  "evidence_sha256": "64bbae877970327d13e7f087d09628c753b21e1993d5df9779cb0c9eec8b2e51"
+}
