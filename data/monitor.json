@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "revision": "2026-12-24-feb7cf44b1",
-  "updated_at": "2026-12-24T01:20:49.557Z",
+  "revision": "2026-12-24-0487fb7396",
+  "updated_at": "2026-12-24T02:35:08.116Z",
   "last_successful_check_at": "2026-09-20T23:50:00Z",
   "last_attempt_at": "2026-09-20T23:50:00Z",
   "financial_period": "FY2027 Q1",
@@ -6516,6 +6516,12 @@
   ],
   "check_log": [
     {
+      "at": "2026-12-24T02:35:08.116Z",
+      "status": "failed",
+      "scope": "quote",
+      "text": "常规收盘更新未完成，保留上次行情。"
+    },
+    {
       "at": "2026-12-24T01:20:49.557Z",
       "status": "success",
       "scope": "batch",
@@ -7108,12 +7114,6 @@
       "status": "success",
       "scope": "calendar",
       "text": "新增 Alphabet 2026 Q3 已确认财报日程；其余八家公司官方日程尚未公布，保持待确认。"
-    },
-    {
-      "at": "2026-10-05T00:32:03.049Z",
-      "status": "success",
-      "scope": "industry",
-      "text": "核查范围：industry；完成 1 / 1 项。"
     }
   ],
   "guidance": [
