@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "revision": "2026-12-24-0487fb7396",
-  "updated_at": "2026-12-24T02:35:08.116Z",
+  "revision": "2026-12-24-5359a5bdb6",
+  "updated_at": "2026-12-24T07:49:24.716Z",
   "last_successful_check_at": "2026-09-20T23:50:00Z",
   "last_attempt_at": "2026-09-20T23:50:00Z",
   "financial_period": "FY2027 Q1",
@@ -15,14 +15,14 @@
     "note": "财报按新披露更新；已确认财报日程安排单公司核查，也可按需更新。行情为标注交易日收盘。"
   },
   "quote": {
-    "price": 800,
-    "previous_close": 806.3699951171875,
+    "price": 771.030029296875,
+    "previous_close": 773.9199829101562,
     "high_52w": 1213.56005859375,
     "high_52w_date": "2026-06-25",
-    "as_of": "2026-12-21T21:00:00.000Z",
+    "as_of": "2026-12-23T21:00:00.000Z",
     "session": "regular_close",
     "source_id": "price_auto",
-    "checked_at": "2026-12-22T03:19:01.766Z"
+    "checked_at": "2026-12-24T07:49:24.716Z"
   },
   "overview": {
     "fact_cards": [
@@ -1383,8 +1383,8 @@
       "short_label": "MU 历史行情",
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?range=1y&interval=1d&events=splits",
       "locator": "chart.result[0] · timestamp / indicators.quote[0].close；最近两个已完成交易日，以及近 365 天内的最高日收盘。",
-      "published_at": "2026-12-21",
-      "checked_at": "2026-12-22",
+      "published_at": "2026-12-23",
+      "checked_at": "2026-12-24",
       "type": "行情供应商结构化数据"
     },
     "index_tf_press_20261015": {
@@ -6516,6 +6516,12 @@
   ],
   "check_log": [
     {
+      "at": "2026-12-24T07:49:24.716Z",
+      "status": "success",
+      "scope": "quote",
+      "text": "更新 MU 2026-12-23 常规收盘；财报与新闻核查时间保持不变。"
+    },
+    {
       "at": "2026-12-24T02:35:08.116Z",
       "status": "failed",
       "scope": "quote",
@@ -7108,12 +7114,6 @@
       "status": "failed",
       "scope": "industry",
       "text": "补录周期趋势历史：DDR4/TLC 现货周均价（06-22 起）、南亚科月营收（2025-09 起）、韩国半导体出口（2026-07 起），并更新现货、南亚科 8 月营收与韩国出口行的读数日期。"
-    },
-    {
-      "at": "2026-10-07T17:15:26.327Z",
-      "status": "success",
-      "scope": "calendar",
-      "text": "新增 Alphabet 2026 Q3 已确认财报日程；其余八家公司官方日程尚未公布，保持待确认。"
     }
   ],
   "guidance": [
