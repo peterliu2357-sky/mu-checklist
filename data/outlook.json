@@ -73,7 +73,7 @@
     {
       "id": "demand",
       "title": "需求与订单",
-      "lead": "增长仍集中在数据中心，长约覆盖扩大；但美光称出口管制等因素已影响其需求展望，机构十二月两次下修数据中心预估。",
+      "lead": "增长仍集中在数据中心，长约覆盖扩大；但美光称出口管制等因素已影响其需求展望，机构十二月两次下修 AI 服务器预估。",
       "points": [
         {
           "text": "增长集中在数据中心：云内存 CMBU 与核心数据中心 CDBU 两个部门合计占收入 {{mu.revenue.datacenter_share}}（上季 {{mu.revenue.datacenter_share|previous}}）。CMBU 环比 {{mu.revenue.cmbu|change}}，在四个部门中最快；汽车与嵌入式 AEBU 环比 {{mu.revenue.aebu|change}}，CDBU 环比 {{mu.revenue.cdbu|change}}；手机与客户端 MCBU 最慢，环比 {{mu.revenue.mcbu|change}}，位元出货{{mu.volume.mobile_bits}}。",
@@ -234,7 +234,7 @@
       "lead": "DDR5 现货跌破十一月合同价；库存天数预警仍有效；涨价放缓，毛利率不再上升；机构预计 DRAM 2028 年转跌。",
       "points": [
         {
-          "text": "DDR5 现货已跌破十一月合同价：现货 {{mu.contract.ddr5_spot}}，十一月合同价 {{mu.contract.ddr5_contract}}；十二月的合同价尚未公布。现货跌破合同价是本站列出的较早转弱条件之一，读数与周跌幅见价格一节。",
+          "text": "DDR5 现货已跌破十一月合同价：现货 {{mu.contract.ddr5_spot}}，十一月合同价 {{mu.contract.ddr5_contract}}；十二月的合同价尚未公布。现货跌破合同价是本站列出的转弱条件之一，读数与周跌幅见价格一节。",
           "refs": [
             "mu.contract.ddr5_spot",
             "mu.contract.ddr5_contract"
@@ -369,7 +369,7 @@
       "lead": "业绩达标、长约增加，但 DDR5 现货已跌破十一月合同价，合同价预测未上修，美光称需求展望受影响，维持「待更多数据」。",
       "points": [
         {
-          "text": "判断维持「待更多数据」。上季写下的回到「整体向好」的条件，这次财报满足了其中多数：FY2027 Q1 收入高于指引上限，毛利率高于指引，战略协议与 RPO 继续增加，云厂商上一轮财报给出的 2027 年资本开支计划仍是继续增加。但这些条件要同时成立，其中一项没有满足：DRAM 合同价预测需要上修、不再预计转跌，而 TrendForce 的判断仍是「{{mu.contract.dram_outlook}}」。同时出现了新的转弱证据：美光自己称出口管制、数据中心监管与融资、消费疲软已影响需求展望；毛利率停止上升；NAND 位元出货{{mu.volume.nand_bits}}；DDR5 现货已跌破合同价（现货 {{mu.contract.ddr5_spot}}，合同价 {{mu.contract.ddr5_contract}}）；TrendForce 十二月两次下修 AI 服务器出货预估（{{mu.demand.ai_server_outlook}}）。另一面，转向「整体偏弱」的条件一项都没有出现：DRAM 售价仍在上涨（环比{{mu.asp.dram}}），收入指引 {{guidance.revenue}} 高于本季的 {{mu.revenue.total}}，云厂商自己的指引没有因需求下调；上季担心的库存天数继续上升也没有发生（本季 {{mu.inventory.days}}），产成品也没有继续快速增加（环比 {{mu.inventory.finished_goods|change}}）。会加重转弱证据、但要到下一条成立才改为「整体偏弱」的条件里，DDR5 现货跌破合同价已经出现；其余尚未出现：FY2027 Q2 库存天数回升到本季水平以上（公司预计不高于本季）或产成品继续快速增加；DRAM 售价环比涨幅收窄到接近持平；客户库存数据显示备货偏高。",
+          "text": "判断维持「待更多数据」。上季写下的回到「整体向好」的条件，这次财报满足了其中多数：FY2027 Q1 收入高于指引上限，毛利率高于指引，战略协议与 RPO 继续增加，云厂商上一轮财报给出的 2027 年资本开支计划仍是继续增加。但这些条件要同时成立，其中一项没有满足：DRAM 合同价预测需要上修、不再预计转跌，而 TrendForce 的判断仍是「{{mu.contract.dram_outlook}}」。同时出现了新的转弱证据：美光自己称出口管制、数据中心监管与融资、消费疲软已影响需求展望；毛利率停止上升；NAND 位元出货{{mu.volume.nand_bits}}；DDR5 现货已跌破十一月合同价（现货 {{mu.contract.ddr5_spot}}，十一月合同价 {{mu.contract.ddr5_contract}}）；TrendForce 十二月两次下修 AI 服务器出货预估（{{mu.demand.ai_server_outlook}}）。另一面，转向「整体偏弱」的条件一项都没有出现：DRAM 售价仍在上涨（环比{{mu.asp.dram}}），收入指引 {{guidance.revenue}} 高于本季的 {{mu.revenue.total}}，云厂商自己的指引没有因需求下调；上季担心的库存天数继续上升也没有发生（本季 {{mu.inventory.days}}），产成品也没有继续快速增加（环比 {{mu.inventory.finished_goods|change}}）。会加重转弱证据、但要到下一条成立才改为「整体偏弱」的条件里，DDR5 现货跌破合同价已经出现；其余尚未出现：FY2027 Q2 库存天数回升到本季水平以上（公司预计不高于本季）或产成品继续快速增加；DRAM 售价环比涨幅收窄到接近持平；客户库存数据显示备货偏高。",
           "refs": [
             "mu.contract.dram_outlook",
             "mu.volume.nand_bits",
@@ -532,7 +532,7 @@
       }
     ]
   },
-  "generated_at": "2026-12-24T01:20:54.748Z",
+  "generated_at": "2026-12-24T01:26:09.167Z",
   "data_revision": "2026-12-24-feb7cf44b1",
   "financial_period": "FY2027 Q1",
   "cited": {
