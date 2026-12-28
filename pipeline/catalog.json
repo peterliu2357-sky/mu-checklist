@@ -3644,6 +3644,40 @@
       "evidence_types": [
         "direct"
       ]
+    },
+    "mu.supply.hbm_share_outlook": {
+      "version": 1,
+      "active": true,
+      "required": false,
+      "supporting": false,
+      "entity": "industry",
+      "measurement": "supply",
+      "unit": "",
+      "scope": "2027 HBM 营收份额预测",
+      "accounting_basis": "as_disclosed",
+      "temporal_basis": "as_disclosed",
+      "nature": "forecast",
+      "evidence_types": [
+        "direct"
+      ]
+    },
+    "calendar.tsmc_2026_q4": {
+      "version": 1,
+      "active": true,
+      "required": false,
+      "supporting": false,
+      "entity": "tsmc",
+      "measurement": "disclosure_calendar",
+      "unit": "",
+      "scope": "calendar.tsmc_2026_q4",
+      "accounting_basis": "not_applicable",
+      "temporal_basis": "dated_disclosure",
+      "nature": "actual_or_observation",
+      "evidence_types": [
+        "direct",
+        "proxy",
+        "secondary"
+      ]
     }
   },
   "source_roles": {
@@ -4224,6 +4258,18 @@
     ],
     "ai_server_1223": [
       "mu.demand.ai_server_outlook"
+    ],
+    "tf_hbm_1224": [
+      "mu.supply.hbm_share_outlook"
+    ],
+    "calendar_tsmc_20270114": [
+      "calendar.tsmc_2026_q4"
+    ],
+    "tech_sk_hbm4e_mp": [
+      "tech.skhynix_hbm4e"
+    ],
+    "tf_bulletin_1210": [
+      "mu.demand.mobile_inventory_proxy"
     ]
   },
   "series": {
@@ -4294,7 +4340,8 @@
       "mu.demand.smartphone_shipments": 115,
       "mu.demand.pc_shipments": 115,
       "mu.contract.dram_outlook": 95,
-      "mu.demand.ai_server_outlook": 95
+      "mu.demand.ai_server_outlook": 95,
+      "mu.supply.hbm_share_outlook": 95
     }
   },
   "calculations": [
