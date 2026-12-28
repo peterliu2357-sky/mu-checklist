@@ -29831,5 +29831,368 @@
     "mode": "verified",
     "record_hash": "9bd6b9c22e52a3e6b7759e769d7649dbda01f77065293745dcecc1b2e02934ac",
     "id": "e-b8ec11405ea5a3a7c398d6314486b2053a4e200fb7c0c27acad3a2fe2fa05945"
+  },
+  "e-597fba6b78291884e18bf28d52fc0f376aaa90bc4c55db5dfc6d654ff7fc4a1f": {
+    "measurement": "contract",
+    "unit": "USD",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "DDR4 1Gx8 3200 现货",
+    "values": {
+      "current": 38.56,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 38.56,
+        "scale": 1,
+        "source_unit": "US$",
+        "period": "this week (December 22)",
+        "locator": "DRAM Spot Price paragraph · average spot price of mainstream chips (DDR4 1Gx8 3200MT/s)",
+        "source_id": "spot"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-28T01:13:04.848Z"
+    },
+    "documents": [
+      {
+        "source_id": "spot",
+        "url": "https://www.trendforce.com/news/2026/12/23/insights-memory-spot-price-update-dram-selling-pressure-mounts-as-ddr5-2gx8-prices-slide-16-since-early-december/",
+        "sha256": "81cc5583da51a9626718d398bf01d57bdc15ce53ac95023322ae38802360272a",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-28T01:12:14.099Z",
+        "reviewed_at": "2026-12-28T01:12:14.099Z",
+        "status": "read",
+        "locator": "NAND Flash Spot Price paragraph",
+        "excerpt": "The spot market shows signs of bottoming after earlier panic selling. 512Gb wafer prices have fallen from a high of US$22 to around US$9. Sellers have become more firm on pricing, recognizing that further cuts have not generated orders. However, buyers’ bids remain below sellers’ minimum acceptable levels. Combined with unclear inventory destocking progress and ongoing funding pressure at module houses, actual transaction volume remains weak. Spot prices of 512Gb TLC wafers dropped by 1.48% this week (December 21), with average quotations arriving at US$9.236."
+      },
+      {
+        "source_id": "dram_spot",
+        "url": "https://www.dramexchange.com/",
+        "sha256": "1fba16d91d96ea5032400d6101c313cb34d6a9c71479f0c78f3e9b1cba31e5df",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-28T01:12:15.917Z",
+        "reviewed_at": "2026-12-28T01:12:15.917Z",
+        "status": "read",
+        "locator": "DRAM Spot Price · Last Update: Dec.24 2026 18:10 (GMT+8) · DDR4 8Gb (1Gx8) 3200 · Session Average / Session Change",
+        "excerpt": "DDR4 8Gb (1Gx8) 3200 60.00 23.50 60.00 23.50 38.100 -0.52 %"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "d370a0dbb7754ddf04f4dc561309350c363f22ea7bdba1f401f5c78f20b100d9",
+    "id": "e-597fba6b78291884e18bf28d52fc0f376aaa90bc4c55db5dfc6d654ff7fc4a1f"
+  },
+  "e-0071b05d5d9d3ddab9c6413ede1cf3186950c5f0ce8cf7a124e6c4a225dd3f1c": {
+    "measurement": "contract",
+    "unit": "USD",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "DDR5 16Gb (2Gx8) 4800/5600 现货",
+    "values": {
+      "current": 49.167,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 49.167,
+        "scale": 1,
+        "source_unit": "USD",
+        "period": "Dec.24 2026 18:10 (GMT+8)",
+        "locator": "DRAM Spot Price · DDR5 16Gb (2Gx8) 4800/5600 · Session Average",
+        "source_id": "dram_spot"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-28T01:13:04.848Z"
+    },
+    "documents": [
+      {
+        "source_id": "dram_spot",
+        "url": "https://www.dramexchange.com/",
+        "sha256": "1fba16d91d96ea5032400d6101c313cb34d6a9c71479f0c78f3e9b1cba31e5df",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-28T01:12:15.917Z",
+        "reviewed_at": "2026-12-28T01:12:15.917Z",
+        "status": "read",
+        "locator": "DRAM Spot Price · Last Update: Dec.24 2026 18:10 (GMT+8)",
+        "excerpt": "DDR5 16Gb (2Gx8) 4800/5600 62.00 34.50 62.00 34.50 49.167 -0.67 %"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "75f7d4c0c1ee00675202467a82fc1f838d13672293732bc8eddbf5f6b758ff08",
+    "id": "e-0071b05d5d9d3ddab9c6413ede1cf3186950c5f0ce8cf7a124e6c4a225dd3f1c"
+  },
+  "e-1b6fc8134600b65a23f56e0bc5555593d07ac47a43ba0e0f5dc8d08025e4cf8c": {
+    "measurement": "supply",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "2027 HBM 营收份额预测",
+    "values": {
+      "current": "2027 年：三星 40%、SK 海力士 32%、美光 23%",
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-28T01:13:04.848Z"
+    },
+    "documents": [
+      {
+        "source_id": "tf_hbm_1224",
+        "url": "https://www.trendforce.com/presscenter/news/20261224-13372.html",
+        "sha256": "145cf7338e8b3439ce90f82159343a7ce4eeee83968f1cd1db0b95748b6a93d3",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-28T01:12:12.542Z",
+        "reviewed_at": "2026-12-28T01:12:12.542Z",
+        "status": "read",
+        "locator": "Press release 2026-12-24: lead paragraph and the Samsung, SK hynix and Micron paragraphs",
+        "excerpt": "differences in customer mix and contract pricing strategies are expected to reshape HBM market share by revenue in 2027. [...] Samsung is poised to overtake SK hynix and reclaim its position as the world’s largest HBM supplier by revenue. [...] relatively tight HBM supply in 2027, coupled with Samsung’s improved product competitiveness, is expected to strengthen the company’s pricing power. Samsung is projected to achieve the strongest HBM revenue growth among the three major suppliers, driven by higher shipment volumes and selling prices, with its revenue share rising significantly from 34% in 2026 to 40% in 2027. [...] SK hynix’s long-standing strategic partnership and supply arrangements with NVIDIA have resulted in slightly lower HBM4 pricing compared with other suppliers. Given NVIDIA’s substantial share of the company’s overall HBM shipments, growth in its blended HBM contract prices is expected to be constrained. Consequently, SK hynix is projected to record relatively modest HBM revenue growth compared with its peers in 2027, with its revenue share declining from 45% in 2026 to 32% in 2027. Micron’s HBM business is expected to maintain steady growth in 2027, supported by demand from both NVIDIA and AI ASIC customers. Like Samsung’s, Micron’s overall price quotes are at the higher end of the market range, which should further bolster its revenue performance. Its HBM revenue share is projected to edge up from 21% in 2026 to 23% in 2027."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "7160311a2577249bd37620415d39ea307b7977dc38821e7a2f234fcded3763e3",
+    "id": "e-1b6fc8134600b65a23f56e0bc5555593d07ac47a43ba0e0f5dc8d08025e4cf8c"
+  },
+  "e-21146f67ff663f20afd10567d3cf4043e771734e48e9ae300d0ac0ee7c3418b5": {
+    "measurement": "end_consumption_proxy",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "手机客户库存 / 提前采购",
+    "values": {
+      "current": "中国品牌内存库存偏高，明显放缓采购、优先消耗现有库存",
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-28T01:13:04.848Z"
+    },
+    "documents": [
+      {
+        "source_id": "mobile_inventory",
+        "url": "https://www.trendforce.com/research/download/RP261224SH",
+        "sha256": "9b8954e4e3f6336ef77ea8a2b48444847c276605a1d35810481171b8c062e053",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-28T01:12:07.347Z",
+        "reviewed_at": "2026-12-28T01:12:07.347Z",
+        "status": "read",
+        "locator": "Smartphone Market Bulletin - Dec. 24, 2026 · public summary and Key Highlights",
+        "excerpt": "Smartphone production will remain weak in 2027, weighed down by carried-over device inventory and higher retail prices. Brands are prioritizing destocking, leaving memory quotes firm but trading thin, while entry-level models turn to reballed parts to cut costs. LPDRAM contract prices will keep rising early in the year, with a possible reversal in the second half, whereas NAND Flash has entered a downtrend earlier. Key Highlights High retail prices are weakening consumers' willingness to upgrade. Smartphone production will remain weak in 2027, though essential replacement demand persists. Surging LPDRAM contract prices are pushing low-margin entry-level models to adopt reballed parts to cut costs. Chinese brands hold high memory inventories and have markedly slowed procurement, prioritizing the use of existing stock. LPDRAM contract prices will keep rising in early 2027, with a reversal possible in the second half. NAND Flash prices will fall from the start of the year, as supplier capacity expansion outpaces demand."
+      },
+      {
+        "source_id": "tf_bulletin_1210",
+        "url": "https://www.trendforce.com/research/download/RP261210LZ",
+        "sha256": "aed6e7011d90db3c35d34bcd4b2350774a1a8a112f4b38f84614d18a2e462c44",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-28T01:12:07.608Z",
+        "reviewed_at": "2026-12-28T01:12:07.608Z",
+        "status": "read",
+        "locator": "Smartphone Market Bulletin - Dec. 10, 2026 · 公开摘要与 Key Highlights",
+        "excerpt": "Flat LPDRAM pricing is only a year-end truce. With Chinese brands holding costly inventory and consumers turning cautious, smartphone output next year may slip below a key threshold and enter slower growth. Still, essential demand and on-device AI should prevent a freefall. Key Highlights LPDRAM contract prices flatten as a temporary truce, not a reversal Chinese brands' high-cost inventory weighs on end pricing and sales Smartphone output may fall below a key threshold, signaling slower growth Essential demand and on-device AI trends limit the downside"
+      },
+      {
+        "source_id": "tf_mobile_dram_1203",
+        "url": "https://www.trendforce.com/research/download/RP261203JA",
+        "sha256": "44891a4f1159fda559b57c17d85acdca3db47e6011ac3e285b5759fe70b25e67",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-28T01:12:14.357Z",
+        "reviewed_at": "2026-12-28T01:12:14.357Z",
+        "status": "read",
+        "locator": "Mobile DRAM Industry Analysis－4Q26 · Key Highlights",
+        "excerpt": "High memory prices are weighing on smartphone production, so the peak season has underperformed. The Android camp may face stronger headwinds in 2027. Mobile DRAM contract price increases are narrowing, and revenue growth momentum is slowing. End-market demand froze at year-end, and the market has become one with prices but no buyers. AI servers crowding out production capacity drove this memory price supercycle. However, tighter US chip export controls on China and stricter cash-flow management among Chinese CSPs are starting to loosen the rally. Brands are cutting production of entry-level models, and reballed parts are displacing demand for new, genuine components. As a result, LPDDR4X inventory is rising at CXMT and SK hynix. LPDDR4X and NAND Flash may enter a price decline earlier than expected in 2027, with NAND Flash turning before DRAM. Prices should hold up better for suppliers focused on HBM and US CSP customers."
+      },
+      {
+        "source_id": "tf_outlook_1130",
+        "url": "https://www.trendforce.com/research/download/RP261130QQ",
+        "sha256": "b1705c53c667caf2eb2ca2161f80eede5a9e41e8a3a21fa46b76a3ac16478ddc",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-28T01:12:14.612Z",
+        "reviewed_at": "2026-12-28T01:12:14.612Z",
+        "status": "read",
+        "locator": "Smartphone Outlook: Memory Costs Cloud 2027 · Key Highlights",
+        "excerpt": "Key Highlights 3Q 2026: Low-cost memory inventory has run out and contract prices keep rising, so production fell both quarter-on-quarter and year-on-year. Early buying ahead of 2027 price hikes lifted output above forecasts. Apple: New launches made Apple the global leader, and its fourth quarter will be its peak of the year. Price hikes to cover costs will still weigh on sales. Samsung: Flagship stock-building has ended and foldables add little volume. Samsung will cut production further to control inventory. Chinese brands: Xiaomi, OPPO, Vivo and Honor put profit first and will cut fourth-quarter production across the board. Huawei's push for share is squeezing them. Price-sensitive brands: Transsion saw the steepest decline, and Lenovo's sales fell after it raised prices. Huawei: Price increases to protect profit hurt its sales."
+      },
+      {
+        "source_id": "tf_bulletin_1126",
+        "url": "https://www.trendforce.com/research/download/RP261126FW",
+        "sha256": "a6cef7b7f6dbe017ebb29909760f1fcd125d808cd1034513dd3fd326a01fcc46",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-28T01:12:14.870Z",
+        "reviewed_at": "2026-12-28T01:12:14.870Z",
+        "status": "read",
+        "locator": "Smartphone Market Bulletin - Nov. 26, 2026 · Key Highlights",
+        "excerpt": "Tighter US export controls and stricter cash-flow management among Chinese CSPs may lead to downward revisions in next year's server procurement, weighing on DRAM and NAND Flash demand. Elevated smartphone and PC inventories, coupled with high retail prices, are causing selling pressure to surface first at CXMT and YMTC. With YMTC leading in capacity expansion, NAND Flash prices are set to fall ahead of DRAM, and YMTC has already signaled room for price negotiation. Production cuts for low-end smartphones, along with competition from reballed parts, are driving up LPDDR4X inventory at CXMT and SK hynix. CXMT must realign its product mix and expansion pace; SK hynix is more resilient thanks to its diverse customer base; YMTC will slow, but not halt, its capacity expansion. Suppliers focused on HBM and US CSPs should see firmer price support, while policy moves by the new US Congress remain a key variable."
+      },
+      {
+        "source_id": "tf_smartphone_1217",
+        "url": "https://www.trendforce.com/presscenter/news/20261217-13359.html",
+        "sha256": "e748b26e65a783fb488a99360d2493087f008a185dfae47e59c5653e031191d5",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-28T01:12:15.133Z",
+        "reviewed_at": "2026-12-28T01:12:15.133Z",
+        "status": "read",
+        "locator": "新闻稿正文第一至三段",
+        "excerpt": "TrendForce’s latest smartphone industry research indicates that low-cost memory inventories were largely depleted in the third quarter of 2026, while memory contract prices continued to climb. Against this backdrop, global smartphone production fell to 263 million units, down approximately 4.5% QoQ and 19.9% YoY, reflecting an unusually weak peak season. The downward quarterly trend remains unchanged, despite Apple’s new iPhone models helping support fourth-quarter production. Full-year smartphone production is projected to reach 1.06 to 1.08 billion units in 2026. Looking ahead to 2027, the effects of consumers bringing forward smartphone purchases, coupled with potentially sustained DRAM price increases throughout the first half of the year, are expected to place upward pressure on smartphone prices across all segments. Some budget-conscious consumers may consequently turn to the secondhand market or extend their replacement cycles, adding to the structural challenges facing the smartphone market in 2027."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "9facde6e159c34db7ce16985e8eeabeb92cc022c5db6d22c312d9edfe05e61c9",
+    "id": "e-21146f67ff663f20afd10567d3cf4043e771734e48e9ae300d0ac0ee7c3418b5"
+  },
+  "e-6d8d3be82f89d07d931dda55bc1b25af50eb1ac7555bb044a479d53d3dcfc5b3": {
+    "measurement": "disclosure_calendar",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "dated_disclosure",
+    "accounting_basis": "not_applicable",
+    "scope": "calendar.tsmc_2026_q4",
+    "values": {
+      "current": null,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-28T01:13:04.848Z"
+    },
+    "documents": [
+      {
+        "source_id": "calendar_tsmc_20270114",
+        "url": "https://investor.tsmc.com/english/financial-calendar",
+        "sha256": "048ac06db5ee9a9d6a515ad97090c879525a6638cbb3730759387b70c6a892d3",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-28T01:12:13.822Z",
+        "reviewed_at": "2026-12-28T01:12:13.822Z",
+        "status": "read",
+        "locator": "Financial Calendar · Upcoming Events",
+        "excerpt": "January 14, 2027 (Thu) 2027-01-14 14:00:00 2027-01-14 15:30:00 TSMC 4Q'26 Results - Earnings Conference and Conference Call Mandarin Oriental, Taipei, B2 The Mandarin Ballroom (No. 158 Dunhua North Road, 10548 Taipei, Taiwan) Asia/Taipei"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "789a6b0c63b70d11049a9c54f72a6737c018a3228945cfe8de0a996499b25892",
+    "id": "e-6d8d3be82f89d07d931dda55bc1b25af50eb1ac7555bb044a479d53d3dcfc5b3"
+  },
+  "e-33d23de21379398db0f6273b0d7307cb7eaca08a51081c907109a40e920f6ba9": {
+    "measurement": "technology_product",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "dated_disclosure",
+    "accounting_basis": "not_applicable",
+    "scope": "skhynix_hbm4e",
+    "values": {
+      "current": null,
+      "previous": null,
+      "value": null,
+      "summary": "8层 32GB 版本完成开发并开始量产，量产规格产品供多家客户验证；12层 48GB 版本六月已送样。"
+    },
+    "raw_inputs": [
+      {
+        "field": "facts.capacity.value",
+        "value": 32,
+        "scale": 1,
+        "source_unit": "GB",
+        "period": "2026-12-27",
+        "locator": "8-High 32 gigabyte (GB) HBM4E",
+        "source_id": "tech_sk_hbm4e_mp"
+      },
+      {
+        "field": "facts.stack.value",
+        "value": 8,
+        "scale": 1,
+        "source_unit": "layers",
+        "period": "2026-12-27",
+        "locator": "8-High HBM4E · vertically stacks eight 32 gigabit (Gb) DRAM dies",
+        "source_id": "tech_sk_hbm4e_mp"
+      },
+      {
+        "field": "facts.speed.value",
+        "value": 16,
+        "scale": 1,
+        "source_unit": "Gbps",
+        "period": "2026-12-27",
+        "locator": "speeds of over 16Gbps per pin",
+        "source_id": "tech_sk_hbm4e_mp"
+      },
+      {
+        "field": "facts.power_change.value",
+        "value": 20,
+        "scale": 1,
+        "source_unit": "pct",
+        "period": "2026-12-27",
+        "locator": "over 20% better power efficiency · over previous-generation HBM4",
+        "source_id": "tech_sk_hbm4e_mp"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-28T01:13:04.848Z"
+    },
+    "documents": [
+      {
+        "source_id": "tech_sk_hbm4e_mp",
+        "url": "https://news.skhynix.com/en/mass-production-hbm4e/",
+        "sha256": "34868d06593b69dfcdb0314e9f6574d9bd5f69b86e11f46c3ff8aea9a23da7e7",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-28T01:12:12.810Z",
+        "reviewed_at": "2026-12-28T01:12:12.810Z",
+        "status": "read",
+        "locator": "Press release, Seoul, December 27, 2026 · body",
+        "excerpt": "SK hynix Inc. announced today that it has completed the development of ‘HBM4E,’ its next-generation, ultra-high-performance DRAM for AI, and has started mass production. “By starting mass production early, we can supply production-grade units for qualification to multiple global customers and accelerate system-level optimization tailored to their needs,” [...] This mass production rollout features the 8-High HBM4E. As AI infrastructure evolves, customer requirements for HBM capacity and layer counts are shifting toward the 8-High 32 gigabyte (GB) HBM4E, which vertically stacks eight 32 gigabit (Gb) DRAM dies. [...] While SK hynix began sampling 12-High 48GB HBM4E in June to stay aligned with customer roadmaps, it simultaneously prepared the 8-High version [...] The product delivers a step-change improvement in both performance and power efficiency over previous-generation HBM4. With industry-leading data processing speeds of over 16Gbps per pin and over 20% better power efficiency [...] HBM4E integrates 32Gb DRAM dies built on SK hynix’s sixth-generation 10nm-class (1c) process, a 12nm base die, and its Advanced MR-MUF packaging technology. [...] the company plans to scale volume of HBM4E in line with future customer demand. Alongside expanding supply of Standard HBM4E across 8-High and 12-High configurations, SK hynix will work closely with key customers to develop Custom HBM"
+      },
+      {
+        "source_id": "tech_sk_hbm4e",
+        "url": "https://news.skhynix.com/en/sk-hynix-ships-samples-of-12-layer-next-gen-hbm4e-2/",
+        "sha256": "4c95c287610814038804ca0bc41b2b96f4569c88824d4ac7557ad36ac6247bd3",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-28T01:12:15.403Z",
+        "reviewed_at": "2026-12-28T01:12:15.403Z",
+        "status": "read",
+        "locator": "正文：12层48GB、16Gbps、Advanced MR-MUF、能效及热阻",
+        "excerpt": "48GB"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "d736af6580f992e18ba20ab1444a0d7bc88691b31d0d7064d7451350a60a9875",
+    "id": "e-33d23de21379398db0f6273b0d7307cb7eaca08a51081c907109a40e920f6ba9"
   }
 }

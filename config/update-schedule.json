@@ -31,8 +31,14 @@
     "completion_grace_minutes": 1080
   },
   "earnings": {
-    "enabled": false,
-    "run_at": null,
-    "events": []
+    "enabled": true,
+    "run_at": "2027-01-15T06:00:00Z",
+    "events": [
+      {
+        "id": "tsmc_2026_q4",
+        "company_id": "tsmc",
+        "review_after": "2027-01-15T06:00:00Z"
+      }
+    ]
   }
 }
