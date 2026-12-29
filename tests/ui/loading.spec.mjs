@@ -42,10 +42,13 @@ test('late records do not move a reader who has scrolled',async({page})=>{
   // A metric address scrolls to its card, so following it again would move the reader.
   await page.goto('/#cash');
   await expect(page.locator('#panel-business')).toBeVisible();
-  await page.evaluate(()=>window.scrollTo(0,1500));
+  await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBeGreaterThan(2000);
+  await page.evaluate(()=>window.scrollTo({top:1500,behavior:'instant'}));
   await expect.poll(()=>typeof deliver).toBe('function');
   const settled=page.waitForResponse('**/data/monitor.json?*');deliver();await settled;
-  await expect(page.locator('#loading')).toBeHidden();
+  // Long enough for a scroll to the card to have carried the reader away.
+  await page.waitForTimeout(700);
+  expect(await page.evaluate(()=>window.scrollY)).toBe(1500);
   // The late records were drawn all the same.
   await page.locator('.nav button[data-panel="overview"]').click();await page.locator('[data-overview-view="data"]').click();
   await expect(page.locator('#overview-data .section-intro')).toContainText('2026-12-18');
