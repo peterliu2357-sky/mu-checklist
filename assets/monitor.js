@@ -341,9 +341,15 @@
     if(!mine)return false;
     try{const live=await read('release.json');return RELEASE_KEYS.every(key=>mine[key]&&mine[key]===live[key]);}catch{return false;}
   }
-  async function load(refresh=false) {
+  // One load at a time: a refresh asked for while the first check is still out waits for its answer.
+  let loading=Promise.resolve();
+  const load=(refresh=false)=>{
+    if(refresh)document.getElementById('refresh-state').textContent='正在载入已发布的记录…';
+    return loading=loading.then(()=>loadOnce(refresh));
+  };
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  async function loadOnce(refresh) {
     const feedback=document.getElementById('refresh-state');
-    if(refresh&&feedback) feedback.textContent='正在载入已发布的记录…';
     let restingScroll=null;
     if(!refresh&&!data&&showEmbedded()) {
       unconfirmed=true;navigateHash();restingScroll=window.scrollY;
@@ -354,15 +360,24 @@
       if(documentResult.status!=='fulfilled')throw documentResult.reason;
       const next=documentResult.value;
       if(!validate(next)) throw new Error('Invalid data');
-      data=next;outlook=outlookResult.status==='fulfilled'?outlookResult.value:outlook||embedded('fallback-outlook');updateStatus=statusResult.status==='fulfilled'&&updateTimes.matches(next,statusResult.value)?statusResult.value:null;savedData=false;unconfirmed=false;
+      const nextOutlook=outlookResult.status==='fulfilled'?outlookResult.value:outlook||embedded('fallback-outlook'),nextStatus=statusResult.status==='fulfilled'&&updateTimes.matches(next,statusResult.value)?statusResult.value:null;
+      // The release check failed but the download matches what is drawn: leave the page, and whatever the reader opened, as it is.
+      const drawn=unconfirmed&&!savedData&&same(next,data)&&same(nextOutlook,outlook)&&same(nextStatus,updateStatus);
+      data=next;outlook=nextOutlook;updateStatus=nextStatus;savedData=false;unconfirmed=false;
+      if(drawn)return;
       render();
       // Follow the address only if the reader has not moved since the embedded records were drawn.
       if(!refresh&&(restingScroll===null||window.scrollY===restingScroll))navigateHash();
       if(refresh) document.getElementById('refresh-state').textContent=`已载入 ${checkDate(data.updated_at,true)} 发布的记录${updateStatus?'。':'；更新时间记录暂不可用。'}`;
     } catch(error) {
       savedData=true;
-      if(!data) {data=JSON.parse(document.getElementById('fallback-data').textContent);outlook=embedded('fallback-outlook');const fallback=embedded('fallback-update-status');updateStatus=updateTimes.matches(data,fallback)?fallback:null;render(true);navigateHash();}
-      else if(unconfirmed) {renderUpdatePanel();document.getElementById('freshness').innerHTML=`<div class="banner" role="status">${esc(savedNotice())}</div>`;}
+      if(!data) {
+        // Only an unbuilt page, or one whose embedded records cannot be drawn, gets here.
+        const saved=embedded('fallback-data');
+        if(!saved){document.getElementById('loading').textContent='数据载入失败，请稍后刷新。';return;}
+        data=saved;outlook=embedded('fallback-outlook');const fallback=embedded('fallback-update-status');updateStatus=updateTimes.matches(data,fallback)?fallback:null;render(true);navigateHash();
+      }
+      else if(unconfirmed) {renderUpdatePanel();document.getElementById('freshness').innerHTML=`<div class="banner" role="status">${esc(savedNotice())}</div>`;if(refresh&&feedback)feedback.textContent='载入失败，请稍后重试。';}
       else {renderUpdatePanel();document.getElementById('freshness').innerHTML=`<div class="banner" role="alert">最新记录载入失败，保留 ${checkDate(data.updated_at,true)} 的资料。</div>`;if(feedback)feedback.textContent='载入失败，请稍后重试。';}
     }
   }

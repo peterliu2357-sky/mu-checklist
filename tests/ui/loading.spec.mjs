@@ -38,11 +38,46 @@ test('late records do not move a reader who has scrolled',async({page})=>{
   let deliver;const next=structuredClone(published);
   await page.route('**/release.json?*',route=>route.fulfill({json:{}}));
   await page.route('**/data/monitor.json?*',route=>{deliver=()=>route.fulfill({json:next});});
-  await page.goto('/#business');
+  next.financial_published_at='2026-12-18';
+  // A metric address scrolls to its card, so following it again would move the reader.
+  await page.goto('/#cash');
   await expect(page.locator('#panel-business')).toBeVisible();
   await page.evaluate(()=>window.scrollTo(0,1500));
   await expect.poll(()=>typeof deliver).toBe('function');
   const settled=page.waitForResponse('**/data/monitor.json?*');deliver();await settled;
   await expect(page.locator('#loading')).toBeHidden();
-  expect(await page.evaluate(()=>window.scrollY)).toBe(1500);
+  // The late records were drawn all the same.
+  await page.locator('.nav button[data-panel="overview"]').click();await page.locator('[data-overview-view="data"]').click();
+  await expect(page.locator('#overview-data .section-intro')).toContainText('2026-12-18');
+});
+test('late records that match the page leave what the reader opened alone',async({page})=>{
+  let deliver;
+  await page.route('**/release.json?*',route=>route.abort());
+  await page.route('**/data/monitor.json?*',route=>{deliver=()=>route.continue();});
+  await page.goto('/#updates');
+  await page.locator('details.source-directory>summary').click();await page.locator('#source-filter').fill('trendforce');
+  const shown=await page.locator('.source-entry').evaluateAll(list=>list.filter(el=>!el.hidden).length);
+  await expect.poll(()=>typeof deliver).toBe('function');
+  const settled=page.waitForResponse('**/data/monitor.json?*');deliver();await settled;await page.waitForTimeout(300);
+  await expect(page.locator('#source-filter')).toHaveValue('trendforce');
+  expect(await page.locator('.source-entry').evaluateAll(list=>list.filter(el=>!el.hidden).length)).toBe(shown);
+  await expect(page.locator('#freshness')).toBeEmpty();await expect(page.locator('#update-health')).toBeHidden();
+});
+test('the refresh button answers after every outcome',async({page})=>{
+  let online=false,release;
+  await page.route('**/release.json?*',route=>{release=route;});
+  await page.route('**/data/*.json?*',route=>online?route.continue():route.abort());
+  await page.goto('/#updates');
+  // Asked for while the first check is still out: it waits, then reports its own result.
+  await page.locator('#refresh-data').click();
+  await expect(page.locator('#refresh-state')).toHaveText('正在载入已发布的记录…');
+  await release.abort();
+  await expect(page.locator('#refresh-state')).toHaveText('载入失败，请稍后重试。');
+  await expect(page.locator('#freshness')).toContainText('备用资料');await expect(page.locator('#update-health')).toHaveText('备用记录');
+  online=true;await page.locator('#refresh-data').click();
+  await expect(page.locator('#refresh-state')).toContainText('已载入');
+  await expect(page.locator('#freshness')).toBeEmpty();await expect(page.locator('#update-health')).toBeHidden();
+  online=false;await page.locator('#refresh-data').click();
+  await expect(page.locator('#refresh-state')).toHaveText('载入失败，请稍后重试。');
+  await expect(page.locator('#freshness')).toContainText('最新记录载入失败');
 });

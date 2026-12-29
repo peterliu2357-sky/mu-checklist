@@ -256,6 +256,8 @@
 .section-heading.stacked{flex-wrap:wrap;gap:4px 15px}
 .section-heading.stacked h2{white-space:nowrap}
 details.source-directory>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:13px;color:var(--green)}
+details.source-directory>summary::before{content:'▸';margin-right:6px}
+details.source-directory[open]>summary::before{content:'▾'}
 .source-filter{width:100%;min-height:44px;margin:4px 0 6px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;font-size:16px}
 .source-count{font-size:11px;color:var(--muted);min-height:16px}
 .source-entry[hidden]{display:none}
