@@ -343,12 +343,17 @@
   }
   // One load at a time: a refresh asked for while the first check is still out waits for its answer.
   let loading=Promise.resolve();
+  const refreshing=refresh=>{const state=refresh&&document.getElementById('refresh-state');if(state)state.textContent='正在载入已发布的记录…';};
   const load=(refresh=false)=>{
-    if(refresh)document.getElementById('refresh-state').textContent='正在载入已发布的记录…';
-    return loading=loading.then(()=>loadOnce(refresh));
+    const run=()=>loadOnce(refresh);
+    refreshing(refresh);
+    // A load that throws must not stop the ones queued after it.
+    return loading=loading.then(run,run);
   };
   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   async function loadOnce(refresh) {
+    // An earlier load may have redrawn the panel since the button was pressed.
+    refreshing(refresh);
     const feedback=document.getElementById('refresh-state');
     let restingScroll=null;
     if(!refresh&&!data&&showEmbedded()) {
@@ -360,9 +365,9 @@
       if(documentResult.status!=='fulfilled')throw documentResult.reason;
       const next=documentResult.value;
       if(!validate(next)) throw new Error('Invalid data');
-      const nextOutlook=outlookResult.status==='fulfilled'?outlookResult.value:outlook||embedded('fallback-outlook'),nextStatus=statusResult.status==='fulfilled'&&updateTimes.matches(next,statusResult.value)?statusResult.value:null;
+      const nextOutlook=outlookResult.status==='fulfilled'?outlookResult.value:outlook||embedded('fallback-outlook'),sameData=same(next,data),nextStatus=statusResult.status==='fulfilled'&&updateTimes.matches(next,statusResult.value)?statusResult.value:sameData?updateStatus:null;
       // The release check failed but the download matches what is drawn: leave the page, and whatever the reader opened, as it is.
-      const drawn=unconfirmed&&!savedData&&same(next,data)&&same(nextOutlook,outlook)&&same(nextStatus,updateStatus);
+      const drawn=unconfirmed&&!savedData&&sameData&&same(nextOutlook,outlook)&&same(nextStatus,updateStatus);
       data=next;outlook=nextOutlook;updateStatus=nextStatus;savedData=false;unconfirmed=false;
       if(drawn)return;
       render();

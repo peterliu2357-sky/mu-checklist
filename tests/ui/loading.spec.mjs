@@ -18,7 +18,7 @@ test('records appear before the release check answers',async({page})=>{
   await page.goto('/#industry');
   await expect(page.locator('#panel-industry')).toBeVisible();await expect(page.locator('#cycle-price')).toBeVisible();
   await expect(page.locator('#freshness')).toBeEmpty();
-  answer();
+  await answer();
 });
 test('a newer published release replaces the embedded records',async({page})=>{
   const next=structuredClone(fixture);
@@ -72,8 +72,10 @@ test('the refresh button answers after every outcome',async({page})=>{
   await page.route('**/data/*.json?*',route=>online?route.continue():route.abort());
   await page.goto('/#updates');
   // Asked for while the first check is still out: it waits, then reports its own result.
+  const early=dataRequests(page);
   await page.locator('#refresh-data').click();
   await expect(page.locator('#refresh-state')).toHaveText('正在载入已发布的记录…');
+  await page.waitForTimeout(300);expect(early).toEqual([]);
   await release.abort();
   await expect(page.locator('#refresh-state')).toHaveText('载入失败，请稍后重试。');
   await expect(page.locator('#freshness')).toContainText('备用资料');await expect(page.locator('#update-health')).toHaveText('备用记录');
