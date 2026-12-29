@@ -1,8 +1,8 @@
 /* Formatting, source links and the row and card pieces every panel shares. */
 (function () {
   'use strict';
-  const {rowChange,freshness,guidanceActuals,guidanceComparison,partnerValue,partnerChange,groupTotal,capexGuidance,cycleSignals,ruleText,cyclePriceNote,priceVsHigh,spotPremiums,datedRatio,makerLines,wordedTrend,inventoryRatio,cycleLayout,companyOutlook,isCompanyRow,provenance,partnerUnits}=globalThis.MonitorCore;
-  const technology=globalThis.TechnologyUI,series=globalThis.MonitorSeries,fresh=globalThis.MonitorFreshness;
+  const {rowChange,freshness,priceVsHigh,wordedTrend,provenance}=globalThis.MonitorCore;
+  const series=globalThis.MonitorSeries,fresh=globalThis.MonitorFreshness;
   const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const num = (value,digits=2) => Number(value).toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits});
   function date(value,detailed=false) {

@@ -1,12 +1,11 @@
 /* 更新: check status, evidence marks, sources and logs. */
 (function () {
   'use strict';
-  const {rowChange,freshness,guidanceActuals,guidanceComparison,partnerValue,partnerChange,groupTotal,capexGuidance,cycleSignals,ruleText,cyclePriceNote,priceVsHigh,spotPremiums,datedRatio,makerLines,wordedTrend,inventoryRatio,cycleLayout,companyOutlook,isCompanyRow,provenance,partnerUnits}=globalThis.MonitorCore;
-  const updateCore=globalThis.MonitorUpdates,technology=globalThis.TechnologyUI,agent=globalThis.MonitorOutlook,series=globalThis.MonitorSeries,fresh=globalThis.MonitorFreshness;
+  const {provenance}=globalThis.MonitorCore;
   const views=globalThis.MonitorViews,{esc,num,date,checkDate}=views.text;
   views.updates=(state,ui)=>{
-    const {data,outlook,updateStatus}=state;
-    const {sourceLink,formatted,unitName,numberLine,tags,evidence,rowBasis,metricCard,sparkline,trendPoints,jumps,highLine,quoteLine,interpretation}=ui;
+    const {data}=state;
+    const {sourceLink,evidence}=ui;
     function updates() {
       return [
         `<section class="card update-status"><div class="line"><span>最近全量原文核查</span><strong>${checkDate(data.last_successful_check_at,true)}</strong></div>`,

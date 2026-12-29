@@ -1,12 +1,12 @@
 /* 周期: the agent's cycle read, the back-tested signals, then price, supply and demand. */
 (function () {
   'use strict';
-  const {rowChange,freshness,guidanceActuals,guidanceComparison,partnerValue,partnerChange,groupTotal,capexGuidance,cycleSignals,ruleText,cyclePriceNote,priceVsHigh,spotPremiums,datedRatio,makerLines,wordedTrend,inventoryRatio,cycleLayout,companyOutlook,isCompanyRow,provenance,partnerUnits}=globalThis.MonitorCore;
-  const updateCore=globalThis.MonitorUpdates,technology=globalThis.TechnologyUI,agent=globalThis.MonitorOutlook,series=globalThis.MonitorSeries,fresh=globalThis.MonitorFreshness;
+  const {rowChange,partnerValue,groupTotal,capexGuidance,cycleSignals,ruleText,cyclePriceNote,spotPremiums,datedRatio,makerLines,inventoryRatio,cycleLayout,isCompanyRow,provenance,partnerUnits}=globalThis.MonitorCore;
+  const technology=globalThis.TechnologyUI,agent=globalThis.MonitorOutlook,series=globalThis.MonitorSeries;
   const views=globalThis.MonitorViews,{esc,num,date,checkDate}=views.text;
   views.cycle=(state,ui)=>{
-    const {data,outlook,updateStatus}=state;
-    const {sourceLink,formatted,unitName,numberLine,tags,evidence,rowBasis,metricCard,sparkline,trendPoints,jumps,highLine,quoteLine,interpretation}=ui;
+    const {data,outlook}=state;
+    const {formatted,unitName,tags,metricCard,sparkline,trendPoints,jumps,highLine}=ui;
     function groupCapex(group) {
       const companies=data.ecosystem.companies.filter(c=>c.group===group.id),total=companies.length>1?groupTotal(companies,'capex'):null;
       if(!total) return '';

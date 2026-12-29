@@ -1,12 +1,11 @@
 /* 产业链: one card per company, grouped. */
 (function () {
   'use strict';
-  const {rowChange,freshness,guidanceActuals,guidanceComparison,partnerValue,partnerChange,groupTotal,capexGuidance,cycleSignals,ruleText,cyclePriceNote,priceVsHigh,spotPremiums,datedRatio,makerLines,wordedTrend,inventoryRatio,cycleLayout,companyOutlook,isCompanyRow,provenance,partnerUnits}=globalThis.MonitorCore;
-  const updateCore=globalThis.MonitorUpdates,technology=globalThis.TechnologyUI,agent=globalThis.MonitorOutlook,series=globalThis.MonitorSeries,fresh=globalThis.MonitorFreshness;
+  const {partnerValue,partnerChange,provenance,partnerUnits}=globalThis.MonitorCore;
   const views=globalThis.MonitorViews,{esc,num,date,checkDate}=views.text;
   views.ecosystem=(state,ui)=>{
     const {data,ecosystemGroup}=state;
-    const {sourceLink,formatted,unitName,numberLine,tags,evidence,rowBasis,metricCard,sparkline,trendPoints,jumps,highLine,quoteLine,interpretation}=ui;
+    const {sourceLink,jumps}=ui;
     function partnerMetric(row,company) {
       const source=data.sources[row.source_ids[0]],change=partnerChange(row);
       return [
