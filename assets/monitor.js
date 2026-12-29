@@ -128,8 +128,8 @@
   function capexGuidanceCard() {
     const lines=capexGuidance(data.ecosystem.companies.filter(c=>c.group==='cloud'));
     if(!lines.length) return '';
-    const line=l=>`<li><a href="#partner-${esc(l.company)}" data-partner="${esc(l.company)}">${esc(l.name.split(' / ')[0])}</a><span>${esc(l.period)} · ${esc(l.issued_at)} 发布${l.prior?` · 上次指引 ${esc(l.prior)}`:''}</span><strong>${esc(l.value)}</strong></li>`;
-    return `<article class="card capex-guidance" id="capex-guidance" aria-label="云厂商资本开支指引"><div class="row-top"><h3>云厂商资本开支指引</h3><span class="tag-group"><span class="kind forecast">公司指引</span></span></div><p class="row-note">各公司最近一次业绩会给出的资本开支指引，与其上一次指引并列；各家口径与期间不同，不相加。点公司名查看原文位置。</p><ul class="group-parts">${lines.map(line).join('')}</ul></article>`;
+    const line=l=>`<li><a href="#partner-${esc(l.company)}" data-partner="${esc(l.company)}">${esc(l.name.split(' / ')[0])}</a><span>${esc(l.period)} · ${esc(l.issued_at)} 发布${l.prior?` · 前次 ${esc(l.prior)}`:''}</span><strong>${esc(l.value)}</strong></li>`;
+    return `<article class="card capex-guidance" id="capex-guidance" aria-label="云厂商资本开支指引"><div class="row-top"><h3>云厂商资本开支指引</h3><span class="tag-group"><span class="kind forecast">公司指引</span></span></div><p class="row-note">各公司最近一次财报或业绩会给出的资本开支指引；已录入前次指引的并列显示。各家口径与期间不同，不相加。点公司名查看原文位置。</p><ul class="group-parts">${lines.map(line).join('')}</ul></article>`;
   }
   function outlookCard() {
     const items=companyOutlook(data);

@@ -62,7 +62,7 @@ for(const width of [320,1280])test(`周期 · 需求 lists each cloud company's 
   const names=await lines.locator('a').allTextContents();
   for(const name of ['Microsoft','Amazon','Alphabet','Oracle','Meta'])expect(names).toContain(name);
   for(const line of await lines.all())await expect(line.locator('strong')).toHaveText(/美元/);
-  await expect(lines.filter({hasText:'上次指引'}).first()).toBeVisible();
+  await expect(lines.filter({hasText:'前次'}).first()).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
   await lines.locator('a',{hasText:'Meta'}).click();
   await expect(page.locator('#panel-ecosystem')).toBeVisible();await expect(page.locator('#partner-meta')).toBeVisible();

@@ -217,11 +217,11 @@ schema_version 仍为 2，新增必填 `ecosystem`；已有美光指标与财季
 
 美光每季对售价与位元出货只给区间表述（如 mid-60s percentage range）。`catalog.series.text` 列出的四个指标（`mu.asp.dram`、`mu.asp.nand`、`mu.volume.dram_bits`、`mu.volume.nand_bits`）把历季表述按原文译成文字保存为历史点，公司页在该行下方逐季列出，不画线、不换算成数值。财季切换时旧季自动成为历史点；补录方法与数值指标相同（`micron` 范围 run 的 `history.json`）。
 
-`catalog.series.observations` 列出的行业指标（DDR4/DDR5/TLC 现货、南亚科月营收、韩国半导体与存储出口）在 周期 页画趋势线。每个数字仍只存一次：最新读数在行里，较早读数在 `ledger.series` 中按日期保存。
+`catalog.series.observations` 列出的行业指标（DDR4/DDR5/TLC 现货、南亚科与三家 AI 服务器厂商月营收、韩国半导体与存储出口）在 周期 页画趋势线。每个数字仍只存一次：最新读数在行里，较早读数在 `ledger.series` 中按日期保存。
 
 - 更新这些行时必须填 `as_of`：报价日（`YYYY-MM-DD`）或统计月份（`YYYY-MM`），即数字所描述的日期，不是发布日或核查日。缺 `as_of` 的新读数无法 build。
 - 行的记录身份包含卡片的 `period` 文字：改动卡片 period 会让同卡所有趋势行变成新记录，这些行也都要有 `as_of` 并重新取证。
 - 新读数的 `as_of` 不能早于旧行，也不能换日期格式。新读数的 `as_of` 晚于旧行时，旧行自动成为一个趋势点，无需另录；同一 `as_of` 的更正只替换行，不新增点。所以每次周日/周三更新只需照常更新行。
 - `catalog.series.observations` 还包括 DDR4/DDR5 合同价、韩国央行 DRAM 出口价格指数和 KSIC 26 出货/库存指数，规则相同；ECOS 一次查询最多返回 10 个月，补录时按月份区间分次抓取。
-- 同一指标前后口径一致：DDR4 1Gx8 3200 与 512Gb TLC 取 TrendForce 每周现货报告（Memory Spot Price Update）中的周均价与其注明日期；DDR5 取 DRAMeXchange 现货表 Session Average 与表头日期；南亚科取官方月营收表；韩国出口取产业通商部月度发布的整月值。不在同一条线上混用日价与周均价；换来源须是同一规格、同一类价格。
+- 同一指标前后口径一致：DDR4 1Gx8 3200 与 512Gb TLC 取 TrendForce 每周现货报告（Memory Spot Price Update）中的周均价与其注明日期；DDR5 取 DRAMeXchange 现货表 Session Average 与表头日期；南亚科与广达、纬颖、鸿海取官方月营收表；韩国出口取产业通商部月度发布的整月值。不在同一条线上混用日价与周均价；换来源须是同一规格、同一类价格。
 - 补录缺失的较早读数：在 run 的 `history.json` 写 `{指标: {"2026-09-22": {sources:[{id,url,published_at}], payload}}}`，`payload.as_of` 与键相同，在 `industry` 范围 run 中逐份抓取原文并 `evidence-draft --metric 指标 --period 2026-09-22`。趋势点只能追加，日期须早于行内最新读数。
