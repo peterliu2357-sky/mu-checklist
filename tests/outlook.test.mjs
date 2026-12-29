@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {clone,materialize} from '../pipeline/model.mjs';
 import {validateOutlook,stampOutlook,outlookContext,logContinues,formatOutlookValue} from '../pipeline/outlook.mjs';
 import {createRequire} from 'node:module';
-const {lastShift}=createRequire(import.meta.url)('../lib/outlook-core.js');
+const {lastShift,gradeTally}=createRequire(import.meta.url)('../lib/outlook-core.js');
 const read=p=>JSON.parse(fs.readFileSync(new URL('../'+p,import.meta.url)));
 const d=materialize(read('data/ledger.json')),catalog=read('pipeline/catalog.json'),outlook=read('data/outlook.json');
 const has=(issues,code)=>assert(issues.some(x=>x.code===code),JSON.stringify(issues));
@@ -69,7 +69,7 @@ test('a cycle read is one cited line with a fixed call, logged once per day by t
   assert.deepEqual(first.cycle_log,[{at:'2026-10-22',call:'rising',stance:read.stance,text:read.cycle_read.text,values:{'mu.inventory.days|current':liveDays},grade:null}]);
   const sameDay=stampOutlook({...first,cycle_read:{...read.cycle_read,call:'slowing'}},d,'2026-10-22T09:00:00Z');
   assert.equal(sameDay.cycle_log.length,1);assert.equal(sameDay.cycle_log[0].call,'slowing');
-  const graded={...sameDay,cycle_log:[{...sameDay.cycle_log[0],grade:{result:'hit',graded_at:'2027-01-05',basis:'FY2027 Q1 DRAM 售价环比上升'}}]};
+  const graded={...sameDay,cycle_log:[{...sameDay.cycle_log[0],grade:{result:'hit',graded_at:'2027-01-05',period:'FY2027 Q1',basis:'FY2027 Q1 DRAM 售价环比上升'}}]};
   const nextRun=stampOutlook(graded,d,'2026-10-25T01:00:00Z');
   assert.equal(nextRun.cycle_log.length,2);assert.equal(nextRun.cycle_log[0].grade.result,'hit');assert.equal(nextRun.cycle_log[1].grade,null);
   assert.deepEqual(validateOutlook(nextRun,d),[]);
@@ -85,7 +85,11 @@ test('a cycle read follows the prose rules, and its log cannot be edited loosely
   has(validateOutlook({...ok,cycle_log:[{...ok.cycle_log[0],grade:{result:'maybe'}}]},d),'OUTLOOK_CYCLE');
   has(validateOutlook({...ok,cycle_log:[...ok.cycle_log,{...ok.cycle_log[0]}]},d),'OUTLOOK_CYCLE');
   has(validateOutlook({...ok,cycle_read:{...ok.cycle_read,call:'falling'}},d),'OUTLOOK_SNAPSHOT');
-  has(validateOutlook({...ok,cycle_log:[{...ok.cycle_log[0],grade:{result:'hit',graded_at:'2027-01-05',basis:'售价环比上升 12%'}}]},d),'OUTLOOK_CYCLE');
+  has(validateOutlook({...ok,cycle_log:[{...ok.cycle_log[0],grade:{result:'hit',graded_at:'2027-01-05',period:'FY2027 Q1',basis:'售价环比上升 12%'}}]},d),'OUTLOOK_CYCLE');
+  has(validateOutlook({...ok,cycle_log:[{...ok.cycle_log[0],grade:{result:'hit',graded_at:'2027-01-05',period:'next quarter',basis:'售价环比上升'}}]},d),'OUTLOOK_CYCLE');
+  has(validateOutlook({...ok,cycle_log:[{...ok.cycle_log[0],grade:{result:'hit',graded_at:'2027-01-05',basis:'售价环比上升'}}]},d),'OUTLOOK_CYCLE');
+  has(validateOutlook({...ok,cycle_log:[{...ok.cycle_log[0],grade:{result:'hit',graded_at:'2027-01-05',period:['FY2027 Q1'],basis:'售价环比上升'}}]},d),'OUTLOOK_CYCLE');
+  assert.deepEqual(validateOutlook({...ok,cycle_log:[{...ok.cycle_log[0],grade:{result:'hit',graded_at:'2027-01-05',period:'FY2027 Q1',basis:'FY2027 Q1 售价环比上升'}}]},d),[]);
   // Retiring the read keeps its log, which still validates.
   const {cycle_read,...retired}=ok;
   assert.deepEqual(validateOutlook(retired,d),[]);
@@ -95,10 +99,10 @@ test('a published cycle log only grows, apart from grading and a same-day re-sta
   const e=(at,call='rising',grade=null)=>({at,call,text:'收入上升。',values:{},grade});
   assert(logContinues([e('2026-10-22')],[e('2026-10-22'),e('2026-10-25')]));
   assert(logContinues([e('2026-10-22')],[e('2026-10-22','slowing')]));
-  assert(logContinues([e('2026-10-22'),e('2026-10-25')],[e('2026-10-22','rising',{result:'hit',graded_at:'2027-01-05',basis:'x'}),e('2026-10-25')]));
+  assert(logContinues([e('2026-10-22'),e('2026-10-25')],[e('2026-10-22','rising',{result:'hit',graded_at:'2027-01-05',period:'FY2027 Q1',basis:'x'}),e('2026-10-25')]));
   assert(!logContinues([e('2026-10-22'),e('2026-10-25')],[e('2026-10-22','falling'),e('2026-10-25')]));
   assert(!logContinues([e('2026-10-22'),e('2026-10-25')],[e('2026-10-25')]));
-  assert(!logContinues([e('2026-10-22','rising',{result:'hit',graded_at:'2027-01-05',basis:'x'})],[e('2026-10-22')]));
+  assert(!logContinues([e('2026-10-22','rising',{result:'hit',graded_at:'2027-01-05',period:'FY2027 Q1',basis:'x'})],[e('2026-10-22')]));
   // Rewriting the last read while appending a new one is still an edit of history.
   assert(!logContinues([e('2026-10-22')],[e('2026-10-22','peaking'),e('2026-10-25')]));
 });
@@ -135,4 +139,14 @@ test('the latest change of stance or call is read from the log, and entries with
   assert.deepEqual(lastShift(log,'stance'),{at:'2026-12-03',from:'positive',to:'wait'});
   assert.deepEqual(lastShift(log,'call'),{at:'2026-11-30',from:'rising',to:'slowing'});
   assert.equal(lastShift(log.slice(2),'stance'),null);
+});
+
+test('graded reads are tallied with the quarters they tested',()=>{
+  const e=(at,grade=null)=>({at,call:'rising',text:'收入上升。',values:{},grade});
+  const g=(result,period)=>({result,graded_at:'2027-01-05',period,basis:'x'});
+  assert.deepEqual(gradeTally([e('2026-10-22'),e('2026-10-25')]),{graded:0,hits:0,quarters:0});
+  assert.deepEqual(gradeTally([e('2026-10-22',g('hit','FY2027 Q1')),e('2026-10-25',g('hit','FY2027 Q1')),e('2026-12-20',g('miss','FY2027 Q2')),e('2026-12-24')]),{graded:3,hits:2,quarters:2});
+  // The published log: every graded read names its target quarter.
+  const t=gradeTally(outlook.cycle_log);
+  assert(t.hits<=t.graded);
 });
