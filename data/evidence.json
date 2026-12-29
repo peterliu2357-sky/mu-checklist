@@ -30259,5 +30259,307 @@
     "mode": "verified",
     "record_hash": "eb6a3bd051a5901dcc1b22c846f18632dba95451c75052203e77b4768c5c1db3",
     "id": "e-714c52b9b2c56c10afec4a65550ba5b4fb43db7eeb06be3a7d535456cd8f5da3"
+  },
+  "e-f762c6d94202cc768101882116b43956370735b30b1a7082d16422eb14e058e7": {
+    "measurement": "orders",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "RPO 预计确认为收入的时间",
+    "values": {
+      "current": "约四分之一在未来十二个月内，其余在七年内",
+      "previous": "约四分之一在未来十二个月内，其余在五年内",
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [],
+    "review": {
+      "confirmed": true,
+      "method": "Read the revenue note in the 10-Q and the 10-K PDFs and compared the two sentences.",
+      "at": "2026-12-29T22:26:40.687Z"
+    },
+    "documents": [
+      {
+        "source_id": "fq1_10q",
+        "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/2027-Q1-10-Q.pdf",
+        "sha256": "afc4429faa6678f92ab1d7fdc65ced75c30bb60466d31dc208c3fca75e8d9d19",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-29T22:25:59.853Z",
+        "reviewed_at": "2026-12-29T22:25:59.853Z",
+        "status": "read",
+        "locator": "PDF p18 · Revenue and Customer Contract Liabilities",
+        "excerpt": "Approximately one-fourth of the remaining performance obligations are expected to be recognized as revenue over the next twelve months, with the remainder expected to be fully recognized within seven years. Our remaining performance obligations are based on expected purchases to satisfy committed volumes and minimum pricing and are not expected to be indicative of future revenue under these contracts."
+      },
+      {
+        "source_id": "fy2026_10k",
+        "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/ar/2026-Q4-10-K-As-Filed.pdf",
+        "sha256": "e0b65bd6e497be8f8945cf3bd7020794071d7d328cdfba72e36ec189540d00cb",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-29T22:26:00.081Z",
+        "reviewed_at": "2026-12-29T22:26:00.081Z",
+        "status": "read",
+        "locator": "PDF p86 · Revenue and Customer Contract Liabilities",
+        "excerpt": "Approximately one-fourth of the remaining performance obligations as of September 3, 2026 are expected to be recognized as revenue over the next twelve months. The remaining performance obligations are expected to be fully recognized within the next five years."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "4d0b9ece92d59a0d4f7bdde8cc885dffbeadbbfc1086fb2825dad00e159630e2",
+    "id": "e-f762c6d94202cc768101882116b43956370735b30b1a7082d16422eb14e058e7"
+  },
+  "e-0e571f35e25293f51b4b304a974f2d8a1d94e8d14a03dce6fa83b02f89f24dc5": {
+    "measurement": "orders",
+    "unit": "USDm",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "期末已确认合同负债",
+    "values": {
+      "current": 26690,
+      "previous": 12910,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 26690000000,
+        "scale": 0.000001,
+        "source_unit": "USD",
+        "period": "2026-12-03",
+        "locator": "us-gaap:ContractWithCustomerLiability · end 2026-12-03 · accn 0000723125-26-000044",
+        "source_id": "fq1_10q_xbrl"
+      },
+      {
+        "field": "previous",
+        "value": 12910000000,
+        "scale": 0.000001,
+        "source_unit": "USD",
+        "period": "2026-09-03",
+        "locator": "us-gaap:ContractWithCustomerLiability · end 2026-09-03 · accn 0000723125-26-000044",
+        "source_id": "fq1_10q_xbrl"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Matched the XBRL facts to the revenue note in the 10-Q PDF.",
+      "at": "2026-12-29T22:26:40.687Z"
+    },
+    "documents": [
+      {
+        "source_id": "fq1_10q_xbrl",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json",
+        "sha256": "3fa636e9b2d1c3bc9f8df30000a7423cd418b7b4d55e0dd3e6d563fda8869680",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-29T22:26:11.043Z",
+        "reviewed_at": "2026-12-29T22:26:11.043Z",
+        "status": "read",
+        "locator": "us-gaap:ContractWithCustomerLiability and ProceedsFromDepositsFromCustomers · accn 0000723125-26-000044",
+        "excerpt": "ContractWithCustomerLiability 26690000000 (2026-12-03), 12910000000 (2026-09-03); ProceedsFromDepositsFromCustomers 13780000000 (2026-09-04 to 2026-12-03)"
+      },
+      {
+        "source_id": "fq1_10q",
+        "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/2027-Q1-10-Q.pdf",
+        "sha256": "afc4429faa6678f92ab1d7fdc65ced75c30bb60466d31dc208c3fca75e8d9d19",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-29T22:25:59.853Z",
+        "reviewed_at": "2026-12-29T22:25:59.853Z",
+        "status": "read",
+        "locator": "PDF p18 · Revenue and Customer Contract Liabilities",
+        "excerpt": "As of December 3, 2026 and September 3, 2026, our contract liabilities were $26.69 billion and $12.91 billion, respectively. Contract liabilities primarily consisted of customer deposits received in advance … If the customer meets the minimum purchase commitments, we will return the deposit to the customer. If not, we may retain all or a portion of the deposit, which will be recognized as revenue. Nearly all of the deposits are scheduled to be repaid between 2028 and 2033. During the first three months of 2027, we received $13.78 billion of customer contract liability deposits related to our strategic customer agreements and other sales agreements."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "03e72fed015977a3babba3d36b15ecc2ec8de7b96a19625c6a905a1d36314700",
+    "id": "e-0e571f35e25293f51b4b304a974f2d8a1d94e8d14a03dce6fa83b02f89f24dc5"
+  },
+  "e-a275445ece1f5cfcf0f2458062ee0e40989f9fafb2e8b390b713e6ddf3433d3f": {
+    "measurement": "orders",
+    "unit": "USDm",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "客户按战略协议开立或承诺开立的信用证总额",
+    "values": {
+      "current": 6650,
+      "previous": 7000,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 6.65,
+        "scale": 1000,
+        "source_unit": "USD billions",
+        "period": "2026-12-03",
+        "locator": "10-Q PDF p18 · letters of credit issued, or contractually committed to be issued",
+        "source_id": "fq1_10q"
+      },
+      {
+        "field": "previous",
+        "value": 7,
+        "scale": 1000,
+        "source_unit": "USD billions",
+        "period": "2026-09-03",
+        "locator": "FY2026 10-K PDF p86 · letters of credit issued, or contractually committed to be issued",
+        "source_id": "fy2026_10k"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the revenue note in both filings; the 10-K gives a rounded figure.",
+      "at": "2026-12-29T22:26:40.687Z"
+    },
+    "documents": [
+      {
+        "source_id": "fq1_10q",
+        "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/2027-Q1-10-Q.pdf",
+        "sha256": "afc4429faa6678f92ab1d7fdc65ced75c30bb60466d31dc208c3fca75e8d9d19",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-29T22:25:59.853Z",
+        "reviewed_at": "2026-12-29T22:25:59.853Z",
+        "status": "read",
+        "locator": "PDF p18 · Revenue and Customer Contract Liabilities",
+        "excerpt": "The aggregate amount of letters of credit issued, or contractually committed to be issued, by third-party financial institutions was $6.65 billion as of December 3, 2026, which represented the maximum potential proceeds available to us in the event of customer default or breach."
+      },
+      {
+        "source_id": "fy2026_10k",
+        "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/ar/2026-Q4-10-K-As-Filed.pdf",
+        "sha256": "e0b65bd6e497be8f8945cf3bd7020794071d7d328cdfba72e36ec189540d00cb",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-29T22:26:00.081Z",
+        "reviewed_at": "2026-12-29T22:26:00.081Z",
+        "status": "read",
+        "locator": "PDF p86 · Revenue and Customer Contract Liabilities",
+        "excerpt": "The aggregate amount of letters of credit issued, or contractually committed to be issued, by third-party financial institutions was $7 billion as of September 3, 2026"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "2f3fbe7c41f281432cfe726ab2688257f5209a3ad29b5bb87748851d077330ea",
+    "id": "e-a275445ece1f5cfcf0f2458062ee0e40989f9fafb2e8b390b713e6ddf3433d3f"
+  },
+  "e-778470587f3a00ab611ba0abb1cd8c0811f1172fc645786b27ab9c0ffab0402f": {
+    "measurement": "orders",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "占收入 10% 或以上的单一客户",
+    "values": {
+      "current": "本季没有",
+      "previous": "一家，占 17%",
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [],
+    "review": {
+      "confirmed": true,
+      "method": "Read the segment note and the customer-concentration risk factor in the 10-Q PDF.",
+      "at": "2026-12-29T22:26:40.687Z"
+    },
+    "documents": [
+      {
+        "source_id": "fq1_10q",
+        "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/2027-Q1-10-Q.pdf",
+        "sha256": "afc4429faa6678f92ab1d7fdc65ced75c30bb60466d31dc208c3fca75e8d9d19",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-29T22:25:59.853Z",
+        "reviewed_at": "2026-12-29T22:25:59.853Z",
+        "status": "read",
+        "locator": "PDF p21 · Segment and Other Information; PDF p44 · Risk Factors",
+        "excerpt": "No customer accounted for 10% or more of total revenue for the first three months of 2027. Revenue from one customer was 17% (primarily included in the CMBU segment) of total revenue for the first three months of 2026. / In 2026, over half of our total revenue came from our top ten customers. Among our end markets, approximately 60% of our total revenue was concentrated in the data center end market."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "34cca46cb22084ed06e8732abbc8fb9b7ba61671ce69243526a7e2ae22e45fd9",
+    "id": "e-778470587f3a00ab611ba0abb1cd8c0811f1172fc645786b27ab9c0ffab0402f"
+  },
+  "e-c81189f4e947c230e779939f0f5465aa6aa2b6769e0a506a70934ffd22990cc8": {
+    "measurement": "inventory",
+    "unit": "USDm",
+    "definition_version": 1,
+    "temporal_basis": "period_end",
+    "accounting_basis": "as_disclosed",
+    "scope": "集团期末存货",
+    "values": {
+      "current": 39724,
+      "previous": 19784,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 39724,
+        "scale": 1,
+        "source_unit": "USD millions",
+        "period": "2026-10-25",
+        "locator": "Condensed Consolidated Balance Sheets · Inventories · October 25, 2026",
+        "source_id": "eco_nvidia"
+      },
+      {
+        "field": "previous",
+        "value": 19784,
+        "scale": 1,
+        "source_unit": "USD millions",
+        "period": "2025-10-26",
+        "locator": "Condensed Consolidated Balance Sheets · Inventories · October 26, 2025",
+        "source_id": "eco_nvidia_prior"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read both press-release balance sheets and the CFO commentary; matched each value to its column date.",
+      "at": "2026-12-29T22:26:40.687Z"
+    },
+    "documents": [
+      {
+        "source_id": "eco_nvidia",
+        "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+        "sha256": "7b6d449e2d8b9f772907a631e180cb1e12f3b963b039514b6b92c852691bbc10",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-29T22:26:00.325Z",
+        "reviewed_at": "2026-12-29T22:26:00.325Z",
+        "status": "read",
+        "locator": "Condensed Consolidated Balance Sheets · Inventories",
+        "excerpt": "Inventories 39,724 21,403 (October 25, 2026 / January 25, 2026; in millions)"
+      },
+      {
+        "source_id": "eco_nvidia_prior",
+        "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2026",
+        "sha256": "2af357c1c31b14807bf3f44915af8503c9d75c3799dab3abf6daa8def9f12808",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-29T22:26:00.552Z",
+        "reviewed_at": "2026-12-29T22:26:00.552Z",
+        "status": "read",
+        "locator": "Condensed Consolidated Balance Sheets · Inventories",
+        "excerpt": "Inventories 19,784 10,080 (October 26, 2025 / January 26, 2025; in millions)"
+      },
+      {
+        "source_id": "eco_nvidia_cfo",
+        "url": "https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/Q3FY27-CFO-Commentary.pdf",
+        "sha256": "0c77eb60e0d87ed4a1c38508b97ac262befe9876f778dd6075cd15e66e403d14",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-29T22:26:00.778Z",
+        "reviewed_at": "2026-12-29T22:26:00.778Z",
+        "status": "read",
+        "locator": "CFO Commentary · Balance Sheet and Cash Flow",
+        "excerpt": "Inventory was $39.7 billion, up from $31.6 billion sequentially, to support our Rubin product ramp."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "ff95335140bf564f58a3681da9fc18b42ddbe9f5d8a7e009d02ff3c21e7e0b44",
+    "id": "e-c81189f4e947c230e779939f0f5465aa6aa2b6769e0a506a70934ffd22990cc8"
   }
 }

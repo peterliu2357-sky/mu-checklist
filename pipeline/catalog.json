@@ -3726,6 +3726,70 @@
         "proxy",
         "secondary"
       ]
+    },
+    "eco.nvidia.inventory": {
+      "version": 1,
+      "active": true,
+      "required": false,
+      "supporting": false,
+      "accounting_basis": "as_disclosed",
+      "nature": "actual_or_observation",
+      "entity": "nvidia",
+      "measurement": "inventory",
+      "unit": "USDm",
+      "scope": "集团期末存货",
+      "temporal_basis": "period_end",
+      "evidence_types": [
+        "direct"
+      ]
+    },
+    "mu.orders.customer_concentration": {
+      "version": 1,
+      "active": true,
+      "required": false,
+      "supporting": false,
+      "accounting_basis": "as_disclosed",
+      "nature": "actual_or_observation",
+      "entity": "micron",
+      "measurement": "orders",
+      "unit": "",
+      "scope": "占收入 10% 或以上的单一客户",
+      "temporal_basis": "as_disclosed",
+      "evidence_types": [
+        "direct"
+      ]
+    },
+    "mu.orders.rpo_timing": {
+      "version": 1,
+      "active": true,
+      "required": false,
+      "supporting": false,
+      "accounting_basis": "as_disclosed",
+      "nature": "actual_or_observation",
+      "entity": "micron",
+      "measurement": "orders",
+      "unit": "",
+      "scope": "RPO 预计确认为收入的时间",
+      "temporal_basis": "as_disclosed",
+      "evidence_types": [
+        "direct"
+      ]
+    },
+    "mu.orders.letters_of_credit": {
+      "version": 1,
+      "active": true,
+      "required": false,
+      "supporting": false,
+      "accounting_basis": "as_disclosed",
+      "nature": "actual_or_observation",
+      "entity": "micron",
+      "measurement": "orders",
+      "unit": "USDm",
+      "scope": "客户按战略协议开立或承诺开立的信用证总额",
+      "temporal_basis": "as_disclosed",
+      "evidence_types": [
+        "direct"
+      ]
     }
   },
   "source_roles": {
@@ -3955,14 +4019,17 @@
       "eco.nvidia.ocf",
       "outlook.nvidia.revenue",
       "outlook.nvidia.margin",
-      "outlook.nvidia.demand"
+      "outlook.nvidia.demand",
+      "eco.nvidia.inventory"
     ],
     "eco_nvidia_prior": [
-      "eco.nvidia.datacenter"
+      "eco.nvidia.datacenter",
+      "eco.nvidia.inventory"
     ],
     "eco_nvidia_cfo": [
       "outlook.nvidia.supply",
-      "outlook.nvidia.demand"
+      "outlook.nvidia.demand",
+      "eco.nvidia.inventory"
     ],
     "eco_tsmc_guide": [
       "eco.tsmc.revenue",
@@ -4191,7 +4258,9 @@
       "mu.inventory.receivables_revenue",
       "mu.orders.rpo_quarter_end",
       "mu.orders.contract_liability",
-      "tech.dram_1gamma"
+      "tech.dram_1gamma",
+      "mu.orders.rpo_timing",
+      "mu.orders.letters_of_credit"
     ],
     "fq4_balance_sheet": [
       "mu.inventory.finished_goods",
@@ -4327,6 +4396,12 @@
     ],
     "tf_bulletin_1210": [
       "mu.demand.mobile_inventory_proxy"
+    ],
+    "fq1_10q": [
+      "mu.orders.customer_concentration",
+      "mu.orders.rpo_timing",
+      "mu.orders.letters_of_credit",
+      "mu.orders.contract_liability"
     ]
   },
   "series": {

@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "scope": "batch",
+  "base_commit": "7503f0cd0b574a3f02e74c3f111c8de746d82345",
+  "base_revision": "2026-12-28-7892177ed0",
+  "base_sha256": "f9030a787eac12b8cb4f2ccdef33f0c1a34aeec0630d6ee4725aa05abb3fe2c9",
+  "catalog_sha256": "3aba98793b34994804eb2d53f16673265aed025ab38d06dfba5de34b592a0af6",
+  "created_at": "2026-12-29T22:26:46.647Z",
+  "completed_at": "2026-12-29T22:26:46.920Z",
+  "state": "verified",
+  "targets": [
+    "micron",
+    "company:nvidia"
+  ],
+  "coverage": [
+    {
+      "key": "micron",
+      "status": "verified",
+      "evidence": [
+        "fq1_10q",
+        "fq1_10q_xbrl",
+        "fy2026_10k"
+      ],
+      "reviewed_at": "2026-12-29T22:26:40.687Z",
+      "latest_disclosure": {
+        "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/2027-Q1-10-Q.pdf",
+        "published_at": "2026-12-18"
+      },
+      "reason": "美光 FY2027 Q1 10-Q 正文（公司投资者网站 PDF）已读取，补上 12-18 只读 XBRL 时留下的缺口：收入与客户合同负债附注（RPO 确认时间、保证金归还年份、客户信用证总额）、分部附注中的大客户集中度、风险因素中的客户与市场集中度。新增三行并更新合同负债一行的说明。正文没有提到存货跌价准备；期后事项只涉及股票回购，本站无对应指标。财务数值、指引与技术条目未变，本次不是新财报。",
+      "finding": "new_disclosure"
+    },
+    {
+      "key": "company:nvidia",
+      "status": "verified",
+      "evidence": [
+        "eco_nvidia",
+        "eco_nvidia_prior",
+        "eco_nvidia_cfo"
+      ],
+      "reviewed_at": "2026-12-29T22:26:40.687Z",
+      "latest_disclosure": {
+        "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+        "published_at": "2026-11-17"
+      },
+      "reason": "未发现新的披露；仍为 FY2027 Q3 财报（11-17）。本次从已登记的财报资产负债表补入期末存货一行（本期与上年同期），并核对 CFO 评述的环比说法。其余数值与指引未变。",
+      "finding": "unchanged"
+    }
+  ],
+  "reads": [
+    {
+      "source_id": "fq1_10q",
+      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/2027-Q1-10-Q.pdf",
+      "sha256": "afc4429faa6678f92ab1d7fdc65ced75c30bb60466d31dc208c3fca75e8d9d19",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-29T22:25:59.853Z",
+      "reviewed_at": "2026-12-29T22:25:59.853Z",
+      "status": "read"
+    },
+    {
+      "source_id": "fy2026_10k",
+      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/ar/2026-Q4-10-K-As-Filed.pdf",
+      "sha256": "e0b65bd6e497be8f8945cf3bd7020794071d7d328cdfba72e36ec189540d00cb",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-29T22:26:00.081Z",
+      "reviewed_at": "2026-12-29T22:26:00.081Z",
+      "status": "read"
+    },
+    {
+      "source_id": "eco_nvidia",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+      "sha256": "7b6d449e2d8b9f772907a631e180cb1e12f3b963b039514b6b92c852691bbc10",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-29T22:26:00.325Z",
+      "reviewed_at": "2026-12-29T22:26:00.325Z",
+      "status": "read"
+    },
+    {
+      "source_id": "eco_nvidia_prior",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2026",
+      "sha256": "2af357c1c31b14807bf3f44915af8503c9d75c3799dab3abf6daa8def9f12808",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-29T22:26:00.552Z",
+      "reviewed_at": "2026-12-29T22:26:00.552Z",
+      "status": "read"
+    },
+    {
+      "source_id": "eco_nvidia_cfo",
+      "url": "https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/Q3FY27-CFO-Commentary.pdf",
+      "sha256": "0c77eb60e0d87ed4a1c38508b97ac262befe9876f778dd6075cd15e66e403d14",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-29T22:26:00.778Z",
+      "reviewed_at": "2026-12-29T22:26:00.778Z",
+      "status": "read"
+    },
+    {
+      "source_id": "fq1_10q_xbrl",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json",
+      "sha256": "3fa636e9b2d1c3bc9f8df30000a7423cd418b7b4d55e0dd3e6d563fda8869680",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-29T22:26:11.043Z",
+      "reviewed_at": "2026-12-29T22:26:11.043Z",
+      "status": "read"
+    }
+  ],
+  "report_bundle": [],
+  "publication_corrections": [],
+  "technology_reviews": [
+    {
+      "id": "sanand",
+      "status": "pending",
+      "evidence": [],
+      "reason": ""
+    },
+    {
+      "id": "idaho_id1",
+      "status": "pending",
+      "evidence": [],
+      "reason": ""
+    },
+    {
+      "id": "tongluo",
+      "status": "pending",
+      "evidence": [],
+      "reason": ""
+    },
+    {
+      "id": "singapore_hbm",
+      "status": "pending",
+      "evidence": [],
+      "reason": ""
+    },
+    {
+      "id": "dram_1gamma",
+      "status": "pending",
+      "evidence": [],
+      "reason": ""
+    },
+    {
+      "id": "nand_g9",
+      "status": "pending",
+      "evidence": [],
+      "reason": ""
+    },
+    {
+      "id": "micron_rdimm512",
+      "status": "pending",
+      "evidence": [],
+      "reason": ""
+    },
+    {
+      "id": "micron_rdimm256",
+      "status": "pending",
+      "evidence": [],
+      "reason": ""
+    },
+    {
+      "id": "micron_hbm4",
+      "status": "pending",
+      "evidence": [],
+      "reason": ""
+    },
+    {
+      "id": "micron_hbm4e",
+      "status": "pending",
+      "evidence": [],
+      "reason": ""
+    }
+  ],
+  "result": "success",
+  "artifact_sha256": "f14246c6059b1dac6908b56332193947add5ca1224e8f49cae9ad9561f9a45d9",
+  "ledger_sha256": "1c19f0a751932694d782646bba55a11e2b44035ffbf06025f28b53961cf124ff",
+  "evidence_sha256": "f422379285c4a534c8a275fb5dc2ee545cb6f995f6c10c437a3663bd486a2e30"
+}

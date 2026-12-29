@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "revision": "2026-12-28-7892177ed0",
-  "updated_at": "2026-12-28T23:16:42.453Z",
+  "revision": "2026-12-29-e5d21717c5",
+  "updated_at": "2026-12-29T22:26:46.920Z",
   "last_successful_check_at": "2026-09-20T23:50:00Z",
   "last_attempt_at": "2026-09-20T23:50:00Z",
   "financial_period": "FY2027 Q1",
@@ -681,7 +681,7 @@
       "short_label": "NVIDIA 财报",
       "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
       "published_at": "2026-11-17",
-      "checked_at": "2026-11-18",
+      "checked_at": "2026-12-29",
       "locator": "Q3 Fiscal 2027 Summary（GAAP）、Outlook、Data Center、Statements of Income、Statements of Cash Flows。",
       "type": "公司原始披露"
     },
@@ -690,7 +690,7 @@
       "short_label": "NVIDIA 上年同期",
       "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2026",
       "published_at": "2025-11-19",
-      "checked_at": "2026-11-18",
+      "checked_at": "2026-12-29",
       "locator": "Data Center：FY2026 Q3 收入 512 亿美元。",
       "type": "公司原始披露"
     },
@@ -1527,7 +1527,7 @@
       "short_label": "FY2026 10-K",
       "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/ar/2026-Q4-10-K-As-Filed.pdf",
       "published_at": "2026-10-09",
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-29",
       "type": "原始资料",
       "locator": "Note 5 Receivables / Note 6 Inventories（p76）；Note 16 Revenue and Customer Contract Liabilities（p88）；Item 1 Product Technologies（p7）；本期列为 2026-09-03"
     },
@@ -2967,7 +2967,7 @@
       "short_label": "NVIDIA CFO 评述",
       "url": "https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/Q3FY27-CFO-Commentary.pdf",
       "published_at": "2026-11-17",
-      "checked_at": "2026-11-18",
+      "checked_at": "2026-12-29",
       "locator": "Revenue（Data Center、Edge Computing）、Commitments（supply commitments；Future commitments by fiscal year）。",
       "type": "公司原始披露"
     },
@@ -4498,7 +4498,7 @@
       "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json",
       "locator": "accn 0000723125-26-000044 的各项事实；期末 2026-12-03 与比较期 2026-09-03",
       "published_at": "2026-12-18",
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-29",
       "type": "公司申报文件的结构化数据；10-Q 正文本次未能读取"
     },
     "index_tf_press_20261220": {
@@ -5139,6 +5139,15 @@
       "checked_at": "2026-12-28",
       "type": "公司日程",
       "locator": "Upcoming Events · January 14, 2027 (Thu) · TSMC 4Q'26 Results - Earnings Conference and Conference Call。"
+    },
+    "fq1_10q": {
+      "label": "美光 FY2027 Q1 10-Q（公司投资者网站 PDF，12-18 提交）",
+      "short_label": "FQ1 10-Q 正文",
+      "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/2027-Q1-10-Q.pdf",
+      "published_at": "2026-12-18",
+      "checked_at": "2026-12-29",
+      "type": "原始资料",
+      "locator": "Revenue and Customer Contract Liabilities 附注（PDF 第 18 页）；Segment and Other Information 附注（PDF 第 21 页）；风险因素（PDF 第 44 页）。"
     }
   },
   "metrics": [
@@ -5184,7 +5193,7 @@
         "公司未披露精确 ASP 点值及同规格价格序列。"
       ],
       "period": "FY2027 Q1 · 截至 12-03",
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-29",
       "next_review": "FY2027 Q2 财报（日期待公布）",
       "definition": "公司披露的当季实现售价环比变化。",
       "interpretation": "DRAM 与 NAND 售价继续环比上涨，NAND 涨幅更大；两者涨幅都比 FQ4 小（FQ4 分别为十几百分比高段和约 30%）。"
@@ -5247,7 +5256,7 @@
         "公司披露定性环比增幅，未公布精确百分比和绝对位元数。"
       ],
       "period": "FY2027 Q1 · 截至 12-03",
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-29",
       "next_review": "FY2027 Q2 财报（日期待公布）",
       "definition": "按位元计量的存储容量出货。",
       "interpretation": "DRAM 位元出货环比增加；NAND 位元出货环比小幅减少，公司称供给受限，问答中另提到产能转向数据中心 SSD 需要两个季度左右、部分消费类客户 NAND 库存偏高，并预计下季 NAND 位元出货继续下降、DRAM 增加；手机与客户端部门位元出货减少。"
@@ -5382,7 +5391,7 @@
         "FY2026 共 53 周，FQ4 为 14 周财季，FQ1 为 13 周；环比变化与占收入比例未按周数调整。"
       ],
       "period": "FY2027 Q1 · 截至 12-03",
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-29",
       "next_review": "FY2027 Q2 财报（日期待公布）",
       "definition": "库存为期末账面价值；应收为贸易应收款，不含补助等其他应收。",
       "interpretation": "期末库存账面值小幅增加，库存天数由 129 天降至 115 天；公司称 DRAM 与 NAND 库存天数都下降，并预计到 FY2028 不高于本季水平。10-Q 数据显示增量主要在在制品，原材料增加约 16%，产成品增加约 8%，慢于收入；贸易应收增加约 23%，占当季收入的比例高于上季，但上季为 14 周财季，按日均收入算应收增速低于收入。"
@@ -5559,7 +5568,7 @@
         "FY2026 Q4 为 14 周财季（FY2026 共 53 周），FY2027 Q1 为 13 周；环比变化未按周数调整。"
       ],
       "period": "FY2027 Q1 · 截至 12-03",
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-29",
       "next_review": "FY2027 Q2 财报（日期待公布）",
       "definition": "收入、业务构成与每股盈利。",
       "interpretation": "收入与非 GAAP 每股盈利都高于公司上季所给指引区间的上限。四个部门收入均创新高，数据中心两部门合计占比继续上升；手机与客户端部门收入环比只小幅增加。非 GAAP 每股盈利自本季起剔除股权投资损益，上季数为公司按新口径重列后的数值。"
@@ -5688,7 +5697,7 @@
         "同组合每位元成本的可比数据尚未披露。"
       ],
       "period": "FY2027 Q1 · 截至 12-03",
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-29",
       "next_review": "FY2027 Q2 财报（日期待公布）",
       "definition": "GAAP 和非 GAAP 分列。",
       "interpretation": "非 GAAP 毛利率与上季持平，下季指引也在同一水平。公司称涨价和产品组合抵消了包括激励薪酬在内的成本上升。CFO 在问答中预计 FY2027 余下季度毛利率与此水平相近；上季讲稿的说法是 FQ1 为全年低点、之后更高。",
@@ -5822,7 +5831,7 @@
         "经营现金流受应收、应付及其他营运资金变化影响。"
       ],
       "period": "FY2027 Q1 · 截至 12-03",
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-29",
       "next_review": "FY2027 Q2 财报（日期待公布）",
       "definition": "单个财季的现金流。",
       "interpretation": "经营现金流和调整后自由现金流继续增加，收到的政府补助增加。客户保证金计入筹资活动，不进入自由现金流；公司称本季收到约 137 亿美元。"
@@ -5934,7 +5943,7 @@
         "净资本开支已扣除政府补助和资产出售收入。"
       ],
       "period": "FY2027 Q1 · 截至 12-03",
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-29",
       "next_review": "FY2027 Q2 财报（日期待公布）",
       "definition": "资本开支、现金流覆盖与净现金。",
       "interpretation": "净资本开支增加，当季经营现金流对净开支的覆盖倍数略有提高。公司把 FY2027 上半财年开支预期由约 250 亿美元调低到约 240 亿美元，下半财年更高并接近此前预期。净现金继续增加，但为 12-03 期末数：公司称 12-09 起至 12-17 已回购约 190 亿美元股票，未反映在内。",
@@ -5998,6 +6007,23 @@
           "id": "rpo_quarter_end"
         },
         {
+          "id": "rpo_timing",
+          "label": "RPO 确认为收入的时间",
+          "current": "约四分之一在未来十二个月内，其余在七年内",
+          "previous": "约四分之一在未来十二个月内，其余在五年内",
+          "unit": "",
+          "source_ids": [
+            "fq1_10q",
+            "fy2026_10k"
+          ],
+          "kind": "公司披露",
+          "note": "10-Q 称 RPO 按承诺量和最低价估算，不代表这些合同的未来收入；没有固定价或价格区间的协议、原始期限一年以内的合同不计入。",
+          "period": "截至 09-03 → 12-03",
+          "change": null,
+          "location": "本期：10-Q PDF 第 18 页 · Approximately one-fourth … over the next twelve months, with the remainder expected to be fully recognized within seven years；上期：FY2026 10-K PDF 第 86 页 · within the next five years。",
+          "evidence_type": "direct"
+        },
+        {
           "label": "含季后协议的 RPO",
           "current": null,
           "previous": 150000,
@@ -6020,13 +6046,14 @@
           "previous": 12910,
           "unit": "USDm",
           "source_ids": [
-            "fq1_10q_xbrl"
+            "fq1_10q_xbrl",
+            "fq1_10q"
           ],
           "kind": "实际",
           "period": "截至 09-03 → 12-03",
-          "note": "两期均为 FY2027 Q1 10-Q 的 XBRL 数据（ContractWithCustomerLiability）；其中非流动部分为 26,551 / 12,895。FY2026 10-K 对上季末的表述为约 130 亿美元。新闻稿现金流量表列示本季收到客户合同负债保证金 13,655（百万美元）；10-Q 的 XBRL 数据（ProceedsFromDepositsFromCustomers）为 13,780，与合同负债的增加额相等，两者差额未能核对（10-Q 正文未读）。",
+          "note": "两期均为 FY2027 Q1 10-Q 数值（XBRL：ContractWithCustomerLiability）；其中非流动部分为 26,551 / 12,895。10-Q 正文称合同负债主要是战略协议下的客户保证金：客户达到最低采购承诺则退还，否则公司可保留全部或部分并确认为收入；保证金几乎全部安排在 2028 至 2033 年间归还（FY2026 10-K 的表述为 2029 至 2031 年）。10-Q 正文与 XBRL 均列本季收到客户保证金 13,780（百万美元，含其他销售协议）；新闻稿现金流量表为 13,655，差额未能核对。",
           "change": null,
-          "location": "SEC XBRL · ContractWithCustomerLiability · 2026-12-03 / 2026-09-03（accn 0000723125-26-000044）。",
+          "location": "SEC XBRL · ContractWithCustomerLiability · 2026-12-03 / 2026-09-03（accn 0000723125-26-000044）；10-Q 正文 PDF 第 18 页 · Revenue and Customer Contract Liabilities。",
           "evidence_type": "direct",
           "id": "contract_liability"
         },
@@ -6046,6 +6073,23 @@
           "location": "本期：讲稿第 7 页 · Cumulative financial commitments increased to $41 billion at the end of fiscal Q1；上期：FQ4 讲稿第 3 页 · $32 billion。",
           "evidence_type": "direct",
           "id": "deposits_forecast"
+        },
+        {
+          "id": "letters_of_credit",
+          "label": "客户信用证总额",
+          "current": 6650,
+          "previous": 7000,
+          "unit": "USDm",
+          "source_ids": [
+            "fq1_10q",
+            "fy2026_10k"
+          ],
+          "kind": "实际",
+          "note": "部分战略协议要求客户在第三方金融机构保有信用证；只有客户违约时公司才可动用，这是违约时可得款项的上限。上期 10-K 只给约数（约 70 亿美元）。",
+          "period": "截至 09-03 → 12-03",
+          "change": null,
+          "location": "本期：10-Q PDF 第 18 页 · letters of credit issued, or contractually committed to be issued … $6.65 billion as of December 3, 2026；上期：FY2026 10-K PDF 第 86 页 · $7 billion as of September 3, 2026。",
+          "evidence_type": "direct"
         },
         {
           "label": "合同量价约束",
@@ -6079,17 +6123,33 @@
           "location": "电话会问答 · Mark Murphy（FQ2 位元出货）；Sanjay Mehrotra（需求影响、中国市场、NAND）。",
           "evidence_type": "secondary",
           "id": "call_outlook"
+        },
+        {
+          "id": "customer_concentration",
+          "label": "占收入 10% 或以上的单一客户",
+          "current": "本季没有",
+          "previous": "一家，占 17%",
+          "unit": "",
+          "source_ids": [
+            "fq1_10q"
+          ],
+          "kind": "公司披露",
+          "note": "上年同期那家客户的收入主要计入 CMBU（面向大型云厂商的事业部）。10-Q 风险因素另称：FY2026 全年过半收入来自前十大客户，约 60% 收入集中在数据中心市场。",
+          "period": "FY2027 Q1 vs FY2026 Q1",
+          "change": null,
+          "location": "10-Q PDF 第 21 页 · No customer accounted for 10% or more of total revenue for the first three months of 2027. Revenue from one customer was 17% (primarily included in the CMBU segment) … first three months of 2026；风险因素见 PDF 第 44 页。",
+          "evidence_type": "direct"
         }
       ],
       "limits": [
         "RPO 按部分合同的最低采购量和最低定价计算。",
-        "合同负债取自 10-Q 的 SEC XBRL 数据；10-Q 附注文字本次未能读取。"
+        "10-Q 正文已于 12-29 读取（公司网站 PDF）；正文没有提到存货跌价准备，也没有给出单个客户的名称。"
       ],
       "period": "合同与财务期末均截至 12-03",
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-29",
       "next_review": "FY2027 Q2 财报（日期待公布）",
       "definition": "战略客户协议、待履约金额与保证金。",
-      "interpretation": "财季末已签战略协议 29 份，RPO 约 1,720 亿美元，高于上季末的约 1,340 亿美元；累计财务承诺增至 410 亿美元，绝大部分为现金保证金，已确认的客户合同负债约增加一倍。本季公司只给财季末口径，未再给含季后协议的 RPO。"
+      "interpretation": "财季末已签战略协议 29 份，RPO 约 1,720 亿美元，高于上季末的约 1,340 亿美元，其中约四分之一预计在未来十二个月内确认为收入；累计财务承诺增至 410 亿美元，绝大部分为现金保证金，已确认的客户合同负债约增加一倍。10-Q 称本季没有单一客户占收入 10% 或以上，上年同期有一家占 17%；但 FY2026 过半收入来自前十大客户。本季公司未再给含季后协议的 RPO。"
     },
     {
       "id": "hbm",
@@ -6134,7 +6194,7 @@
         "份额采用媒体转引，Counterpoint 原始表格待核实。"
       ],
       "period": "HBM 披露 12-17；份额转引 12-13",
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-29",
       "next_review": "新的 HBM 份额披露",
       "definition": "HBM 收入、交付阶段与服务器内存产品进度。",
       "interpretation": "媒体转引的 Counterpoint 数据显示，美光 HBM 营收份额由 2026 年二季度的 18% 回升到三季度的 21%。公司称 2027 年 HBM 已售罄且量价已定，并预计 HBM4 位元出货在 2027 年初超过 HBM3E，2027 年 HBM 行业规模约为 2026 年的三倍、接近 2,000 亿美元；各家 HBM4 进度见“周期 · 供给”的 HBM 三家进度。",
@@ -6776,6 +6836,12 @@
   ],
   "check_log": [
     {
+      "at": "2026-12-29T22:26:46.920Z",
+      "status": "success",
+      "scope": "batch",
+      "text": "核查范围：batch；完成 2 / 2 项。"
+    },
+    {
       "at": "2026-12-28T23:16:42.453Z",
       "status": "success",
       "scope": "quote",
@@ -7368,12 +7434,6 @@
       "status": "failed",
       "scope": "quote",
       "text": "常规收盘更新未完成，保留上次行情。"
-    },
-    {
-      "at": "2026-10-10T01:45:04.079Z",
-      "status": "success",
-      "scope": "quote",
-      "text": "更新 MU 2026-10-09 常规收盘；财报与新闻核查时间保持不变。"
     }
   ],
   "guidance": [
@@ -8171,7 +8231,7 @@
         "previous_period": "FY2026 Q3",
         "period_end": "2026-10-25",
         "published_at": "2026-11-17",
-        "checked_at": "2026-11-18",
+        "checked_at": "2026-12-29",
         "scope": "数据中心平台交付与下一季收入指引。",
         "metrics": [
           {
@@ -8253,6 +8313,21 @@
             ],
             "location": "Statements of Cash Flows · Net cash provided by operating activities；Three Months Ended October 25, 2026 / October 26, 2025。",
             "note": "",
+            "evidence_type": "direct"
+          },
+          {
+            "id": "inventory",
+            "label": "集团期末存货",
+            "current": 39724,
+            "previous": 19784,
+            "unit": "USDm",
+            "source_ids": [
+              "eco_nvidia",
+              "eco_nvidia_prior",
+              "eco_nvidia_cfo"
+            ],
+            "location": "本期：FY2027 Q3 财报 · Condensed Consolidated Balance Sheets · Inventories · October 25, 2026；上年同期：FY2026 Q3 财报同表 · October 26, 2025；环比说明见 CFO 评述 · Balance Sheet and Cash Flow。",
+            "note": "CFO 评述称存货由上季末的 316 亿美元增至 397 亿美元，用于支持 Rubin 产品爬坡。存货含各类物料与成品，公司未单列内存；供应与产能承诺见下方指引。",
             "evidence_type": "direct"
           }
         ],
