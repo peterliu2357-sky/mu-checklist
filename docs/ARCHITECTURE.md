@@ -16,7 +16,8 @@
 | `lib/freshness-core.js` | Data date of a row, freshness state against its limit, card date range | Browser or Node; shared by pipeline, scheduler and renderer |
 | `lib/series-core.js` | Series point keys, date order and trend windows | Browser or Node; shared by pipeline and renderer |
 | `lib/monitor-core.js` | Pure comparisons and renderability compatibility | Browser or Node; no acquisition |
-| `assets/monitor.js` | DOM rendering, navigation, published JSON loading | No research or publication dependency |
+| `assets/monitor.js` | Published JSON loading, navigation, the update-time panel | No research or publication dependency |
+| `assets/views/*.js` | One file per panel plus `shared.js`; each builds HTML strings from the loaded records passed in | No fetching, no module state |
 | workflow/build | Verified artifact publication | Build allowlist; research caches excluded |
 
 The renderer's `isRenderable` is intentionally a lightweight defensive compatibility check. It is not the publication validator. Publication validates the formal schema, catalog, source roles, evidence binding, formulas, history and run scope.
