@@ -1,5 +1,7 @@
 // Long panels are reached through jump links, and the source list stays folded until asked for. Runs on the embedded published records.
 import {test,expect} from '@playwright/test';
+import fs from 'node:fs';
+import {createRequire} from 'node:module';
 const top=locator=>locator.evaluate(el=>Math.round(el.getBoundingClientRect().top));
 // Below the sticky tab bar and near the top of the window.
 const landed=(page,id)=>expect.poll(async()=>{const y=await top(page.locator('#'+id));return y>=40&&y<140;}).toBe(true);
@@ -66,4 +68,17 @@ for(const width of [320,1280])test(`周期 · 需求 lists each cloud company's 
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
   await lines.locator('a',{hasText:'Meta'}).click();
   await expect(page.locator('#panel-ecosystem')).toBeVisible();await expect(page.locator('#partner-meta')).toBeVisible();
+});
+
+test('周期 says how many logged reads were graded, how many held and how many quarters they tested',async({page})=>{
+  const {gradeTally}=createRequire(import.meta.url)('../../lib/outlook-core.js');
+  const log=JSON.parse(fs.readFileSync(new URL('../../data/outlook.json',import.meta.url))).cycle_log,t=gradeTally(log);
+  expect(t.graded).toBeGreaterThan(0);
+  await page.setViewportSize({width:390,height:900});
+  await page.goto('/#cycle');
+  const read=page.locator('#cycle-read');
+  await expect(read.locator('.cr-log summary')).toContainText(`已评分 ${t.graded} 条，应验 ${t.hits} 条（对应 ${t.quarters} 个财季）`);
+  await read.locator('.cr-log summary').click();
+  await expect(read.locator('.cr-log li .cr-grade').filter({hasText:'应验 · FY2027 Q1'}).first()).toBeVisible();
+  await expect(read.locator('.cr-log .ao-note')).toContainText('同一财季内的多条判断对应同一次检验');
 });

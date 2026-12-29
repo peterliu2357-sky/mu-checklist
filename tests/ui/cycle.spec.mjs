@@ -91,6 +91,7 @@ test('the cycle read, spot premium and inventory ratio render from stored rows',
   await read.locator('.cr-log summary').click();
   await expect(read.locator('.cr-log li')).toHaveCount(1);
   await expect(read.locator('.cr-log li .cr-grade')).toHaveText('待评分');
+  await expect(read.locator('.cr-log summary')).toContainText('尚无评分');
   await expect(page.locator('#cycle-price .spot-premium .premium-row')).toHaveCount(1);
   await expect(page.locator('#cycle-price .spot-premium .premium-value')).toHaveText('+85.4%');
   const ratio=page.locator('#cycle-supply .inventory-ratio');
