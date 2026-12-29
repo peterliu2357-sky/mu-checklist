@@ -173,6 +173,7 @@ schema_version 仍为 2，新增必填 `ecosystem`；已有美光指标与财季
 
 - `mu.contract.ddr5_spot`：DRAMeXchange 现货表 DDR5 16Gb (2Gx8) 4800/5600 的 Session Average。来源 ID `dram_spot`，入口已加入 `industry` 查新目标。与 DDR4 1Gx8 现货分开，不互相替代；DDR4 1Gx8 3200 行可引用同一张 DRAMeXchange 表（同一来源 ID `dram_spot`，各取本规格的 Session Average）。合同价实际成交及现货溢价，需先读取合同价表确认具体规格，再登记同规格定义及计算。
 - `mu.demand.nanya_revenue`：南亚科单月营收（十亿新台币），与上月比较。商品型 DRAM 售价与需求的间接指标，标 proxy；不是美光数据。来源 ID `nanya_monthly`。
+- `mu.demand.quanta_revenue` / `mu.demand.wiwynn_revenue` / `mu.demand.honhai_revenue`：广达（2382）、纬颖（6669）、鸿海（2317）单月营收（十亿新台币），取证交所每月营业收入汇总，与上年同月比较。AI 服务器出货的间接指标，标 proxy：纬颖几乎全为云端服务器，广达以服务器与笔电为主，鸿海以消费电子为主，备注须写明；不是内存需求，也不是美光数据。来源 ID `quanta_twse` / `wiwynn_twse` / `honhai_twse`，每月 10 日前后更新。
 - `mu.demand.korea_semi_exports` / `mu.demand.korea_memory_exports`：韩国产业通商资源部月度出口发布中的半导体总额与存储芯片金额（百万美元），与上年同月比较。海关 1–20 日初值是不完整月份，不能当作整月值。来源 ID `korea_trade`。
 - `eco.skhynix.inventory` / `eco.skhynix.capex`：SK 海力士期末存货与现金资本开支（购置有形资产），取自季度财务报表或 IR 资料；新闻稿没有披露时保留缺口。来源 ID `eco_skhynix_statements`。
 - `eco.samsung.inventory`：三星集团合并期末存货。不能改标为存储部门存货。来源 ID `eco_samsung_balance`。

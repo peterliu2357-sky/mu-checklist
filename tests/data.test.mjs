@@ -119,3 +119,13 @@ test('legacy exemption cannot be expanded',()=>{const x=evolution();x.legacy.rec
 test('historical records cannot be removed',()=>{const x=evolution();delete x.ledger.records[Object.keys(x.ledger.records)[0]];has(validateEvolution(x),'RECORD_HISTORY');});
 test('historical evidence cannot be overwritten',()=>{const x=evolution();x.evidence[Object.keys(x.evidence)[0]].location='changed';has(validateEvolution(x),'EVIDENCE_HISTORY');});
 test('group capex total requires every company in one unit with a prior-year value',()=>{const c=(id,current,previous,unit='USDm')=>({id,name:id,period:'Q',period_end:'2026-06-30',metrics:[{id:'capex',current,previous,unit,source_ids:['s']}]});const total=core.groupTotal([c('a',300,100),c('b',100,100)],'capex');assert.equal(total.current,400);assert.equal(total.previous,200);assert.equal(total.change,'+100.0%');assert.equal(core.groupTotal([c('a',300,100),c('b',100,null)],'capex'),null);assert.equal(core.groupTotal([c('a',300,100),c('b',1,1,'KRWt')],'capex'),null);});
+test('capex guidance lists each company\'s numeric capex entries with the guidance before them, and nothing else',()=>{
+  const entry=(id,type,value,prior_guidance='')=>({id,type,value,prior_guidance,period:'2026 全年',issued_at:'2026-10-28',summary:'说明'});
+  const lines=core.capexGuidance([
+    {id:'a',name:'A / Cloud',outlook:[entry('capex','numeric','超过 500 亿美元'),entry('annual_capex','numeric','约 1,700 亿美元','约 1,750 亿美元'),entry('azure','numeric','+49%')]},
+    {id:'b',name:'B',outlook:[entry('next_year','text',null),entry('capex','text',null),entry('capex','numeric','')]},
+    {id:'c',name:'C'}]);
+  assert.deepEqual(lines,[
+    {company:'a',name:'A / Cloud',period:'2026 全年',issued_at:'2026-10-28',value:'超过 500 亿美元',prior:null},
+    {company:'a',name:'A / Cloud',period:'2026 全年',issued_at:'2026-10-28',value:'约 1,700 亿美元',prior:'约 1,750 亿美元'}]);
+});

@@ -1373,6 +1373,54 @@
         "proxy"
       ]
     },
+    "mu.demand.quanta_revenue": {
+      "version": 1,
+      "active": true,
+      "required": false,
+      "supporting": false,
+      "accounting_basis": "as_disclosed",
+      "nature": "actual_or_observation",
+      "entity": "industry",
+      "measurement": "end_consumption_proxy",
+      "unit": "TWDb",
+      "scope": "广达单月营收（与上年同月比较）",
+      "temporal_basis": "calendar_month",
+      "evidence_types": [
+        "proxy"
+      ]
+    },
+    "mu.demand.wiwynn_revenue": {
+      "version": 1,
+      "active": true,
+      "required": false,
+      "supporting": false,
+      "accounting_basis": "as_disclosed",
+      "nature": "actual_or_observation",
+      "entity": "industry",
+      "measurement": "end_consumption_proxy",
+      "unit": "TWDb",
+      "scope": "纬颖单月营收（与上年同月比较）",
+      "temporal_basis": "calendar_month",
+      "evidence_types": [
+        "proxy"
+      ]
+    },
+    "mu.demand.honhai_revenue": {
+      "version": 1,
+      "active": true,
+      "required": false,
+      "supporting": false,
+      "accounting_basis": "as_disclosed",
+      "nature": "actual_or_observation",
+      "entity": "industry",
+      "measurement": "end_consumption_proxy",
+      "unit": "TWDb",
+      "scope": "鸿海单月营收（与上年同月比较）",
+      "temporal_basis": "calendar_month",
+      "evidence_types": [
+        "proxy"
+      ]
+    },
     "mu.demand.korea_semi_exports": {
       "version": 1,
       "active": true,
@@ -4113,6 +4161,15 @@
     "nanya_twse": [
       "mu.demand.nanya_revenue"
     ],
+    "quanta_twse": [
+      "mu.demand.quanta_revenue"
+    ],
+    "wiwynn_twse": [
+      "mu.demand.wiwynn_revenue"
+    ],
+    "honhai_twse": [
+      "mu.demand.honhai_revenue"
+    ],
     "korea_trade": [
       "mu.demand.korea_semi_exports",
       "mu.demand.korea_memory_exports",
@@ -4294,6 +4351,9 @@
         "mu.contract.ddr5_spot",
         "mu.contract.tlc_spot",
         "mu.demand.nanya_revenue",
+        "mu.demand.quanta_revenue",
+        "mu.demand.wiwynn_revenue",
+        "mu.demand.honhai_revenue",
         "mu.demand.korea_semi_exports",
         "mu.demand.korea_memory_exports",
         "mu.contract.ddr4_contract",
@@ -4325,6 +4385,9 @@
       "mu.demand.ssd_micron_revenue": 105,
       "mu.demand.mobile_inventory_proxy": 95,
       "mu.demand.nanya_revenue": 45,
+      "mu.demand.quanta_revenue": 45,
+      "mu.demand.wiwynn_revenue": 45,
+      "mu.demand.honhai_revenue": 45,
       "mu.demand.korea_semi_exports": 35,
       "mu.demand.korea_memory_exports": 35,
       "mu.hbm.revenue_share": 105,
@@ -4730,6 +4793,11 @@
         "entry_url": "https://www.nanya.com/en/IR/",
         "period_basis": "calendar_month",
         "note": "Commodity-DRAM maker monthly revenue (Taiwan monthly filing, around the 10th). Revenue is an indirect pricing and demand observation, not Micron data."
+      },
+      "server_builders": {
+        "entry_url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
+        "period_basis": "calendar_month",
+        "note": "Monthly revenue of AI server builders Quanta (2382), Wiwynn (6669) and Hon Hai (2317) from the Taiwan Stock Exchange monthly revenue table, filed by the 10th. Compared with the same month a year earlier. An indirect reading of server shipments: Wiwynn is almost all cloud servers, Quanta is mostly servers and notebooks, Hon Hai is mostly consumer electronics. Not memory demand and not Micron data. One source per company (quanta_twse, wiwynn_twse, honhai_twse)."
       },
       "korea_trade": {
         "entry_url": "https://www.motie.go.kr/",
