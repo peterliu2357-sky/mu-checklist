@@ -298,10 +298,11 @@
     if(scroll&&key.startsWith('cycle-')) document.getElementById(key)?.scrollIntoView({behavior:'instant',block:'start'});
     if(scroll&&metric) document.getElementById(metric.id)?.scrollIntoView({behavior:'instant',block:'start'});
   }
+  const savedNotice=()=>`未能载入最新记录，显示 ${checkDate(data.updated_at,true)} 保存的备用资料。`;
   function render(fallback=false) {
     renderUpdatePanel();
     const warnings=[];
-    if(fallback) warnings.unshift(`未能载入最新记录，显示 ${checkDate(data.updated_at,true)} 保存的备用资料。`);
+    if(fallback) warnings.unshift(savedNotice());
     document.getElementById('freshness').innerHTML=warnings.map(w=>`<div class="banner" role="status">${esc(w)}</div>`).join('');
     document.getElementById('panel-overview').innerHTML=panelWarnings('overview')+overview();
     document.getElementById('panel-industry').innerHTML=panelWarnings('industry')+cycle();
@@ -317,23 +318,49 @@
     document.getElementById('refresh-data').addEventListener('click',()=>load(true));
     navigateHash(false);document.getElementById('loading').hidden=true;
   }
-  // A stalled connection (common from mainland China) must fall back to the embedded records, not hang.
+  // The built page carries the published records, so it draws them at once and asks the network only whether a newer release exists.
+  // A stalled connection (common from mainland China) must never leave the page blank or hanging.
   const LOAD_TIMEOUT_MS=8000;
+  const embedded=id=>{try{return JSON.parse(document.getElementById(id)?.textContent||'null');}catch{return null;}};
+  const read=async file=>{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),LOAD_TIMEOUT_MS);try{const response=await fetch(`${file}?t=${Date.now()}`,{cache:'no-store',signal:controller.signal});if(!response.ok)throw new Error('HTTP '+response.status);return await response.json();}finally{clearTimeout(timer);}};
+  const RELEASE_KEYS=['data_sha256','outlook_sha256','update_status_sha256'];
+  // True while the page shows its embedded records and has not yet confirmed them against the published release.
+  let unconfirmed=false;
+  function showEmbedded() {
+    const saved=embedded('fallback-data');
+    if(!saved||!validate(saved))return false;
+    const status=embedded('fallback-update-status');
+    data=saved;outlook=embedded('fallback-outlook');updateStatus=updateTimes.matches(saved,status)?status:null;
+    // Records that cannot be drawn here are left to the network path, which reports the failure.
+    try{render();return true;}catch{data=undefined;outlook=null;updateStatus=undefined;updatePanelState=undefined;return false;}
+  }
+  async function embeddedIsCurrent() {
+    const mine=embedded('embedded-release');
+    if(!mine)return false;
+    try{const live=await read('release.json');return RELEASE_KEYS.every(key=>mine[key]&&mine[key]===live[key]);}catch{return false;}
+  }
   async function load(refresh=false) {
     const feedback=document.getElementById('refresh-state');
     if(refresh&&feedback) feedback.textContent='正在载入已发布的记录…';
+    let restingScroll=null;
+    if(!refresh&&!data&&showEmbedded()) {
+      unconfirmed=true;navigateHash();restingScroll=window.scrollY;
+      if(await embeddedIsCurrent()){unconfirmed=false;return;}
+    }
     try {
-      const read=async file=>{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),LOAD_TIMEOUT_MS);try{const response=await fetch(`${file}?t=${Date.now()}`,{cache:'no-store',signal:controller.signal});if(!response.ok)throw new Error('HTTP '+response.status);return await response.json();}finally{clearTimeout(timer);}};
       const [documentResult,statusResult,outlookResult]=await Promise.allSettled([read('data/monitor.json'),read('data/update-status.json'),read('data/outlook.json')]);
       if(documentResult.status!=='fulfilled')throw documentResult.reason;
       const next=documentResult.value;
       if(!validate(next)) throw new Error('Invalid data');
-      data=next;outlook=outlookResult.status==='fulfilled'?outlookResult.value:outlook||JSON.parse(document.getElementById('fallback-outlook')?.textContent||'null');updateStatus=statusResult.status==='fulfilled'&&updateTimes.matches(next,statusResult.value)?statusResult.value:null;savedData=false;
+      data=next;outlook=outlookResult.status==='fulfilled'?outlookResult.value:outlook||embedded('fallback-outlook');updateStatus=statusResult.status==='fulfilled'&&updateTimes.matches(next,statusResult.value)?statusResult.value:null;savedData=false;unconfirmed=false;
       render();
+      // Follow the address only if the reader has not moved since the embedded records were drawn.
+      if(!refresh&&(restingScroll===null||window.scrollY===restingScroll))navigateHash();
       if(refresh) document.getElementById('refresh-state').textContent=`已载入 ${checkDate(data.updated_at,true)} 发布的记录${updateStatus?'。':'；更新时间记录暂不可用。'}`;
     } catch(error) {
       savedData=true;
-      if(!data) {data=JSON.parse(document.getElementById('fallback-data').textContent);outlook=JSON.parse(document.getElementById('fallback-outlook')?.textContent||'null');const fallback=JSON.parse(document.getElementById('fallback-update-status').textContent);updateStatus=updateTimes.matches(data,fallback)?fallback:null;render(true);}
+      if(!data) {data=JSON.parse(document.getElementById('fallback-data').textContent);outlook=embedded('fallback-outlook');const fallback=embedded('fallback-update-status');updateStatus=updateTimes.matches(data,fallback)?fallback:null;render(true);navigateHash();}
+      else if(unconfirmed) {renderUpdatePanel();document.getElementById('freshness').innerHTML=`<div class="banner" role="status">${esc(savedNotice())}</div>`;}
       else {renderUpdatePanel();document.getElementById('freshness').innerHTML=`<div class="banner" role="alert">最新记录载入失败，保留 ${checkDate(data.updated_at,true)} 的资料。</div>`;if(feedback)feedback.textContent='载入失败，请稍后重试。';}
     }
   }
@@ -352,5 +379,5 @@
   });
   window.addEventListener('hashchange',()=>navigateHash());
   setInterval(renderUpdatePanel,60000);
-  load().then(()=>navigateHash());
+  load();
 })();

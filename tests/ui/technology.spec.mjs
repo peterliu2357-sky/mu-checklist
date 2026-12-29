@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './newer-release.mjs';
 import fs from 'node:fs';
 const data=JSON.parse(fs.readFileSync(new URL('../../data/monitor.json',import.meta.url)));
 for(const width of [320,390,860])test(`manufacturing and HBM progress at ${width}px`,async({page},testInfo)=>{

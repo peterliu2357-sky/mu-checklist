@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './newer-release.mjs';
 import fs from 'node:fs';
 const data=JSON.parse(fs.readFileSync(new URL('../../data/monitor.json',import.meta.url)));
 const outlook=JSON.parse(fs.readFileSync(new URL('../../data/outlook.json',import.meta.url)));

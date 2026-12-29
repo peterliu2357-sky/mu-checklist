@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './newer-release.mjs';
 import fs from 'node:fs';
 const fixture=JSON.parse(fs.readFileSync(new URL('../fixtures/baseline.json',import.meta.url)));
 const updateSchedule=JSON.parse(fs.readFileSync(new URL('../../config/update-schedule.json',import.meta.url)));
@@ -57,11 +57,11 @@ test('a stalled data request falls back instead of loading forever',async({page}
   await expect(page.locator('#freshness')).toContainText('备用资料',{timeout:15000});await expect(page.locator('.fact-card')).toHaveCount(8);
   await expect(page.locator('#loading')).toBeHidden();
 });
-test('the page loads with no request beyond the HTML',async({page})=>{
+test('the page loads with no request beyond the HTML and the release check',async({page})=>{
   const requests=[];page.on('request',r=>requests.push(new URL(r.url()).pathname));
   await page.route('**/data/*.json?*',r=>r.abort());await page.goto('/');
   await expect(page.locator('.fact-card')).toHaveCount(8);
-  expect(requests.filter(p=>!p.startsWith('/data/')&&p!=='/')).toEqual([]);
+  expect(requests.filter(p=>!p.startsWith('/data/')&&p!=='/')).toEqual(['/release.json']);
 });
 test('refresh loads published JSON and never contacts financial sources',async({page})=>{
   const external=[];page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:4173/'))external.push(r.url());});
