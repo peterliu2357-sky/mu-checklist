@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const {rowChange,freshness,isRenderable:validate,guidanceActuals,guidanceComparison,partnerValue,partnerChange,groupTotal,cycleSignals,ruleText,cyclePriceNote,priceVsHigh,spotPremiums,datedRatio,makerLines,wordedTrend,inventoryRatio,cycleLayout,companyOutlook,isCompanyRow,provenance,partnerUnits}=globalThis.MonitorCore;
+  const {rowChange,freshness,isRenderable:validate,guidanceActuals,guidanceComparison,partnerValue,partnerChange,groupTotal,capexGuidance,cycleSignals,ruleText,cyclePriceNote,priceVsHigh,spotPremiums,datedRatio,makerLines,wordedTrend,inventoryRatio,cycleLayout,companyOutlook,isCompanyRow,provenance,partnerUnits}=globalThis.MonitorCore;
   const num = (value,digits=2) => Number(value).toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits});
   const updateCore=globalThis.MonitorUpdates;
   const updateTimes=globalThis.MonitorUpdateTimes;
@@ -124,6 +124,13 @@
     const label=companies[0].metrics.find(r=>r.id==='capex').label,ends=new Set(total.parts.map(p=>p.period_end));
     return `<article class="card group-total" aria-label="${esc(group.title)}${esc(label)}合计"><div class="row-top"><h3>${esc(group.title)}：${esc(label)}合计</h3><span class="tag-group"><span class="basis calculated">${provenance.calculated}</span></span></div><div class="numbers"><span class="previous">${partnerValue(total.previous,total.unit)}</span><span class="arrow" aria-label="变为">→</span><span class="current">${partnerValue(total.current,total.unit)}<span class="unit">${esc(partnerUnits[total.unit])}</span></span></div>${total.change?`<div class="change-line">同比 ${esc(total.change)}</div>`:''}<p class="row-note">各公司最近一个已披露财季相加，对照各自上年同期。${ends.size>1?'各公司财季截止日不同，合计不是同一日历季度。':''}</p><ul class="group-parts">${total.parts.map(p=>`<li><a href="#partner-${esc(p.id)}" data-partner="${esc(p.id)}">${esc(p.name.split(' / ')[0])}</a><span>${esc(p.period)} · 截至 ${esc(p.period_end)}</span><strong>${partnerValue(p.current,total.unit)}</strong></li>`).join('')}</ul></article>`;
   }
+  // 周期 · 需求: what each cloud company itself guides for capex, beside what it last guided. Records live on the 产业链 cards.
+  function capexGuidanceCard() {
+    const lines=capexGuidance(data.ecosystem.companies.filter(c=>c.group==='cloud'));
+    if(!lines.length) return '';
+    const line=l=>`<li><a href="#partner-${esc(l.company)}" data-partner="${esc(l.company)}">${esc(l.name.split(' / ')[0])}</a><span>${esc(l.period)} · ${esc(l.issued_at)} 发布${l.prior?` · 前次 ${esc(l.prior)}`:''}</span><strong>${esc(l.value)}</strong></li>`;
+    return `<article class="card capex-guidance" id="capex-guidance" aria-label="云厂商资本开支指引"><div class="row-top"><h3>云厂商资本开支指引</h3><span class="tag-group"><span class="kind forecast">公司指引</span></span></div><p class="row-note">各公司最近一次财报或业绩会给出的资本开支指引；已录入前次指引的并列显示。各家口径与期间不同，不相加。点公司名查看原文位置。</p><ul class="group-parts">${lines.map(line).join('')}</ul></article>`;
+  }
   function outlookCard() {
     const items=companyOutlook(data);
     if(!items.length) return '';
@@ -183,7 +190,7 @@
   const jumps=(label,links)=>`<nav class="company-jumps" aria-label="${esc(label)}">${links.map(l=>`<a href="${esc(l.href)}">${esc(l.title)}</a>`).join('')}</nav>`;
   function cycle() {
     const sections=cycleLayout(data);
-    return `<div class="data-heading"><h2>周期跟踪</h2></div><p class="section-intro">价格、供给与需求的行业资料。行业估计、报价与预测分别标识；美光自身财务见“公司”。</p>${jumps('周期分节跳转',[{href:'#cycle-signals',title:'周期信号'},...sections.map(s=>({href:`#cycle-${s.id}`,title:s.title}))])}${cycleRead()}<div class="section-heading stacked cycle-section" id="cycle-signals"><h2>周期信号</h2><span class="small">经 2018、2022 年两次见顶回测仍领先的指标 · 点击查看来源</span></div><div class="signal-grid">${cycleSignals(data).map(cycleSignal).join('')}</div><p class="signal-note">${esc(cyclePriceNote)}${highLine()?`MU 最新常规收盘（${date(data.quote.as_of)}）${highLine()}。`:''}</p><p class="signal-note">其他指标没有通过领先性回测或缺少可回测的历史，仍在下方各卡片中列示。<a href="https://github.com/peterliu2357-sky/mu-checklist/blob/main/docs/CYCLE-BACKTEST.md" target="_blank" rel="noopener noreferrer">回测方法与结果 ↗</a></p>${sections.map(s=>`<section class="cycle-section" id="cycle-${esc(s.id)}" aria-label="${esc(s.title)}"><div class="section-heading"><h2>${esc(s.title)}</h2></div>${s.metrics.map(m=>metricCard(m,data.metrics.indexOf(m),{skip:isCompanyRow})).join('')}${s.id==='price'?spotPremiumCard():''}${s.id==='supply'?makersCard()+inventoryRatioCard()+technology.hbmProgress(data):''}${s.id==='demand'?data.ecosystem.groups.map(groupCapex).join(''):''}</section>`).join('')}`;
+    return `<div class="data-heading"><h2>周期跟踪</h2></div><p class="section-intro">价格、供给与需求的行业资料。行业估计、报价与预测分别标识；美光自身财务见“公司”。</p>${jumps('周期分节跳转',[{href:'#cycle-signals',title:'周期信号'},...sections.map(s=>({href:`#cycle-${s.id}`,title:s.title}))])}${cycleRead()}<div class="section-heading stacked cycle-section" id="cycle-signals"><h2>周期信号</h2><span class="small">经 2018、2022 年两次见顶回测仍领先的指标 · 点击查看来源</span></div><div class="signal-grid">${cycleSignals(data).map(cycleSignal).join('')}</div><p class="signal-note">${esc(cyclePriceNote)}${highLine()?`MU 最新常规收盘（${date(data.quote.as_of)}）${highLine()}。`:''}</p><p class="signal-note">其他指标没有通过领先性回测或缺少可回测的历史，仍在下方各卡片中列示。<a href="https://github.com/peterliu2357-sky/mu-checklist/blob/main/docs/CYCLE-BACKTEST.md" target="_blank" rel="noopener noreferrer">回测方法与结果 ↗</a></p>${sections.map(s=>`<section class="cycle-section" id="cycle-${esc(s.id)}" aria-label="${esc(s.title)}"><div class="section-heading"><h2>${esc(s.title)}</h2></div>${s.metrics.map(m=>metricCard(m,data.metrics.indexOf(m),{skip:isCompanyRow})).join('')}${s.id==='price'?spotPremiumCard():''}${s.id==='supply'?makersCard()+inventoryRatioCard()+technology.hbmProgress(data):''}${s.id==='demand'?data.ecosystem.groups.map(groupCapex).join('')+capexGuidanceCard():''}</section>`).join('')}`;
   }
   function ecosystem() {
     const e=data.ecosystem;

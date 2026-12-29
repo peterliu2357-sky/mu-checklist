@@ -55,3 +55,15 @@ test('the home analysis shows the latest close under the conclusion',async({page
   expect(await top(line)).toBeGreaterThan(await top(page.locator('#agent-outlook')));
   expect(await top(line)).toBeLessThan(await top(page.locator('#overview-analysis .ao-section').first()));
 });
+for(const width of [320,1280])test(`周期 · 需求 lists each cloud company's capex guidance beside its previous guidance at ${width}px`,async({page})=>{
+  await page.setViewportSize({width,height:844});await open(page,'#industry');
+  const card=page.locator('#cycle-demand #capex-guidance'),lines=card.locator('.group-parts li');
+  await expect(card).toBeVisible();
+  const names=await lines.locator('a').allTextContents();
+  for(const name of ['Microsoft','Amazon','Alphabet','Oracle','Meta'])expect(names).toContain(name);
+  for(const line of await lines.all())await expect(line.locator('strong')).toHaveText(/美元/);
+  await expect(lines.filter({hasText:'前次'}).first()).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
+  await lines.locator('a',{hasText:'Meta'}).click();
+  await expect(page.locator('#panel-ecosystem')).toBeVisible();await expect(page.locator('#partner-meta')).toBeVisible();
+});
