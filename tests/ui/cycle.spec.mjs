@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './newer-release.mjs';
 import fs from 'node:fs';
 import {createRequire} from 'node:module';
 const {cycleSignals,ruleText}=createRequire(import.meta.url)('../../lib/monitor-core.js');
@@ -126,7 +126,7 @@ test('the close is shown against its 52-week high once the quote stores one',asy
   await page.route('**/data/monitor.json*',r=>r.fulfill({json:d}));
   await page.setViewportSize({width:320,height:800});
   await page.goto('/#overview-data');
-  await expect(page.locator('.quote-high')).toHaveText('较近 52 周最高收盘 $1,213.56（2026-06-25）低 39.8%');
+  await expect(page.locator('#overview-data .quote-high')).toHaveText('较近 52 周最高收盘 $1,213.56（2026-06-25）低 39.8%');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await page.goto('/#cycle');
   await expect(page.locator('.signal-note').first()).toContainText(/MU 最新常规收盘（[^）]+）较近 52 周最高收盘 \$1,213\.56（2026-06-25）低 39\.8%。/);

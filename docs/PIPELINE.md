@@ -110,4 +110,4 @@ Industry readings listed in `catalog.series.observations` (spot prices, Nanya mo
 
 ## UI-only work
 
-Edit rendering/style files, run `npm test`, `npm run test:ui`, and `npm run build`. Do not create a research run or edit ledger/evidence/check dates. The build refreshes the embedded fallback from the same verified facts. Interface tests mock local data, so layout work does not depend on financial websites or trigger collection.
+Edit rendering/style files, run `npm test`, `npm run test:ui`, and `npm run build`. Do not create a research run or edit ledger/evidence/check dates. The build embeds the same verified facts in the page, which draws them at once and downloads data only when `release.json` names a different release. Interface tests feed fixture data through that download path (`tests/ui/newer-release.mjs`), so layout work does not depend on financial websites or trigger collection.

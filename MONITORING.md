@@ -36,10 +36,9 @@
 - `pipeline/catalog.json`：稳定指标 ID、定义、覆盖范围、来源角色和计算公式。
 - `data/releases/`：发布收据；`.monitor/`：不提交的取证缓存及可恢复工作目录。
 - `lib/monitor-core.js`：无 DOM 的比较及展示契约函数。
-- `assets/monitor.js` / `monitor.css`：前端；`index.html` / `preview.html` 是相同入口。
-- HTML 内嵌初始备用数据，只在取最新数据失败时使用，必须显示日期与警示。站点构建自动嵌入同一份已验证数据。更新数据不需要改前端；若改 schema，必须同步契约及兼容性测试。
-- `data/history/`：版本快照。日常更新前保存旧版，同 revision 已存在则不重复，不覆盖旧记录。
-- `latest-run.json`、`preview-data.json` 为旧版研究记录，不再驱动页面。
+- `assets/monitor.js` / `monitor.css`：前端；`index.html` 是唯一入口，构建时另存一份为 `preview.html`（旧地址）。
+- 站点构建把同一份已验证数据嵌入 HTML，页面打开即显示；随后只读取 `release.json` 比对哈希，仅当已发布版本与内嵌版本不同才下载 `data/*.json`。比对或下载失败时保留内嵌数据，必须显示日期与警示。仓库里的 `index.html` 不含数据。更新数据不需要改前端；若改 schema，必须同步契约及兼容性测试。
+- `data/history/`：版本快照。日常更新前保存旧版，同 revision 已存在则不重复，不覆盖旧记录。只留在仓库，不随站点发布。
 - `qa/responsive.html`：390 / 320 / 430 px 页面检查；不出现在主站导航。
 
 ## 更新过程

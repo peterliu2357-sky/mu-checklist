@@ -179,9 +179,11 @@
     const previous=r.history.at(-1);
     return `<article class="card group-total inventory-ratio" aria-label="韩国电子零件·计算机·通信设备业库存/出货比"><div class="row-top"><h3>韩国电子零件·计算机·通信设备业库存 / 出货比</h3><span class="tag-group"><span class="basis calculated">${provenance.calculated}</span></span></div><div class="numbers">${previous?`<span class="previous">${num(previous.value,2)}</span><span class="arrow" aria-label="变为">→</span>`:''}<span class="current">${num(r.value,2)}</span></div><p class="row-period">${esc(r.as_of)}${previous?` vs ${esc(previous.as_of)}`:''}</p>${sparkline(points,'')}<p class="row-note">库存指数 ÷ 出货指数（KSIC 26，半导体为最大组成）。比值上升表示出货放缓、库存累积；回测中 2022 年见顶前约 5 个月先转弱，但误报较多，未列入周期信号。</p></article>`;
   }
+  // In-page jump links for a long panel; the address change is followed by navigateHash.
+  const jumps=(label,links)=>`<nav class="company-jumps" aria-label="${esc(label)}">${links.map(l=>`<a href="${esc(l.href)}">${esc(l.title)}</a>`).join('')}</nav>`;
   function cycle() {
     const sections=cycleLayout(data);
-    return `<div class="data-heading"><h2>周期跟踪</h2></div><p class="section-intro">价格、供给与需求的行业资料。行业估计、报价与预测分别标识；美光自身财务见“公司”。</p>${cycleRead()}<div class="section-heading"><h2>周期信号</h2><span class="small">经 2018、2022 年两次见顶回测仍领先的指标 · 点击查看来源</span></div><div class="signal-grid">${cycleSignals(data).map(cycleSignal).join('')}</div><p class="signal-note">${esc(cyclePriceNote)}${highLine()?`MU 最新常规收盘（${date(data.quote.as_of)}）${highLine()}。`:''}</p><p class="signal-note">其他指标没有通过领先性回测或缺少可回测的历史，仍在下方各卡片中列示。<a href="https://github.com/peterliu2357-sky/mu-checklist/blob/main/docs/CYCLE-BACKTEST.md" target="_blank" rel="noopener noreferrer">回测方法与结果 ↗</a></p>${sections.map(s=>`<section class="cycle-section" id="cycle-${esc(s.id)}" aria-label="${esc(s.title)}"><div class="section-heading"><h2>${esc(s.title)}</h2></div>${s.metrics.map(m=>metricCard(m,data.metrics.indexOf(m),{skip:isCompanyRow})).join('')}${s.id==='price'?spotPremiumCard():''}${s.id==='supply'?makersCard()+inventoryRatioCard()+technology.hbmProgress(data):''}${s.id==='demand'?data.ecosystem.groups.map(groupCapex).join(''):''}</section>`).join('')}`;
+    return `<div class="data-heading"><h2>周期跟踪</h2></div><p class="section-intro">价格、供给与需求的行业资料。行业估计、报价与预测分别标识；美光自身财务见“公司”。</p>${jumps('周期分节跳转',[{href:'#cycle-signals',title:'周期信号'},...sections.map(s=>({href:`#cycle-${s.id}`,title:s.title}))])}${cycleRead()}<div class="section-heading stacked cycle-section" id="cycle-signals"><h2>周期信号</h2><span class="small">经 2018、2022 年两次见顶回测仍领先的指标 · 点击查看来源</span></div><div class="signal-grid">${cycleSignals(data).map(cycleSignal).join('')}</div><p class="signal-note">${esc(cyclePriceNote)}${highLine()?`MU 最新常规收盘（${date(data.quote.as_of)}）${highLine()}。`:''}</p><p class="signal-note">其他指标没有通过领先性回测或缺少可回测的历史，仍在下方各卡片中列示。<a href="https://github.com/peterliu2357-sky/mu-checklist/blob/main/docs/CYCLE-BACKTEST.md" target="_blank" rel="noopener noreferrer">回测方法与结果 ↗</a></p>${sections.map(s=>`<section class="cycle-section" id="cycle-${esc(s.id)}" aria-label="${esc(s.title)}"><div class="section-heading"><h2>${esc(s.title)}</h2></div>${s.metrics.map(m=>metricCard(m,data.metrics.indexOf(m),{skip:isCompanyRow})).join('')}${s.id==='price'?spotPremiumCard():''}${s.id==='supply'?makersCard()+inventoryRatioCard()+technology.hbmProgress(data):''}${s.id==='demand'?data.ecosystem.groups.map(groupCapex).join(''):''}</section>`).join('')}`;
   }
   function ecosystem() {
     const e=data.ecosystem;
@@ -248,7 +250,7 @@
     const changeLines=(recent?.items||[]).map(changeLine).filter(Boolean),total=Number(recent?.total)||0,first=changeLines.slice(0,5),rest=changeLines.slice(5),unlisted=Math.max(0,total-(recent?.items||[]).length);
     const unlistedNote=unlisted?`<p class="sg-note">另有 ${unlisted} 项见各页卡片。</p>`:'';
     const changes=first.length?`<section class="card ao-changes" id="recent-changes" aria-label="最近数据变动"><div class="ao-head"><span class="ao-label">最近数据变动</span><span class="sg-tally">${esc(date(recent.at))} 更新 · ${total} 项</span></div><ul>${first.join('')}</ul>${rest.length?`<details class="ch-more"><summary>其余 ${rest.length} 项</summary><ul>${rest.join('')}</ul>${unlistedNote}</details>`:unlistedNote}</section>`:'';
-    return `<section class="card ao-verdict" id="agent-outlook" aria-label="Agent 结论"><div class="ao-head"><span class="ao-label">Agent 结论</span><span class="ao-stance ${esc(outlook.stance)}">${esc(agent.stances[outlook.stance])}</span><span class="ao-date">${esc(date(outlook.generated_at))} 生成</span></div><p class="ao-summary">${text(outlook.summary)}</p>${shifts}${cycleLine}</section>${changes}${signals}<p class="ao-hint">点开每一节查看具体分析与所依据的数据。</p>${sections}<p class="ao-note">由 AI agent 仅根据本站已发布的数据撰写，每条结论列出引用的指标，数字随站内数据显示；不构成投资建议。依据 ${esc(outlook.financial_period)} 财报及截至生成日的行业与产业链数据。</p><a class="all-data" href="#overview-data" data-panel-link="overview-data">查看关键数据与公司指引 →</a>`;
+    return `<section class="card ao-verdict" id="agent-outlook" aria-label="Agent 结论"><div class="ao-head"><span class="ao-label">Agent 结论</span><span class="ao-stance ${esc(outlook.stance)}">${esc(agent.stances[outlook.stance])}</span><span class="ao-date">${esc(date(outlook.generated_at))} 生成</span></div><p class="ao-summary">${text(outlook.summary)}</p>${shifts}${cycleLine}</section>${quoteLine()}${changes}${signals}<p class="ao-hint">点开每一节查看具体分析与所依据的数据。</p>${sections}<p class="ao-note">由 AI agent 仅根据本站已发布的数据撰写，每条结论列出引用的指标，数字随站内数据显示；不构成投资建议。依据 ${esc(outlook.financial_period)} 财报及截至生成日的行业与产业链数据。</p><a class="all-data" href="#overview-data" data-panel-link="overview-data">查看关键数据与公司指引 →</a>`;
   }
   const overviewViews={analysis:'Agent 分析',data:'关键数据'};
   function selectOverviewView(view) {
@@ -266,7 +268,7 @@
     return `<div class="data-heading"><h2>关键数据</h2><span>${esc(data.financial_period)}</span></div><p class="section-intro">财季截至 ${esc(data.financial_as_of)} · 发布 ${esc(data.financial_published_at)}</p>${quoteLine()}<div class="fact-grid">${data.overview.fact_cards.map(factCard).join('')}</div><a class="all-data" href="#business" data-panel-link="business">查看全部公司数据 →</a><a class="all-data" href="#industry" data-panel-link="industry">查看周期信号：价格、供给与需求 →</a>${technology.highlights(data)}<div class="section-heading" id="guidance"><h2>下一季公司指引</h2><span class="small">预测 · 尚未实现</span></div><section class="card guidance-card">${data.guidance.map(guidanceRow).join('')}</section><a class="all-data" href="#ecosystem" data-panel-link="ecosystem">查看产业链数据与指引 →</a><div class="section-heading"><h2>披露日程</h2></div>${calendarView()}<div class="section-heading"><h2>尚未取得的数据</h2></div><ul class="gap-list">${data.overview.gaps.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`;
   }
   function updates() {
-    return `<section class="card update-status"><div class="line"><span>最近全量原文核查</span><strong>${checkDate(data.last_successful_check_at,true)}</strong></div><div class="line"><span>最近引用审校</span><strong>${checkDate(data.last_source_audit_at,true)}</strong></div><div class="line"><span>财报覆盖期间</span><strong>${esc(data.financial_period)}<br><span>截至 ${esc(data.financial_as_of)}</span></strong></div><div class="line"><span>持续核查</span><strong>${data.automation.enabled?esc(data.automation.cadence):'尚未启用'}</strong></div><p>${esc(data.automation.note)} 核查日不等于原始发布日期，引用审校也不等于行情更新。核查时间用 UTC；交易与活动时间用 ET。</p><button class="button" id="refresh-data" style="margin-top:14px">载入最新记录</button><p id="refresh-state" role="status"></p></section><div class="section-heading"><h2>证据标记</h2></div><div class="provenance-key"><p><b>直接披露</b>：来源明确给出这个指标。</p><p><b>本页计算</b>：由已列明输入及公式计算。</p><p><b>间接指标</b>：用于侧面观察另一变量，不能替代其直接数据。</p><p><b>媒体转引</b>：已核对转引报道，未读取原始表格。</p><p><b>未取得</b>：暂无可核实数值。</p><p>“直接披露”标明证据来源；是否为实际、估计或预测，以旁边的类型标签为准。</p></div><div class="section-heading"><h2>数据来源</h2></div><div class="source-directory">${Object.entries(data.sources).map(([id,s])=>`<div class="source-entry">${sourceLink(id,true)}<p>${esc(s.locator||'')}<br>${esc(s.type)} · 发布 ${esc(s.published_at||'未标注')} · 核查 ${esc(s.checked_at)} UTC</p></div>`).join('')}</div><div class="section-heading"><h2>修订记录</h2></div><ol class="timeline">${data.changes.slice(0,5).map(c=>`<li><time>${esc(c.date)}</time><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></li>`).join('')}</ol><div class="section-heading"><h2>核查记录</h2></div><ol class="timeline">${data.check_log.slice(0,7).map(c=>`<li><time>${checkDate(c.at,true)} · ${esc(({full:'全量原文',micron:'美光财报',industry:'行业资料',quote:'常规收盘',ecosystem:'产业链财报',source_audit:'引用审校',discovery:'公告查新',news:'AI 动态',calendar:'披露日程',maintenance:'更新规则',batch:'定向更新'})[c.scope]||c.scope)} · ${c.status==='success'?'完成':c.status==='failed'?'未完成':'部分完成'}</time><p>${esc(c.text)}</p></li>`).join('')}</ol><div class="section-heading"><h2>口径说明</h2></div><ul class="method">${data.methodology.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`;
+    return `<section class="card update-status"><div class="line"><span>最近全量原文核查</span><strong>${checkDate(data.last_successful_check_at,true)}</strong></div><div class="line"><span>最近引用审校</span><strong>${checkDate(data.last_source_audit_at,true)}</strong></div><div class="line"><span>财报覆盖期间</span><strong>${esc(data.financial_period)}<br><span>截至 ${esc(data.financial_as_of)}</span></strong></div><div class="line"><span>持续核查</span><strong>${data.automation.enabled?esc(data.automation.cadence):'尚未启用'}</strong></div><p>${esc(data.automation.note)} 核查日不等于原始发布日期，引用审校也不等于行情更新。核查时间用 UTC；交易与活动时间用 ET。</p><button class="button" id="refresh-data" style="margin-top:14px">载入最新记录</button><p id="refresh-state" role="status"></p></section><div class="section-heading"><h2>证据标记</h2></div><div class="provenance-key"><p><b>直接披露</b>：来源明确给出这个指标。</p><p><b>本页计算</b>：由已列明输入及公式计算。</p><p><b>间接指标</b>：用于侧面观察另一变量，不能替代其直接数据。</p><p><b>媒体转引</b>：已核对转引报道，未读取原始表格。</p><p><b>未取得</b>：暂无可核实数值。</p><p>“直接披露”标明证据来源；是否为实际、估计或预测，以旁边的类型标签为准。</p></div><div class="section-heading"><h2>数据来源</h2></div><details class="source-directory"><summary>查看全部 ${Object.keys(data.sources).length} 个来源</summary><input type="search" id="source-filter" class="source-filter" placeholder="按名称、机构或日期筛选" aria-label="筛选数据来源"><p class="source-count" id="source-count" role="status"></p>${Object.entries(data.sources).map(([id,s])=>`<div class="source-entry">${sourceLink(id,true)}<p>${esc(s.locator||'')}<br>${esc(s.type)} · 发布 ${esc(s.published_at||'未标注')} · 核查 ${esc(s.checked_at)} UTC</p></div>`).join('')}</details><div class="section-heading"><h2>修订记录</h2></div><ol class="timeline">${data.changes.slice(0,5).map(c=>`<li><time>${esc(c.date)}</time><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></li>`).join('')}</ol><div class="section-heading"><h2>核查记录</h2></div><ol class="timeline">${data.check_log.slice(0,7).map(c=>`<li><time>${checkDate(c.at,true)} · ${esc(({full:'全量原文',micron:'美光财报',industry:'行业资料',quote:'常规收盘',ecosystem:'产业链财报',source_audit:'引用审校',discovery:'公告查新',news:'AI 动态',calendar:'披露日程',maintenance:'更新规则',batch:'定向更新'})[c.scope]||c.scope)} · ${c.status==='success'?'完成':c.status==='failed'?'未完成':'部分完成'}</time><p>${esc(c.text)}</p></li>`).join('')}</ol><div class="section-heading"><h2>口径说明</h2></div><ul class="method">${data.methodology.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`;
   }
   function show(panel,updateHash=true) {
     if(panel==='cycle'||panel?.startsWith('cycle-')) panel='industry';
@@ -298,10 +300,11 @@
     if(scroll&&key.startsWith('cycle-')) document.getElementById(key)?.scrollIntoView({behavior:'instant',block:'start'});
     if(scroll&&metric) document.getElementById(metric.id)?.scrollIntoView({behavior:'instant',block:'start'});
   }
+  const savedNotice=()=>`未能载入最新记录，显示 ${checkDate(data.updated_at,true)} 保存的备用资料。`;
   function render(fallback=false) {
     renderUpdatePanel();
     const warnings=[];
-    if(fallback) warnings.unshift(`未能载入最新记录，显示 ${checkDate(data.updated_at,true)} 保存的备用资料。`);
+    if(fallback) warnings.unshift(savedNotice());
     document.getElementById('freshness').innerHTML=warnings.map(w=>`<div class="banner" role="status">${esc(w)}</div>`).join('');
     document.getElementById('panel-overview').innerHTML=panelWarnings('overview')+overview();
     document.getElementById('panel-industry').innerHTML=panelWarnings('industry')+cycle();
@@ -310,30 +313,76 @@
       const title=category==='business'?(manufacturing?'财务与经营数据':'公司数据'):'行业数据';
       const intro=category==='business'?'财务金额为亿美元；FQ 为美光财季。各项附来源和原文位置。':'行业估计、报价与预测分别标识；用于观察终端消耗的间接指标单独说明。';
       const heading=`<h2>${title}</h2>`;
-      document.getElementById(`panel-${category}`).innerHTML=panelWarnings(category)+heading+`<p class="section-intro">${intro}</p>${outlookCard()}${data.metrics.map((m,i)=>m.category===category?metricCard(m,i):'').join('')}`+manufacturing;
+      document.getElementById(`panel-${category}`).innerHTML=panelWarnings(category)+heading+`<p class="section-intro">${intro}</p>${jumps('公司数据跳转',[...data.metrics.filter(m=>m.category===category).map(m=>({href:`#${m.id}`,title:m.title})),...(manufacturing?[{href:'#manufacturing',title:'制造与技术'}]:[])])}${outlookCard()}${data.metrics.map((m,i)=>m.category===category?metricCard(m,i):'').join('')}`+manufacturing;
     }
     document.getElementById('panel-updates').innerHTML=updates();
     document.getElementById('panel-ecosystem').innerHTML=panelWarnings('ecosystem')+ecosystem();
     document.getElementById('refresh-data').addEventListener('click',()=>load(true));
     navigateHash(false);document.getElementById('loading').hidden=true;
   }
-  // A stalled connection (common from mainland China) must fall back to the embedded records, not hang.
+  // The built page carries the published records, so it draws them at once and asks the network only whether a newer release exists.
+  // A stalled connection (common from mainland China) must never leave the page blank or hanging.
   const LOAD_TIMEOUT_MS=8000;
-  async function load(refresh=false) {
+  const embedded=id=>{try{return JSON.parse(document.getElementById(id)?.textContent||'null');}catch{return null;}};
+  const read=async file=>{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),LOAD_TIMEOUT_MS);try{const response=await fetch(`${file}?t=${Date.now()}`,{cache:'no-store',signal:controller.signal});if(!response.ok)throw new Error('HTTP '+response.status);return await response.json();}finally{clearTimeout(timer);}};
+  const RELEASE_KEYS=['data_sha256','outlook_sha256','update_status_sha256'];
+  // True while the page shows its embedded records and has not yet confirmed them against the published release.
+  let unconfirmed=false;
+  function showEmbedded() {
+    const saved=embedded('fallback-data');
+    if(!saved||!validate(saved))return false;
+    const status=embedded('fallback-update-status');
+    data=saved;outlook=embedded('fallback-outlook');updateStatus=updateTimes.matches(saved,status)?status:null;
+    // Records that cannot be drawn here are left to the network path, which reports the failure.
+    try{render();return true;}catch{data=undefined;outlook=null;updateStatus=undefined;updatePanelState=undefined;return false;}
+  }
+  async function embeddedIsCurrent() {
+    const mine=embedded('embedded-release');
+    if(!mine)return false;
+    try{const live=await read('release.json');return RELEASE_KEYS.every(key=>mine[key]&&mine[key]===live[key]);}catch{return false;}
+  }
+  // One load at a time: a refresh asked for while the first check is still out waits for its answer.
+  let loading=Promise.resolve();
+  const refreshing=refresh=>{const state=refresh&&document.getElementById('refresh-state');if(state)state.textContent='正在载入已发布的记录…';};
+  const load=(refresh=false)=>{
+    const run=()=>loadOnce(refresh);
+    refreshing(refresh);
+    // A load that throws must not stop the ones queued after it.
+    return loading=loading.then(run,run);
+  };
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  async function loadOnce(refresh) {
+    // An earlier load may have redrawn the panel since the button was pressed.
+    refreshing(refresh);
     const feedback=document.getElementById('refresh-state');
-    if(refresh&&feedback) feedback.textContent='正在载入已发布的记录…';
+    let restingScroll=null;
+    if(!refresh&&!data&&showEmbedded()) {
+      unconfirmed=true;navigateHash();restingScroll=window.scrollY;
+      if(await embeddedIsCurrent()){unconfirmed=false;return;}
+    }
     try {
-      const read=async file=>{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),LOAD_TIMEOUT_MS);try{const response=await fetch(`${file}?t=${Date.now()}`,{cache:'no-store',signal:controller.signal});if(!response.ok)throw new Error('HTTP '+response.status);return await response.json();}finally{clearTimeout(timer);}};
       const [documentResult,statusResult,outlookResult]=await Promise.allSettled([read('data/monitor.json'),read('data/update-status.json'),read('data/outlook.json')]);
       if(documentResult.status!=='fulfilled')throw documentResult.reason;
       const next=documentResult.value;
       if(!validate(next)) throw new Error('Invalid data');
-      data=next;outlook=outlookResult.status==='fulfilled'?outlookResult.value:outlook||JSON.parse(document.getElementById('fallback-outlook')?.textContent||'null');updateStatus=statusResult.status==='fulfilled'&&updateTimes.matches(next,statusResult.value)?statusResult.value:null;savedData=false;
+      const nextOutlook=outlookResult.status==='fulfilled'?outlookResult.value:outlook||embedded('fallback-outlook'),sameData=same(next,data),nextStatus=statusResult.status==='fulfilled'&&updateTimes.matches(next,statusResult.value)?statusResult.value:sameData?updateStatus:null;
+      // The release check failed but the download matches what is drawn: leave the page, and whatever the reader opened, as it is.
+      const drawn=unconfirmed&&!savedData&&sameData&&same(nextOutlook,outlook)&&same(nextStatus,updateStatus);
+      data=next;outlook=nextOutlook;updateStatus=nextStatus;savedData=false;unconfirmed=false;
+      if(drawn)return;
       render();
+      // Follow the address only if the reader has not moved since the embedded records were drawn.
+      if(!refresh&&(restingScroll===null||window.scrollY===restingScroll))navigateHash();
       if(refresh) document.getElementById('refresh-state').textContent=`已载入 ${checkDate(data.updated_at,true)} 发布的记录${updateStatus?'。':'；更新时间记录暂不可用。'}`;
     } catch(error) {
       savedData=true;
-      if(!data) {data=JSON.parse(document.getElementById('fallback-data').textContent);outlook=JSON.parse(document.getElementById('fallback-outlook')?.textContent||'null');const fallback=JSON.parse(document.getElementById('fallback-update-status').textContent);updateStatus=updateTimes.matches(data,fallback)?fallback:null;render(true);}
+      if(!data) {
+        // Only an unbuilt page, or one whose embedded records cannot be drawn, gets here.
+        const saved=embedded('fallback-data');
+        if(!saved){document.getElementById('loading').textContent='数据载入失败，请稍后刷新。';return;}
+        data=saved;outlook=embedded('fallback-outlook');const fallback=embedded('fallback-update-status');updateStatus=updateTimes.matches(data,fallback)?fallback:null;render(true);navigateHash();
+      }
+      else if(unconfirmed) {renderUpdatePanel();document.getElementById('freshness').innerHTML=`<div class="banner" role="status">${esc(savedNotice())}</div>`;if(refresh&&feedback)feedback.textContent='载入失败，请稍后重试。';}
       else {renderUpdatePanel();document.getElementById('freshness').innerHTML=`<div class="banner" role="alert">最新记录载入失败，保留 ${checkDate(data.updated_at,true)} 的资料。</div>`;if(feedback)feedback.textContent='载入失败，请稍后重试。';}
     }
   }
@@ -350,7 +399,13 @@
     event.preventDefault();history.replaceState(null,'',`#${link.dataset.metric||link.dataset.panelLink}`);navigateHash();
     if(link.dataset.panelLink) window.scrollTo({top:0,behavior:'instant'});
   });
+  document.addEventListener('input',event=>{
+    if(event.target.id!=='source-filter')return;
+    const words=event.target.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let shown=0;
+    document.querySelectorAll('.source-entry').forEach(entry=>{entry.hidden=!words.every(word=>entry.textContent.toLowerCase().includes(word));if(!entry.hidden)shown++;});
+    document.getElementById('source-count').textContent=words.length?`符合 ${shown} 个`:'';
+  });
   window.addEventListener('hashchange',()=>navigateHash());
   setInterval(renderUpdatePanel,60000);
-  load().then(()=>navigateHash());
+  load();
 })();
