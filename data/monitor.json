@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "revision": "2026-12-29-e5d21717c5",
-  "updated_at": "2026-12-29T22:26:46.920Z",
+  "revision": "2026-12-29-8848d31257",
+  "updated_at": "2026-12-29T22:33:17.228Z",
   "last_successful_check_at": "2026-09-20T23:50:00Z",
   "last_attempt_at": "2026-09-20T23:50:00Z",
   "financial_period": "FY2027 Q1",
@@ -682,7 +682,7 @@
       "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
       "published_at": "2026-11-17",
       "checked_at": "2026-12-29",
-      "locator": "Q3 Fiscal 2027 Summary（GAAP）、Outlook、Data Center、Statements of Income、Statements of Cash Flows。",
+      "locator": "Q3 Fiscal 2027 Summary（GAAP）、Outlook、Data Center、Statements of Income、Statements of Cash Flows、Balance Sheets（Inventories）。",
       "type": "公司原始披露"
     },
     "eco_nvidia_prior": {
@@ -691,7 +691,7 @@
       "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2026",
       "published_at": "2025-11-19",
       "checked_at": "2026-12-29",
-      "locator": "Data Center：FY2026 Q3 收入 512 亿美元。",
+      "locator": "Data Center：FY2026 Q3 收入 512 亿美元；Condensed Consolidated Balance Sheets · Inventories（2025-10-26）。",
       "type": "公司原始披露"
     },
     "eco_tsmc": {
@@ -1529,7 +1529,7 @@
       "published_at": "2026-10-09",
       "checked_at": "2026-12-29",
       "type": "原始资料",
-      "locator": "Note 5 Receivables / Note 6 Inventories（p76）；Note 16 Revenue and Customer Contract Liabilities（p88）；Item 1 Product Technologies（p7）；本期列为 2026-09-03"
+      "locator": "Note 5 Receivables / Note 6 Inventories（p76）；Note 16 Revenue and Customer Contract Liabilities（p88，含 RPO 确认时间与客户信用证）；Item 1 Product Technologies（p7）；本期列为 2026-09-03"
     },
     "index_tf_press_20261018": {
       "label": "TrendForce Press Center 入口",
@@ -2968,7 +2968,7 @@
       "url": "https://s201.q4cdn.com/141608511/files/doc_financials/2027/Q327/Q3FY27-CFO-Commentary.pdf",
       "published_at": "2026-11-17",
       "checked_at": "2026-12-29",
-      "locator": "Revenue（Data Center、Edge Computing）、Commitments（supply commitments；Future commitments by fiscal year）。",
+      "locator": "Revenue（Data Center、Edge Computing）、Commitments（supply commitments；Future commitments by fiscal year）、Balance Sheet and Cash Flow（Inventory）。",
       "type": "公司原始披露"
     },
     "index_ecos_kostat_20261118": {
@@ -4499,7 +4499,7 @@
       "locator": "accn 0000723125-26-000044 的各项事实；期末 2026-12-03 与比较期 2026-09-03",
       "published_at": "2026-12-18",
       "checked_at": "2026-12-29",
-      "type": "公司申报文件的结构化数据；10-Q 正文本次未能读取"
+      "type": "公司申报文件的结构化数据；10-Q 正文另见公司网站 PDF（12-29 读取）"
     },
     "index_tf_press_20261220": {
       "label": "TrendForce 新闻稿列表",
@@ -5147,7 +5147,7 @@
       "published_at": "2026-12-18",
       "checked_at": "2026-12-29",
       "type": "原始资料",
-      "locator": "Revenue and Customer Contract Liabilities 附注（PDF 第 18 页）；Segment and Other Information 附注（PDF 第 21 页）；风险因素（PDF 第 44 页）。"
+      "locator": "现金流量表（PDF 第 8 页）；Receivables / Inventories 附注；Revenue and Customer Contract Liabilities 附注（PDF 第 18 页）；Segment and Other Information 附注（PDF 第 21 页）；流动性说明（PDF 第 27 页）；风险因素（PDF 第 44 页）。"
     }
   },
   "metrics": [
@@ -5387,7 +5387,7 @@
       ],
       "limits": [
         "库存账面值同时受成本、产品结构和生产节奏影响。",
-        "FQ1 产成品、在制品、原材料与贸易应收取自 10-Q 的 SEC XBRL 数据；10-Q 正文（附注文字）本次未能读取。",
+        "FQ1 产成品、在制品、原材料与贸易应收取自 10-Q 的 SEC XBRL 数据；12-29 读取 10-Q 正文，存货与应收附注的数值与之一致。",
         "FY2026 共 53 周，FQ4 为 14 周财季，FQ1 为 13 周；环比变化与占收入比例未按周数调整。"
       ],
       "period": "FY2027 Q1 · 截至 12-03",
@@ -6017,10 +6017,10 @@
             "fy2026_10k"
           ],
           "kind": "公司披露",
-          "note": "10-Q 称 RPO 按承诺量和最低价估算，不代表这些合同的未来收入；没有固定价或价格区间的协议、原始期限一年以内的合同不计入。",
+          "note": "10-Q 称 RPO 按承诺量和最低价估算，公司预计它不能反映这些合同的未来收入；没有固定价或价格区间的协议、原始期限一年以内的合同不计入。",
           "period": "截至 09-03 → 12-03",
           "change": null,
-          "location": "本期：10-Q PDF 第 18 页 · Approximately one-fourth … over the next twelve months, with the remainder expected to be fully recognized within seven years；上期：FY2026 10-K PDF 第 86 页 · within the next five years。",
+          "location": "本期：10-Q PDF 第 18 页 · Approximately one-fourth … over the next twelve months, with the remainder expected to be fully recognized within seven years；上期：FY2026 10-K PDF 第 88 页 · within the next five years。",
           "evidence_type": "direct"
         },
         {
@@ -6051,9 +6051,9 @@
           ],
           "kind": "实际",
           "period": "截至 09-03 → 12-03",
-          "note": "两期均为 FY2027 Q1 10-Q 数值（XBRL：ContractWithCustomerLiability）；其中非流动部分为 26,551 / 12,895。10-Q 正文称合同负债主要是战略协议下的客户保证金：客户达到最低采购承诺则退还，否则公司可保留全部或部分并确认为收入；保证金几乎全部安排在 2028 至 2033 年间归还（FY2026 10-K 的表述为 2029 至 2031 年）。10-Q 正文与 XBRL 均列本季收到客户保证金 13,780（百万美元，含其他销售协议）；新闻稿现金流量表为 13,655，差额未能核对。",
+          "note": "两期均为 FY2027 Q1 10-Q 数值（XBRL：ContractWithCustomerLiability）；其中非流动部分为 26,551 / 12,895。10-Q 正文称合同负债主要是战略协议下的客户保证金：客户达到最低采购承诺则退还，否则公司可保留全部或部分并确认为收入；保证金几乎全部安排在 2028 至 2033 财年间归还（FY2026 10-K 的表述为 2029 至 2031 财年）。10-Q 附注称本季收到客户保证金 137.8 亿美元（XBRL 13,780，战略协议及其他销售协议）；10-Q 与新闻稿的现金流量表在筹资活动中列 13,655，10-Q 称保证金“几乎全部”计入筹资活动，差额 125 即未计入筹资活动的部分。",
           "change": null,
-          "location": "SEC XBRL · ContractWithCustomerLiability · 2026-12-03 / 2026-09-03（accn 0000723125-26-000044）；10-Q 正文 PDF 第 18 页 · Revenue and Customer Contract Liabilities。",
+          "location": "SEC XBRL · ContractWithCustomerLiability · 2026-12-03 / 2026-09-03（accn 0000723125-26-000044）；10-Q 正文 PDF 第 18 页 · Revenue and Customer Contract Liabilities；现金流量表 PDF 第 8 页；流动性说明 PDF 第 27 页。",
           "evidence_type": "direct",
           "id": "contract_liability"
         },
@@ -6088,7 +6088,7 @@
           "note": "部分战略协议要求客户在第三方金融机构保有信用证；只有客户违约时公司才可动用，这是违约时可得款项的上限。上期 10-K 只给约数（约 70 亿美元）。",
           "period": "截至 09-03 → 12-03",
           "change": null,
-          "location": "本期：10-Q PDF 第 18 页 · letters of credit issued, or contractually committed to be issued … $6.65 billion as of December 3, 2026；上期：FY2026 10-K PDF 第 86 页 · $7 billion as of September 3, 2026。",
+          "location": "本期：10-Q PDF 第 18 页 · letters of credit issued, or contractually committed to be issued … $6.65 billion as of December 3, 2026；上期：FY2026 10-K PDF 第 88 页 · $7 billion as of September 3, 2026。",
           "evidence_type": "direct"
         },
         {
@@ -6836,7 +6836,7 @@
   ],
   "check_log": [
     {
-      "at": "2026-12-29T22:26:46.920Z",
+      "at": "2026-12-29T22:33:17.228Z",
       "status": "success",
       "scope": "batch",
       "text": "核查范围：batch；完成 2 / 2 项。"
@@ -8327,7 +8327,7 @@
               "eco_nvidia_cfo"
             ],
             "location": "本期：FY2027 Q3 财报 · Condensed Consolidated Balance Sheets · Inventories · October 25, 2026；上年同期：FY2026 Q3 财报同表 · October 26, 2025；环比说明见 CFO 评述 · Balance Sheet and Cash Flow。",
-            "note": "CFO 评述称存货由上季末的 316 亿美元增至 397 亿美元，用于支持 Rubin 产品爬坡。存货含各类物料与成品，公司未单列内存；供应与产能承诺见下方指引。",
+            "note": "CFO 评述称存货由上季末的 316 亿美元增至 397 亿美元，用于支持 Rubin 产品爬坡。资产负债表只列存货总额，公司未单列内存；供应与产能承诺见下方指引。",
             "evidence_type": "direct"
           }
         ],

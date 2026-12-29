@@ -177,8 +177,8 @@ schema_version 仍为 2，新增必填 `ecosystem`；已有美光指标与财季
 - `mu.demand.korea_semi_exports` / `mu.demand.korea_memory_exports`：韩国产业通商资源部月度出口发布中的半导体总额与存储芯片金额（百万美元），与上年同月比较。海关 1–20 日初值是不完整月份，不能当作整月值。来源 ID `korea_trade`。
 - `eco.skhynix.inventory` / `eco.skhynix.capex`：SK 海力士期末存货与现金资本开支（购置有形资产），取自季度财务报表或 IR 资料；新闻稿没有披露时保留缺口。来源 ID `eco_skhynix_statements`。
 - `eco.samsung.inventory`：三星集团合并期末存货。不能改标为存储部门存货。来源 ID `eco_samsung_balance`。
-- `eco.nvidia.inventory`：NVIDIA 集团期末存货，取自财报资产负债表（本期末与上年同期末）；CFO 评述的环比说法只写入备注。存货不单列内存，不能读成内存库存。
-- `mu.orders.customer_concentration` / `mu.orders.rpo_timing` / `mu.orders.letters_of_credit`：取自美光 10-Q / 10-K 正文的收入与客户合同负债附注和分部附注（来源 ID `fq1_10q` 一类的当期申报文件）：是否有单一客户占收入 10% 或以上、RPO 预计确认为收入的时间、客户信用证总额。每次 10-Q / 10-K 正文可读时更新；正文未披露时保留上期并注明。
+- `eco.nvidia.inventory`：NVIDIA 集团期末存货，取自财报资产负债表（本期末与上年同期末）；CFO 评述的环比说法只写入备注。存货不单列内存，不能读成内存库存。来源 ID `eco_nvidia` / `eco_nvidia_prior` / `eco_nvidia_cfo`。
+- `mu.orders.customer_concentration` / `mu.orders.rpo_timing` / `mu.orders.letters_of_credit`：取自美光 10-Q / 10-K 正文的收入与客户合同负债附注和分部附注（10-K 中大客户集中度在单独的 Certain Concentrations 附注）（来源 ID `fq1_10q` 一类的当期申报文件）：是否有单一客户占收入 10% 或以上、RPO 预计确认为收入的时间、客户信用证总额。每次 10-Q / 10-K 正文可读时更新；正文未披露时保留上期并注明。
 
 - `mu.contract.ddr4_contract`：DRAMeXchange 合同价表 DDR4 8Gb (1Gx8) 的 Average（美元，`as_of` 为合同价所属月份 `YYYY-MM`）。来源 ID `dram_contract`。只取芯片合同价，不用模组（SO-DIMM）价。
 - `mu.contract.ddr5_contract`：产业通商部月度出口发布中所列 DDR5 16Gb 固定价格（美元，`as_of` 为月份）。原文未注明出处，标 `secondary`（转引）。来源 ID `korea_trade`，与出口额同一份发布。
