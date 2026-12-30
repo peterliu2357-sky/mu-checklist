@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "revision": "2026-12-29-8848d31257",
-  "updated_at": "2026-12-29T22:33:17.228Z",
+  "revision": "2026-12-30-86b50eea0f",
+  "updated_at": "2026-12-30T02:40:11.705Z",
   "last_successful_check_at": "2026-09-20T23:50:00Z",
   "last_attempt_at": "2026-09-20T23:50:00Z",
   "financial_period": "FY2027 Q1",
@@ -15,14 +15,14 @@
     "note": "财报按新披露更新；已确认财报日程安排单公司核查，也可按需更新。行情为标注交易日收盘。"
   },
   "quote": {
-    "price": 746.260009765625,
-    "previous_close": 760.1900024414062,
+    "price": 712.3499755859375,
+    "previous_close": 746.260009765625,
     "high_52w": 1213.56005859375,
     "high_52w_date": "2026-06-25",
-    "as_of": "2026-12-28T21:00:00.000Z",
+    "as_of": "2026-12-29T21:00:00.000Z",
     "session": "regular_close",
     "source_id": "price_auto",
-    "checked_at": "2026-12-28T23:16:42.453Z"
+    "checked_at": "2026-12-30T02:40:11.705Z"
   },
   "overview": {
     "fact_cards": [
@@ -1383,8 +1383,8 @@
       "short_label": "MU 历史行情",
       "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?range=1y&interval=1d&events=splits",
       "locator": "chart.result[0] · timestamp / indicators.quote[0].close；最近两个已完成交易日，以及近 365 天内的最高日收盘。",
-      "published_at": "2026-12-28",
-      "checked_at": "2026-12-28",
+      "published_at": "2026-12-29",
+      "checked_at": "2026-12-30",
       "type": "行情供应商结构化数据"
     },
     "index_tf_press_20261015": {
@@ -6836,6 +6836,12 @@
   ],
   "check_log": [
     {
+      "at": "2026-12-30T02:40:11.705Z",
+      "status": "success",
+      "scope": "quote",
+      "text": "更新 MU 2026-12-29 常规收盘；财报与新闻核查时间保持不变。"
+    },
+    {
       "at": "2026-12-29T22:33:17.228Z",
       "status": "success",
       "scope": "batch",
@@ -7425,12 +7431,6 @@
     },
     {
       "at": "2026-10-15T00:31:02.517Z",
-      "status": "failed",
-      "scope": "quote",
-      "text": "常规收盘更新未完成，保留上次行情。"
-    },
-    {
-      "at": "2026-10-14T01:12:29.817Z",
       "status": "failed",
       "scope": "quote",
       "text": "常规收盘更新未完成，保留上次行情。"
