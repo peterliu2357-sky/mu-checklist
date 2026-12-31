@@ -136,6 +136,6 @@
       const full=String(value||''),stop=full.indexOf('。',100),cut=full.length>220&&stop>0&&stop<full.length-60?stop+1:0;
       return cut?`<p>${esc(full.slice(0,cut))}</p><details class="interp-more"><summary>展开其余解读</summary><p>${esc(full.slice(cut))}</p></details>`:`<p>${esc(full)}</p>`;
     }
-    return {sourceLink,formatted,unitName,numberLine,tags,evidence,rowBasis,metricCard,sparkline,trendPoints,history,jumps,highLine,quoteLine,interpretation};
+    return {sourceLink,formatted,unitName,numberLine,tags,evidence,rowBasis,metricCard,sparkline,trendPoints,jumps,highLine,quoteLine,interpretation};
   };
 })();

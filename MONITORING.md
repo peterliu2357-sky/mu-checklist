@@ -86,7 +86,7 @@
 
 - updated_at：记录生成时间。
 - last_attempt_at：最新完整数据核查的尝试；失败也应记录。
-- last_successful_check_at：最近完整成功数据核查。仅改设计、修链接或审校不推进此时间。日常更新按范围定向进行，不推进它；「更新」页因此先列美光财报、行业资料与常规收盘各自的最近核查时间（来自发布链），再把它单列为「上次全量原文核查」。
+- last_successful_check_at：最近完整成功数据核查。仅改设计、修链接或审校不推进此时间。日常更新按范围定向进行，不推进它；「更新」页因此先列美光资料、行业资料与常规收盘各自的最近核查时间（来自发布链），再把它单列为「上次全量原文核查」。
 - last_source_audit_at：最近逐项指标 / 引用审校。与行情或全面更新分开。
 - sources.*.checked_at：实际重新读取来源才更新；published_at 保留源发布时间。
 - check_log 最新在前，status 为 success / partial / failed；引用审校另用 scope=source_audit。失败保留成功数据和日期。
