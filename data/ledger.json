@@ -2,8 +2,8 @@
   "format_version": 1,
   "document": {
     "schema_version": 2,
-    "revision": "2026-12-31-3a99e56dc3",
-    "updated_at": "2026-12-31T01:56:39.849Z",
+    "revision": "2026-12-31-4c88f4a8be",
+    "updated_at": "2026-12-31T02:00:45.570Z",
     "last_successful_check_at": "2026-09-20T23:50:00Z",
     "last_attempt_at": "2026-09-20T23:50:00Z",
     "financial_period": "FY2027 Q1",
@@ -5319,7 +5319,7 @@
         "published_at": "2026-10-29",
         "checked_at": "2026-12-31",
         "type": "第三方文字稿转引，公司未发布书面数值",
-        "locator": "存储业务负责人发言：第三季度位元出货与 ASP 环比变化；第四季度位元出货指引。"
+        "locator": "存储业务副总裁（EVP）发言：第三季度位元出货与 ASP 环比变化；第四季度位元出货指引。"
       },
       "lam_call": {
         "label": "Lam Research 2026 年 9 月季业绩电话会文字稿（公司投资者网站）",
@@ -5327,7 +5327,7 @@
         "url": "https://filecache.investorroom.com/mr5ir_lamresearch2/1525/LRCX-USQ_Transcript_2026-10-21.pdf",
         "published_at": "2026-10-21",
         "checked_at": "2026-12-31",
-        "type": "公司披露",
+        "type": "公司投资者网站所载 LSEG 文字稿",
         "locator": "第 5 页 · CFO 发言 · systems revenue by market segment。"
       },
       "amat_release": {
@@ -5760,22 +5760,22 @@
             "record_ref": "51710c753e89e1845ff4785a6606ffd829b7c1abd013cf63c6ea830cc68a7943"
           },
           {
-            "record_ref": "2318fc18d46bcfb601810e49eb8ea38ae626797e819543cce286c1b827133ede"
+            "record_ref": "30f45aec3f7276a70178ecf904bbbf286f2b0fe18aff5246ee3a123821c87313"
           },
           {
-            "record_ref": "cf7e84564a67bd7cdfa92474e778e545e63b6100ab3bfbda8471c085b56de114"
+            "record_ref": "b3ff1292623e40f87b7cd0cf9d04090d626c3b8dfc542b5953e418e7b361a636"
           },
           {
-            "record_ref": "5cb78869962e36a5555dfa690de693c940ab660cf2591a0369adf8a264fd456c"
+            "record_ref": "47a0f7b3388558580fed593dc061871341ed1160e5b563ea3364b32e14f37401"
           },
           {
-            "record_ref": "aa3450412edef6506869510bf1121977b7b7fb83e736936e6620bc954a3f8271"
+            "record_ref": "7a3a021efef3abb9133debe71c3a0d76ebcf1a697b2d10a5b57084f490aada35"
           },
           {
-            "record_ref": "9ce1d2761128ec50a3bf500ccc1508330bcea5e776c049413cc4725039afd257"
+            "record_ref": "c2f23a611a335b4b30f147b4c16c1ec02b2b80730ed0d19ae943ccca64403017"
           },
           {
-            "record_ref": "125b38e2eaff93209ceede1c8ea3bc0e65621e7723df4487e225a3007b9a34de"
+            "record_ref": "a9d057ea03686b50b7e9bad2095d079f926e5c4a1b71966593d1274361852a97"
           },
           {
             "record_ref": "463834fafc5c495f23ea389668372385dbf336563578b193c4a8f7972c3dde06"
@@ -5793,8 +5793,8 @@
         "period": "同业季度披露",
         "checked_at": "2026-12-31",
         "next_review": "各公司季度财报",
-        "definition": "其他存储厂披露的出货、售价、存货与资本开支，用来对照美光并观察供给扩张。",
-        "interpretation": "三星与 SK 海力士当季 DRAM、NAND 售价均环比上涨，SK 海力士涨幅更大；三星两类位元出货小幅增长，SK 海力士 NAND 出货小幅减少。两家都指引下季位元出货继续增长；SK 海力士称需求超过供给的状态将持续到 2030 年。设备端：Lam Research 设备收入中存储占比与上季持平，应用材料的 DRAM 占比高于上年同期；Lam 称其存储设备收入金额创新高。长鑫存储营收同比大幅增长，售价与出货量的作用无法拆分。美光同季变化见“公司”。"
+        "definition": "其他存储厂披露的出货、售价、存货与资本开支，用来对照美光并观察供给扩张；另列设备厂收入中存储占比，作为扩产的间接指标。",
+        "interpretation": "三星与 SK 海力士当季 DRAM、NAND 售价均环比上涨，SK 海力士涨幅更大；三星两类位元出货小幅增长，SK 海力士 NAND 出货小幅减少。两家都指引下季位元出货继续增长；SK 海力士称需求超过供给的状态将持续到 2030 年。设备端：Lam Research 设备收入中存储占比与上季持平（NAND 占比上升，DRAM 占比下降，DRAM 金额仍环比增长）；应用材料的 DRAM 占比高于上年同期。长鑫存储营收同比大幅增长，售价与出货量的作用无法拆分。美光同季变化见“公司”。"
       },
       {
         "id": "demand",
@@ -5874,7 +5874,7 @@
     ],
     "check_log": [
       {
-        "at": "2026-12-31T01:56:39.849Z",
+        "at": "2026-12-31T02:00:45.570Z",
         "status": "success",
         "scope": "batch",
         "text": "核查范围：batch；完成 1 / 1 项。"
@@ -41460,7 +41460,7 @@
       ],
       "id": "614f2eebc75c7c9e6a30aac6265406764cc7a0a55d7d9dc536898f0d49361373"
     },
-    "2318fc18d46bcfb601810e49eb8ea38ae626797e819543cce286c1b827133ede": {
+    "30f45aec3f7276a70178ecf904bbbf286f2b0fe18aff5246ee3a123821c87313": {
       "metric_id": "mu.peers.samsung_dram_asp",
       "definition_version": 1,
       "context": {
@@ -41492,15 +41492,15 @@
         "note": "电话会口头说明，取自第三方文字稿，公司没有书面数值。原文：our DRAM ASP rose by 20% level。",
         "period": "2026 Q3 环比",
         "change": null,
-        "location": "电话会文字稿 · 存储业务负责人（Jaejune Kim）发言。",
+        "location": "电话会文字稿 · 存储业务副总裁（EVP）Jaejune Kim 发言。",
         "evidence_type": "secondary"
       },
       "evidence_ids": [
-        "e-f8b3d2632e5fbe29123920babf1b9b22e2f082aa6ce3c55f5a9cae3bacdadb39"
+        "e-22e60dbb5a161eddc5d952e1fc5c1f1c0744f694151811af41794e45e213e0bb"
       ],
-      "id": "2318fc18d46bcfb601810e49eb8ea38ae626797e819543cce286c1b827133ede"
+      "id": "30f45aec3f7276a70178ecf904bbbf286f2b0fe18aff5246ee3a123821c87313"
     },
-    "cf7e84564a67bd7cdfa92474e778e545e63b6100ab3bfbda8471c085b56de114": {
+    "b3ff1292623e40f87b7cd0cf9d04090d626c3b8dfc542b5953e418e7b361a636": {
       "metric_id": "mu.peers.samsung_dram_bits",
       "definition_version": 1,
       "context": {
@@ -41532,15 +41532,15 @@
         "note": "电话会口头说明，取自第三方文字稿，公司没有书面数值。原文：DRAM increased by low to mid-single digit percentages compared to the previous quarter。",
         "period": "2026 Q3 环比",
         "change": null,
-        "location": "电话会文字稿 · 存储业务负责人（Jaejune Kim）发言。",
+        "location": "电话会文字稿 · 存储业务副总裁（EVP）Jaejune Kim 发言。",
         "evidence_type": "secondary"
       },
       "evidence_ids": [
-        "e-3623894798318400fccd0c670e8e1d6c40e1f4a205d210f4c7b2a137990abbf7"
+        "e-cd78c58ebf5baa330b54e2f84bb2bd48d699c64ed7251267e97ac2d56c9cbada"
       ],
-      "id": "cf7e84564a67bd7cdfa92474e778e545e63b6100ab3bfbda8471c085b56de114"
+      "id": "b3ff1292623e40f87b7cd0cf9d04090d626c3b8dfc542b5953e418e7b361a636"
     },
-    "5cb78869962e36a5555dfa690de693c940ab660cf2591a0369adf8a264fd456c": {
+    "47a0f7b3388558580fed593dc061871341ed1160e5b563ea3364b32e14f37401": {
       "metric_id": "mu.peers.samsung_nand_asp",
       "definition_version": 1,
       "context": {
@@ -41572,15 +41572,15 @@
         "note": "电话会口头说明，取自第三方文字稿，公司没有书面数值。原文：our NAND ASP also increased by the high teens percentages。",
         "period": "2026 Q3 环比",
         "change": null,
-        "location": "电话会文字稿 · 存储业务负责人（Jaejune Kim）发言。",
+        "location": "电话会文字稿 · 存储业务副总裁（EVP）Jaejune Kim 发言。",
         "evidence_type": "secondary"
       },
       "evidence_ids": [
-        "e-2b3cbdbad536438c6d61995077171eaae5d20aa2d72ac4d573d498a73ab6716e"
+        "e-77e12eab0c5e83c4fe145ab5b9f9087b7b950a14603f60c8fe71743efb00f5ba"
       ],
-      "id": "5cb78869962e36a5555dfa690de693c940ab660cf2591a0369adf8a264fd456c"
+      "id": "47a0f7b3388558580fed593dc061871341ed1160e5b563ea3364b32e14f37401"
     },
-    "aa3450412edef6506869510bf1121977b7b7fb83e736936e6620bc954a3f8271": {
+    "7a3a021efef3abb9133debe71c3a0d76ebcf1a697b2d10a5b57084f490aada35": {
       "metric_id": "mu.peers.samsung_nand_bits",
       "definition_version": 1,
       "context": {
@@ -41612,15 +41612,15 @@
         "note": "电话会口头说明，取自第三方文字稿，公司没有书面数值。原文：NAND increased by mid-single digit percentages。",
         "period": "2026 Q3 环比",
         "change": null,
-        "location": "电话会文字稿 · 存储业务负责人（Jaejune Kim）发言。",
+        "location": "电话会文字稿 · 存储业务副总裁（EVP）Jaejune Kim 发言。",
         "evidence_type": "secondary"
       },
       "evidence_ids": [
-        "e-fbde5a98c71000625cea00122e9acee53b8ba116b7016ced75df76e6ebe218ba"
+        "e-0274195298e42def3570cb4c01ce38c5a82c6bc776611ac3064f76b1f997521b"
       ],
-      "id": "aa3450412edef6506869510bf1121977b7b7fb83e736936e6620bc954a3f8271"
+      "id": "7a3a021efef3abb9133debe71c3a0d76ebcf1a697b2d10a5b57084f490aada35"
     },
-    "9ce1d2761128ec50a3bf500ccc1508330bcea5e776c049413cc4725039afd257": {
+    "c2f23a611a335b4b30f147b4c16c1ec02b2b80730ed0d19ae943ccca64403017": {
       "metric_id": "mu.peers.samsung_bit_guide",
       "definition_version": 1,
       "context": {
@@ -41652,15 +41652,15 @@
         "note": "电话会口头说明，取自第三方文字稿，公司没有书面数值。原文：we expect QoQ bit growth to increase by mid to high teen percentage for DRAM, and mid-teens increase for NAND。",
         "period": "2026 Q4 环比",
         "change": null,
-        "location": "电话会文字稿 · 存储业务负责人（Jaejune Kim）发言。",
+        "location": "电话会文字稿 · 存储业务副总裁（EVP）Jaejune Kim 发言。",
         "evidence_type": "secondary"
       },
       "evidence_ids": [
-        "e-7c14bae8915650f7c50273371b4cd7aaa3993775dd289a017412cfa44cb04a9e"
+        "e-39e9fccf72c050424698513af73ba6c9531e6a75f640ea7962bd8b2ed5eb0fff"
       ],
-      "id": "9ce1d2761128ec50a3bf500ccc1508330bcea5e776c049413cc4725039afd257"
+      "id": "c2f23a611a335b4b30f147b4c16c1ec02b2b80730ed0d19ae943ccca64403017"
     },
-    "125b38e2eaff93209ceede1c8ea3bc0e65621e7723df4487e225a3007b9a34de": {
+    "a9d057ea03686b50b7e9bad2095d079f926e5c4a1b71966593d1274361852a97": {
       "metric_id": "mu.peers.lam_memory_share",
       "definition_version": 1,
       "context": {
@@ -41692,13 +41692,13 @@
         "note": "对照上一季（环比）。其中 NAND（公司称非易失性存储）占 26%，上季 23%；DRAM 占 20%，上季 23%。公司称存储设备收入金额创新高，DRAM 金额环比增长但占比下降；代工占 46%，上季 44%。这是设备厂的 systems 收入构成，间接反映存储厂的扩产与制程升级，不是产能数字。",
         "period": "2026 年 9 月季 vs 6 月季",
         "change": null,
-        "location": "电话会文字稿第 5 页 · September quarter systems revenue in memory was 46%, which was consistent with the prior quarter。",
+        "location": "电话会文字稿第 5 页 · September quarter systems revenue in memory was 46%, which was consistent with the prior quarter；上季为同段的 NVM 23% 与 DRAM 23% 之和。",
         "evidence_type": "proxy"
       },
       "evidence_ids": [
-        "e-d5279e4e31be9e630c501d20aa24646bcda9618f24b80a46482bd62423be4716"
+        "e-d8ed4c0af74d2f6d42f07d5cfa35d5e63478a4c28ccda85873257c8c423d8c23"
       ],
-      "id": "125b38e2eaff93209ceede1c8ea3bc0e65621e7723df4487e225a3007b9a34de"
+      "id": "a9d057ea03686b50b7e9bad2095d079f926e5c4a1b71966593d1274361852a97"
     },
     "463834fafc5c495f23ea389668372385dbf336563578b193c4a8f7972c3dde06": {
       "metric_id": "mu.peers.amat_dram_share",

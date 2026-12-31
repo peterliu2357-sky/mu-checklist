@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "revision": "2026-12-31-3a99e56dc3",
-  "updated_at": "2026-12-31T01:56:39.849Z",
+  "revision": "2026-12-31-4c88f4a8be",
+  "updated_at": "2026-12-31T02:00:45.570Z",
   "last_successful_check_at": "2026-09-20T23:50:00Z",
   "last_attempt_at": "2026-09-20T23:50:00Z",
   "financial_period": "FY2027 Q1",
@@ -5327,7 +5327,7 @@
       "published_at": "2026-10-29",
       "checked_at": "2026-12-31",
       "type": "第三方文字稿转引，公司未发布书面数值",
-      "locator": "存储业务负责人发言：第三季度位元出货与 ASP 环比变化；第四季度位元出货指引。"
+      "locator": "存储业务副总裁（EVP）发言：第三季度位元出货与 ASP 环比变化；第四季度位元出货指引。"
     },
     "lam_call": {
       "label": "Lam Research 2026 年 9 月季业绩电话会文字稿（公司投资者网站）",
@@ -5335,7 +5335,7 @@
       "url": "https://filecache.investorroom.com/mr5ir_lamresearch2/1525/LRCX-USQ_Transcript_2026-10-21.pdf",
       "published_at": "2026-10-21",
       "checked_at": "2026-12-31",
-      "type": "公司披露",
+      "type": "公司投资者网站所载 LSEG 文字稿",
       "locator": "第 5 页 · CFO 发言 · systems revenue by market segment。"
     },
     "amat_release": {
@@ -6788,7 +6788,7 @@
           "note": "电话会口头说明，取自第三方文字稿，公司没有书面数值。原文：our DRAM ASP rose by 20% level。",
           "period": "2026 Q3 环比",
           "change": null,
-          "location": "电话会文字稿 · 存储业务负责人（Jaejune Kim）发言。",
+          "location": "电话会文字稿 · 存储业务副总裁（EVP）Jaejune Kim 发言。",
           "evidence_type": "secondary"
         },
         {
@@ -6804,7 +6804,7 @@
           "note": "电话会口头说明，取自第三方文字稿，公司没有书面数值。原文：DRAM increased by low to mid-single digit percentages compared to the previous quarter。",
           "period": "2026 Q3 环比",
           "change": null,
-          "location": "电话会文字稿 · 存储业务负责人（Jaejune Kim）发言。",
+          "location": "电话会文字稿 · 存储业务副总裁（EVP）Jaejune Kim 发言。",
           "evidence_type": "secondary"
         },
         {
@@ -6820,7 +6820,7 @@
           "note": "电话会口头说明，取自第三方文字稿，公司没有书面数值。原文：our NAND ASP also increased by the high teens percentages。",
           "period": "2026 Q3 环比",
           "change": null,
-          "location": "电话会文字稿 · 存储业务负责人（Jaejune Kim）发言。",
+          "location": "电话会文字稿 · 存储业务副总裁（EVP）Jaejune Kim 发言。",
           "evidence_type": "secondary"
         },
         {
@@ -6836,7 +6836,7 @@
           "note": "电话会口头说明，取自第三方文字稿，公司没有书面数值。原文：NAND increased by mid-single digit percentages。",
           "period": "2026 Q3 环比",
           "change": null,
-          "location": "电话会文字稿 · 存储业务负责人（Jaejune Kim）发言。",
+          "location": "电话会文字稿 · 存储业务副总裁（EVP）Jaejune Kim 发言。",
           "evidence_type": "secondary"
         },
         {
@@ -6852,7 +6852,7 @@
           "note": "电话会口头说明，取自第三方文字稿，公司没有书面数值。原文：we expect QoQ bit growth to increase by mid to high teen percentage for DRAM, and mid-teens increase for NAND。",
           "period": "2026 Q4 环比",
           "change": null,
-          "location": "电话会文字稿 · 存储业务负责人（Jaejune Kim）发言。",
+          "location": "电话会文字稿 · 存储业务副总裁（EVP）Jaejune Kim 发言。",
           "evidence_type": "secondary"
         },
         {
@@ -6868,7 +6868,7 @@
           "note": "对照上一季（环比）。其中 NAND（公司称非易失性存储）占 26%，上季 23%；DRAM 占 20%，上季 23%。公司称存储设备收入金额创新高，DRAM 金额环比增长但占比下降；代工占 46%，上季 44%。这是设备厂的 systems 收入构成，间接反映存储厂的扩产与制程升级，不是产能数字。",
           "period": "2026 年 9 月季 vs 6 月季",
           "change": null,
-          "location": "电话会文字稿第 5 页 · September quarter systems revenue in memory was 46%, which was consistent with the prior quarter。",
+          "location": "电话会文字稿第 5 页 · September quarter systems revenue in memory was 46%, which was consistent with the prior quarter；上季为同段的 NVM 23% 与 DRAM 23% 之和。",
           "evidence_type": "proxy"
         },
         {
@@ -6913,8 +6913,8 @@
       "period": "同业季度披露",
       "checked_at": "2026-12-31",
       "next_review": "各公司季度财报",
-      "definition": "其他存储厂披露的出货、售价、存货与资本开支，用来对照美光并观察供给扩张。",
-      "interpretation": "三星与 SK 海力士当季 DRAM、NAND 售价均环比上涨，SK 海力士涨幅更大；三星两类位元出货小幅增长，SK 海力士 NAND 出货小幅减少。两家都指引下季位元出货继续增长；SK 海力士称需求超过供给的状态将持续到 2030 年。设备端：Lam Research 设备收入中存储占比与上季持平，应用材料的 DRAM 占比高于上年同期；Lam 称其存储设备收入金额创新高。长鑫存储营收同比大幅增长，售价与出货量的作用无法拆分。美光同季变化见“公司”。"
+      "definition": "其他存储厂披露的出货、售价、存货与资本开支，用来对照美光并观察供给扩张；另列设备厂收入中存储占比，作为扩产的间接指标。",
+      "interpretation": "三星与 SK 海力士当季 DRAM、NAND 售价均环比上涨，SK 海力士涨幅更大；三星两类位元出货小幅增长，SK 海力士 NAND 出货小幅减少。两家都指引下季位元出货继续增长；SK 海力士称需求超过供给的状态将持续到 2030 年。设备端：Lam Research 设备收入中存储占比与上季持平（NAND 占比上升，DRAM 占比下降，DRAM 金额仍环比增长）；应用材料的 DRAM 占比高于上年同期。长鑫存储营收同比大幅增长，售价与出货量的作用无法拆分。美光同季变化见“公司”。"
     },
     {
       "id": "demand",
@@ -7204,7 +7204,7 @@
   ],
   "check_log": [
     {
-      "at": "2026-12-31T01:56:39.849Z",
+      "at": "2026-12-31T02:00:45.570Z",
       "status": "success",
       "scope": "batch",
       "text": "核查范围：batch；完成 1 / 1 项。"
