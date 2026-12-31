@@ -4,15 +4,18 @@
   const {provenance}=globalThis.MonitorCore;
   const views=globalThis.MonitorViews,{esc,num,date,checkDate}=views.text;
   views.updates=(state,ui)=>{
-    const {data}=state;
+    const {data,updateStatus}=state;
     const {sourceLink,evidence}=ui;
+    // Routine updates check one scope at a time, so each scope shows its own date from the release chain; the full check moves only when every scope is read in one run.
+    const checks=updateStatus?.checks,scopes=[['美光财报与指引','company:micron'],['行业资料','industry'],['常规收盘','quote']];
     function updates() {
       return [
-        `<section class="card update-status"><div class="line"><span>最近全量原文核查</span><strong>${checkDate(data.last_successful_check_at,true)}</strong></div>`,
+        `<section class="card update-status">${scopes.map(([label,key])=>checks?.[key]?.last_checked_at?`<div class="line"><span>${label} · 最近核查</span><strong>${checkDate(checks[key].last_checked_at,true)}</strong></div>`:'').join('')}`,
+        `<div class="line"><span>上次全量原文核查</span><strong>${checkDate(data.last_successful_check_at,true)}</strong></div>`,
         `<div class="line"><span>最近引用审校</span><strong>${checkDate(data.last_source_audit_at,true)}</strong></div><div class="line"><span>财报覆盖期间</span><strong>`,
         `${esc(data.financial_period)}<br><span>截至 ${esc(data.financial_as_of)}</span></strong></div><div class="line"><span>持续核查</span><strong>`,
         `${data.automation.enabled?esc(data.automation.cadence):'尚未启用'}</strong></div><p>${esc(data.automation.note)}`,
-        ` 核查日不等于原始发布日期，引用审校也不等于行情更新。核查时间用 UTC；交易与活动时间用 ET。</p><button class="button" id="refresh-data" style="margin-top:14px">载入最新记录</button>`,
+        ` 日常更新按范围定向核查，各范围的最近核查时间见上；全量原文核查指一次读完全部范围，日期只在那时更新。核查日不等于原始发布日期，引用审校也不等于行情更新。核查时间用 UTC；交易与活动时间用 ET。</p><button class="button" id="refresh-data" style="margin-top:14px">载入最新记录</button>`,
         `<p id="refresh-state" role="status"></p></section><div class="section-heading"><h2>证据标记</h2></div><div class="provenance-key"><p>`,
         `<b>直接披露</b>：来源明确给出这个指标。</p><p><b>本页计算</b>：由已列明输入及公式计算。</p><p><b>间接指标</b>：用于侧面观察另一变量，不能替代其直接数据。</p><p><b>媒体转引</b>：已核对转引报道，未读取原始表格。</p><p>`,
         `<b>未取得</b>：暂无可核实数值。</p><p>“直接披露”标明证据来源；是否为实际、估计或预测，以旁边的类型标签为准。</p></div><div class="section-heading"><h2>数据来源</h2></div>`,
