@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "revision": "2026-12-31-bc8262b3cf",
-  "updated_at": "2026-12-31T01:24:19.232Z",
+  "revision": "2026-12-30-86b50eea0f",
+  "updated_at": "2026-12-30T02:40:11.705Z",
   "last_successful_check_at": "2026-09-20T23:50:00Z",
   "last_attempt_at": "2026-09-20T23:50:00Z",
   "financial_period": "FY2027 Q1",
@@ -383,7 +383,7 @@
       "label": "TrendForce 现货周报 · 12-23",
       "url": "https://www.trendforce.com/news/2026/12/23/insights-memory-spot-price-update-dram-selling-pressure-mounts-as-ddr5-2gx8-prices-slide-16-since-early-december/",
       "published_at": "2026-12-23",
-      "checked_at": "2026-12-31",
+      "checked_at": "2026-12-28",
       "type": "行业报价",
       "short_label": "TrendForce · 12-23 现货周报",
       "locator": "DRAM Spot Price / NAND Flash Spot Price（周均价与注明日期）"
@@ -1200,12 +1200,12 @@
     },
     "dram_spot": {
       "label": "DRAMeXchange DRAM 现货报价",
-      "short_label": "12-30 · DRAM 现货",
+      "short_label": "12-24 · DRAM 现货",
       "url": "https://www.dramexchange.com/",
-      "published_at": "2026-12-30",
-      "checked_at": "2026-12-31",
+      "published_at": "2026-12-24",
+      "checked_at": "2026-12-28",
       "type": "原始行业报价",
-      "locator": "DRAM Spot Price · Last Update Dec.30 2026 18:10 (GMT+8) · Session Average / Session Change。"
+      "locator": "DRAM Spot Price · Last Update Dec.24 2026 18:10 (GMT+8) · Session Average / Session Change。"
     },
     "korea_trade": {
       "label": "韩国产业通商部 2026 年 11 月进出口动向",
@@ -1787,10 +1787,10 @@
       "label": "DRAMeXchange DRAM 合同价表",
       "short_label": "DRAMeXchange · DRAM 合同价",
       "type": "行业报价",
-      "published_at": "2026-11-30",
-      "locator": "DRAMeXchange 首页「DRAM Contract Price」表的数据（NationalDramContract）· DDR4 8Gb 1Gx8 · Average 与 Average Change，日期 2026-11-30。",
+      "published_at": "2026-10-30",
+      "locator": "DRAMeXchange 首页「DRAM Contract Price」表的数据（NationalDramContract）· DDR4 8Gb 1Gx8 · Average，日期 2026-10-30。",
       "url": "https://www.dramexchange.com/Home/HomePrice?Source=NationalDramContract",
-      "checked_at": "2026-12-31"
+      "checked_at": "2026-11-30"
     },
     "index_tf_press_20261025": {
       "label": "TrendForce 新闻稿列表",
@@ -2717,7 +2717,7 @@
       "published_at": "2026-11-11",
       "type": "原始公开新闻稿",
       "locator": "“In the PC DRAM market”一段：OEM DRAM 库存周数自 3Q26 起上升。",
-      "checked_at": "2026-12-31"
+      "checked_at": "2026-11-14"
     },
     "korea_customs": {
       "label": "韩国关税厅 2026 年 12 月 1–20 日进出口现况（暂定值）",
@@ -3300,7 +3300,7 @@
       "short_label": "11-19 · NAND 2027",
       "url": "https://www.trendforce.com/presscenter/news/20261119-13314.html",
       "published_at": "2026-11-19",
-      "checked_at": "2026-12-31",
+      "checked_at": "2026-11-23",
       "type": "原始公开新闻稿",
       "locator": "新闻稿正文：2027 年供给、需求与 4Q26、1Q27 NAND 合同价预测。"
     },
@@ -3768,7 +3768,7 @@
       "short_label": "12-01 · DRAM 营收与 4Q26 预测",
       "url": "https://www.trendforce.com/presscenter/news/20261201-13333.html",
       "published_at": "2026-12-01",
-      "checked_at": "2026-12-31",
+      "checked_at": "2026-12-03",
       "type": "原始公开新闻稿",
       "locator": "新闻稿第二、三段：4Q26 位元出货与合同价环比预测及其理由。"
     },
@@ -3975,7 +3975,7 @@
       "short_label": "12-04 · AI 服务器与资本开支",
       "url": "https://www.trendforce.com/presscenter/news/20261204-13338.html",
       "published_at": "2026-12-04",
-      "checked_at": "2026-12-31",
+      "checked_at": "2026-12-24",
       "type": "原始公开新闻稿",
       "locator": "新闻稿正文：首段与第一小节 AI 服务器出货增速下修，第三小节前九大云厂商资本开支预估。"
     },
@@ -4893,7 +4893,7 @@
       "short_label": "12-23 · AI 服务器出货",
       "url": "https://www.trendforce.com/presscenter/news/20261223-13370.html",
       "published_at": "2026-12-23",
-      "checked_at": "2026-12-31",
+      "checked_at": "2026-12-24",
       "type": "原始公开新闻稿",
       "locator": "新闻稿正文：摘要两条与全文各段（出货增速下修、三项风险、结语）。"
     },
@@ -5148,177 +5148,6 @@
       "checked_at": "2026-12-29",
       "type": "原始资料",
       "locator": "现金流量表（PDF 第 8 页）；Receivables / Inventories 附注；Revenue and Customer Contract Liabilities 附注（PDF 第 18 页）；Segment and Other Information 附注（PDF 第 21 页）；流动性说明（PDF 第 27 页）；风险因素（PDF 第 44 页）。"
-    },
-    "index_tf_press_20261230": {
-      "label": "TrendForce 新闻稿列表",
-      "short_label": "TrendForce 新闻稿",
-      "url": "https://www.trendforce.com/presscenter",
-      "published_at": null,
-      "checked_at": "2026-12-31",
-      "type": "行业官方入口",
-      "locator": "12-29 新稿「DRAM Contract Price Increases to Moderate in 1Q27; NAND Flash Prices Turn Downward Amid Tighter U.S. Export Controls and Weak Consumer Demand」（本次录入 1Q27 合同价预测两行，并记入 PC 厂商与 AI 服务器两行备注）；12-30 新稿为 MLCC 合同价，与内存无关；12-24 一稿已于上次处理。In-Depth Analyses 栏的 Daily Express（日报口径，本站未录入）：12-30 称新年假期临近，动能停滞、没有买方询价、终端采购意愿完全冻结，DDR4 8G (1Gx8) 3200 均价降至 37.600 美元；12-29 称该规格均价降至 37.900 美元。"
-    },
-    "index_tf_news_20261230": {
-      "label": "TrendForce News 列表",
-      "short_label": "TrendForce News",
-      "url": "https://www.trendforce.com/news/wp-json/wp/v2/posts?after=2026-12-27T00:00:00&per_page=80&_fields=id,date,link,title",
-      "published_at": null,
-      "checked_at": "2026-12-31",
-      "type": "行业官方入口",
-      "locator": "标题列表（12-28 至 12-31）：没有新一期现货周报（最近一期为 12-23，已录入）。其余为 [News] 媒体转引稿，本站不据转引稿录入数据。与内存或数据中心需求相关的标题：12-31「Samsung, SK hynix Reportedly Favor NAND Upgrades Over New Capacity in 2027 Amid Oversupply Risks」；12-30「SK hynix Reportedly Eyes 2027 sHBM Prototype, Joining Samsung and Micron in 3D DRAM Race」；12-30「Google Closes In on NVIDIA, with 2027 TPU Production Reportedly to Match the Chip Giant’s AI GPU Volumes」；12-29「CXMT’s Surprise Pentagon Delisting: Implications for Apple, Global Memory Sourcing, and Its Growth Prospects」；12-29「Tencent Steps Up Enflame AI Chip Purchases, Eyes Supply Through 2028 as NVIDIA Access Narrows」；12-29「TSMC Reportedly Eyes 5–10% Advanced-Node Price Hikes in 1Q27; What to Watch at January Earnings Call」；12-28「Trump Won’t Sign AI Chip Export Bill Over Concerns About China Ties but Will Let It Become Law on January 1」；12-28 两稿（PC 三厂存货、SK 海力士 HBM4E）上次已列。"
-    },
-    "index_dramx_20261230": {
-      "label": "DRAMeXchange 首页报价",
-      "short_label": "DRAMeXchange",
-      "url": "https://www.dramexchange.com/",
-      "published_at": null,
-      "checked_at": "2026-12-31",
-      "type": "行业官方入口",
-      "locator": "DRAM Spot Price · Last Update Dec.30 2026 18:10 (GMT+8)；DDR5 16Gb (2Gx8) 4800/5600 Session Average 48.398、Session Change −1.51%（本次录入），低于本站 11 月合同价行的 51 美元。同表 DDR4 8Gb (1Gx8) 3200 为 37.600 美元（日变动 −0.79%），记入 DDR4 行备注。Wafer Spot Price 表头仍为 Dec.21 2026 14:40，512Gb TLC Session Average 9.236、−1.48%，与本站已录入读数一致。"
-    },
-    "index_dramx_contract_20261230": {
-      "label": "DRAMeXchange 合同价表",
-      "short_label": "DRAMeXchange 合同价",
-      "url": "https://www.dramexchange.com/Home/HomePrice?Source=NationalDramContract",
-      "published_at": null,
-      "checked_at": "2026-12-31",
-      "type": "行业官方入口",
-      "locator": "合同价表已更新到 2026-11-30：DDR4 8Gb 1Gx8 均价 28.0、较上期 +1.82%（本次把 DDR4 合同价一行改回引用该表，数值与此前暂引的产业通商部数值相同）；DDR4 16Gb 2Gx8 均价 55.0、+1.85%；DDR5 8GB SO-DIMM、DDR4 SO-DIMM 两项与 DDR4 4Gb、DDR3 4Gb 均价持平。12 月读数尚未公开；该表不含 DDR5 16Gb 颗粒。"
-    },
-    "index_ecos_bok_20261230": {
-      "label": "韩国央行 ECOS · 出口价格指数 DRAM",
-      "short_label": "ECOS 出口价格",
-      "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/402Y016/M/202604/202612/30911201AA/D",
-      "published_at": null,
-      "checked_at": "2026-12-31",
-      "type": "官方统计数据接口",
-      "locator": "402Y016 DRAM 项（美元基准）最新月份仍为 2026-11（315.45，已录入）。"
-    },
-    "index_ecos_kostat_20261230": {
-      "label": "韩国央行 ECOS · KSIC 26 出货指数",
-      "short_label": "ECOS 出货指数",
-      "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/901Y032/M/202604/202612/I11ACQ/4",
-      "published_at": null,
-      "checked_at": "2026-12-31",
-      "type": "官方统计数据接口",
-      "locator": "901Y032 KSIC 26 出货指数最新月份仍为 2026-10（129.7，已录入）。"
-    },
-    "index_ecos_kostat_inv_20261230": {
-      "label": "韩国央行 ECOS · KSIC 26 库存指数",
-      "short_label": "ECOS 库存指数",
-      "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/901Y032/M/202604/202612/I11ACQ/6",
-      "published_at": null,
-      "checked_at": "2026-12-31",
-      "type": "官方统计数据接口",
-      "locator": "901Y032 KSIC 26 库存指数最新月份仍为 2026-10（128.8，已录入）。"
-    },
-    "index_motir_20261230": {
-      "label": "产业通商部报道资料列表",
-      "short_label": "产业通商部",
-      "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
-      "published_at": null,
-      "checked_at": "2026-12-31",
-      "type": "行业官方入口",
-      "locator": "报道资料列表第 1 页（编号 30,399 至 30,408，12-29 至 12-30）无月度进出口统计；12-30「'26년 11월 주요 유통업체 매출 동향」为零售业销售统计，与半导体无关。12 月进出口动向尚未发布。"
-    },
-    "index_motir_p2_20261230": {
-      "label": "产业通商部报道资料列表（第 2 页）",
-      "short_label": "产业通商部",
-      "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c?pageIndex=2",
-      "published_at": null,
-      "checked_at": "2026-12-31",
-      "type": "行业官方入口",
-      "locator": "报道资料列表第 2 页（编号 30,389 至 30,398，12-24 至 12-29）为政策与活动稿，无月度进出口统计。"
-    },
-    "index_customs_20261230": {
-      "label": "韩国关税厅报道资料列表",
-      "short_label": "关税厅",
-      "url": "https://www.customs.go.kr/kcs/na/ntt/selectNttList.do?mi=2891&bbsId=1362",
-      "published_at": null,
-      "checked_at": "2026-12-31",
-      "type": "行业官方入口",
-      "locator": "列表中最新的进出口统计稿仍为 12-21「2026년 12월 1일 ~ 12월 20일 수출입 현황 [잠정치]」（已录入）；其后至 12-28 的各稿为机构动态，无统计。"
-    },
-    "index_micron_newsroom_20261230": {
-      "label": "美光 IR 新闻稿",
-      "short_label": "Micron IR 新闻",
-      "url": "https://investors.micron.com/news/default.aspx",
-      "published_at": null,
-      "checked_at": "2026-12-31",
-      "type": "公司官方入口",
-      "locator": "经同站官方新闻稿接口读取：最新仍为 12-17 两稿（已处理），其后没有新稿。"
-    },
-    "index_micron_events_20261230": {
-      "label": "美光 IR 活动",
-      "short_label": "Micron IR 活动",
-      "url": "https://investors.micron.com/feed/Event.svc/GetEventList?LanguageId=1&eventSelection=3&sortOperator=1&eventDateFilter=3&pageSize=5&pageNumber=0&year=-1",
-      "published_at": null,
-      "checked_at": "2026-12-31",
-      "type": "公司官方入口",
-      "locator": "活动列表最新为 12-17「Micron's Post Earnings Analyst Call」与「Micron's First Quarter 2027 Financial Call」，尚无下一次财报日期。"
-    },
-    "index_samsung_news_20261230": {
-      "label": "三星 Newsroom",
-      "short_label": "Samsung Newsroom",
-      "url": "https://news.samsung.com/global/",
-      "published_at": null,
-      "checked_at": "2026-12-31",
-      "type": "公司官方入口",
-      "locator": "12-28 至 12-30 新稿为 CES 2027 预告（显示器、C-Lab、暖通空调）与电视类稿件；无 DDR5 RDIMM 或 HBM 新稿。"
-    },
-    "index_skhynix_news_20261230": {
-      "label": "SK 海力士 Newsroom",
-      "short_label": "SK hynix Newsroom",
-      "url": "https://news.skhynix.com/en/",
-      "published_at": null,
-      "checked_at": "2026-12-31",
-      "type": "公司官方入口",
-      "locator": "最新仍为 12-27「SK hynix Completes Development and Begins Mass Production of ‘HBM4E’」（上次已录入），其后没有新稿。"
-    },
-    "tf_contract_1229": {
-      "label": "TrendForce 12-29 1Q27 DRAM 与 NAND 合同价预测",
-      "short_label": "12-29 · 1Q27 合同价预测",
-      "url": "https://www.trendforce.com/presscenter/news/20261229-13376.html",
-      "published_at": "2026-12-29",
-      "checked_at": "2026-12-31",
-      "type": "原始公开新闻稿",
-      "locator": "新闻稿摘要两条与正文：DRAM 各品类段落、小标题「Enterprise SSDs to be the only NAND Flash segment with stable prices…」下各段。"
-    },
-    "quanta_twse": {
-      "label": "广达月营收（证交所申报）",
-      "short_label": "广达 11 月营收",
-      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
-      "published_at": "2026-12-17",
-      "checked_at": "2026-12-31",
-      "type": "官方申报数据接口",
-      "locator": "证交所上市公司每月营业收入汇总（t187ap05_L）· 公司代号 2382 · 资料年月 115/11（出表日期 115/12/17）· 当月营收、去年当月营收（千元新台币）与去年同月增减。"
-    },
-    "wiwynn_twse": {
-      "label": "纬颖月营收（证交所申报）",
-      "short_label": "纬颖 11 月营收",
-      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
-      "published_at": "2026-12-17",
-      "checked_at": "2026-12-31",
-      "type": "官方申报数据接口",
-      "locator": "证交所上市公司每月营业收入汇总（t187ap05_L）· 公司代号 6669 · 资料年月 115/11（出表日期 115/12/17）· 当月营收、去年当月营收（千元新台币）与去年同月增减。"
-    },
-    "honhai_twse": {
-      "label": "鸿海月营收（证交所申报）",
-      "short_label": "鸿海 11 月营收",
-      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
-      "published_at": "2026-12-17",
-      "checked_at": "2026-12-31",
-      "type": "官方申报数据接口",
-      "locator": "证交所上市公司每月营业收入汇总（t187ap05_L）· 公司代号 2317 · 资料年月 115/11（出表日期 115/12/17）· 当月营收、去年当月营收（千元新台币）与去年同月增减。"
-    },
-    "tf_contract_1229_chart": {
-      "label": "TrendForce 12-29 新闻稿附表 · 4Q26–1Q27 合同价预测",
-      "short_label": "12-29 · 合同价预测附表",
-      "url": "https://img.trendforce.com/EDM/2026/12/20261229_152434_3.jpg",
-      "published_at": "2026-12-29",
-      "checked_at": "2026-12-31",
-      "type": "原始公开新闻稿附图",
-      "locator": "图表「DRAM and NAND Flash Contract Price Forecasts, 4Q26–1Q27」：Total DRAM（Conventional DRAM / HBM Blended）与 Total NAND Flash 两行，4Q26E 与 1Q27F 两列。"
     }
   },
   "metrics": [
@@ -6389,10 +6218,10 @@
             "dram_spot"
           ],
           "kind": "行业报价",
-          "note": "TrendForce 每周现货报告的周均价；趋势线各点同一口径。周变动为 TrendForce 相对其上周的报告值：12-23 报告称上周（12-16）为 39.80 美元，而其 12-16 报告所载为 40.14 美元（12-15），本站趋势线保留各期报告当时的读数。12-23 报告称：十二月下旬部分卖方面临年终结算与清库存压力，现货买方预期价格继续下跌而观望；DDR4 与 DDR5 颗粒现货价普遍走低，DDR5 2Gx8 自十二月初至 12-22 下跌 16%，显示现货市场下行压力加大；即使卖方大幅让价，买方兴趣仍淡，实际成交量低。12-23 之后尚无新一期周报。DRAMeXchange 同一规格（DDR4 8Gb 1Gx8 3200）12-30 的现货均价为 37.600 美元（日变动 −0.79%；日报口径，未录入趋势线），低于本行 12-22 的读数。上期周报口径的跌幅收窄没有延续，本期周跌幅重新扩大。",
+          "note": "TrendForce 每周现货报告的周均价；趋势线各点同一口径。周变动为 TrendForce 相对其上周的报告值：12-23 报告称上周（12-16）为 39.80 美元，而其 12-16 报告所载为 40.14 美元（12-15），本站趋势线保留各期报告当时的读数。12-23 报告称：十二月下旬部分卖方面临年终结算与清库存压力，现货买方预期价格继续下跌而观望；DDR4 与 DDR5 颗粒现货价普遍走低，DDR5 2Gx8 自十二月初至 12-22 下跌 16%，显示现货市场下行压力加大；即使卖方大幅让价，买方兴趣仍淡，实际成交量低。12-23 之后尚无新一期周报。DRAMeXchange 同一规格（DDR4 8Gb 1Gx8 3200）12-24 的现货均价为 38.100 美元（日变动 −0.52%；日报口径，未录入趋势线），低于本行 12-22 的读数。上期周报口径的跌幅收窄没有延续，本期周跌幅重新扩大。",
           "period": "截至 12-22",
           "change": "周变动 −3.12%（报告值）",
-          "location": "TrendForce 12-23 现货周报 · DRAM Spot Price；备注中的日读数见 DRAMeXchange · DRAM Spot Price · DDR4 8Gb (1Gx8) 3200 · Session Average，Last Update Dec.30 2026 18:10 (GMT+8)。",
+          "location": "TrendForce 12-23 现货周报 · DRAM Spot Price；备注中的日读数见 DRAMeXchange · DRAM Spot Price · DDR4 8Gb (1Gx8) 3200 · Session Average，Last Update Dec.24 2026 18:10 (GMT+8)。",
           "evidence_type": "direct",
           "id": "ddr4_spot",
           "as_of": "2026-12-22"
@@ -6403,20 +6232,20 @@
           "previous": 27.5,
           "unit": "USD",
           "source_ids": [
-            "dram_contract"
+            "korea_trade"
           ],
-          "kind": "行业报价",
-          "note": "DRAMeXchange 合同价表 DDR4 8Gb 1Gx8 的月均价（Average）；表载 2026-11-30 一期均价 28.0 美元，较上期 +1.82%。趋势线各点同取该表。不含模组价。",
+          "kind": "转引",
+          "note": "产业通商部出口发布所列 DDR4 8Gb 月度固定价格，原文未注明出处与颗粒规格，保留一位小数；其 10 月值与 DRAMeXchange 合同价表 DDR4 8Gb 1Gx8 的均价相同，本站据此视为同一口径。趋势线中 10 月及更早的点取自 DRAMeXchange 合同价表，该表截至本次核查尚未公开 11 月读数；公开后改回引用该表，如有差异在此注明。不含模组价。",
           "period": "2026 年 11 月 vs 10 月",
           "change": null,
-          "location": "DRAMeXchange 合同价表（NationalDramContract）· DDR4 8Gb 1Gx8 · Average，日期 2026-11-30。",
-          "evidence_type": "direct",
+          "location": "产业通商部 11 月进出口动向 · 附件 PDF 第 12 页「디램 고정가격(DDR4 8Gb, 달러)」· ’26.11월。",
+          "evidence_type": "secondary",
           "id": "ddr4_contract",
           "as_of": "2026-11"
         },
         {
           "label": "DDR5 16Gb (2Gx8) 4800/5600 现货",
-          "current": 48.398,
+          "current": 49.167,
           "previous": null,
           "unit": "USD",
           "source_ids": [
@@ -6424,12 +6253,12 @@
           ],
           "kind": "行业报价",
           "note": "与 DDR4 1Gx8 现货是不同规格，不互相替代。",
-          "period": "截至 12-30",
-          "change": "日变动 −1.51%（DRAMeXchange 披露）",
-          "location": "DRAMeXchange · DRAM Spot Price · DDR5 16Gb (2Gx8) 4800/5600 · Session Average，Last Update Dec.30 2026 18:10 (GMT+8)。",
+          "period": "截至 12-24",
+          "change": "日变动 −0.67%（DRAMeXchange 披露）",
+          "location": "DRAMeXchange · DRAM Spot Price · DDR5 16Gb (2Gx8) 4800/5600 · Session Average，Last Update Dec.24 2026 18:10 (GMT+8)。",
           "evidence_type": "direct",
           "id": "ddr5_spot",
-          "as_of": "2026-12-30"
+          "as_of": "2026-12-24"
         },
         {
           "label": "DDR5 16Gb 合同价（固定价格）",
@@ -6484,37 +6313,33 @@
         },
         {
           "label": "普通型 DRAM 合同价环比",
-          "current": "+3% 至 +8%",
-          "previous": "+10% 至 +15%",
+          "current": "+10% 至 +15%",
+          "previous": null,
           "unit": "",
           "source_ids": [
-            "tf_contract_1229",
-            "tf_contract_1229_chart",
             "dram_rev_1201"
           ],
           "kind": "行业预测",
-          "note": "TrendForce 12-29 新闻稿预计 1Q27 普通型 DRAM 合同价环比上涨 3%–8%，涨幅较其 12-01 稿对 4Q26 的预测（+10% 至 +15%）收窄。稿中理由：美国商务部工业与安全局（BIS）对算力远程使用和先进制程投片设限后，亚洲服务器采购动能明显减弱，全球消费电子需求仍疲弱；整体 DRAM 需求增长放缓，部分长约有价格约束；供应商预计扩大 HBM 生产以消化可用产能。分品类：PC DRAM 仅小幅上涨（PC 厂商内存库存上升、终端销售恶化，4Q26 大幅下调 2027 年出货目标，并提高白牌机比重、改用较低规格 DRAM 以减少采购；供应商议价更灵活）；服务器 DRAM 整体续涨，部分客户涨幅受长约限制（中国云厂商与海外新兴云厂商大幅缩减服务器采购计划，RDIMM 采购量下修；供应商预计把原定供应大中华区的配额转往北美或留作自有库存）；手机 LPDDR4X 与 LPDDR5X 续涨，预计量缩价涨；图形 DRAM 小幅上涨、成交有限（NVIDIA 近期暂停向中国出货与交付部分 GPU，可能拖累 GDDR7 采购）；消费型 DRAM 大致持平（买方预期缺货逐步缓解且仍有库存，供应商大多不愿降价，但需求弱与现货价带来下行压力）。摘要称北美云厂商正在吸收多出的内存供给，但限制给整体需求前景增添不确定性。稿内附表另列含 HBM 的整体 DRAM 合同价：1Q27 环比 +10% 至 +15%，4Q26 为 +15% 至 +20%；普通型 DRAM 4Q26 为 +10% 至 +15%。正文未提及含 HBM 的整体预测。这是预测，不是已实现价格。",
-          "period": "2027 Q1 · 12-29 新闻稿；上期为 2026 Q4 预测",
+          "note": "TrendForce 12-01 新闻稿给出的 4Q26 普通型 DRAM 合同价预测与其 09-30 的区间相同，并预计含 HBM 的整体 DRAM 合同价环比 +15% 至 +20%；称近半采购量受长约价格上限约束，PC 与手机厂商对内存涨价的承受力接近极限。",
+          "period": "2026 Q4 · 12-01 新闻稿",
           "change": null,
-          "location": "12-29 新闻稿 · 摘要两条、正文 DRAM 各段与附表；12-01 新闻稿 · 第三段（4Q26 预测）。",
+          "location": "12-01 新闻稿 · 第三段：4Q26 普通型 DRAM 合同价环比。",
           "evidence_type": "direct",
           "id": "dram_forecast"
         },
         {
           "label": "NAND 合同价环比",
-          "current": "−3% 至 −8%",
-          "previous": "+8% 至 +13%",
+          "current": "+8% 至 +13%",
+          "previous": null,
           "unit": "",
           "source_ids": [
-            "tf_contract_1229",
-            "tf_contract_1229_chart",
             "nand_1119"
           ],
           "kind": "行业预测",
-          "note": "TrendForce 12-29 新闻稿预计 1Q27 整体 NAND Flash 合同价环比下跌 3%–8%，并称 2027 年 NAND 市场预计供过于求；其 11-19 稿对 1Q27 的预测为下跌 0–5%，对 4Q26 的预测为 +8% 至 +13%。分品类：客户端 SSD 合同价预计转跌（PC 厂商优先去库存、配置保守，数家供应商近期大幅下调晶圆报价）；预计企业级 SSD 环比持平，很可能是唯一价格持稳的品类（北美云厂商采购动能仍强，但 BIS 新规使 2027 年整体需求面临下修，产能调配与制程升级缓解了供应紧张）；eMMC 与 UFS 预计转为环比下跌；晶圆跌幅预计为各品类中最大（模组厂下游需求弱、自身库存高，部分供应商因库存与季度营收压力积极降价）。这是预测，不是已实现价格。",
-          "period": "2027 Q1 · 12-29 新闻稿；上期为 2026 Q4 预测",
+          "note": "TrendForce 11-19 下修 4Q26 NAND 合同价涨幅预测，理由是全球消费电子出货预期持续下调、中国的企业 SSD 订单减少；本站此前登记的是其 09-30 的预测 +15% 至 +20%。同一稿预计 1Q27 起转跌，见“供给”卡。",
+          "period": "2026 Q4 · 11-19 下修",
           "change": null,
-          "location": "12-29 新闻稿 · 摘要第一条、正文第二段、NAND 小标题下各段与附表；11-19 新闻稿 · 小标题与其下第一、二段。",
+          "location": "11-19 新闻稿 · 小标题「NAND Flash prices forecast to fall 0–5% QoQ in 1Q27…」下第一、二段：4Q26 合同价涨幅预测下修及其理由。",
           "evidence_type": "direct",
           "id": "nand_forecast"
         },
@@ -6536,14 +6361,14 @@
         }
       ],
       "limits": [
-        "现货报价按指定规格采样。2027 Q1 合同价预测与 2027–2028 年情景是 TrendForce 的预测，不是已实现价格。",
-        "DDR5 合同价取自韩国产业通商部月度出口发布所列固定价格，原文未注明出处；DDR4 合同价取自 DRAMeXchange 合同价表。"
+        "现货报价按指定规格采样。4Q26 合同价预测与 2027–2028 年情景是 TrendForce 的预测，不是已实现价格。",
+        "DDR4 与 DDR5 合同价取自韩国产业通商部月度出口发布所列固定价格，原文未注明出处；NAND 128Gb 固定价格只在解读中提及，未设数据行。"
       ],
       "period": "DRAM 报价至 09-23；NAND 报价至 09-14；报告至 09-16",
-      "checked_at": "2026-12-31",
+      "checked_at": "2026-12-28",
       "next_review": "每周",
       "definition": "行业合同价预测与现货报价。",
-      "interpretation": "DRAM 合同价仍在上涨，但涨幅变小：DDR5 与 DDR4 合同价 11 月小幅上调，韩国央行 DRAM 出口价格指数 11 月环比涨幅明显小于 10 月；TrendForce 预计 2027 年一季度普通型 DRAM 与含 HBM 的整体 DRAM 合同价涨幅都比上季预测收窄，NAND 合同价转为下跌，预计仅企业级 SSD 持平；其基准情景下 DRAM 合同价 2028 年转跌。现货继续下跌：本站 DDR5 现货读数低于 11 月合同价且续跌；DDR4 最近一期周报的周跌幅扩大，其后日报读数续跌，仍高于合同价。512Gb TLC 晶圆现货跌幅收窄，周报称有筑底迹象，但成交仍弱。"
+      "interpretation": "DRAM 合同价仍在上涨，但涨幅变小：DDR5 与 DDR4 固定价格 11 月小幅上调，韩国央行 DRAM 出口价格指数 11 月环比涨幅明显小于 10 月；产业通商部所列 NAND 128Gb 固定价格转降。现货继续下跌：本站 DDR5 现货读数低于 11 月合同价且续跌；DDR4 周跌幅重新扩大，仍高于合同价。TrendForce 周报称年终结算与清库存压力下买方观望，卖方大幅让价成交仍低。512Gb TLC 晶圆现货跌幅继续收窄，周报称有筑底迹象，但成交仍弱。TrendForce 预计 4Q26 DRAM 合同价仍上涨，基准情景下 2028 年转跌；NAND 合同价 1Q27 起下跌。"
     },
     {
       "id": "supply",
@@ -6638,7 +6463,7 @@
         "首批晶圆、产品出货和成熟产量属于不同阶段。"
       ],
       "period": "2026–2027 展望 · 披露至 09-16",
-      "checked_at": "2026-12-31",
+      "checked_at": "2026-12-28",
       "next_review": "新行业报告",
       "definition": "机构供需预测及公司产能计划。",
       "interpretation": "TrendForce 预计 2027 年 NAND 转为供过于求、合同价下跌；DRAM 在 2027 年仍偏紧，但位元供给到 2028 年都保持较快增长，若服务器出货增速如预期放缓，短缺在 2028 年缓解。另预计 2027 年 HBM 供给相对偏紧，美光 HBM 营收份额小幅上升。韩国电子零件业 10 月出货指数环比下降、库存指数明显上升，库存相对出货由降转升；该指数还含显示与通信设备，单月波动大，要看之后几个月是否延续。美光 12-17 的展望仍称 2027、2028 年 DRAM 与 NAND 供需偏紧，对 NAND 的看法与 TrendForce 不同，但承认需求展望已受影响。",
@@ -6771,7 +6596,7 @@
         "长鑫存储一行为媒体转引的营收，不是产能或位元出货；中国厂商的产能数字没有定期公开来源。"
       ],
       "period": "同业季度披露",
-      "checked_at": "2026-12-31",
+      "checked_at": "2026-12-28",
       "next_review": "各公司季度财报",
       "definition": "其他存储厂披露的出货、售价、存货与资本开支，用来对照美光并观察供给扩张。",
       "interpretation": "SK 海力士当季 DRAM 售价与位元出货均环比增长，NAND 售价上涨而位元出货小幅减少；公司指引下季两类产品位元出货继续增长，并给出 2027 年“可实现的需求位元增长”（Achievable Demand B/G），同时称需求超过供给的状态将持续到 2030 年。三家的存货与资本开支对照见下方卡片。长鑫存储营收同比大幅增长，其中售价与出货量的作用无法拆分，不等于产能或位元出货。美光同季的售价与出货变化见“公司”。"
@@ -6804,17 +6629,16 @@
         },
         {
           "label": "PC 厂商 DRAM 库存周数",
-          "current": "内存库存上升；四季度大幅下调 2027 年出货目标",
+          "current": "自三季度起持续上升，预计四季度续增",
           "previous": null,
           "unit": "",
           "kind": "行业观察",
-          "note": "TrendForce 未给出周数数值。12-29 新闻稿称：内存库存上升、终端销售恶化，促使 PC 厂商在 4Q26 大幅下调 2027 年出货目标，并通过提高白牌机出货比重、扩大使用较低规格 DRAM 来减少向 DRAM 供应商的采购；需求下修超出预期，供应商拟在 2027 年把更多产能转向服务器应用。11-11 新闻稿称 PC 厂商 DRAM 库存周数自三季度起持续上升、预计四季度续增，此前涨价使部分品牌超额下单，部分厂商已开始与内存供应商重谈 2027 年的产品组合。",
-          "period": "12-29、11-11 新闻稿",
+          "note": "TrendForce 未给出周数数值；并称此前涨价使部分品牌超额下单，部分厂商已开始与内存供应商重谈 2027 年的产品组合。",
+          "period": "11-11 新闻稿",
           "change": null,
-          "location": "12-29 新闻稿 · “In the PC DRAM segment”两段；11-11 新闻稿 · “In the PC DRAM market”一段。",
+          "location": "“In the PC DRAM market”一段：steady increase in DRAM inventory weeks among OEMs since 3Q26。",
           "evidence_type": "proxy",
           "source_ids": [
-            "tf_contract_1229",
             "pc_oem_inventory"
           ],
           "id": "pc_oem_inventory"
@@ -6826,14 +6650,13 @@
           "unit": "",
           "source_ids": [
             "ai_server_1223",
-            "ai_server_1204",
-            "tf_contract_1229"
+            "ai_server_1204"
           ],
           "kind": "行业预测",
-          "note": "TrendForce 12-23 新闻稿把 2027 年全球 AI 服务器出货同比增速预测再下修至 28%–29%（12-04 稿为近 30%，更早为 36%），2028 年放缓至约 8%（12-04 稿为约 10%），并称若供需两侧风险进一步升级，还可能继续下修。该稿列出三项风险。一是美国把出口管制扩大到算力的远程使用：商务部工业与安全局十一月发布关于远程使用的暂行最终规则，影响东南亚四国和巴西的数据中心向中国客户出租算力，商务部长称正考虑把限制延伸到美国境内的数据中心；国会近期通过《2026 年出口管制现代化法》（含 AI OVERWATCH 法、芯片安全法与 MATCH 法），待总统签署。原本分配给中国客户的算力短期内可由美国 AI 公司或其他地区客户吸收，但重新分配所需的时间可能推迟 2027 年下半年的部分基础设施项目、降低新兴云厂商的订单能见度，Oracle 等大型云厂商也可能受阻；据称部分服务器厂商为降低监管风险、因应美国限制已预先暂停或推迟出货。二是美国 AI 数据中心政策的不确定性，可能对 2028 年的建设影响尤其大，是否最早在 2027 年下半年影响市场情绪需密切关注。三是供应链限制：HBM、CPU、IC 载板与高端 MLCC 等关键服务器零部件仍然短缺，新一代机柜级 AI 服务器系统组装周期长，出货延迟可能延续到 2027 年。该稿同时称 2027 年和 2028 年 AI 服务器市场预计仍保持增长动能，但较高的比较基数与趋严的美国限制会使增速放缓。12-04 稿另把全球前九大云厂商 2027 年合计资本开支预估下修至约 1.46 万亿美元，同比增速放缓至约 55%，2028 年预估小幅调整至近 1.67 万亿美元，并称多数服务器系统厂商的新接订单当时大致未变、2027 年数据中心建设计划多已签约；12-23 稿未更新资本开支预估。TrendForce 12-29 的合同价预测稿另称：BIS 收紧出口管制后，中国云厂商与海外新兴云厂商大幅缩减服务器采购计划，云厂商与 OEM 的 RDIMM 采购量下修；北美云厂商正在吸收多出的内存供给，但这些限制给整体需求前景增添了不确定性；北美云厂商的企业级 SSD 采购动能仍强，但 BIS 新规使 2027 年企业级 SSD 整体需求面临下修。这是机构预测，不是云厂商自己的指引；12-23 与 12-04 两稿均未给出内存用量或价格的预测。",
-          "period": "2027–2028 · 12-23 新闻稿（资本开支预估为 12-04 稿）；12-29 新闻稿",
+          "note": "TrendForce 12-23 新闻稿把 2027 年全球 AI 服务器出货同比增速预测再下修至 28%–29%（12-04 稿为近 30%，更早为 36%），2028 年放缓至约 8%（12-04 稿为约 10%），并称若供需两侧风险进一步升级，还可能继续下修。该稿列出三项风险。一是美国把出口管制扩大到算力的远程使用：商务部工业与安全局十一月发布关于远程使用的暂行最终规则，影响东南亚四国和巴西的数据中心向中国客户出租算力，商务部长称正考虑把限制延伸到美国境内的数据中心；国会近期通过《2026 年出口管制现代化法》（含 AI OVERWATCH 法、芯片安全法与 MATCH 法），待总统签署。原本分配给中国客户的算力短期内可由美国 AI 公司或其他地区客户吸收，但重新分配所需的时间可能推迟 2027 年下半年的部分基础设施项目、降低新兴云厂商的订单能见度，Oracle 等大型云厂商也可能受阻；据称部分服务器厂商为降低监管风险、因应美国限制已预先暂停或推迟出货。二是美国 AI 数据中心政策的不确定性，可能对 2028 年的建设影响尤其大，是否最早在 2027 年下半年影响市场情绪需密切关注。三是供应链限制：HBM、CPU、IC 载板与高端 MLCC 等关键服务器零部件仍然短缺，新一代机柜级 AI 服务器系统组装周期长，出货延迟可能延续到 2027 年。该稿同时称 2027 年和 2028 年 AI 服务器市场预计仍保持增长动能，但较高的比较基数与趋严的美国限制会使增速放缓。12-04 稿另把全球前九大云厂商 2027 年合计资本开支预估下修至约 1.46 万亿美元，同比增速放缓至约 55%，2028 年预估小幅调整至近 1.67 万亿美元，并称多数服务器系统厂商的新接订单当时大致未变、2027 年数据中心建设计划多已签约；12-23 稿未更新资本开支预估。这是机构预测，不是云厂商自己的指引；两稿均未给出内存用量或价格的预测。",
+          "period": "2027–2028 · 12-23 新闻稿（资本开支预估为 12-04 稿）",
           "change": null,
-          "location": "12-23 新闻稿 · 摘要与全文；12-04 新闻稿 · 第一小节与第三小节（第二、三段）；12-29 新闻稿 · 摘要第二条、服务器 DRAM 两段与企业级 SSD 一段。",
+          "location": "12-23 新闻稿 · 摘要与全文；12-04 新闻稿 · 第一小节与第三小节（第二、三段）。",
           "evidence_type": "proxy",
           "id": "ai_server_outlook"
         },
@@ -6938,57 +6761,6 @@
           "as_of": "2026-11"
         },
         {
-          "label": "广达单月营收",
-          "current": 370.243708,
-          "previous": 192.946811,
-          "unit": "TWDb",
-          "source_ids": [
-            "quanta_twse"
-          ],
-          "kind": "公司披露",
-          "note": "本站把该行当作 AI 服务器出货的间接读数（公司业务构成是本站对该行的说明，不是证交所表内信息）：广达以服务器与笔电为主，营收不只来自服务器；申报备注栏写“产品组合变更”。证交所表只列公司整体单月营收，不分产品线。营收受售价、产品组合与汇率影响，未经审计；不是内存需求，也不是美光数据。",
-          "period": "2026 年 11 月 vs 2025 年 11 月",
-          "change": "同比 +91.9%（证交所申报）",
-          "location": "证交所每月营业收入汇总 · 2382 广达 · 115 年 11 月 · 当月营收 / 去年当月营收（千元新台币）。",
-          "evidence_type": "proxy",
-          "id": "quanta_revenue",
-          "as_of": "2026-11"
-        },
-        {
-          "label": "纬颖单月营收",
-          "current": 171.565687,
-          "previous": 96.885487,
-          "unit": "TWDb",
-          "source_ids": [
-            "wiwynn_twse"
-          ],
-          "kind": "公司披露",
-          "note": "本站把该行当作 AI 服务器出货的间接读数（公司业务构成是本站对该行的说明，不是证交所表内信息）：纬颖几乎全为云端服务器；申报备注栏写“主要系客户需求强劲”。证交所表只列公司整体单月营收，不分产品线。营收受售价、产品组合与汇率影响，未经审计；不是内存需求，也不是美光数据。",
-          "period": "2026 年 11 月 vs 2025 年 11 月",
-          "change": "同比 +77.1%（证交所申报）",
-          "location": "证交所每月营业收入汇总 · 6669 纬颖 · 115 年 11 月 · 当月营收 / 去年当月营收（千元新台币）。",
-          "evidence_type": "proxy",
-          "id": "wiwynn_revenue",
-          "as_of": "2026-11"
-        },
-        {
-          "label": "鸿海单月营收",
-          "current": 1260.79714,
-          "previous": 844.275843,
-          "unit": "TWDb",
-          "source_ids": [
-            "honhai_twse"
-          ],
-          "kind": "公司披露",
-          "note": "本站把该行当作 AI 服务器出货的间接读数（公司业务构成是本站对该行的说明，不是证交所表内信息）：鸿海以消费电子为主，服务器只占其营收的一部分；表载较上月 −3.4%。证交所表只列公司整体单月营收，不分产品线。营收受售价、产品组合与汇率影响，未经审计；不是内存需求，也不是美光数据。",
-          "period": "2026 年 11 月 vs 2025 年 11 月",
-          "change": "同比 +49.3%（证交所申报）",
-          "location": "证交所每月营业收入汇总 · 2317 鸿海 · 115 年 11 月 · 当月营收 / 去年当月营收（千元新台币）。",
-          "evidence_type": "proxy",
-          "id": "honhai_revenue",
-          "as_of": "2026-11"
-        },
-        {
           "label": "五大企业 SSD 厂商收入",
           "current": "约 556.9 亿美元",
           "previous": null,
@@ -7045,10 +6817,10 @@
         "IDC 出货量为初步值，后续可能修订；关税厅月内初值只覆盖当月前 10 日或前 20 日。"
       ],
       "period": "行业资料至 09-21",
-      "checked_at": "2026-12-31",
+      "checked_at": "2026-12-28",
       "next_review": "每周",
       "definition": "用于观察终端需求的间接指标。",
-      "interpretation": "消费电子转弱：IDC 手机与 PC 季度出货同比均明显下滑；TrendForce 称 PC 厂商内存库存上升、大幅下调 2027 年出货目标，中国手机品牌明显放缓采购。数据中心仍增长，预期下修：TrendForce 十二月两次下调 2027 年 AI 服务器出货预估，称中国云厂商与海外新兴云厂商大幅缩减服务器采购，北美云厂商在吸收多出的内存供给，限制使需求前景更不确定。企业级 SSD 营收三季度大增，预计四季度中国需求明显下降。韩国半导体出口 11 月创新高；广达、纬颖、鸿海 11 月营收同比大增，是 AI 服务器出货的间接读数（鸿海以消费电子为主）；南亚科营收环比增幅收窄。都不是美光采购量。"
+      "interpretation": "消费电子一侧转弱：IDC 的手机与 PC 季度出货量同比均明显下滑，TrendForce 称 PC 厂商的 DRAM 库存周数上升、中国手机品牌内存库存偏高、明显放缓采购。数据中心一侧仍增长，但预期开始下修：TrendForce 十二月两次下调 2027 年 AI 服务器出货预估，称据报部分服务器厂商因美国限制暂停或推迟出货。企业级 SSD 营收三季度大增，但 TrendForce 预计四季度中国市场需求明显下降、营收增长放缓。出口与同业营收仍强：韩国半导体出口 11 月创单月新高，12 月前 20 天同比仍大增；南亚科营收续增但环比增幅收窄。两者同受量价影响，不是美光采购量。客户库存待补充。"
     }
   ],
   "methodology": [
@@ -7063,12 +6835,6 @@
     "产业链指引和管理层展望按原披露日期及目标期间记录，文字为中文摘要；同比由原始金额计算，百分点与百分比区分。"
   ],
   "check_log": [
-    {
-      "at": "2026-12-31T01:24:19.232Z",
-      "status": "success",
-      "scope": "batch",
-      "text": "核查范围：batch；完成 4 / 4 项。"
-    },
     {
       "at": "2026-12-30T02:40:11.705Z",
       "status": "success",
@@ -7662,6 +7428,12 @@
       "status": "success",
       "scope": "discovery",
       "text": "核查范围：discovery；完成 6 / 6 项。"
+    },
+    {
+      "at": "2026-10-15T00:31:02.517Z",
+      "status": "failed",
+      "scope": "quote",
+      "text": "常规收盘更新未完成，保留上次行情。"
     }
   ],
   "guidance": [
@@ -9111,48 +8883,45 @@
         "key": "industry",
         "status": "verified",
         "finding": "new_disclosure",
-        "checked_at": "2026-12-31T01:24:18.930Z",
-        "attempted_at": "2026-12-31T01:24:19.232Z",
+        "checked_at": "2026-12-28T01:13:04.848Z",
+        "attempted_at": "2026-12-28T01:13:05.121Z",
         "latest_disclosure": {
-          "url": "https://www.trendforce.com/presscenter/news/20261229-13376.html",
-          "published_at": "2026-12-29"
+          "url": "https://www.trendforce.com/presscenter/news/20261224-13372.html",
+          "published_at": "2026-12-24"
         },
         "source_ids": [
-          "index_tf_press_20261230",
-          "index_tf_news_20261230",
-          "index_dramx_20261230",
-          "index_dramx_contract_20261230",
-          "index_ecos_bok_20261230",
-          "index_ecos_kostat_20261230",
-          "index_ecos_kostat_inv_20261230",
-          "index_motir_20261230",
-          "index_motir_p2_20261230",
-          "index_customs_20261230",
+          "index_tf_press_20261227",
+          "index_tf_news_20261227",
+          "index_dramx_20261227",
+          "index_dramx_contract_20261227",
+          "index_ecos_bok_20261227",
+          "index_ecos_kostat_20261227",
+          "index_ecos_kostat_inv_20261227",
+          "index_motir_20261227",
+          "index_motir_p2_20261227",
+          "index_customs_20261227",
           "dram_spot",
           "spot",
-          "dram_contract",
-          "tf_contract_1229",
-          "tf_contract_1229_chart",
-          "quanta_twse",
-          "wiwynn_twse",
-          "honhai_twse"
+          "tf_hbm_1224",
+          "mobile_inventory",
+          "tf_bulletin_1210"
         ],
-        "reason": "已检查行业入口。TrendForce 12-29 新闻稿预计 1Q27 普通型 DRAM 合同价环比上涨 3%–8%（其 12-01 稿对 4Q26 的预测为 10%–15%）、整体 NAND 合同价下跌 3%–8%，稿内附表另列含 HBM 的整体 DRAM 合同价 1Q27 上涨 10%–15%（4Q26 为 15%–20%），已更新两行预测，并把稿中关于 PC 厂商与服务器采购的说法记入 PC 厂商库存与 AI 服务器展望两行。DRAMeXchange 12-30 DDR5 16Gb 现货 48.398 美元（日变动 −1.51%），已录入，低于本站 11 月合同价行的 51 美元；同表 DDR4 8Gb (1Gx8) 3200 为 37.600 美元，记入 DDR4 行备注；晶圆现货表头仍为 12-21。DRAMeXchange 合同价表已更新到 2026-11-30，DDR4 8Gb 1Gx8 均价 28.0 美元，DDR4 合同价一行改回引用该表，数值不变；12 月读数尚未公开。TrendForce 12-23 之后没有新一期现货周报，DDR4 与 TLC 现货行保持上期周报读数。证交所每月营收汇总（资料年月 115/11）：广达、纬颖、鸿海 11 月营收首次录入，同比分别为 +91.9%、+77.1%、+49.3%。TrendForce 12-28 至 12-31 的媒体转引稿（三星与 SK 海力士的 NAND 投资取向、长鑫存储被移出美国国防部清单、芯片出口法案等）属媒体报道，未录入数据行。ECOS 出口价格指数 DRAM 项最新仍为 11 月，KSIC 26 出货与库存指数最新仍为 10 月。产业通商部报道资料列表第 1、2 页无新的月度进出口动向，关税厅列表无新的进出口统计。",
-        "processed_at": "2026-12-31T01:24:19.232Z"
+        "reason": "已检查行业入口。DRAMeXchange 12-24 DDR5 16Gb 现货 49.167 美元（日变动 −0.67%），已录入，低于本站 11 月合同价行的 51 美元；同表 DDR4 8Gb (1Gx8) 3200 为 38.100 美元，记入 DDR4 行备注；晶圆现货表头已更新到 12-21，512Gb TLC 9.236 美元，与已录入读数一致；合同价表仍至 2026-10-30。TrendForce 12-23 之后没有新一期现货周报，DDR4 与 TLC 行保持上期周报读数。TrendForce 12-24 新闻稿预计 2027 年按营收计的 HBM 份额为三星 40%、SK 海力士 32%、美光 23%（2026 年为 34%、45%、21%），已新增一行。TrendForce 手机市场双周报 12-24 一期的公开摘要已读取：中国品牌内存库存偏高并明显放缓采购，LPDRAM 合同价 2027 年初仍涨、下半年可能反转，NAND 自年初起下跌，已记入手机一行。TrendForce 12-23 至 12-28 的媒体转引稿（华硕、宏碁、微星存货同比大增，三家存储厂的中国业务，SK 海力士 128 层 NAND 减产，中美贸易休战延长等）属媒体报道，未录入数据行。ECOS 出口价格指数 DRAM 项最新仍为 11 月，KSIC 26 出货与库存指数最新仍为 10 月。产业通商部报道资料列表第 1、2 页无新的月度进出口动向，关税厅列表无新的进出口统计。",
+        "processed_at": "2026-12-28T01:13:05.121Z"
       },
       {
         "key": "technology:facilities",
         "status": "verified",
         "finding": "unchanged",
-        "checked_at": "2026-12-31T01:24:18.930Z",
-        "attempted_at": "2026-12-31T01:24:19.232Z",
+        "checked_at": "2026-12-28T01:13:04.848Z",
+        "attempted_at": "2026-12-28T01:13:05.121Z",
         "latest_disclosure": {
           "url": "https://investors.micron.com/news/press-release/2026/Micron-to-Invest-25-Billion-in-Marcy-New-York-for-its-First-U-S--Advanced-Packaging-Site-for-High-Bandwidth-Memory/default.aspx",
           "published_at": "2026-12-17"
         },
         "source_ids": [
-          "index_micron_newsroom_20261230",
-          "index_micron_events_20261230"
+          "index_micron_newsroom_20261227",
+          "index_micron_events_20261227"
         ],
         "reason": "美光新闻稿接口与活动列表自 12-17 以来无新稿；已登记的工厂项目（Sanand、Idaho ID1、铜锣、新加坡 HBM 封装）无新里程碑。",
         "processed_at": null
@@ -9161,15 +8930,15 @@
         "key": "technology:processes",
         "status": "verified",
         "finding": "unchanged",
-        "checked_at": "2026-12-31T01:24:18.930Z",
-        "attempted_at": "2026-12-31T01:24:19.232Z",
+        "checked_at": "2026-12-28T01:13:04.848Z",
+        "attempted_at": "2026-12-28T01:13:05.121Z",
         "latest_disclosure": {
           "url": "https://s25.q4cdn.com/621799436/files/doc_downloads/2026/10/MU-TP-Webinar.pdf",
           "published_at": "2026-10-21"
         },
         "source_ids": [
-          "index_micron_newsroom_20261230",
-          "index_micron_events_20261230"
+          "index_micron_newsroom_20261227",
+          "index_micron_events_20261227"
         ],
         "reason": "美光新闻稿接口与活动列表自 12-17 以来无新稿；1γ DRAM 与 G9 NAND 条目的阶段与已录入事实不变。",
         "processed_at": null
@@ -9177,21 +8946,23 @@
       {
         "key": "technology:products",
         "status": "verified",
-        "finding": "unchanged",
-        "checked_at": "2026-12-31T01:24:18.930Z",
-        "attempted_at": "2026-12-31T01:24:19.232Z",
+        "finding": "new_disclosure",
+        "checked_at": "2026-12-28T01:13:04.848Z",
+        "attempted_at": "2026-12-28T01:13:05.121Z",
         "latest_disclosure": {
           "url": "https://news.skhynix.com/en/mass-production-hbm4e/",
           "published_at": "2026-12-27"
         },
         "source_ids": [
-          "index_micron_newsroom_20261230",
-          "index_micron_events_20261230",
-          "index_samsung_news_20261230",
-          "index_skhynix_news_20261230"
+          "index_micron_newsroom_20261227",
+          "index_micron_events_20261227",
+          "index_samsung_news_20261227",
+          "index_skhynix_news_20261227",
+          "tech_sk_hbm4e_mp",
+          "tech_sk_hbm4e"
         ],
-        "reason": "美光自 12-17 以来无新稿。SK 海力士新闻入口最新仍为 12-27 的 HBM4E 量产稿（上次已录入）。三星新闻入口 12-28 至 12-30 为 CES 预告与电视类稿件，无 DDR5 RDIMM 或 HBM 新稿。已登记产品条目不变。",
-        "processed_at": "2026-12-31T01:24:19.232Z"
+        "reason": "SK 海力士 12-27 新闻稿称 HBM4E 完成开发并开始量产，本次量产的是 8 层 32GB 版本，量产规格产品供多家客户验证，已更新 SK 海力士 HBM4E 一项的阶段与规格。美光自 12-17 以来无新稿。三星新闻入口 12-23 至 12-28 为 CES 预告与电视、家电类稿件，无 DDR5 RDIMM 或 HBM 新稿。",
+        "processed_at": "2026-12-28T01:13:05.121Z"
       }
     ],
     "calendar": [
@@ -17353,19 +17124,6 @@
           }
         ],
         "record_id": "240caaf5603a0ae2a773f4e0c902c4184280e3bd5c6171fedcd7ea1d7de27c46"
-      },
-      {
-        "as_of": "2026-12-24",
-        "value": 49.167,
-        "unit": "USD",
-        "sources": [
-          {
-            "id": "dram_spot",
-            "url": "https://www.dramexchange.com/",
-            "published_at": "2026-12-24"
-          }
-        ],
-        "record_id": "75f7d4c0c1ee00675202467a82fc1f838d13672293732bc8eddbf5f6b758ff08"
       }
     ],
     "mu.contract.bok_dram_price": [
