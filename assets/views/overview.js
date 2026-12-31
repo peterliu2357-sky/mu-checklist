@@ -7,11 +7,11 @@
   const overviewViews=views.overviewViews={analysis:'Agent 分析',data:'关键数据'};
   views.overview=(state,ui)=>{
     const {data,outlook,updateStatus,overviewView}=state;
-    const {sourceLink,formatted,unitName,numberLine,tags,quoteLine}=ui;
+    const {sourceLink,formatted,unitName,numberLine,tags,quoteLine,sparkline,trendPoints}=ui;
     function factCard(card) {
       const metric=data.metrics.find(m=>m.id===card.metric_id),row=metric.rows.find(r=>card.row_id?r.id===card.row_id:r.label===card.row_label);
       return [
-        `<article class="card fact-card"><div class="fact-label">${esc(row.label)}</div>${numberLine(row,true)}<p class="row-period">${esc(row.period)}</p>`,
+        `<article class="card fact-card"><div class="fact-label">${esc(row.label)}</div>${numberLine(row,true)}<p class="row-period">${esc(row.period)}</p>${sparkline(trendPoints(metric,row),row.unit)}`,
         `<div class="tag-group">${tags(row)}</div><div class="source-links">${row.source_ids.map(id=>sourceLink(id)).join('')}</div>`,
         `<a class="detail-link" href="#${esc(metric.id)}" data-metric="${esc(metric.id)}">更多数据与解读 →</a></article>`,
       ].join('');
@@ -37,6 +37,8 @@
       const now=Date.now(),states=updateCore.states(data,now),unrecorded=(data.monitoring?.calendar||[]).filter(e=>e.scheduled_at.slice(0,10)>(companies.find(c=>c.id===e.company_id)?.published_at||'').slice(0,10)).sort((a,b)=>Date.parse(a.scheduled_at)-Date.parse(b.scheduled_at));
       // An event whose time has passed but whose report is not yet in the record is shown as released and pending, never as upcoming.
       const released=e=>e.confirmation==='confirmed'&&Date.parse(e.scheduled_at)<=now,upcoming=unrecorded.filter(e=>!released(e)),pending=unrecorded.filter(released);
+      // The release chain knows when each company was last checked; the stored discovery date stops moving once runs are targeted.
+      const checked=id=>updateStatus?.checks?.['company:'+id]?.last_checked_at;
       const eventCard=e=>[
         `<article class="card event${released(e)?' event-pending':''}"><p class="micro">`,
         `${released(e)?'已发布 · 本页待录入':e.confirmation==='confirmed'?'已确认':Date.parse(e.scheduled_at)<=now?'预计日期已过 · 待确认':'预计'} · ${esc(e.period)}</p><h3>`,
@@ -44,7 +46,7 @@
       ].join('');
       return [
         `${[...pending,...upcoming].map(eventCard).join('')}<details class="card calendar-details"><summary>查看 ${companies.length} 家公司披露日程</summary><div>`,
-        `${companies.map(c=>{const checkState=states.find(s=>s.key==='company:'+c.id),next=upcoming.find(e=>e.company_id===c.id),waiting=pending.find(e=>e.company_id===c.id);return `<article class="calendar-company"><h3>${esc(c.name)}</h3><p>${esc(c.period)} · 披露 ${esc(c.published_at)}</p>${waiting?`<p>${esc(waiting.period)} 已于 ${date(waiting.scheduled_at)} 发布，待录入</p>`:''}<p>${next?`下次：${date(next.scheduled_at,true)}`:waiting?'':'下次披露日期待确认'}</p><p class="micro">${esc(checkState.check_kind)} ${checkDate(checkState.checked_at)}</p></article>`;}).join('')}`,
+        `${companies.map(c=>{const checkState=states.find(s=>s.key==='company:'+c.id),next=upcoming.find(e=>e.company_id===c.id),waiting=pending.find(e=>e.company_id===c.id);return `<article class="calendar-company"><h3>${esc(c.name)}</h3><p>${esc(c.period)} · 披露 ${esc(c.published_at)}</p>${waiting?`<p>${esc(waiting.period)} 已于 ${date(waiting.scheduled_at)} 发布，待录入</p>`:''}<p>${next?`下次：${date(next.scheduled_at,true)}`:waiting?'':'下次披露日期待确认'}</p><p class="micro">${checked(c.id)?`核查 ${checkDate(checked(c.id))}`:`${esc(checkState.check_kind)} ${checkDate(checkState.checked_at)}`}</p></article>`;}).join('')}`,
         `</div></details>`,
       ].join('');
     }

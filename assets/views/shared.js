@@ -69,13 +69,15 @@
       return span.from===span.to?`资料日期 ${short(span.to)}`:`各行资料日期 ${short(span.from)} 至 ${short(span.to)}`;
     }
     function evidence(row,metric,owner=metric) {
-      const trend=metric?.category==='industry'?sparkline(trendPoints(metric,row),row.unit):metric?wordedHistory(metric,row):'',age=owner?rowAge(owner,row):{tag:'',note:''};
+      const trend=metric?history(metric,row):'',age=owner?rowAge(owner,row):{tag:'',note:''};
       return [
         `<div class="evidence-row ledger-row"><div class="ledger-label"><span class="row-label">${esc(row.label)}</span><span class="tag-group">${tags(row)}`,
         `${age.tag}</span><p class="row-period">${esc(row.period)}${esc(age.note)}</p></div><div class="ledger-value">${numberLine(row)}${trend}</div>`,
         `<div class="source-links">${row.source_ids.map(id=>sourceLink(id)).join('')}</div></div>`,
       ].join('');
     }
+    // A row's past readings: a line for numbers, a list for worded disclosures. A row has one kind or neither.
+    const history=(metric,row)=>sparkline(trendPoints(metric,row),row.unit)||(metric.category==='industry'?'':wordedHistory(metric,row));
     // Past quarters of a worded disclosure, listed because a range cannot be drawn as a line.
     function wordedHistory(metric,row) {
       const points=wordedTrend(data,metric,row);

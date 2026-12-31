@@ -86,7 +86,7 @@
 
 - updated_at：记录生成时间。
 - last_attempt_at：最新完整数据核查的尝试；失败也应记录。
-- last_successful_check_at：最近完整成功数据核查。仅改设计、修链接或审校不推进此时间。
+- last_successful_check_at：最近完整成功数据核查。仅改设计、修链接或审校不推进此时间。日常更新按范围定向进行，不推进它；「更新」页因此先列美光资料、行业资料与常规收盘各自的最近核查时间（来自发布链），再把它单列为「上次全量原文核查」。
 - last_source_audit_at：最近逐项指标 / 引用审校。与行情或全面更新分开。
 - sources.*.checked_at：实际重新读取来源才更新；published_at 保留源发布时间。
 - check_log 最新在前，status 为 success / partial / failed；引用审校另用 scope=source_audit。失败保留成功数据和日期。
@@ -219,6 +219,8 @@ schema_version 仍为 2，新增必填 `ecosystem`；已有美光指标与财季
 ## 周期趋势点
 
 美光每季对售价与位元出货只给区间表述（如 mid-60s percentage range）。`catalog.series.text` 列出的四个指标（`mu.asp.dram`、`mu.asp.nand`、`mu.volume.dram_bits`、`mu.volume.nand_bits`）把历季表述按原文译成文字保存为历史点，公司页在该行下方逐季列出，不画线、不换算成数值。财季切换时旧季自动成为历史点；补录方法与数值指标相同（`micron` 范围 run 的 `history.json`）。
+
+有历季数值的美光指标（总收入、DRAM 收入、非 GAAP 毛利率、库存天数、净资本开支）在公司页该行下方和总览「关键数据」的对应卡片上画趋势线，最多八个季度，含当季；没有历史点的行不画。
 
 `catalog.series.observations` 列出的行业指标（DDR4/DDR5/TLC 现货、南亚科与三家 AI 服务器厂商月营收、韩国半导体与存储出口）在 周期 页画趋势线。每个数字仍只存一次：最新读数在行里，较早读数在 `ledger.series` 中按日期保存。
 
