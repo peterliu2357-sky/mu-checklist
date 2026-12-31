@@ -31188,5 +31188,302 @@
     "mode": "verified",
     "record_hash": "614f2eebc75c7c9e6a30aac6265406764cc7a0a55d7d9dc536898f0d49361373",
     "id": "e-77d7aa2fee6b3067ddf132c57036edd637b0f98de62d5c30f29ee7d39678d4eb"
+  },
+  "e-22e60dbb5a161eddc5d952e1fc5c1f1c0744f694151811af41794e45e213e0bb": {
+    "measurement": "asp",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "quarter_change",
+    "accounting_basis": "as_disclosed",
+    "scope": "三星 DRAM 售价环比",
+    "values": {
+      "current": "约 20% 增长",
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [],
+    "review": {
+      "confirmed": true,
+      "method": "Read the transcript; a second third-party transcript (roic.ai) gives the same figures.",
+      "at": "2026-12-31T01:56:31.509Z"
+    },
+    "documents": [
+      {
+        "source_id": "samsung_call",
+        "url": "https://stockanalysis.com/quote/krx/005930/transcripts/718820-q3-2026/",
+        "sha256": "6081821934b4599372d1970aa30d358cf7142e5acc4eec31a4b8b91f23c0c103",
+        "access": "secondary",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-31T01:56:08.422Z",
+        "reviewed_at": "2026-12-31T01:56:08.422Z",
+        "status": "read",
+        "locator": "Earnings call transcript · remarks of Jaejune Kim, EVP of the Memory business",
+        "excerpt": "Therefore, compared to the previous quarter, our DRAM ASP rose by 20% level, and our NAND ASP also increased by the high teens percentages."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "30f45aec3f7276a70178ecf904bbbf286f2b0fe18aff5246ee3a123821c87313",
+    "id": "e-22e60dbb5a161eddc5d952e1fc5c1f1c0744f694151811af41794e45e213e0bb"
+  },
+  "e-cd78c58ebf5baa330b54e2f84bb2bd48d699c64ed7251267e97ac2d56c9cbada": {
+    "measurement": "bit_shipments",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "quarter_change",
+    "accounting_basis": "as_disclosed",
+    "scope": "三星 DRAM 位元出货环比",
+    "values": {
+      "current": "低至中个位数百分比增长",
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [],
+    "review": {
+      "confirmed": true,
+      "method": "Read the transcript; a second third-party transcript (roic.ai) gives the same figures.",
+      "at": "2026-12-31T01:56:31.509Z"
+    },
+    "documents": [
+      {
+        "source_id": "samsung_call",
+        "url": "https://stockanalysis.com/quote/krx/005930/transcripts/718820-q3-2026/",
+        "sha256": "6081821934b4599372d1970aa30d358cf7142e5acc4eec31a4b8b91f23c0c103",
+        "access": "secondary",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-31T01:56:08.422Z",
+        "reviewed_at": "2026-12-31T01:56:08.422Z",
+        "status": "read",
+        "locator": "Earnings call transcript · remarks of Jaejune Kim, EVP of the Memory business",
+        "excerpt": "Regarding our shipment in the third quarter, DRAM increased by low to mid-single digit percentages compared to the previous quarter, and NAND increased by mid-single digit percentages."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "b3ff1292623e40f87b7cd0cf9d04090d626c3b8dfc542b5953e418e7b361a636",
+    "id": "e-cd78c58ebf5baa330b54e2f84bb2bd48d699c64ed7251267e97ac2d56c9cbada"
+  },
+  "e-77e12eab0c5e83c4fe145ab5b9f9087b7b950a14603f60c8fe71743efb00f5ba": {
+    "measurement": "asp",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "quarter_change",
+    "accounting_basis": "as_disclosed",
+    "scope": "三星 NAND 售价环比",
+    "values": {
+      "current": "十几百分比高段增长",
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [],
+    "review": {
+      "confirmed": true,
+      "method": "Read the transcript; a second third-party transcript (roic.ai) gives the same figures.",
+      "at": "2026-12-31T01:56:31.509Z"
+    },
+    "documents": [
+      {
+        "source_id": "samsung_call",
+        "url": "https://stockanalysis.com/quote/krx/005930/transcripts/718820-q3-2026/",
+        "sha256": "6081821934b4599372d1970aa30d358cf7142e5acc4eec31a4b8b91f23c0c103",
+        "access": "secondary",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-31T01:56:08.422Z",
+        "reviewed_at": "2026-12-31T01:56:08.422Z",
+        "status": "read",
+        "locator": "Earnings call transcript · remarks of Jaejune Kim, EVP of the Memory business",
+        "excerpt": "Therefore, compared to the previous quarter, our DRAM ASP rose by 20% level, and our NAND ASP also increased by the high teens percentages."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "47a0f7b3388558580fed593dc061871341ed1160e5b563ea3364b32e14f37401",
+    "id": "e-77e12eab0c5e83c4fe145ab5b9f9087b7b950a14603f60c8fe71743efb00f5ba"
+  },
+  "e-0274195298e42def3570cb4c01ce38c5a82c6bc776611ac3064f76b1f997521b": {
+    "measurement": "bit_shipments",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "quarter_change",
+    "accounting_basis": "as_disclosed",
+    "scope": "三星 NAND 位元出货环比",
+    "values": {
+      "current": "中个位数百分比增长",
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [],
+    "review": {
+      "confirmed": true,
+      "method": "Read the transcript; a second third-party transcript (roic.ai) gives the same figures.",
+      "at": "2026-12-31T01:56:31.509Z"
+    },
+    "documents": [
+      {
+        "source_id": "samsung_call",
+        "url": "https://stockanalysis.com/quote/krx/005930/transcripts/718820-q3-2026/",
+        "sha256": "6081821934b4599372d1970aa30d358cf7142e5acc4eec31a4b8b91f23c0c103",
+        "access": "secondary",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-31T01:56:08.422Z",
+        "reviewed_at": "2026-12-31T01:56:08.422Z",
+        "status": "read",
+        "locator": "Earnings call transcript · remarks of Jaejune Kim, EVP of the Memory business",
+        "excerpt": "Regarding our shipment in the third quarter, DRAM increased by low to mid-single digit percentages compared to the previous quarter, and NAND increased by mid-single digit percentages."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "7a3a021efef3abb9133debe71c3a0d76ebcf1a697b2d10a5b57084f490aada35",
+    "id": "e-0274195298e42def3570cb4c01ce38c5a82c6bc776611ac3064f76b1f997521b"
+  },
+  "e-39e9fccf72c050424698513af73ba6c9531e6a75f640ea7962bd8b2ed5eb0fff": {
+    "measurement": "bit_shipments",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "target_period",
+    "accounting_basis": "as_disclosed",
+    "scope": "三星下一季 DRAM / NAND 位元出货指引",
+    "values": {
+      "current": "DRAM 十几百分比中高段增长；NAND 十几百分比中段增长",
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [],
+    "review": {
+      "confirmed": true,
+      "method": "Read the transcript; a second third-party transcript (roic.ai) gives the same figures.",
+      "at": "2026-12-31T01:56:31.509Z"
+    },
+    "documents": [
+      {
+        "source_id": "samsung_call",
+        "url": "https://stockanalysis.com/quote/krx/005930/transcripts/718820-q3-2026/",
+        "sha256": "6081821934b4599372d1970aa30d358cf7142e5acc4eec31a4b8b91f23c0c103",
+        "access": "secondary",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-31T01:56:08.422Z",
+        "reviewed_at": "2026-12-31T01:56:08.422Z",
+        "status": "read",
+        "locator": "Earnings call transcript · remarks of Jaejune Kim, EVP of the Memory business",
+        "excerpt": "Therefore, in the fourth quarter, we expect QoQ bit growth to increase by mid to high teen percentage for DRAM, and mid-teens increase for NAND."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "c2f23a611a335b4b30f147b4c16c1ec02b2b80730ed0d19ae943ccca64403017",
+    "id": "e-39e9fccf72c050424698513af73ba6c9531e6a75f640ea7962bd8b2ed5eb0fff"
+  },
+  "e-d8ed4c0af74d2f6d42f07d5cfa35d5e63478a4c28ccda85873257c8c423d8c23": {
+    "measurement": "supply",
+    "unit": "pct",
+    "definition_version": 1,
+    "temporal_basis": "quarter",
+    "accounting_basis": "as_disclosed",
+    "scope": "Lam Research 设备（systems）收入中存储客户占比",
+    "values": {
+      "current": 46,
+      "previous": 46,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 46,
+        "scale": 1,
+        "source_unit": "percent of systems revenue",
+        "period": "September 2026 quarter",
+        "locator": "Transcript p5 · systems revenue in memory",
+        "source_id": "lam_call"
+      },
+      {
+        "field": "previous",
+        "value": 46,
+        "scale": 1,
+        "source_unit": "percent of systems revenue",
+        "period": "June 2026 quarter",
+        "locator": "Transcript p5 · consistent with the prior quarter; June quarter NVM 23% + DRAM 23%",
+        "source_id": "lam_call"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the official transcript PDF; the prior-quarter slide deck shows memory 46% (NVM 23%, DRAM 23%).",
+      "at": "2026-12-31T01:56:31.509Z"
+    },
+    "documents": [
+      {
+        "source_id": "lam_call",
+        "url": "https://filecache.investorroom.com/mr5ir_lamresearch2/1525/LRCX-USQ_Transcript_2026-10-21.pdf",
+        "sha256": "1d5e1bd97dbe47639ed9f2059c91f8e81672a191e6fbca55d7a9a4a698eaa20f",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-31T01:56:08.621Z",
+        "reviewed_at": "2026-12-31T01:56:08.621Z",
+        "status": "read",
+        "locator": "Transcript p5 · CFO remarks",
+        "excerpt": "From a market segment perspective, September quarter systems revenue in memory was 46%, which was consistent with the prior quarter. On a dollar basis, this represented a record level for memory, and it was up 120% from the same period in 2025. Within memory, non-volatile memory accounted for 26% of our systems revenue, up from the June quarter's level of 23%. … DRAM revenue reached a record growing sequentially on a dollar basis, but down a little bit on a percentage basis from 23% of systems revenue in the June quarter to 20% in the September quarter. … Foundry … share of systems revenue increased to 46% from 44% in the June quarter."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "a9d057ea03686b50b7e9bad2095d079f926e5c4a1b71966593d1274361852a97",
+    "id": "e-d8ed4c0af74d2f6d42f07d5cfa35d5e63478a4c28ccda85873257c8c423d8c23"
+  },
+  "e-a1b496dab89ddf443f14073021e037077e0def46f5a892eecfddb37721f4fd7a": {
+    "measurement": "supply",
+    "unit": "pct",
+    "definition_version": 1,
+    "temporal_basis": "quarter",
+    "accounting_basis": "as_disclosed",
+    "scope": "应用材料半导体设备（Semiconductor Systems）收入中 DRAM 占比",
+    "values": {
+      "current": 33,
+      "previous": 28,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 33,
+        "scale": 1,
+        "source_unit": "percent of Semiconductor Systems revenue",
+        "period": "Q4 FY2026",
+        "locator": "Semiconductor Systems table · DRAM · Q4 FY2026",
+        "source_id": "amat_release"
+      },
+      {
+        "field": "previous",
+        "value": 28,
+        "scale": 1,
+        "source_unit": "percent of Semiconductor Systems revenue",
+        "period": "Q4 FY2025",
+        "locator": "Semiconductor Systems table · DRAM · Q4 FY2025",
+        "source_id": "amat_release"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the full release text as republished; the company IR page shows the same table but refuses automated reads.",
+      "at": "2026-12-31T01:56:31.509Z"
+    },
+    "documents": [
+      {
+        "source_id": "amat_release",
+        "url": "https://finviz.com/news/422058/applied-materials-announces-fourth-quarter-and-fiscal-year-2026-results",
+        "sha256": "a90246127c56240fe88f1d0d8d17243a649c5aa377aad8d41c689e1ce31c00e0",
+        "access": "secondary",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-31T01:56:08.820Z",
+        "reviewed_at": "2026-12-31T01:56:08.820Z",
+        "status": "read",
+        "locator": "Semiconductor Systems table",
+        "excerpt": "Semiconductor Systems Q4 FY2026 Q4 FY2025 FY2026 FY2025 (in millions, except percentages) Revenue $ 7,996 $ 4,879 $ 26,142 $ 21,441 Foundry and logic 58 % 66 % 63 % 68 % DRAM 33 % 28 % 30 % 26 % Flash memory 9 % 6 % 7 % 6 %"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "463834fafc5c495f23ea389668372385dbf336563578b193c4a8f7972c3dde06",
+    "id": "e-a1b496dab89ddf443f14073021e037077e0def46f5a892eecfddb37721f4fd7a"
   }
 }

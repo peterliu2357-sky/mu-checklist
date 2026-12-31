@@ -3790,6 +3790,119 @@
       "evidence_types": [
         "direct"
       ]
+    },
+    "mu.peers.samsung_dram_bits": {
+      "version": 1,
+      "active": true,
+      "required": false,
+      "supporting": false,
+      "accounting_basis": "as_disclosed",
+      "nature": "actual_or_observation",
+      "entity": "industry",
+      "measurement": "bit_shipments",
+      "unit": "",
+      "scope": "三星 DRAM 位元出货环比",
+      "temporal_basis": "quarter_change",
+      "evidence_types": [
+        "secondary"
+      ]
+    },
+    "mu.peers.samsung_dram_asp": {
+      "version": 1,
+      "active": true,
+      "required": false,
+      "supporting": false,
+      "accounting_basis": "as_disclosed",
+      "nature": "actual_or_observation",
+      "entity": "industry",
+      "measurement": "asp",
+      "unit": "",
+      "scope": "三星 DRAM 售价环比",
+      "temporal_basis": "quarter_change",
+      "evidence_types": [
+        "secondary"
+      ]
+    },
+    "mu.peers.samsung_nand_bits": {
+      "version": 1,
+      "active": true,
+      "required": false,
+      "supporting": false,
+      "accounting_basis": "as_disclosed",
+      "nature": "actual_or_observation",
+      "entity": "industry",
+      "measurement": "bit_shipments",
+      "unit": "",
+      "scope": "三星 NAND 位元出货环比",
+      "temporal_basis": "quarter_change",
+      "evidence_types": [
+        "secondary"
+      ]
+    },
+    "mu.peers.samsung_nand_asp": {
+      "version": 1,
+      "active": true,
+      "required": false,
+      "supporting": false,
+      "accounting_basis": "as_disclosed",
+      "nature": "actual_or_observation",
+      "entity": "industry",
+      "measurement": "asp",
+      "unit": "",
+      "scope": "三星 NAND 售价环比",
+      "temporal_basis": "quarter_change",
+      "evidence_types": [
+        "secondary"
+      ]
+    },
+    "mu.peers.samsung_bit_guide": {
+      "version": 1,
+      "active": true,
+      "required": false,
+      "supporting": false,
+      "accounting_basis": "as_disclosed",
+      "nature": "forecast",
+      "entity": "industry",
+      "measurement": "bit_shipments",
+      "unit": "",
+      "scope": "三星下一季 DRAM / NAND 位元出货指引",
+      "temporal_basis": "target_period",
+      "evidence_types": [
+        "secondary"
+      ]
+    },
+    "mu.peers.lam_memory_share": {
+      "version": 1,
+      "active": true,
+      "required": false,
+      "supporting": false,
+      "accounting_basis": "as_disclosed",
+      "nature": "actual_or_observation",
+      "entity": "industry",
+      "measurement": "supply",
+      "unit": "pct",
+      "scope": "Lam Research 设备（systems）收入中存储客户占比",
+      "temporal_basis": "quarter",
+      "evidence_types": [
+        "proxy"
+      ]
+    },
+    "mu.peers.amat_dram_share": {
+      "version": 1,
+      "active": true,
+      "required": false,
+      "supporting": false,
+      "accounting_basis": "as_disclosed",
+      "nature": "actual_or_observation",
+      "entity": "industry",
+      "measurement": "supply",
+      "unit": "pct",
+      "scope": "应用材料半导体设备（Semiconductor Systems）收入中 DRAM 占比",
+      "temporal_basis": "quarter",
+      "evidence_types": [
+        "secondary",
+        "proxy"
+      ]
     }
   },
   "source_roles": {
@@ -4412,6 +4525,19 @@
     "tf_contract_1229_chart": [
       "mu.contract.dram_forecast",
       "mu.contract.nand_forecast"
+    ],
+    "samsung_call": [
+      "mu.peers.samsung_dram_bits",
+      "mu.peers.samsung_dram_asp",
+      "mu.peers.samsung_nand_bits",
+      "mu.peers.samsung_nand_asp",
+      "mu.peers.samsung_bit_guide"
+    ],
+    "lam_call": [
+      "mu.peers.lam_memory_share"
+    ],
+    "amat_release": [
+      "mu.peers.amat_dram_share"
     ]
   },
   "series": {
@@ -4489,7 +4615,14 @@
       "mu.demand.pc_shipments": 115,
       "mu.contract.dram_outlook": 95,
       "mu.demand.ai_server_outlook": 95,
-      "mu.supply.hbm_share_outlook": 95
+      "mu.supply.hbm_share_outlook": 95,
+      "mu.peers.samsung_dram_bits": 105,
+      "mu.peers.samsung_dram_asp": 105,
+      "mu.peers.samsung_nand_bits": 105,
+      "mu.peers.samsung_nand_asp": 105,
+      "mu.peers.samsung_bit_guide": 105,
+      "mu.peers.lam_memory_share": 105,
+      "mu.peers.amat_dram_share": 105
     }
   },
   "calculations": [

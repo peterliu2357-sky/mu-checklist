@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "revision": "2026-12-31-76ad3c7e2c",
-  "updated_at": "2026-12-31T01:33:32.541Z",
+  "revision": "2026-12-31-4c88f4a8be",
+  "updated_at": "2026-12-31T02:00:45.570Z",
   "last_successful_check_at": "2026-09-20T23:50:00Z",
   "last_attempt_at": "2026-09-20T23:50:00Z",
   "financial_period": "FY2027 Q1",
@@ -5319,6 +5319,33 @@
       "checked_at": "2026-12-31",
       "type": "原始公开新闻稿附图",
       "locator": "图表「DRAM and NAND Flash Contract Price Forecasts, 4Q26–1Q27」：Total DRAM（Conventional DRAM / HBM Blended）与 Total NAND Flash 两行，4Q26E 与 1Q27F 两列。"
+    },
+    "samsung_call": {
+      "label": "三星电子 2026 年第三季度业绩电话会文字稿（Stock Analysis）",
+      "short_label": "三星电话会 · 第三方文字稿",
+      "url": "https://stockanalysis.com/quote/krx/005930/transcripts/718820-q3-2026/",
+      "published_at": "2026-10-29",
+      "checked_at": "2026-12-31",
+      "type": "第三方文字稿转引，公司未发布书面数值",
+      "locator": "存储业务副总裁（EVP）发言：第三季度位元出货与 ASP 环比变化；第四季度位元出货指引。"
+    },
+    "lam_call": {
+      "label": "Lam Research 2026 年 9 月季业绩电话会文字稿（公司投资者网站）",
+      "short_label": "Lam 电话会文字稿 p5",
+      "url": "https://filecache.investorroom.com/mr5ir_lamresearch2/1525/LRCX-USQ_Transcript_2026-10-21.pdf",
+      "published_at": "2026-10-21",
+      "checked_at": "2026-12-31",
+      "type": "公司投资者网站所载 LSEG 文字稿",
+      "locator": "第 5 页 · CFO 发言 · systems revenue by market segment。"
+    },
+    "amat_release": {
+      "label": "应用材料 FY2026 Q4 财报新闻稿（Finviz 转载全文）",
+      "short_label": "应用材料财报 · 转载全文",
+      "url": "https://finviz.com/news/422058/applied-materials-announces-fourth-quarter-and-fiscal-year-2026-results",
+      "published_at": "2026-11-12",
+      "checked_at": "2026-12-31",
+      "type": "公司新闻稿的转载全文；公司网站拒绝自动读取",
+      "locator": "Semiconductor Systems 表：Revenue、Foundry and logic、DRAM、Flash memory；Q4 FY2026 / Q4 FY2025。"
     }
   },
   "metrics": [
@@ -6749,6 +6776,118 @@
           "id": "skhynix_demand_outlook"
         },
         {
+          "id": "samsung_dram_asp",
+          "label": "三星 DRAM 售价环比",
+          "current": "约 20% 增长",
+          "previous": null,
+          "unit": "",
+          "source_ids": [
+            "samsung_call"
+          ],
+          "kind": "公司口头披露（转引）",
+          "note": "电话会口头说明，取自第三方文字稿，公司没有书面数值。原文：our DRAM ASP rose by 20% level。",
+          "period": "2026 Q3 环比",
+          "change": null,
+          "location": "电话会文字稿 · 存储业务副总裁（EVP）Jaejune Kim 发言。",
+          "evidence_type": "secondary"
+        },
+        {
+          "id": "samsung_dram_bits",
+          "label": "三星 DRAM 位元出货环比",
+          "current": "低至中个位数百分比增长",
+          "previous": null,
+          "unit": "",
+          "source_ids": [
+            "samsung_call"
+          ],
+          "kind": "公司口头披露（转引）",
+          "note": "电话会口头说明，取自第三方文字稿，公司没有书面数值。原文：DRAM increased by low to mid-single digit percentages compared to the previous quarter。",
+          "period": "2026 Q3 环比",
+          "change": null,
+          "location": "电话会文字稿 · 存储业务副总裁（EVP）Jaejune Kim 发言。",
+          "evidence_type": "secondary"
+        },
+        {
+          "id": "samsung_nand_asp",
+          "label": "三星 NAND 售价环比",
+          "current": "十几百分比高段增长",
+          "previous": null,
+          "unit": "",
+          "source_ids": [
+            "samsung_call"
+          ],
+          "kind": "公司口头披露（转引）",
+          "note": "电话会口头说明，取自第三方文字稿，公司没有书面数值。原文：our NAND ASP also increased by the high teens percentages。",
+          "period": "2026 Q3 环比",
+          "change": null,
+          "location": "电话会文字稿 · 存储业务副总裁（EVP）Jaejune Kim 发言。",
+          "evidence_type": "secondary"
+        },
+        {
+          "id": "samsung_nand_bits",
+          "label": "三星 NAND 位元出货环比",
+          "current": "中个位数百分比增长",
+          "previous": null,
+          "unit": "",
+          "source_ids": [
+            "samsung_call"
+          ],
+          "kind": "公司口头披露（转引）",
+          "note": "电话会口头说明，取自第三方文字稿，公司没有书面数值。原文：NAND increased by mid-single digit percentages。",
+          "period": "2026 Q3 环比",
+          "change": null,
+          "location": "电话会文字稿 · 存储业务副总裁（EVP）Jaejune Kim 发言。",
+          "evidence_type": "secondary"
+        },
+        {
+          "id": "samsung_bit_guide",
+          "label": "三星下季位元出货指引",
+          "current": "DRAM 十几百分比中高段增长；NAND 十几百分比中段增长",
+          "previous": null,
+          "unit": "",
+          "source_ids": [
+            "samsung_call"
+          ],
+          "kind": "公司指引（转引）",
+          "note": "电话会口头说明，取自第三方文字稿，公司没有书面数值。原文：we expect QoQ bit growth to increase by mid to high teen percentage for DRAM, and mid-teens increase for NAND。",
+          "period": "2026 Q4 环比",
+          "change": null,
+          "location": "电话会文字稿 · 存储业务副总裁（EVP）Jaejune Kim 发言。",
+          "evidence_type": "secondary"
+        },
+        {
+          "id": "lam_memory_share",
+          "label": "Lam Research 设备收入中存储占比",
+          "current": 46,
+          "previous": 46,
+          "unit": "pct",
+          "source_ids": [
+            "lam_call"
+          ],
+          "kind": "公司披露",
+          "note": "对照上一季（环比）。其中 NAND（公司称非易失性存储）占 26%，上季 23%；DRAM 占 20%，上季 23%。公司称存储设备收入金额创新高，DRAM 金额环比增长但占比下降；代工占 46%，上季 44%。这是设备厂的 systems 收入构成，间接反映存储厂的扩产与制程升级，不是产能数字。",
+          "period": "2026 年 9 月季 vs 6 月季",
+          "change": null,
+          "location": "电话会文字稿第 5 页 · September quarter systems revenue in memory was 46%, which was consistent with the prior quarter；上季为同段的 NVM 23% 与 DRAM 23% 之和。",
+          "evidence_type": "proxy"
+        },
+        {
+          "id": "amat_dram_share",
+          "label": "应用材料半导体设备收入中 DRAM 占比",
+          "current": 33,
+          "previous": 28,
+          "unit": "pct",
+          "source_ids": [
+            "amat_release"
+          ],
+          "kind": "公司披露（转引）",
+          "note": "对照上年同期（同比），与 Lam 一行的环比口径不同。同表闪存占 9%，上年同期 6%；代工与逻辑占 58%，上年同期 66%。半导体设备收入本季 79.96 亿美元，上年同期 48.79 亿美元。数值读自新闻稿的转载全文。间接反映存储厂的设备投入，不是产能数字。",
+          "period": "FY2026 Q4（截至 10-25）vs FY2025 Q4",
+          "change": null,
+          "location": "财报新闻稿 · Semiconductor Systems 表 · DRAM 行 · Q4 FY2026 / Q4 FY2025。",
+          "evidence_type": "secondary"
+        },
+        {
           "label": "长鑫存储（CXMT）前三季度营收",
           "current": "2,690.2 亿元人民币",
           "previous": null,
@@ -6766,15 +6905,16 @@
         }
       ],
       "limits": [
-        "三星只在业绩电话会上口头说明位元出货与售价的环比变化，没有可逐项核对的书面披露，未设行；三星的集团存货与资本开支见“产业链”。",
+        "三星只在业绩电话会上口头说明位元出货与售价的环比变化，没有书面披露；相关各行取自第三方文字稿，标为转引。三星的集团存货与资本开支见“产业链”。",
         "SK 海力士的位元与售价为区间表述，不是精确数值；NAND 含 Solidigm。",
-        "长鑫存储一行为媒体转引的营收，不是产能或位元出货；中国厂商的产能数字没有定期公开来源。"
+        "长鑫存储一行为媒体转引的营收，不是产能或位元出货；中国厂商的产能数字没有定期公开来源。",
+        "Lam Research 与应用材料两行是设备厂的收入构成，一为环比、一为同比，口径不同，不相加；它们是存储厂设备投入的间接指标。"
       ],
       "period": "同业季度披露",
       "checked_at": "2026-12-31",
       "next_review": "各公司季度财报",
-      "definition": "其他存储厂披露的出货、售价、存货与资本开支，用来对照美光并观察供给扩张。",
-      "interpretation": "SK 海力士当季 DRAM 售价与位元出货均环比增长，NAND 售价上涨而位元出货小幅减少；公司指引下季两类产品位元出货继续增长，并给出 2027 年“可实现的需求位元增长”（Achievable Demand B/G），同时称需求超过供给的状态将持续到 2030 年。三家的存货与资本开支对照见下方卡片。长鑫存储营收同比大幅增长，其中售价与出货量的作用无法拆分，不等于产能或位元出货。美光同季的售价与出货变化见“公司”。"
+      "definition": "其他存储厂披露的出货、售价、存货与资本开支，用来对照美光并观察供给扩张；另列设备厂收入中存储占比，作为扩产的间接指标。",
+      "interpretation": "三星与 SK 海力士当季 DRAM、NAND 售价均环比上涨，SK 海力士涨幅更大；三星两类位元出货小幅增长，SK 海力士 NAND 出货小幅减少。两家都指引下季位元出货继续增长；SK 海力士称需求超过供给的状态将持续到 2030 年。设备端：Lam Research 设备收入中存储占比与上季持平（NAND 占比上升，DRAM 占比下降，DRAM 金额仍环比增长）；应用材料的 DRAM 占比高于上年同期。长鑫存储营收同比大幅增长，售价与出货量的作用无法拆分。美光同季变化见“公司”。"
     },
     {
       "id": "demand",
@@ -7063,6 +7203,12 @@
     "产业链指引和管理层展望按原披露日期及目标期间记录，文字为中文摘要；同比由原始金额计算，百分点与百分比区分。"
   ],
   "check_log": [
+    {
+      "at": "2026-12-31T02:00:45.570Z",
+      "status": "success",
+      "scope": "batch",
+      "text": "核查范围：batch；完成 1 / 1 项。"
+    },
     {
       "at": "2026-12-31T01:33:32.541Z",
       "status": "success",
@@ -7656,12 +7802,6 @@
       "status": "success",
       "scope": "batch",
       "text": "核查范围：batch；完成 2 / 2 项。"
-    },
-    {
-      "at": "2026-10-15T09:05:09.965Z",
-      "status": "success",
-      "scope": "discovery",
-      "text": "核查范围：discovery；完成 6 / 6 项。"
     }
   ],
   "guidance": [

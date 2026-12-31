@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "scope": "batch",
+  "base_commit": "0a15fa119a0c4089eb0bdd89f8cf54399dc1b40d",
+  "base_revision": "2026-12-31-76ad3c7e2c",
+  "base_sha256": "06358aeb949a7860c2562737791f1939336e38d48583ab522e22aace0a8d4d3e",
+  "catalog_sha256": "f41e5a53642c10f784fd478218b6fcbf7918fa65576761b3e1c887bcf80c5685",
+  "created_at": "2026-12-31T02:00:45.306Z",
+  "completed_at": "2026-12-31T02:00:45.570Z",
+  "state": "verified",
+  "targets": [
+    "industry"
+  ],
+  "coverage": [
+    {
+      "key": "industry",
+      "status": "verified",
+      "evidence": [
+        "samsung_call",
+        "lam_call",
+        "amat_release"
+      ],
+      "reviewed_at": "2026-12-31T01:56:31.509Z",
+      "latest_disclosure": {
+        "url": "https://finviz.com/news/422058/applied-materials-announces-fourth-quarter-and-fiscal-year-2026-results",
+        "published_at": "2026-11-12"
+      },
+      "reason": "定向补充“同业”卡片，不是例行行业查新（例行查新已于 12-30 完成，本次不推进行业核查日期）。新增三星 2026 Q3 电话会口头说明的 DRAM / NAND 售价与位元出货环比及下季位元指引（第三方文字稿转引，另一份文字稿数值一致）；新增 Lam Research 9 月季设备收入中存储占比（公司电话会文字稿）与应用材料 FY2026 Q4 半导体设备收入中 DRAM 占比（新闻稿转载全文）。其余行业各行未变。",
+      "finding": "new_disclosure"
+    }
+  ],
+  "reads": [
+    {
+      "source_id": "samsung_call",
+      "url": "https://stockanalysis.com/quote/krx/005930/transcripts/718820-q3-2026/",
+      "sha256": "6081821934b4599372d1970aa30d358cf7142e5acc4eec31a4b8b91f23c0c103",
+      "access": "secondary",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:56:08.422Z",
+      "reviewed_at": "2026-12-31T01:56:08.422Z",
+      "status": "read"
+    },
+    {
+      "source_id": "lam_call",
+      "url": "https://filecache.investorroom.com/mr5ir_lamresearch2/1525/LRCX-USQ_Transcript_2026-10-21.pdf",
+      "sha256": "1d5e1bd97dbe47639ed9f2059c91f8e81672a191e6fbca55d7a9a4a698eaa20f",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:56:08.621Z",
+      "reviewed_at": "2026-12-31T01:56:08.621Z",
+      "status": "read"
+    },
+    {
+      "source_id": "amat_release",
+      "url": "https://finviz.com/news/422058/applied-materials-announces-fourth-quarter-and-fiscal-year-2026-results",
+      "sha256": "a90246127c56240fe88f1d0d8d17243a649c5aa377aad8d41c689e1ce31c00e0",
+      "access": "secondary",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:56:08.820Z",
+      "reviewed_at": "2026-12-31T01:56:08.820Z",
+      "status": "read"
+    }
+  ],
+  "report_bundle": [],
+  "publication_corrections": [],
+  "technology_reviews": [],
+  "result": "success",
+  "artifact_sha256": "548240c3f1bdb51914979db938c3127f1a3575485183d00324cbd33820e04beb",
+  "ledger_sha256": "8881efe2bcde6ce1f8f7363c4b84b344b25ebc7cff501b2cd2fdbefa90f6e27c",
+  "evidence_sha256": "ef04bea0beea4a794ae219aff3204ed001d900685fbc2ea22b218b167bd8b448"
+}
