@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "scope": "batch",
+  "base_commit": "f6e519545ed13f41c56108ca536b903460bfa87a",
+  "base_revision": "2026-12-30-86b50eea0f",
+  "base_sha256": "35af7df00e6af920f444832104321978132516a78205c4fd02feb2c5f035c6f2",
+  "catalog_sha256": "7619e0ae7926e6c5e3de809b67457944a1fe961687e71206c27f1233f1979049",
+  "created_at": "2026-12-31T01:24:07.435Z",
+  "completed_at": "2026-12-31T01:24:19.232Z",
+  "state": "verified",
+  "targets": [
+    "industry",
+    "technology:facilities",
+    "technology:processes",
+    "technology:products"
+  ],
+  "coverage": [
+    {
+      "key": "industry",
+      "status": "verified",
+      "evidence": [
+        "index_tf_press_20261230",
+        "index_tf_news_20261230",
+        "index_dramx_20261230",
+        "index_dramx_contract_20261230",
+        "index_ecos_bok_20261230",
+        "index_ecos_kostat_20261230",
+        "index_ecos_kostat_inv_20261230",
+        "index_motir_20261230",
+        "index_motir_p2_20261230",
+        "index_customs_20261230",
+        "dram_spot",
+        "spot",
+        "dram_contract",
+        "tf_contract_1229",
+        "tf_contract_1229_chart",
+        "quanta_twse",
+        "wiwynn_twse",
+        "honhai_twse"
+      ],
+      "reviewed_at": "2026-12-31T01:24:18.930Z",
+      "latest_disclosure": {
+        "url": "https://www.trendforce.com/presscenter/news/20261229-13376.html",
+        "published_at": "2026-12-29"
+      },
+      "reason": "已检查行业入口。TrendForce 12-29 新闻稿预计 1Q27 普通型 DRAM 合同价环比上涨 3%–8%（其 12-01 稿对 4Q26 的预测为 10%–15%）、整体 NAND 合同价下跌 3%–8%，稿内附表另列含 HBM 的整体 DRAM 合同价 1Q27 上涨 10%–15%（4Q26 为 15%–20%），已更新两行预测，并把稿中关于 PC 厂商与服务器采购的说法记入 PC 厂商库存与 AI 服务器展望两行。DRAMeXchange 12-30 DDR5 16Gb 现货 48.398 美元（日变动 −1.51%），已录入，低于本站 11 月合同价行的 51 美元；同表 DDR4 8Gb (1Gx8) 3200 为 37.600 美元，记入 DDR4 行备注；晶圆现货表头仍为 12-21。DRAMeXchange 合同价表已更新到 2026-11-30，DDR4 8Gb 1Gx8 均价 28.0 美元，DDR4 合同价一行改回引用该表，数值不变；12 月读数尚未公开。TrendForce 12-23 之后没有新一期现货周报，DDR4 与 TLC 现货行保持上期周报读数。证交所每月营收汇总（资料年月 115/11）：广达、纬颖、鸿海 11 月营收首次录入，同比分别为 +91.9%、+77.1%、+49.3%。TrendForce 12-28 至 12-31 的媒体转引稿（三星与 SK 海力士的 NAND 投资取向、长鑫存储被移出美国国防部清单、芯片出口法案等）属媒体报道，未录入数据行。ECOS 出口价格指数 DRAM 项最新仍为 11 月，KSIC 26 出货与库存指数最新仍为 10 月。产业通商部报道资料列表第 1、2 页无新的月度进出口动向，关税厅列表无新的进出口统计。",
+      "finding": "new_disclosure"
+    },
+    {
+      "key": "technology:facilities",
+      "status": "verified",
+      "evidence": [
+        "index_micron_newsroom_20261230",
+        "index_micron_events_20261230"
+      ],
+      "reviewed_at": "2026-12-31T01:24:18.930Z",
+      "latest_disclosure": {
+        "url": "https://investors.micron.com/news/press-release/2026/Micron-to-Invest-25-Billion-in-Marcy-New-York-for-its-First-U-S--Advanced-Packaging-Site-for-High-Bandwidth-Memory/default.aspx",
+        "published_at": "2026-12-17"
+      },
+      "reason": "美光新闻稿接口与活动列表自 12-17 以来无新稿；已登记的工厂项目（Sanand、Idaho ID1、铜锣、新加坡 HBM 封装）无新里程碑。",
+      "finding": "unchanged"
+    },
+    {
+      "key": "technology:processes",
+      "status": "verified",
+      "evidence": [
+        "index_micron_newsroom_20261230",
+        "index_micron_events_20261230"
+      ],
+      "reviewed_at": "2026-12-31T01:24:18.930Z",
+      "latest_disclosure": {
+        "url": "https://s25.q4cdn.com/621799436/files/doc_downloads/2026/10/MU-TP-Webinar.pdf",
+        "published_at": "2026-10-21"
+      },
+      "reason": "美光新闻稿接口与活动列表自 12-17 以来无新稿；1γ DRAM 与 G9 NAND 条目的阶段与已录入事实不变。",
+      "finding": "unchanged"
+    },
+    {
+      "key": "technology:products",
+      "status": "verified",
+      "evidence": [
+        "index_micron_newsroom_20261230",
+        "index_micron_events_20261230",
+        "index_samsung_news_20261230",
+        "index_skhynix_news_20261230"
+      ],
+      "reviewed_at": "2026-12-31T01:24:18.930Z",
+      "latest_disclosure": {
+        "url": "https://news.skhynix.com/en/mass-production-hbm4e/",
+        "published_at": "2026-12-27"
+      },
+      "reason": "美光自 12-17 以来无新稿。SK 海力士新闻入口最新仍为 12-27 的 HBM4E 量产稿（上次已录入）。三星新闻入口 12-28 至 12-30 为 CES 预告与电视类稿件，无 DDR5 RDIMM 或 HBM 新稿。已登记产品条目不变。",
+      "finding": "unchanged"
+    }
+  ],
+  "reads": [
+    {
+      "source_id": "index_tf_press_20261230",
+      "url": "https://www.trendforce.com/presscenter",
+      "sha256": "8ccf7caff0d608ef14f5cf9f9222aa091ee769d5ff4085a246c637d6b05d3c24",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:07.807Z",
+      "reviewed_at": "2026-12-31T01:24:07.807Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_tf_news_20261230",
+      "url": "https://www.trendforce.com/news/wp-json/wp/v2/posts?after=2026-12-27T00:00:00&per_page=80&_fields=id,date,link,title",
+      "sha256": "390309fd848291226f07f007de2e74eb2c19b32b36583ec741e0f4c1bc0a946d",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:08.084Z",
+      "reviewed_at": "2026-12-31T01:24:08.084Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_ecos_bok_20261230",
+      "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/402Y016/M/202604/202612/30911201AA/D",
+      "sha256": "033fef03e814775b6abd4ba9a0dcc71cc0fc1861188187ddfeaa75082a16bf76",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:08.364Z",
+      "reviewed_at": "2026-12-31T01:24:08.364Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_ecos_kostat_20261230",
+      "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/901Y032/M/202604/202612/I11ACQ/4",
+      "sha256": "d4bde7ac5e9dd969545c7018904d23ef68097c4b1fce75958e489d34621675ad",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:08.653Z",
+      "reviewed_at": "2026-12-31T01:24:08.653Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_ecos_kostat_inv_20261230",
+      "url": "https://ecos.bok.or.kr/api/StatisticSearch/sample/json/kr/1/10/901Y032/M/202604/202612/I11ACQ/6",
+      "sha256": "74bd49fe512e92cab1d301d6bb363054a1badb82d0f1e3351da3ddddc50f0be9",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:08.958Z",
+      "reviewed_at": "2026-12-31T01:24:08.958Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_motir_20261230",
+      "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
+      "sha256": "a2bbced6a628a5fc52db823a2d154c45c966f752cc29febff1c55aad1e6546f2",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:09.252Z",
+      "reviewed_at": "2026-12-31T01:24:09.252Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_motir_p2_20261230",
+      "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c?pageIndex=2",
+      "sha256": "8b4526809245905e1dfb9e0c65c74b9885b2e5da10904de34e8838394d9b1dda",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:09.530Z",
+      "reviewed_at": "2026-12-31T01:24:09.530Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_customs_20261230",
+      "url": "https://www.customs.go.kr/kcs/na/ntt/selectNttList.do?mi=2891&bbsId=1362",
+      "sha256": "6c6549a085793735baa6f589c663e056ad4d857223c10ae1fd78426f58f8c36c",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:09.811Z",
+      "reviewed_at": "2026-12-31T01:24:09.811Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_micron_events_20261230",
+      "url": "https://investors.micron.com/feed/Event.svc/GetEventList?LanguageId=1&eventSelection=3&sortOperator=1&eventDateFilter=3&pageSize=5&pageNumber=0&year=-1",
+      "sha256": "65f2c738838228c26739664a5fcd16c8aaea13ac4069f872a99e163d7983f18c",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:10.093Z",
+      "reviewed_at": "2026-12-31T01:24:10.093Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_samsung_news_20261230",
+      "url": "https://news.samsung.com/global/",
+      "sha256": "3ac9164b2888b2dbe80299002c2b4904b7e1153979bb47a55da0dc9b94bc5106",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:10.374Z",
+      "reviewed_at": "2026-12-31T01:24:10.374Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_skhynix_news_20261230",
+      "url": "https://news.skhynix.com/en/",
+      "sha256": "2f5b29068aec4d1ce1b6347b662bb261bd79f49eff91c404182b20933a354c58",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:10.645Z",
+      "reviewed_at": "2026-12-31T01:24:10.645Z",
+      "status": "read"
+    },
+    {
+      "source_id": "spot",
+      "url": "https://www.trendforce.com/news/2026/12/23/insights-memory-spot-price-update-dram-selling-pressure-mounts-as-ddr5-2gx8-prices-slide-16-since-early-december/",
+      "sha256": "81cc5583da51a9626718d398bf01d57bdc15ce53ac95023322ae38802360272a",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:10.921Z",
+      "reviewed_at": "2026-12-31T01:24:10.921Z",
+      "status": "read"
+    },
+    {
+      "source_id": "tf_contract_1229",
+      "url": "https://www.trendforce.com/presscenter/news/20261229-13376.html",
+      "sha256": "d2f64c7c0c8194cb5b377d95220fc3bcfd0d3155b9cb3f4c31f9b878ca82bb07",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:11.203Z",
+      "reviewed_at": "2026-12-31T01:24:11.203Z",
+      "status": "read"
+    },
+    {
+      "source_id": "quanta_twse",
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
+      "sha256": "2b189d647b7f4b910a83b171246efbfb5f93e6c4007092a5eeddeaf43a70a219",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:11.955Z",
+      "reviewed_at": "2026-12-31T01:24:11.955Z",
+      "status": "read"
+    },
+    {
+      "source_id": "wiwynn_twse",
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
+      "sha256": "2b189d647b7f4b910a83b171246efbfb5f93e6c4007092a5eeddeaf43a70a219",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:12.239Z",
+      "reviewed_at": "2026-12-31T01:24:12.239Z",
+      "status": "read"
+    },
+    {
+      "source_id": "honhai_twse",
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
+      "sha256": "2b189d647b7f4b910a83b171246efbfb5f93e6c4007092a5eeddeaf43a70a219",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:12.520Z",
+      "reviewed_at": "2026-12-31T01:24:12.520Z",
+      "status": "read"
+    },
+    {
+      "source_id": "dram_contract",
+      "url": "https://www.dramexchange.com/Home/HomePrice?Source=NationalDramContract",
+      "sha256": "706dd6f523ce53beaa82ab14b940f07de2faaf3f7083b52bb40042cc9f57144d",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:12.803Z",
+      "reviewed_at": "2026-12-31T01:24:12.803Z",
+      "status": "read"
+    },
+    {
+      "source_id": "dram_rev_1201",
+      "url": "https://www.trendforce.com/presscenter/news/20261201-13333.html",
+      "sha256": "21e0de3a42b20147e5e7456c26979263086bf7121fd58163ba5bea2ebff6b50e",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:13.085Z",
+      "reviewed_at": "2026-12-31T01:24:13.085Z",
+      "status": "read"
+    },
+    {
+      "source_id": "nand_1119",
+      "url": "https://www.trendforce.com/presscenter/news/20261119-13314.html",
+      "sha256": "60f7feb97c631c64781566d99b7227fb15876c85fa6d132de5bfbcfc8cb2f45b",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:13.362Z",
+      "reviewed_at": "2026-12-31T01:24:13.362Z",
+      "status": "read"
+    },
+    {
+      "source_id": "pc_oem_inventory",
+      "url": "https://www.trendforce.com/presscenter/news/20261111-13303.html",
+      "sha256": "ecccb8b748e975e35626862018aeee53051b6da3c0014af492d63c0cf9095798",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:13.645Z",
+      "reviewed_at": "2026-12-31T01:24:13.645Z",
+      "status": "read"
+    },
+    {
+      "source_id": "ai_server_1223",
+      "url": "https://www.trendforce.com/presscenter/news/20261223-13370.html",
+      "sha256": "6094f2e2db8707f57c517c6dc8eb869490a9c24562ab7992f61f433e986ee9e1",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:13.924Z",
+      "reviewed_at": "2026-12-31T01:24:13.924Z",
+      "status": "read"
+    },
+    {
+      "source_id": "ai_server_1204",
+      "url": "https://www.trendforce.com/presscenter/news/20261204-13338.html",
+      "sha256": "409935a9d73fcaa16477ac10017819474957d37bda2de3b139d01d0601c15854",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:14.197Z",
+      "reviewed_at": "2026-12-31T01:24:14.197Z",
+      "status": "read"
+    },
+    {
+      "source_id": "tf_contract_1229_chart",
+      "url": "https://img.trendforce.com/EDM/2026/12/20261229_152434_3.jpg",
+      "sha256": "27b282d31d5f2390bbf27598c7b7a12a32f62ec8741cb09ec02062df1058e389",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:14.506Z",
+      "reviewed_at": "2026-12-31T01:24:14.506Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_dramx_20261230",
+      "url": "https://www.dramexchange.com/",
+      "sha256": "b46580bddfac2c8453e7811ef49c97d512a51fd933af62ca81dde06a26189ab8",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:14.794Z",
+      "reviewed_at": "2026-12-31T01:24:14.794Z",
+      "status": "read"
+    },
+    {
+      "source_id": "dram_spot",
+      "url": "https://www.dramexchange.com/",
+      "sha256": "b46580bddfac2c8453e7811ef49c97d512a51fd933af62ca81dde06a26189ab8",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:15.081Z",
+      "reviewed_at": "2026-12-31T01:24:15.081Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_dramx_contract_20261230",
+      "url": "https://www.dramexchange.com/Home/HomePrice?Source=NationalDramContract",
+      "sha256": "706dd6f523ce53beaa82ab14b940f07de2faaf3f7083b52bb40042cc9f57144d",
+      "access": "full",
+      "capture_format": "source_bytes",
+      "accessed_at": "2026-12-31T01:24:15.362Z",
+      "reviewed_at": "2026-12-31T01:24:15.362Z",
+      "status": "read"
+    },
+    {
+      "source_id": "index_micron_newsroom_20261230",
+      "url": "https://investors.micron.com/news/default.aspx",
+      "sha256": "83f6dce44eec60e1b7e4dcb4af31d3a31364b264d8d691df882b6ea9e0c60fbb",
+      "access": "full",
+      "capture_format": "research_export",
+      "accessed_at": "2026-12-31T01:24:15.662Z",
+      "reviewed_at": "2026-12-31T01:24:15.662Z",
+      "status": "read"
+    }
+  ],
+  "report_bundle": [],
+  "publication_corrections": [
+    "dram_spot",
+    "dram_contract"
+  ],
+  "technology_reviews": [],
+  "result": "success",
+  "artifact_sha256": "b841fdb84834d11d4b3620a5e5ed324781d756e7e056dcf9b630a43a70f2f536",
+  "ledger_sha256": "07cb4c80d516bca5874c03e311896ee1a00b43590641d9fb0fdbdf2ee14ab7bc",
+  "evidence_sha256": "fa0266c71862f6f066742476ed86cebf4609c9fc1d047c8d9f0e2f47e1456319"
+}
