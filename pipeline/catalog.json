@@ -4402,6 +4402,16 @@
       "mu.orders.rpo_timing",
       "mu.orders.letters_of_credit",
       "mu.orders.contract_liability"
+    ],
+    "tf_contract_1229": [
+      "mu.contract.dram_forecast",
+      "mu.contract.nand_forecast",
+      "mu.demand.pc_oem_inventory",
+      "mu.demand.ai_server_outlook"
+    ],
+    "tf_contract_1229_chart": [
+      "mu.contract.dram_forecast",
+      "mu.contract.nand_forecast"
     ]
   },
   "series": {

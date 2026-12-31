@@ -30626,5 +30626,567 @@
     "mode": "verified",
     "record_hash": "588ee1b51c0508fcbeb7d38902423b5ad27378ca1a73de04a57611181cc0537e",
     "id": "e-9a5eb86342b94cddba39d40b26cfbe68a92a139f6cb85e5cf5db9a643e4b68fd"
+  },
+  "e-4176bc7554560c6467919e1987848a9708ff54a3b0683c5b22e6cc81ffd4fa71": {
+    "measurement": "contract",
+    "unit": "USD",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "DDR4 1Gx8 3200 现货",
+    "values": {
+      "current": 38.56,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 38.56,
+        "scale": 1,
+        "source_unit": "US$",
+        "period": "this week (December 22)",
+        "locator": "DRAM Spot Price paragraph · average spot price of mainstream chips (DDR4 1Gx8 3200MT/s)",
+        "source_id": "spot"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-31T01:33:32.231Z"
+    },
+    "documents": [
+      {
+        "source_id": "spot",
+        "url": "https://www.trendforce.com/news/2026/12/23/insights-memory-spot-price-update-dram-selling-pressure-mounts-as-ddr5-2gx8-prices-slide-16-since-early-december/",
+        "sha256": "81cc5583da51a9626718d398bf01d57bdc15ce53ac95023322ae38802360272a",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-31T01:33:24.573Z",
+        "reviewed_at": "2026-12-31T01:33:24.573Z",
+        "status": "read",
+        "locator": "DRAM Spot Price paragraph",
+        "excerpt": "In late December, pressure from year-end financial settlements and inventory clearance among some sellers has led spot buyers to anticipate further price declines, keeping them firmly on the sidelines. Spot prices of both DDR4 and DDR5 chips have generally trended downward. For instance, DDR5 2Gx8 prices fell by 16% between early December and December 22, signaling mounting downward pressure across the spot market. Even when sellers offer substantial price concessions, buyers have shown muted interest, keeping actual transaction volumes low. The average spot price of mainstream chips (i.e., DDR4 1Gx8 3200MT/s) has dropped by 3.12% from US$39.80 last week (December 16) to US$38.56 this week (December 22)."
+      },
+      {
+        "source_id": "dram_spot",
+        "url": "https://www.dramexchange.com/",
+        "sha256": "b46580bddfac2c8453e7811ef49c97d512a51fd933af62ca81dde06a26189ab8",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-31T01:33:28.436Z",
+        "reviewed_at": "2026-12-31T01:33:28.436Z",
+        "status": "read",
+        "locator": "DRAM Spot Price · Last Update: Dec.30 2026 18:10 (GMT+8) · DDR4 8Gb (1Gx8) 3200 · Session Average / Session Change",
+        "excerpt": "DDR4 8Gb (1Gx8) 3200 58.00 23.40 58.00 23.40 37.600 -0.79 %"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "b8797cfd62a236734b740430e592ad16a57f6eeed7e28fe9d553c2b3f3f39072",
+    "id": "e-4176bc7554560c6467919e1987848a9708ff54a3b0683c5b22e6cc81ffd4fa71"
+  },
+  "e-ade65dc6ea4da2a184c40ae9899e2129acd7570a767bb9946a546bcf494824a0": {
+    "measurement": "contract",
+    "unit": "USD",
+    "definition_version": 1,
+    "temporal_basis": "calendar_month",
+    "accounting_basis": "as_disclosed",
+    "scope": "DDR4 8Gb (1Gx8) 合同价月均价",
+    "values": {
+      "current": 28,
+      "previous": 27.5,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 28,
+        "scale": 1,
+        "source_unit": "USD",
+        "period": "2026-11",
+        "locator": "DDR4 8Gb 1Gx8 · show_avg（show_day 2026-11-30）",
+        "source_id": "dram_contract"
+      },
+      {
+        "field": "previous",
+        "value": 27.5,
+        "scale": 1,
+        "source_unit": "USD",
+        "period": "2026-10",
+        "locator": "由同一行推得：show_avg 28.0 与 show_avg_change 1.82（%），28.0 ÷ 1.0182 ≈ 27.50；与本站此前据该表 2026-10-30 一期录入的 10 月读数相同",
+        "source_id": "dram_contract"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-31T01:33:32.231Z"
+    },
+    "documents": [
+      {
+        "source_id": "dram_contract",
+        "url": "https://www.dramexchange.com/Home/HomePrice?Source=NationalDramContract",
+        "sha256": "706dd6f523ce53beaa82ab14b940f07de2faaf3f7083b52bb40042cc9f57144d",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-31T01:33:26.272Z",
+        "reviewed_at": "2026-12-31T01:33:26.272Z",
+        "status": "read",
+        "locator": "DRAMeXchange 首页「DRAM Contract Price」表的数据（NationalDramContract）· DDR4 8Gb 1Gx8 · Average，日期 2026-11-30。",
+        "excerpt": "{\"show_name\": \"DDR4 8Gb 1Gx8\", \"show_day\": \"2026-11-30T15:00:00\", \"show_hi\": 36.5, \"show_lo\": 25.5, \"show_avg\": 28.0, \"show_avg_change\": 1.82}"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "42f494a546252d10502ba2f2bd1a5b4ed185df03debd825b0a859d27a86fb5b8",
+    "id": "e-ade65dc6ea4da2a184c40ae9899e2129acd7570a767bb9946a546bcf494824a0"
+  },
+  "e-8eb003c6730a7bf1e6be3267366abbd9f693836051def2513ef6abdfc8c8e10e": {
+    "measurement": "contract",
+    "unit": "USD",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "DDR5 16Gb (2Gx8) 4800/5600 现货",
+    "values": {
+      "current": 48.398,
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 48.398,
+        "scale": 1,
+        "source_unit": "USD",
+        "period": "Dec.30 2026 18:10 (GMT+8)",
+        "locator": "DRAM Spot Price · DDR5 16Gb (2Gx8) 4800/5600 · Session Average",
+        "source_id": "dram_spot"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-31T01:33:32.231Z"
+    },
+    "documents": [
+      {
+        "source_id": "dram_spot",
+        "url": "https://www.dramexchange.com/",
+        "sha256": "b46580bddfac2c8453e7811ef49c97d512a51fd933af62ca81dde06a26189ab8",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-31T01:33:28.436Z",
+        "reviewed_at": "2026-12-31T01:33:28.436Z",
+        "status": "read",
+        "locator": "DRAM Spot Price · Last Update: Dec.30 2026 18:10 (GMT+8)",
+        "excerpt": "DDR5 16Gb (2Gx8) 4800/5600 61.00 34.00 61.00 34.00 48.398 -1.51 %"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "a6cf429f6aed17491ce2d3d3be798e8ae294ebcb6c92abee3b20874835789aa6",
+    "id": "e-8eb003c6730a7bf1e6be3267366abbd9f693836051def2513ef6abdfc8c8e10e"
+  },
+  "e-3e5031f5cd7c5ae25c7c305bdd1c339242b4193ea432add0e050c758f932098c": {
+    "measurement": "contract",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "普通型 DRAM 合同价环比",
+    "values": {
+      "current": "+3% 至 +8%",
+      "previous": "+10% 至 +15%",
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-31T01:33:32.231Z"
+    },
+    "documents": [
+      {
+        "source_id": "tf_contract_1229",
+        "url": "https://www.trendforce.com/presscenter/news/20261229-13376.html",
+        "sha256": "d2f64c7c0c8194cb5b377d95220fc3bcfd0d3155b9cb3f4c31f9b878ca82bb07",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-31T01:33:24.849Z",
+        "reviewed_at": "2026-12-31T01:33:24.849Z",
+        "status": "read",
+        "locator": "Press release 2026-12-29: both summary bullets and the DRAM paragraphs (overall, PC, server, mobile, graphics, consumer)",
+        "excerpt": "Conventional DRAM contract prices are projected to rise by 3–8% QoQ in 1Q27, while overall NAND Flash contract prices are expected to decline by 3–8%. Enterprise SSDs will likely be the only NAND Flash product category to maintain stable prices. [...] Although North American CSPs are absorbing the resulting excess memory supply, these restrictions have added further uncertainty to the overall demand outlook. [...] server procurement momentum in Asia has weakened significantly. [...] DRAM suppliers are expected to expand HBM production to absorb available capacity. However, slowing overall DRAM demand growth and pricing constraints under certain long-term agreements (LTAs) are expected to narrow conventional DRAM contract price increases to 3–8% QoQ in 1Q27. [...] PC DRAM contract prices are therefore expected to rise only marginally in 1Q27. [...] Overall server DRAM contract prices are expected to continue rising, although price increases for certain customers will be constrained by LTAs. [...] sustain the upward trajectory of LPDDR4X and LPDDR5X contract prices for smartphones. The market is therefore likely to be characterized by rising prices amid shrinking transaction volumes. [...] Graphics DRAM contract prices are thus expected to increase marginally in 1Q27, albeit with limited transaction volumes. [...] weak demand and downward pressure from the spot market are expected to keep consumer DRAM contract prices broadly flat QoQ in 1Q27."
+      },
+      {
+        "source_id": "tf_contract_1229_chart",
+        "url": "https://img.trendforce.com/EDM/2026/12/20261229_152434_3.jpg",
+        "sha256": "27b282d31d5f2390bbf27598c7b7a12a32f62ec8741cb09ec02062df1058e389",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-31T01:33:25.129Z",
+        "reviewed_at": "2026-12-31T01:33:25.129Z",
+        "status": "read",
+        "locator": "Chart image “DRAM and NAND Flash Contract Price Forecasts, 4Q26–1Q27” (text transcribed from the image)",
+        "excerpt": "DRAM and NAND Flash Contract Price Forecasts, 4Q26–1Q27 | 4Q26E | 1Q27F | Total DRAM | Conventional DRAM: up 10~15% HBM Blended: up 15~20% | Conventional DRAM: up 3~8% HBM Blended: up 10~15% | Total NAND Flash | up 8~13% | down 3~8% | Source: TrendForce, Dec. 2026"
+      },
+      {
+        "source_id": "dram_rev_1201",
+        "url": "https://www.trendforce.com/presscenter/news/20261201-13333.html",
+        "sha256": "21e0de3a42b20147e5e7456c26979263086bf7121fd58163ba5bea2ebff6b50e",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-31T01:33:26.569Z",
+        "reviewed_at": "2026-12-31T01:33:26.569Z",
+        "status": "read",
+        "locator": "Press release 2026-12-01, paragraphs 2-3",
+        "excerpt": "On the pricing front, nearly half of procurement volumes are subject to price ceilings stipulated in LTAs, while PC and smartphone manufacturers are approaching the limits of their ability to absorb higher memory costs. Consequently, conventional DRAM contract prices are projected to rise 10–15% QoQ, while overall DRAM contract prices, including HBM, are expected to increase by 15–20%."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "652090d8da873687bf31ab0c16ab7c771945a5695b0f7e8377b978133f0650f2",
+    "id": "e-3e5031f5cd7c5ae25c7c305bdd1c339242b4193ea432add0e050c758f932098c"
+  },
+  "e-7e6fee137d43a31ba1595eac5ceb5b49da8f4882a8cd9f40b74bc087c26f3155": {
+    "measurement": "contract",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "NAND 合同价环比",
+    "values": {
+      "current": "−3% 至 −8%",
+      "previous": "+8% 至 +13%",
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-31T01:33:32.231Z"
+    },
+    "documents": [
+      {
+        "source_id": "tf_contract_1229",
+        "url": "https://www.trendforce.com/presscenter/news/20261229-13376.html",
+        "sha256": "d2f64c7c0c8194cb5b377d95220fc3bcfd0d3155b9cb3f4c31f9b878ca82bb07",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-31T01:33:24.849Z",
+        "reviewed_at": "2026-12-31T01:33:24.849Z",
+        "status": "read",
+        "locator": "Press release 2026-12-29: first summary bullet, second body paragraph and the paragraphs under the NAND Flash subheading",
+        "excerpt": "Conventional DRAM contract prices are projected to rise by 3–8% QoQ in 1Q27, while overall NAND Flash contract prices are expected to decline by 3–8%. Enterprise SSDs will likely be the only NAND Flash product category to maintain stable prices. [...] The NAND Flash market, meanwhile, is projected to face oversupply in 2027, with overall contract prices expected to decline by 3–8% QoQ in the first quarter. [...] On the supply side, several suppliers have recently slashed wafer quotations, giving OEMs greater bargaining leverage. Client SSD contract prices are therefore expected to reverse course and decline in 1Q27. [...] although procurement momentum among North American CSPs remains strong, overall demand for 2027 faces downward revisions due to new BIS regulations. [...] Enterprise SSD contract prices are consequently expected to remain flat QoQ in 1Q27. [...] with eMMC and UFS contract prices expected to shift to sequential declines in 1Q27. [...] some NAND Flash suppliers aggressively lowering prices amid inventory and quarterly revenue pressures, wafers are expected to experience the steepest price declines among all NAND Flash product categories in 1Q27."
+      },
+      {
+        "source_id": "tf_contract_1229_chart",
+        "url": "https://img.trendforce.com/EDM/2026/12/20261229_152434_3.jpg",
+        "sha256": "27b282d31d5f2390bbf27598c7b7a12a32f62ec8741cb09ec02062df1058e389",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-31T01:33:25.129Z",
+        "reviewed_at": "2026-12-31T01:33:25.129Z",
+        "status": "read",
+        "locator": "Chart image “DRAM and NAND Flash Contract Price Forecasts, 4Q26–1Q27” (text transcribed from the image)",
+        "excerpt": "DRAM and NAND Flash Contract Price Forecasts, 4Q26–1Q27 | 4Q26E | 1Q27F | Total DRAM | Conventional DRAM: up 10~15% HBM Blended: up 15~20% | Conventional DRAM: up 3~8% HBM Blended: up 10~15% | Total NAND Flash | up 8~13% | down 3~8% | Source: TrendForce, Dec. 2026"
+      },
+      {
+        "source_id": "nand_1119",
+        "url": "https://www.trendforce.com/presscenter/news/20261119-13314.html",
+        "sha256": "60f7feb97c631c64781566d99b7227fb15876c85fa6d132de5bfbcfc8cb2f45b",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-31T01:33:26.884Z",
+        "reviewed_at": "2026-12-31T01:33:26.884Z",
+        "status": "read",
+        "locator": "Section \"NAND Flash prices forecast to fall 0–5% QoQ in 1Q27, with all product categories entering a downward cycle from 2Q27\", paragraphs 1-3",
+        "excerpt": "TrendForce notes that continued downward revisions to global consumer electronics shipments, along with reduced enterprise SSD orders in China, have already begun to weigh on NAND Flash contract prices in the fourth quarter of 2026. In response, TrendForce has lowered its forecast for quarterly contract price increases to 8–13%. [...] TrendForce forecasts that overall NAND Flash contract prices will decline by 0–5% QoQ in the first quarter, with all product categories entering a downward price cycle beginning in the second quarter."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "a47930aa8610887ef7a6226830d186b14543ea7b5f3e017abd34cf47ac269215",
+    "id": "e-7e6fee137d43a31ba1595eac5ceb5b49da8f4882a8cd9f40b74bc087c26f3155"
+  },
+  "e-68e14a803ebf2964984aeec281ffcea7655b9dc8ea3afda13341bfe959d09fb4": {
+    "measurement": "end_consumption_proxy",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "PC 厂商 DRAM 库存周数走向",
+    "values": {
+      "current": "内存库存上升；四季度大幅下调 2027 年出货目标",
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-31T01:33:32.231Z"
+    },
+    "documents": [
+      {
+        "source_id": "tf_contract_1229",
+        "url": "https://www.trendforce.com/presscenter/news/20261229-13376.html",
+        "sha256": "d2f64c7c0c8194cb5b377d95220fc3bcfd0d3155b9cb3f4c31f9b878ca82bb07",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-31T01:33:24.849Z",
+        "reviewed_at": "2026-12-31T01:33:24.849Z",
+        "status": "read",
+        "locator": "Press release 2026-12-29: the two paragraphs beginning “In the PC DRAM segment”",
+        "excerpt": "In the PC DRAM segment, rising memory inventories and deteriorating end-market sales prompted PC OEMs to significantly lower their 2027 shipment targets in 4Q26. OEMs are also reducing their procurement from DRAM suppliers by increasing the proportion of white-box PCs in their shipments and expanding their use of lower-specification DRAM chips. With demand cuts exceeding expectations, DRAM suppliers intend to shift more production capacity toward server applications in 2027. Nevertheless, given their long-standing partnerships with PC OEMs, suppliers have adopted a more flexible stance in price negotiations. PC DRAM contract prices are therefore expected to rise only marginally in 1Q27."
+      },
+      {
+        "source_id": "pc_oem_inventory",
+        "url": "https://www.trendforce.com/presscenter/news/20261111-13303.html",
+        "sha256": "ecccb8b748e975e35626862018aeee53051b6da3c0014af492d63c0cf9095798",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-31T01:33:27.210Z",
+        "reviewed_at": "2026-12-31T01:33:27.210Z",
+        "status": "read",
+        "locator": "Paragraph beginning \"In the PC DRAM market\"",
+        "excerpt": "earlier rounds of steep price increases prompted some PC brands to place orders beyond their actual requirements. Overall, declining finished-product shipments have led to a steady increase in DRAM inventory weeks among OEMs since 3Q26, with inventories expected to build further in 4Q26. Some manufacturers have already begun renegotiating their product mix requirements for 2027 with memory suppliers."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "325c1fb9761e3b4c8edf767dac136e7431925cdb70d8cc920a18c9b0e2447eb0",
+    "id": "e-68e14a803ebf2964984aeec281ffcea7655b9dc8ea3afda13341bfe959d09fb4"
+  },
+  "e-c93982d4a1cebc2d376d8a6da26340478257c5be47fea79174403a40584d82b8": {
+    "measurement": "end_consumption_proxy",
+    "unit": "",
+    "definition_version": 1,
+    "temporal_basis": "as_disclosed",
+    "accounting_basis": "as_disclosed",
+    "scope": "AI 服务器出货与云厂商资本开支展望",
+    "values": {
+      "current": "2027 年 AI 服务器出货增速再下修至 28%–29%",
+      "previous": null,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-31T01:33:32.231Z"
+    },
+    "documents": [
+      {
+        "source_id": "ai_server_1223",
+        "url": "https://www.trendforce.com/presscenter/news/20261223-13370.html",
+        "sha256": "6094f2e2db8707f57c517c6dc8eb869490a9c24562ab7992f61f433e986ee9e1",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-31T01:33:27.513Z",
+        "reviewed_at": "2026-12-31T01:33:27.513Z",
+        "status": "read",
+        "locator": "Press release 2026-12-23: summary bullets and full text",
+        "excerpt": "TrendForce has lowered its forecast for global AI server shipment growth to 28–29% YoY in 2027 and to approximately 8% in 2028. Further escalation of supply- and demand-side risks could lead to additional downward revisions. [...] In November 2026, the U.S. Department of Commerce’s Bureau of Industry and Security (BIS) issued an interim final rule (IFR) on remote access, affecting the ability of data centers in four Southeast Asian countries and Brazil to lease computing capacity to Chinese customers. [...] the time required to reallocate this capacity could delay some infrastructure projects in 2H27 and reduce order visibility for neocloud providers. Major CSPs such as Oracle could also face headwinds as restrictions limit their ability to serve Chinese customers. Some server manufacturers have reportedly begun preemptively suspending or postponing shipments in response to U.S. restrictions to mitigate regulatory risks. [...] uncertainty surrounding U.S. AI data center policies, which could have a particularly significant impact on infrastructure deployment in 2028. [...] critical server components, including HBM, CPUs, IC substrates, and high-end MLCCs, remain in short supply. [...] while the AI server market is expected to maintain its growth momentum in 2027 and 2028, a higher comparison base and increasingly stringent U.S. restrictions will moderate the pace of expansion."
+      },
+      {
+        "source_id": "ai_server_1204",
+        "url": "https://www.trendforce.com/presscenter/news/20261204-13338.html",
+        "sha256": "409935a9d73fcaa16477ac10017819474957d37bda2de3b139d01d0601c15854",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-31T01:33:27.808Z",
+        "reviewed_at": "2026-12-31T01:33:27.808Z",
+        "status": "read",
+        "locator": "Press release 2026-12-04, paragraph 1, section 1 paragraphs 1-3, section 2 paragraph 1 and section 3 paragraphs 2-3",
+        "excerpt": "Factoring in these potential risks, TrendForce has revised its shipment outlooks for AI servers and GPUs, as well as its capex estimates for the top nine CSPs. Notably, the YoY growth forecast for 2027 AI server shipments has been lowered from 36% to nearly 30%. [...] following the US midterm elections, the supply chain broadly anticipates a risk of construction delays for AI data centers starting in 2028. If end customers adopt a more conservative investment stance, these delays could emerge as early as 2H27 [...] while incoming orders for most server system OEMs and ODMs remain largely unchanged for now, shortages of upstream components—such as GPUs, CPUs, and substrates—have caused component mismatches (kitting issues). [...] global AI server shipment growth is projected to narrow to around 10% YoY in 2028. [...] TrendForce observes that most data center construction plans for 2027 are already under contract, which should sustain AI chip shipment growth for the year. [...] rising prices for components and next-generation AI server racks will continue to drive up investment costs in 2027, though some players will decelerate their expansion pace. [...] TrendForce has revised downward its 2027 estimate for the combined capex of the global top nine CSPs to approximately US$1.46 trillion, with YoY growth moderating to around 55%, while slightly adjusting the 2028 projection to nearly US$1.67 trillion."
+      },
+      {
+        "source_id": "tf_contract_1229",
+        "url": "https://www.trendforce.com/presscenter/news/20261229-13376.html",
+        "sha256": "d2f64c7c0c8194cb5b377d95220fc3bcfd0d3155b9cb3f4c31f9b878ca82bb07",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-31T01:33:24.849Z",
+        "reviewed_at": "2026-12-31T01:33:24.849Z",
+        "status": "read",
+        "locator": "Press release 2026-12-29: second summary bullet, the two server DRAM paragraphs and the enterprise SSD paragraph",
+        "excerpt": "New U.S. export controls are weighing on server procurement by Chinese CSPs. Although North American CSPs are absorbing the resulting excess memory supply, these restrictions have added further uncertainty to the overall demand outlook. [...] In the server DRAM segment, cash flow constraints led Chinese CSPs to take a cautious approach to procuring high-capacity RDIMMs in 2H26. Subsequent tightening of BIS’s export controls prompted Chinese CSPs and overseas neocloud providers to significantly scale back their server procurement plans, resulting in downward revisions to RDIMM procurement volumes among CSPs and OEMs. On the supply side, DRAM suppliers are expected to redirect allocations originally earmarked for Greater China to the North American market or retain them in their own inventories in 1Q27. Overall server DRAM contract prices are expected to continue rising, although price increases for certain customers will be constrained by LTAs. [...] In the enterprise SSD segment, although procurement momentum among North American CSPs remains strong, overall demand for 2027 faces downward revisions due to new BIS regulations."
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "c09dd012be6808c1d19121a4255311fbcd392fb3cd80a7e0c8df8aab29e0e55d",
+    "id": "e-c93982d4a1cebc2d376d8a6da26340478257c5be47fea79174403a40584d82b8"
+  },
+  "e-5e4c898693a82a0159f1f2ac3d8a76d9072a8114a1cc36ab038988b84376471b": {
+    "measurement": "end_consumption_proxy",
+    "unit": "TWDb",
+    "definition_version": 1,
+    "temporal_basis": "calendar_month",
+    "accounting_basis": "as_disclosed",
+    "scope": "广达单月营收（与上年同月比较）",
+    "values": {
+      "current": 370.243708,
+      "previous": 192.946811,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 370243708,
+        "scale": 0.000001,
+        "source_unit": "TWD thousands",
+        "period": "2026-11 (資料年月 11511)",
+        "locator": "公司代號 2382 · 營業收入-當月營收",
+        "source_id": "quanta_twse"
+      },
+      {
+        "field": "previous",
+        "value": 192946811,
+        "scale": 0.000001,
+        "source_unit": "TWD thousands",
+        "period": "2025-11",
+        "locator": "公司代號 2382 · 營業收入-去年當月營收",
+        "source_id": "quanta_twse"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-31T01:33:32.231Z"
+    },
+    "documents": [
+      {
+        "source_id": "quanta_twse",
+        "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
+        "sha256": "2b189d647b7f4b910a83b171246efbfb5f93e6c4007092a5eeddeaf43a70a219",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-31T01:33:25.414Z",
+        "reviewed_at": "2026-12-31T01:33:25.414Z",
+        "status": "read",
+        "locator": "t187ap05_L · 公司代號 2382 廣達 · 資料年月 11511（出表日期 1151217）",
+        "excerpt": "{\"出表日期\": \"1151217\", \"資料年月\": \"11511\", \"公司代號\": \"2382\", \"公司名稱\": \"廣達\", \"營業收入-當月營收\": \"370243708\", \"營業收入-去年當月營收\": \"192946811\", \"營業收入-上月比較增減(%)\": \"4.810551757768074\", \"營業收入-去年同月增減(%)\": \"91.88900095373953\", \"備註\": \"產品組合變更\"}"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "4ca7271fb2b3cf84562b8cb3db96c1e676ef6f5adfd8de0d35a7f065a79371d2",
+    "id": "e-5e4c898693a82a0159f1f2ac3d8a76d9072a8114a1cc36ab038988b84376471b"
+  },
+  "e-7ec30cb124047201bacda051b1e9aa2b5636617283374e0d1a436b59a8655aa0": {
+    "measurement": "end_consumption_proxy",
+    "unit": "TWDb",
+    "definition_version": 1,
+    "temporal_basis": "calendar_month",
+    "accounting_basis": "as_disclosed",
+    "scope": "纬颖单月营收（与上年同月比较）",
+    "values": {
+      "current": 171.565687,
+      "previous": 96.885487,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 171565687,
+        "scale": 0.000001,
+        "source_unit": "TWD thousands",
+        "period": "2026-11 (資料年月 11511)",
+        "locator": "公司代號 6669 · 營業收入-當月營收",
+        "source_id": "wiwynn_twse"
+      },
+      {
+        "field": "previous",
+        "value": 96885487,
+        "scale": 0.000001,
+        "source_unit": "TWD thousands",
+        "period": "2025-11",
+        "locator": "公司代號 6669 · 營業收入-去年當月營收",
+        "source_id": "wiwynn_twse"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-31T01:33:32.231Z"
+    },
+    "documents": [
+      {
+        "source_id": "wiwynn_twse",
+        "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
+        "sha256": "2b189d647b7f4b910a83b171246efbfb5f93e6c4007092a5eeddeaf43a70a219",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-31T01:33:25.698Z",
+        "reviewed_at": "2026-12-31T01:33:25.698Z",
+        "status": "read",
+        "locator": "t187ap05_L · 公司代號 6669 緯穎 · 資料年月 11511（出表日期 1151217）",
+        "excerpt": "{\"出表日期\": \"1151217\", \"資料年月\": \"11511\", \"公司代號\": \"6669\", \"公司名稱\": \"緯穎\", \"營業收入-當月營收\": \"171565687\", \"營業收入-去年當月營收\": \"96885487\", \"營業收入-上月比較增減(%)\": \"3.8961955898653287\", \"營業收入-去年同月增減(%)\": \"77.08089447906681\", \"備註\": \"主要係客戶需求強勁\"}"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "a21b0a9b4e7f191c6a3697cd7abd12ebac3aaf97d0b57231dcde906e89f54d9b",
+    "id": "e-7ec30cb124047201bacda051b1e9aa2b5636617283374e0d1a436b59a8655aa0"
+  },
+  "e-77d7aa2fee6b3067ddf132c57036edd637b0f98de62d5c30f29ee7d39678d4eb": {
+    "measurement": "end_consumption_proxy",
+    "unit": "TWDb",
+    "definition_version": 1,
+    "temporal_basis": "calendar_month",
+    "accounting_basis": "as_disclosed",
+    "scope": "鸿海单月营收（与上年同月比较）",
+    "values": {
+      "current": 1260.79714,
+      "previous": 844.275843,
+      "value": null,
+      "summary": null
+    },
+    "raw_inputs": [
+      {
+        "field": "current",
+        "value": 1260797140,
+        "scale": 0.000001,
+        "source_unit": "TWD thousands",
+        "period": "2026-11 (資料年月 11511)",
+        "locator": "公司代號 2317 · 營業收入-當月營收",
+        "source_id": "honhai_twse"
+      },
+      {
+        "field": "previous",
+        "value": 844275843,
+        "scale": 0.000001,
+        "source_unit": "TWD thousands",
+        "period": "2025-11",
+        "locator": "公司代號 2317 · 營業收入-去年當月營收",
+        "source_id": "honhai_twse"
+      }
+    ],
+    "review": {
+      "confirmed": true,
+      "method": "Read the captured original page and matched value, unit, item, date and column to the candidate",
+      "at": "2026-12-31T01:33:32.231Z"
+    },
+    "documents": [
+      {
+        "source_id": "honhai_twse",
+        "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
+        "sha256": "2b189d647b7f4b910a83b171246efbfb5f93e6c4007092a5eeddeaf43a70a219",
+        "access": "full",
+        "capture_format": "source_bytes",
+        "accessed_at": "2026-12-31T01:33:25.983Z",
+        "reviewed_at": "2026-12-31T01:33:25.983Z",
+        "status": "read",
+        "locator": "t187ap05_L · 公司代號 2317 鴻海 · 資料年月 11511（出表日期 1151217）",
+        "excerpt": "{\"出表日期\": \"1151217\", \"資料年月\": \"11511\", \"公司代號\": \"2317\", \"公司名稱\": \"鴻海\", \"營業收入-當月營收\": \"1260797140\", \"營業收入-去年當月營收\": \"844275843\", \"營業收入-上月比較增減(%)\": \"-3.410848315669067\", \"營業收入-去年同月增減(%)\": \"49.3347405890423\", \"備註\": \"-\"}"
+      }
+    ],
+    "mode": "verified",
+    "record_hash": "614f2eebc75c7c9e6a30aac6265406764cc7a0a55d7d9dc536898f0d49361373",
+    "id": "e-77d7aa2fee6b3067ddf132c57036edd637b0f98de62d5c30f29ee7d39678d4eb"
   }
 }
